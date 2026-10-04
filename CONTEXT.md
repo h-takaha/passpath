@@ -7,7 +7,12 @@
 - 2026年度のST: CBT方式・前期。科目A群（A-1/A-2）2026-10-17〜10-27、科目B群（B-1/B-2）2026-11-11〜11-23
   （IPA「令和8年度 実施予定」「CBT方式での実施について」、2026-10-04確認）。現行制度は2026年度で終わり、
   2027年度から新制度へ移行予定（IPA ST区分ページ）。
-- 開発確認は dev 8118 / 別DB。稼働 clone・Server Manager 登録・GitHub は未作成（承認待ち）。
+- 開発確認は dev 8118 / 別DB。
+- 配布状況（2026-10-04）: GitHub private `h-takaha/study` 作成・push 済み（global post-commit hook で以後のcommitは自動push）。
+  agent-ops の `autodeploy.json` には未登録なので push しても稼働へは反映されない。
+  稼働 clone `C:\labun\study` は effeb24 で作成し .venv 導入済み。原本PDFの配置と Server Manager 登録（port 8018）は
+  別セッションへ依頼中。PDFは `var\sources` へコピーする。稼働 clone で `tools.ingest.fetch` は実行しない
+  （tracked の manifest.json を書き直し、clone を dirty にし得る）。
 
 ## 教材の取込み結果（2026-10-04）
 
