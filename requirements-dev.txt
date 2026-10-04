@@ -1,0 +1,11 @@
+# 開発・検証・教材取込み（Windows内蔵OCRを使うため取込みはWindows専用）
+-r requirements.txt
+pytest==9.1.1
+playwright==1.63.0
+winrt-runtime==3.2.1
+winrt-Windows.Foundation==3.2.1
+winrt-Windows.Foundation.Collections==3.2.1
+winrt-Windows.Globalization==3.2.1
+winrt-Windows.Graphics.Imaging==3.2.1
+winrt-Windows.Media.Ocr==3.2.1
+winrt-Windows.Storage.Streams==3.2.1

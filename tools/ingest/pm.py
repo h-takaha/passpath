@@ -265,7 +265,7 @@ def ingest_pm1(exam: str) -> dict:
             "fields": [dict(f, limit=(limits[i] if mapped else None)) for i, f in enumerate(fields)],
             "fields_note": "解答例の文字列は公式PDFからの抽出（表組みの年度はセル順が崩れる場合がある）。表示は answer_regions の原本を正とする",
             "answer_regions": ans_regions.get(q, []),
-            "limits_note": "機械読取（原本の設問で確認）" if mapped else "字数は原本の設問を参照",
+            "limits_note": "機械読取（原本の設問で確認）" if mapped else "原本の設問を参照",
             "comment": comments.get(q, ""),
             "ocr_text": q_text[q],
             "verified": not issues,

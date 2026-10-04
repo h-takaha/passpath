@@ -1,0 +1,7 @@
+# 稼働に必要なもの
+fastapi==0.142.2
+uvicorn[standard]==0.54.0
+pymupdf==1.28.2
+PyYAML==6.0.3
+httpx==0.28.1
+numpy==2.5.3

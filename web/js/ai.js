@@ -1,0 +1,91 @@
+// AI家庭教師パネル（四択・記述・論述で共通）。AIの出力は常に「AI生成」として公式情報と区別して表示する。
+import { h, AI, add, api, clear, fmtDateTime, mdEl, prefs, toast } from './core.js';
+
+export const QUICKS_MCQ = [
+  ['simpler', 'もっと簡単に'], ['example', '具体例'], ['why_not', 'なぜこの選択肢はダメ？'], ['diff', '用語の違い'],
+  ['memorize', '覚えるべきこと'], ['similar', '類題を1問'], ['mistake', 'なぜ間違えた？'],
+];
+
+export function providerSwitch(onChange) {
+  const cur = prefs.get('ai.provider', 'local');
+  const seg = h('div', { class: 'seg', title: 'AIの推論経路' },
+    [['local', 'ローカル'], ['codex', 'Codex（高精度）']].map(([id, label]) =>
+      h('button', { class: cur === id ? 'on' : '', onclick: (e) => {
+        prefs.set('ai.provider', id);
+        seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget));
+        if (id === 'codex') toast('Codex は ChatGPT アカウントの利用枠を使います（応答に1〜3分）', 3500);
+        onChange && onChange(id);
+      } }, label)));
+  return seg;
+}
+
+/**
+ * opts: { course, itemId, kind, thread, essayId, quicks, explain (bool: 「AI解説」ボタンを出す), intro }
+ */
+export function aiPanel(opts) {
+  const thread = opts.thread || `${opts.course}:${opts.itemId}:${opts.kind}`;
+  const list = h('div');
+  const input = h('textarea', { rows: 2, placeholder: '質問を入力（例: ○○との違いは？）' });
+  const sendBtn = h('button', { class: 'btn', onclick: () => ask({ text: input.value }) }, '質問');
+  let timer = null, alive = true;
+
+  async function ask(body) {
+    if (body.text !== undefined && !body.text.trim()) return;
+    sendBtn.disabled = true;
+    try {
+      await api('/api/ai/ask', { method: 'POST', body: { course: opts.course, item_id: opts.itemId, kind: opts.kind, thread,
+        essay_id: opts.essayId, provider: prefs.get('ai.provider', 'local'), ...body } });
+      input.value = '';
+      await load();
+    } catch (e) { toast(e.message); } finally { sendBtn.disabled = false; }
+  }
+
+  async function load() {
+    if (!alive) return;
+    const data = await api(`/api/ai/thread?thread=${encodeURIComponent(thread)}`);
+    clear(list);
+    for (const m of data.messages) add(list, renderMsg(m, () => ask({ text: lastUserText(data.messages, m.id) })));
+    const pending = data.messages.some(m => m.status === 'pending');
+    clearTimeout(timer);
+    if (pending) timer = setTimeout(load, 2500);
+    return data;
+  }
+
+  const panel = h('div', { class: 'card ai-panel' },
+    h('div', { class: 'row between' },
+      h('div', { class: 'row' }, h('h3', { style: { margin: 0 } }, 'AI家庭教師'), AI()),
+      providerSwitch()),
+    opts.intro ? h('p', { class: 'small muted', style: { margin: '6px 0 0' } }, opts.intro) : null,
+    list,
+    h('div', { class: 'quick' },
+      opts.explain ? h('button', { class: 'btn small primary', onclick: () => ask({ quick: 'explain' }) }, 'AI解説') : null,
+      (opts.quicks || []).map(([q, label]) => h('button', { class: 'btn small', onclick: () => ask({ quick: q }) }, label))),
+    h('div', { class: 'ask-row' }, input, sendBtn),
+    h('p', { class: 'faint small', style: { margin: '6px 0 0' } },
+      'AIの説明は公式の解説ではありません。公式の正答・解答例と食い違う場合は公式を正としてください。'));
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ask({ text: input.value }); });
+  load();
+  panel.dispose = () => { alive = false; clearTimeout(timer); };
+  panel.ask = ask;
+  panel.reload = load;
+  return panel;
+}
+
+function lastUserText(msgs, beforeId) {
+  const u = [...msgs].reverse().find(m => m.role === 'user' && m.id < beforeId);
+  return u ? u.text : '';
+}
+
+export function renderMsg(m, retry) {
+  if (m.role === 'user') return h('div', { class: 'ai-msg user' }, h('span', { class: 'bubble' }, m.text));
+  if (m.status === 'pending') {
+    return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai small' }, h('span', { class: 'spinner' }), ' 考えています…',
+      m.provider === 'codex' ? '（Codex: 1〜3分）' : '（ローカルLLM: 10〜60秒）'));
+  }
+  if (m.status === 'error') {
+    return h('div', { class: 'ai-msg' }, h('div', { class: 'notice small' }, 'AIの応答に失敗しました: ', m.error,
+      retry ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: retry }, '再試行') : null));
+  }
+  return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai' }, mdEl(m.text)),
+    h('div', { class: 'ai-meta' }, 'AI生成（', m.provider === 'codex' ? 'Codex' : `ローカル ${m.model || ''}`, '）・', fmtDateTime(m.finished_at)));
+}

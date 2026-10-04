@@ -1,0 +1,74 @@
+"""Study — 複数の資格を1つのアプリで学ぶ学習コーチ。
+
+  python -m app.main            （STUDY_HOST / STUDY_PORT、既定 0.0.0.0:8018）
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from .ai import service as ai_service
+from .api import ai_routes, common
+from .auth import basic_auth_middleware
+from .content.catalog import Catalog
+from .db import Database
+from .extensions import st_experience
+from .modules import essay, mcq, written
+
+WEB = Path(__file__).resolve().parents[1] / "web"
+
+EXTENSIONS = {st_experience.EXTENSION_ID: st_experience.router}
+
+
+def create_app(db_path: Path | None = None, catalog: Catalog | None = None) -> FastAPI:
+    app = FastAPI(title="Study", docs_url=None, redoc_url=None)
+    app.state.db = Database(db_path)
+    app.state.catalog = catalog or Catalog()
+    ai_service.recover(app.state.db)
+    app.middleware("http")(basic_auth_middleware)
+
+    @app.get("/healthz", include_in_schema=False)
+    def healthz():
+        return {"ok": True, "courses": len(app.state.catalog.courses), "items": len(app.state.catalog.items)}
+
+    for r in (common.router, mcq.router, written.router, essay.router, ai_routes.router):
+        app.include_router(r)
+    used = {e for c in app.state.catalog.courses.values() for e in c.extensions}
+    for ext in used:
+        app.include_router(EXTENSIONS[ext])
+
+    app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        # 画面はSPA。/api と /static 以外はすべて index.html を返し、クライアント側で表示を切り替える
+        return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
+
+    return app
+
+
+def load_dotenv(path: Path = Path(__file__).resolve().parents[1] / ".env") -> None:
+    """repo 直下の .env を読む。既に設定済みの環境変数（Server Manager が配る値など）は上書きしない。"""
+    if not path.exists():
+        return
+    for line in path.read_text("utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def main() -> None:
+    import uvicorn
+    load_dotenv()
+    uvicorn.run(create_app(), host=os.environ.get("STUDY_HOST", "0.0.0.0"), port=int(os.environ.get("STUDY_PORT", "8018")),
+                log_level=os.environ.get("STUDY_LOG_LEVEL", "warning"))
+
+
+if __name__ == "__main__":
+    main()

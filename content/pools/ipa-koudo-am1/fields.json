@@ -1,0 +1,6202 @@
+{
+ "raw": {
+  "ipa:2025r07h:koudo:am1:q01": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "二分探索法による根の近似計算",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "02"
+   ],
+   "topic": "機械学習の過学習と汎化性能",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "スタックの出力順序の組み合わせ数",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q04": {
+   "candidates": [
+    "01",
+    "04",
+    "02"
+   ],
+   "topic": "CPU 処理時間の計算と性能評価",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q05": {
+   "candidates": [
+    "04",
+    "16",
+    "12"
+   ],
+   "topic": "稼働率と信頼性指標の関係",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "02",
+    "04"
+   ],
+   "topic": "仮想記憶管理のページ置換えアルゴリズム",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q07": {
+   "candidates": [
+    "06",
+    "04",
+    "01"
+   ],
+   "topic": "間欠動作による平均電流計算と省電力",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q08": {
+   "candidates": [
+    "08",
+    "05",
+    "06"
+   ],
+   "topic": "XML 形式のベクター画像フォーマット",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "正規形と関数従属性の定義",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q10": {
+   "candidates": [
+    "09",
+    "12",
+    "05"
+   ],
+   "topic": "参照制約のON DELETE 動作指定",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q11": {
+   "candidates": [
+    "03",
+    "06"
+   ],
+   "topic": "PoE 給電方式の知識",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "電子政府推奨暗号リストの構成",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "12",
+    "16"
+   ],
+   "topic": "SBOM による脆弱性管理とセキュリティ対策",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "05",
+    "12"
+   ],
+   "topic": "OS コマンドインジェクション対策",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q15": {
+   "candidates": [
+    "10",
+    "01",
+    "04"
+   ],
+   "topic": "ネットワークプロトコルとOSIモデルの位置関係",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q16": {
+   "candidates": [
+    "12",
+    "13",
+    "16"
+   ],
+   "topic": "デザインレビューの目的と分類",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q17": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "スクラムのイベントと役割",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクトの進捗・コスト管理と対策",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクト期間短縮の手法（クラッシング）",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q20": {
+   "candidates": [
+    "04",
+    "15",
+    "16"
+   ],
+   "topic": "サービス可用性の目標値と停止時間の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査におけるウォークスルー法",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査における監査手続の定義",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "19"
+   ],
+   "topic": "DX 認定制度の基準と戦略",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q24": {
+   "candidates": [
+    "04",
+    "17"
+   ],
+   "topic": "クラウドサービスプロビジョニング",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q25": {
+   "candidates": [
+    "12",
+    "18",
+    "16"
+   ],
+   "topic": "システム開発の契約形態とフェーズ",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q26": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "市場成長率と相対的シェアから分析する手法",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q27": {
+   "candidates": [
+    "01",
+    "06",
+    "08"
+   ],
+   "topic": "エッジAIの推論処理の内容",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q28": {
+   "candidates": [
+    "08",
+    "01",
+    "21"
+   ],
+   "topic": "スマートファクトリーにおける AI マシンビジョンの目的",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q29": {
+   "candidates": [
+    "22",
+    "19",
+    "17"
+   ],
+   "topic": "損益分岐点と変動費の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2025r07h:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18",
+    "19"
+   ],
+   "topic": "生成AIの著作権侵害判定基準",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "02",
+    "04"
+   ],
+   "topic": "待ち行列理論と計算量評価",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "06",
+    "02"
+   ],
+   "topic": "誤り訂正符号と計算量・論理回路",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "再帰処理とデータ構造の理解",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q04": {
+   "candidates": [
+    "01",
+    "06",
+    "02"
+   ],
+   "topic": "量子コンピュータの基本原理と構成要素",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q05": {
+   "candidates": [
+    "04",
+    "12",
+    "16"
+   ],
+   "topic": "システムの信頼性設計（フォールトトレランス等）",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q06": {
+   "candidates": [
+    "03",
+    "05",
+    "01"
+   ],
+   "topic": "デッドロックの発生条件と資源占有順序",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q07": {
+   "candidates": [
+    "06",
+    "01",
+    "04"
+   ],
+   "topic": "論理回路の動作とタイミング図",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q08": {
+   "candidates": [
+    "08",
+    "07",
+    "01"
+   ],
+   "topic": "フォントの特性と表示倍率への対応",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "12",
+    "05"
+   ],
+   "topic": "ストアドプロシージャの利点",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "CSMA/CD 方式の動作と衝突処理",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q11": {
+   "candidates": [
+    "01",
+    "02"
+   ],
+   "topic": "誤り確率と期待値の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "3Dセキュア2.0の本人認証特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "01",
+    "02"
+   ],
+   "topic": "公開鍵暗号の鍵管理と計算量",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "16",
+    "23"
+   ],
+   "topic": "脆弱性対応の組織機能と法務",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q15": {
+   "candidates": [
+    "10",
+    "11",
+    "04"
+   ],
+   "topic": "IPv6 通信のネットワーク層暗号化技術",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q16": {
+   "candidates": [
+    "02",
+    "05",
+    "01"
+   ],
+   "topic": "オブジェクト指向のクラス関係と継承",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q17": {
+   "candidates": [
+    "05",
+    "12",
+    "02"
+   ],
+   "topic": "ソフトウェア信頼度成長モデルとバグ収束判定",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクト管理のEVMとコスト効率",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q19": {
+   "candidates": [
+    "01",
+    "22"
+   ],
+   "topic": "期待値計算と意思決定分析",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q20": {
+   "candidates": [
+    "15",
+    "16",
+    "17"
+   ],
+   "topic": "サービスレベル管理の活動",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査基準の対象範囲",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "IT 業務処理統制の具体例",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q23": {
+   "candidates": [
+    "12",
+    "18",
+    "17"
+   ],
+   "topic": "業務プロセスの統合と連携手法",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q24": {
+   "candidates": [
+    "21",
+    "18",
+    "22"
+   ],
+   "topic": "EMS の定義と製造委託の形態",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q25": {
+   "candidates": [
+    "06",
+    "12",
+    "18"
+   ],
+   "topic": "組込み機器の製造委託リスク対策",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q26": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "ポーターのファイブフォース分析",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q27": {
+   "candidates": [
+    "17",
+    "18",
+    "14"
+   ],
+   "topic": "実現性を調査する投資前評価",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q28": {
+   "candidates": [
+    "06",
+    "04",
+    "10"
+   ],
+   "topic": "エッジコンピューティングの説明",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q29": {
+   "candidates": [
+    "22",
+    "17",
+    "18"
+   ],
+   "topic": "損益分岐点の計算と経営指標",
+   "method": "topic-v2"
+  },
+  "ipa:2024r06h:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18",
+    "16"
+   ],
+   "topic": "不正競争防止法の該当行為",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q01": {
+   "candidates": [
+    "02",
+    "03",
+    "01"
+   ],
+   "topic": "ビット演算と整数の表現範囲",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "22"
+   ],
+   "topic": "正規分布の平均と標準偏差",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "クイックソートと計算量評価",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "01",
+    "02"
+   ],
+   "topic": "CPU の性能評価指標 CPI とクロック周波数",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q05": {
+   "candidates": [
+    "04",
+    "17"
+   ],
+   "topic": "クラウドにおけるリソースのスケーリング",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q06": {
+   "candidates": [
+    "02",
+    "01",
+    "04"
+   ],
+   "topic": "ハッシュ表の探索時間と計算量",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q07": {
+   "candidates": [
+    "06",
+    "01",
+    "02"
+   ],
+   "topic": "論理回路とブール代数の知識",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q08": {
+   "candidates": [
+    "08",
+    "02",
+    "01"
+   ],
+   "topic": "コンピュータグラフィックスの技術",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q09": {
+   "candidates": [
+    "12",
+    "01",
+    "02"
+   ],
+   "topic": "UML クラス図の多重度の決定",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q10": {
+   "candidates": [
+    "10",
+    "02",
+    "04"
+   ],
+   "topic": "TCP/IP 通信における宛先情報の順序",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "06",
+    "04"
+   ],
+   "topic": "基地局間での接続切り替え技術",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "04",
+    "06"
+   ],
+   "topic": "C&C サーバのマルウェア制御役割",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "16",
+    "01"
+   ],
+   "topic": "マルウェア検出とログ解析の知識",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "10",
+    "12"
+   ],
+   "topic": "SMTP 認証とメールセキュリティ対策",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q15": {
+   "candidates": [
+    "10",
+    "11",
+    "04"
+   ],
+   "topic": "IP セグメントからのアクセス制御技術",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q16": {
+   "candidates": [
+    "02",
+    "05",
+    "12"
+   ],
+   "topic": "モジュール結合度と情報受渡し方法",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q17": {
+   "candidates": [
+    "05",
+    "12",
+    "04"
+   ],
+   "topic": "サーバの自動構成ツール（Ansible など）",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "18"
+   ],
+   "topic": "プロジェクト憲章の定義と役割",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクトの進捗予測と工数計算",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q20": {
+   "candidates": [
+    "12",
+    "16",
+    "14"
+   ],
+   "topic": "JIS Q 2-1:2020 のレビュー実施頻度",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査基準における予備調査",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査基準の監査手続技法",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "14",
+    "22"
+   ],
+   "topic": "投資効果評価指標ROIの定義",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q24": {
+   "candidates": [
+    "12",
+    "18",
+    "16"
+   ],
+   "topic": "システム要件定義とトレーサビリティ",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q25": {
+   "candidates": [
+    "18",
+    "12",
+    "14"
+   ],
+   "topic": "システム調達時の文書（RFI）の説明",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q26": {
+   "candidates": [
+    "19",
+    "17",
+    "18"
+   ],
+   "topic": "バランススコアカードの戦略マップ",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q27": {
+   "candidates": [
+    "06",
+    "21"
+   ],
+   "topic": "IoT におけるエネルギーハーベスティング技術",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q28": {
+   "candidates": [
+    "17",
+    "21",
+    "18"
+   ],
+   "topic": "アグリゲーションサービスの定義と位置づけ",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q29": {
+   "candidates": [
+    "22",
+    "21",
+    "17"
+   ],
+   "topic": "製造原価と経費の区分（原価計算基準）",
+   "method": "topic-v2"
+  },
+  "ipa:2023r05h:koudo:am1:q30": {
+   "candidates": [
+    "22",
+    "23",
+    "18"
+   ],
+   "topic": "労働者派遣法に基づく事業主の措置",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "08"
+   ],
+   "topic": "誤り訂正符号の原理と計算",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q02": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "リストの配列実装の特徴と計算量",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "13",
+    "12"
+   ],
+   "topic": "プログラム言語の記述方法の特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "キャッシュメモリの実効アクセス時間計算",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q05": {
+   "candidates": [
+    "03",
+    "02",
+    "01"
+   ],
+   "topic": "並列計算の性能向上とアムダールの法則",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "04",
+    "06"
+   ],
+   "topic": "リアルタイムOSの同期制御機能",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q07": {
+   "candidates": [
+    "06",
+    "01"
+   ],
+   "topic": "アクチュエータの定義と機能",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q08": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "正規形とリレーションの特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "12",
+    "01"
+   ],
+   "topic": "データマイニングの定義と目的",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q10": {
+   "candidates": [
+    "10",
+    "11",
+    "12"
+   ],
+   "topic": "ネットワークプロトコルとセキュリティ",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "04",
+    "06"
+   ],
+   "topic": "SDN のアーキテクチャと機能",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "デジタル署名と公開鍵暗号の仕組み",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q13": {
+   "candidates": [
+    "10",
+    "11",
+    "04"
+   ],
+   "topic": "クライアント証明書とリバースプロキシの仕組み",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "12",
+    "06"
+   ],
+   "topic": "VDI によるマルウェア防止の仕組み",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "脆弱性発見手法（フアジング）",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q16": {
+   "candidates": [
+    "12",
+    "13",
+    "01"
+   ],
+   "topic": "分岐網羅テストケースの決定",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q17": {
+   "candidates": [
+    "05",
+    "12",
+    "18"
+   ],
+   "topic": "ソフトウェア保守の分類とリバースエンジニアリング",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクトのスケジュールとコスト管理",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "ソフトウェア開発のスケジュール計算",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q20": {
+   "candidates": [
+    "15",
+    "16",
+    "12"
+   ],
+   "topic": "ITIL 可用性管理の KPI（保守性）",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q21": {
+   "candidates": [
+    "09",
+    "12",
+    "18"
+   ],
+   "topic": "データベース管理者とデータ管理者の役割",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査基準と監査証拠の評価",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "21"
+   ],
+   "topic": "BPO（ビジネスプロセスアウトソーシング）の説明",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q24": {
+   "candidates": [
+    "17",
+    "18",
+    "14"
+   ],
+   "topic": "IT 投資効果のキャッシュフロー回収期間指標",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q25": {
+   "candidates": [
+    "12",
+    "18",
+    "01"
+   ],
+   "topic": "UMLの図で業務フローを表すもの",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q26": {
+   "candidates": [
+    "19",
+    "17",
+    "14"
+   ],
+   "topic": "PPM における事業の資金源分類",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q27": {
+   "candidates": [
+    "21",
+    "17",
+    "22"
+   ],
+   "topic": "ファウンドリ企業のビジネスモデルの特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q28": {
+   "candidates": [
+    "22",
+    "17",
+    "18"
+   ],
+   "topic": "企業の財務情報の取扱い対象",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q29": {
+   "candidates": [
+    "19",
+    "18",
+    "22"
+   ],
+   "topic": "PM 理論の特徴とリーダーシップ論",
+   "method": "topic-v2"
+  },
+  "ipa:2022r04h:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18",
+    "13"
+   ],
+   "topic": "著作物の権利帰属と契約",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "02",
+    "06"
+   ],
+   "topic": "論理演算と排他的論理和の相補演算",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q02": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "スタックを用いた入出力順序の組み合わせ数",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "12",
+    "01"
+   ],
+   "topic": "アルゴリズム設計手法の分類",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "05",
+    "04"
+   ],
+   "topic": "キャッシュメモリのライトスルー・バック方式",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q05": {
+   "candidates": [
+    "04",
+    "05",
+    "06"
+   ],
+   "topic": "システムの稼働率と信頼性計算",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "04",
+    "09"
+   ],
+   "topic": "仮想記憶のページング方式と障害",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q07": {
+   "candidates": [
+    "06",
+    "21",
+    "12"
+   ],
+   "topic": "RFID による識別・管理の活用事例",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q08": {
+   "candidates": [
+    "08",
+    "05",
+    "02"
+   ],
+   "topic": "XML 形式の図形描画フォーマット",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "17",
+    "18"
+   ],
+   "topic": "データレイクとデータウェアハウスの違い",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "01"
+   ],
+   "topic": "IP アドレスとサブネットマスクの演算",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "SDN と OpenFlow プロトコルのアーキテクチャ",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "暗号学的ハッシュ関数の性質",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "16",
+    "17"
+   ],
+   "topic": "サイバーセキュリティ経営ガイドライン",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "16",
+    "23"
+   ],
+   "topic": "JPCERT/CC の役割と関連法規",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q15": {
+   "candidates": [
+    "05",
+    "04",
+    "11"
+   ],
+   "topic": "ログアウト時のセッションID無効化処理",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q16": {
+   "candidates": [
+    "01",
+    "02",
+    "12"
+   ],
+   "topic": "命令網羅テストの最小ケース数",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q17": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "プロダクトオーナの役割と責任",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクトマネジメントプロセス群",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "クリティカルパスとスケジュール短縮",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q20": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクトメンバー総当たり会議の時間計算",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "05",
+    "09"
+   ],
+   "topic": "マスタファイルの可用性と監査項目",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査人の改善提案フォローアップ",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "12"
+   ],
+   "topic": "企業アーキテクチャの 4 つの分類体系",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q24": {
+   "candidates": [
+    "18",
+    "12",
+    "14"
+   ],
+   "topic": "システム調達におけるRFI の説明",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q25": {
+   "candidates": [
+    "18",
+    "17",
+    "12"
+   ],
+   "topic": "システム開発委託契約のレベニューシェア",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q26": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "PPM マトリックスの市場占有率と成長率",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q27": {
+   "candidates": [
+    "17",
+    "21",
+    "18"
+   ],
+   "topic": "超スマート社会Society 5.0の定義",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q28": {
+   "candidates": [
+    "21",
+    "17",
+    "22"
+   ],
+   "topic": "アグリゲーションサービスの定義と特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q29": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "バランススコアカードの四つの視点",
+   "method": "topic-v2"
+  },
+  "ipa:2021r03h:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "11",
+    "16"
+   ],
+   "topic": "電子署名法に関する法的効力と認証局",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "02",
+    "09"
+   ],
+   "topic": "集合演算と補集合の定義",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "04"
+   ],
+   "topic": "待ち行列理論と回線利用率の関係",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q03": {
+   "candidates": [
+    "01",
+    "02"
+   ],
+   "topic": "教師なし学習の手法（クラスタリング）",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q04": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "データ構造のリスト操作と計算量",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q05": {
+   "candidates": [
+    "03",
+    "04",
+    "05"
+   ],
+   "topic": "キャッシュと主記憶の平均アクセス時間計算",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "02",
+    "04"
+   ],
+   "topic": "OS のタスク管理と一時ファイル容量計算",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q07": {
+   "candidates": [
+    "04",
+    "05",
+    "02"
+   ],
+   "topic": "システム性能評価とチューニング",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q08": {
+   "candidates": [
+    "06",
+    "04",
+    "21"
+   ],
+   "topic": "エネルギーハーベスティングの適用例",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "04",
+    "05"
+   ],
+   "topic": "障害発生時のデータベース回復手法",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "CSMA/CD の動作原理と衝突処理",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "11",
+    "04"
+   ],
+   "topic": "フォワードプロキシの機能と位置づけ",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "10",
+    "12"
+   ],
+   "topic": "NAPT による外部からの不正アクセス防止",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "チャレンジレスポンス認証方式の分類",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "脆弱性発見手法（フアジング）",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "08",
+    "06"
+   ],
+   "topic": "生体認証の仕組みとセキュリティ対策",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q16": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "ソフトウェアのレビュー技法",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q17": {
+   "candidates": [
+    "23",
+    "13",
+    "18"
+   ],
+   "topic": "ソフトウェアの許諾と知的財産権",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクトマネジメントの役割とPMO",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "クリティカルパスと作業短縮による工期計算",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q20": {
+   "candidates": [
+    "15",
+    "12",
+    "16"
+   ],
+   "topic": "インシデント・サービス要求管理の活動",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "17",
+    "15"
+   ],
+   "topic": "クラウドサービス導入時の監査ポイント",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査基準の監査手続技法",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q23": {
+   "candidates": [
+    "15",
+    "17",
+    "14"
+   ],
+   "topic": "事業継続計画（BCP）の定義と目的",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q24": {
+   "candidates": [
+    "17",
+    "14",
+    "18"
+   ],
+   "topic": "定量的評価と目標達成度の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q25": {
+   "candidates": [
+    "17",
+    "18",
+    "21"
+   ],
+   "topic": "ファウンドリサービスの定義と特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q26": {
+   "candidates": [
+    "14",
+    "19"
+   ],
+   "topic": "ポートフォリオマネジメント手法",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q27": {
+   "candidates": [
+    "19",
+    "21",
+    "18"
+   ],
+   "topic": "顧客関係管理（CRM）の定義と目的",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q28": {
+   "candidates": [
+    "12",
+    "13",
+    "18"
+   ],
+   "topic": "RPA の定義と技術的要素",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q29": {
+   "candidates": [
+    "22",
+    "14",
+    "17"
+   ],
+   "topic": "損益分岐点と安全余裕率の比較",
+   "method": "topic-v2"
+  },
+  "ipa:2019r01a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18",
+    "16"
+   ],
+   "topic": "著作権法上の適法行為の判断",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "06"
+   ],
+   "topic": "論理演算と排他的論理和の相補演算",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "04"
+   ],
+   "topic": "待ち行列理論の利用率と平均待ち時間",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q03": {
+   "candidates": [
+    "01",
+    "22"
+   ],
+   "topic": "正規分布と確率の活用",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q04": {
+   "candidates": [
+    "02",
+    "01"
+   ],
+   "topic": "配列の要素数とデータ構造",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q05": {
+   "candidates": [
+    "01",
+    "08"
+   ],
+   "topic": "誤り検出・訂正符号の知識",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "仮想記憶のページフォールト処理時間",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q07": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "加算器の構成と論理回路",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q08": {
+   "candidates": [
+    "08",
+    "06",
+    "01"
+   ],
+   "topic": "VR/ARにおけるレンダリング処理",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q09": {
+   "candidates": [
+    "01"
+   ],
+   "topic": "ハッシュ関数と衝突回避の除数選択",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q10": {
+   "candidates": [
+    "09",
+    "12",
+    "01"
+   ],
+   "topic": "データベースのトランザクション並行実行制御",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "ネットワーク機器の機能と階層",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "10",
+    "12"
+   ],
+   "topic": "TLS 通信の暗号化と認証効果",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "クロスサイトスクリプティング対策",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "ブルートフォース攻撃の分類と対策",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "脆弱性検査手法のフアジング",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q16": {
+   "candidates": [
+    "04",
+    "16",
+    "12"
+   ],
+   "topic": "不具合発生時の安全確保と信頼性",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q17": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "アジャイル開発のイテレーション目的",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q18": {
+   "candidates": [
+    "17",
+    "18",
+    "16"
+   ],
+   "topic": "トレンドチャートの定義と用途",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q19": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "ファンクションポイント法の調整前FP 算出要素",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q20": {
+   "candidates": [
+    "15",
+    "12",
+    "18"
+   ],
+   "topic": "ITIL サービスライフサイクルの各段階",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "22",
+    "01"
+   ],
+   "topic": "システム監査におけるサンプリング用語",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "情報システムの可監査性の説明",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q23": {
+   "candidates": [
+    "12",
+    "18",
+    "01"
+   ],
+   "topic": "UML を用いた業務プロセス可視化",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q24": {
+   "candidates": [
+    "14",
+    "17",
+    "18"
+   ],
+   "topic": "内部ビジネスプロセスの KPI 設定",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q25": {
+   "candidates": [
+    "18",
+    "12",
+    "17"
+   ],
+   "topic": "システム化構想の立案プロセス",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q26": {
+   "candidates": [
+    "01",
+    "09",
+    "12"
+   ],
+   "topic": "観測データの類似性に基づく分類手法",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q27": {
+   "candidates": [
+    "21"
+   ],
+   "topic": "IoT の自律化と産業システム",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q28": {
+   "candidates": [
+    "22",
+    "21",
+    "18"
+   ],
+   "topic": "MRP 計算と在庫管理の正味所要量",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q29": {
+   "candidates": [
+    "22",
+    "19",
+    "17"
+   ],
+   "topic": "損益分岐点と変動費の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2018h30a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "22",
+    "18"
+   ],
+   "topic": "下請代金支払遅延等防止法の禁止行為",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "22"
+   ],
+   "topic": "相関係数と変量間の関係",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "08",
+    "02"
+   ],
+   "topic": "符号化と情報理論（ハフマン符号）",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "再帰的定義と計算量の基礎知識",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "キャッシュと主記憶の平均アクセス時間計算",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q05": {
+   "candidates": [
+    "04",
+    "05",
+    "12"
+   ],
+   "topic": "信頼性・保守・故障回復機能",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "OS のタスク状態遷移とプリエンプション",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q07": {
+   "candidates": [
+    "06",
+    "01",
+    "04"
+   ],
+   "topic": "論理回路の動作と出力信号",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q08": {
+   "candidates": [
+    "07",
+    "12",
+    "16"
+   ],
+   "topic": "アクセシビリティ設計規格の適用目的",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "SQL の DISTINCT と集合演算",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q10": {
+   "candidates": [
+    "01",
+    "09",
+    "12"
+   ],
+   "topic": "データマイニングの定義と手法",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "CSMA/CD 方式の動作と特性",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "ドライブバイダウンロード攻撃の分類",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "暗号方式の種類と用途",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "16",
+    "17"
+   ],
+   "topic": "標的型攻撃への対応と情報共有",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "Web アプリケーション攻撃の監視・阻止",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q16": {
+   "candidates": [
+    "05",
+    "12",
+    "02"
+   ],
+   "topic": "モジュール設計における結束性の評価",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q17": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "CMMI の説明と中分類の判定",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "16"
+   ],
+   "topic": "プロジェクト管理におけるパフォーマンス測定",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q19": {
+   "candidates": [
+    "05",
+    "12",
+    "18"
+   ],
+   "topic": "ソフトウェア保守性の定量的評価指標",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q20": {
+   "candidates": [
+    "04",
+    "16",
+    "12"
+   ],
+   "topic": "システムの稼働率と可用性の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査人の改善指導行動",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "09"
+   ],
+   "topic": "システム監査におけるデータ網羅性チェック",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "12"
+   ],
+   "topic": "EA における業務とシステムの理想モデル",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q24": {
+   "candidates": [
+    "18",
+    "12",
+    "14"
+   ],
+   "topic": "情報システム・モデル取引契約の多段階契約",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q25": {
+   "candidates": [
+    "21",
+    "17",
+    "22"
+   ],
+   "topic": "半導体ファブレス企業の定義と特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q26": {
+   "candidates": [
+    "19",
+    "21",
+    "18"
+   ],
+   "topic": "顧客関係管理（CRM）の定義と目的",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q27": {
+   "candidates": [
+    "23",
+    "16",
+    "17"
+   ],
+   "topic": "国際標準適合の利点と法規制",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q28": {
+   "candidates": [
+    "06",
+    "04",
+    "10"
+   ],
+   "topic": "エッジコンピューティングの技術と特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q29": {
+   "candidates": [
+    "01",
+    "22"
+   ],
+   "topic": "予測手法の分類と特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2017h29a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18"
+   ],
+   "topic": "著作権の帰属に関する法的規定",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q01": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "二分探索法の計算量と収束回数",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "02"
+   ],
+   "topic": "有限オートマトンの受理状態の決定",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "ソートアルゴリズムの原理と特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "06",
+    "02"
+   ],
+   "topic": "メモリバンクのアクセス時間短縮",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q05": {
+   "candidates": [
+    "04",
+    "13",
+    "14"
+   ],
+   "topic": "稼働率と信頼性の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "主記憶管理方式と動的リンキング",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q07": {
+   "candidates": [
+    "01",
+    "06"
+   ],
+   "topic": "排他的論理和（XOR）の知識",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q08": {
+   "candidates": [
+    "08",
+    "01"
+   ],
+   "topic": "マルチメディアコンテンツの記述形式",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q09": {
+   "candidates": [
+    "02",
+    "09",
+    "01"
+   ],
+   "topic": "B+木インデックスの検索コスト（計算量）",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q10": {
+   "candidates": [
+    "09",
+    "12",
+    "16"
+   ],
+   "topic": "障害発生後のトランザクションの復旧処理",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "IP アドレスから MAC アドレスを取得するプロトコル",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q12": {
+   "candidates": [
+    "10",
+    "11",
+    "12"
+   ],
+   "topic": "IPv6 拡張ヘッダによるセキュリティ機能",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "12",
+    "16"
+   ],
+   "topic": "チャレンジレスポンス認証方式の特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "06",
+    "04"
+   ],
+   "topic": "認証デバイスの動作原理と環境要因",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "ハイブリッド暗号方式の特徴",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q16": {
+   "candidates": [
+    "12",
+    "01",
+    "05"
+   ],
+   "topic": "UML のユースケース図の定義と役割",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q17": {
+   "candidates": [
+    "23",
+    "18",
+    "19"
+   ],
+   "topic": "特許・著作権とソフトウェアの許諾",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q18": {
+   "candidates": [
+    "13",
+    "16",
+    "14"
+   ],
+   "topic": "プロジェクトの構成要素変更管理",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "クリティカルパスとプロジェクトの最短工期",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q20": {
+   "candidates": [
+    "14",
+    "02",
+    "12"
+   ],
+   "topic": "計算量とプロジェクト進捗管理",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q21": {
+   "candidates": [
+    "04",
+    "09",
+    "12"
+   ],
+   "topic": "バックアップ計画と復元可能性の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "23",
+    "17"
+   ],
+   "topic": "IT 内部統制の評価基準と法務",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q23": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "バランススコアカードの学習と成長",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q24": {
+   "candidates": [
+    "17",
+    "19",
+    "21"
+   ],
+   "topic": "BI によるデータ分析と経営戦略支援",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q25": {
+   "candidates": [
+    "18",
+    "23",
+    "17"
+   ],
+   "topic": "システム取引契約の形態と法的根拠",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q26": {
+   "candidates": [
+    "17",
+    "14",
+    "18"
+   ],
+   "topic": "ベンチマーキングの定義と活用",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q27": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "アンゾフの成長マトリクス",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q28": {
+   "candidates": [
+    "21",
+    "22",
+    "18"
+   ],
+   "topic": "MRP 計算による正味必要量",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q29": {
+   "candidates": [
+    "04",
+    "12",
+    "16"
+   ],
+   "topic": "故障率曲線と保守活動の時期",
+   "method": "topic-v2"
+  },
+  "ipa:2016h28a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18",
+    "19"
+   ],
+   "topic": "産業財産権の構成要素",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "02",
+    "12"
+   ],
+   "topic": "集合論と論理演算の基礎知識",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "02"
+   ],
+   "topic": "誤り訂正符号のパリティビットによる誤り検出・訂正能力",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q03": {
+   "candidates": [
+    "01",
+    "11"
+   ],
+   "topic": "ハッシュ関数と衝突の判定",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q04": {
+   "candidates": [
+    "08",
+    "03",
+    "02"
+   ],
+   "topic": "並列処理方式の分類とメディアデータ",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q05": {
+   "candidates": [
+    "04",
+    "16",
+    "12"
+   ],
+   "topic": "クラスタ障害時の信頼性向上機能",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "仮想記憶のデマンドページング方式",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q07": {
+   "candidates": [
+    "03",
+    "02",
+    "01"
+   ],
+   "topic": "クロック周波数と分周器の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q08": {
+   "candidates": [
+    "01",
+    "09",
+    "05"
+   ],
+   "topic": "データコード化と業務システム",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q09": {
+   "candidates": [
+    "08",
+    "01"
+   ],
+   "topic": "映像圧縮符号化方式の知識",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q10": {
+   "candidates": [
+    "09",
+    "12",
+    "16"
+   ],
+   "topic": "トランザクションの障害回復処理",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "04",
+    "02"
+   ],
+   "topic": "伝送時間とターンアラウンドタイムの計算",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "公開鍵暗号方式のアルゴリズム",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "12",
+    "16"
+   ],
+   "topic": "ゼロデイ攻撃の特徴と脆弱性",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "10",
+    "12"
+   ],
+   "topic": "セッションハイジャックと盗聴攻撃",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q15": {
+   "candidates": [
+    "12",
+    "13",
+    "16"
+   ],
+   "topic": "テストの種類と目的の特定",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q16": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "データフロー図におけるデータストアの性質",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q17": {
+   "candidates": [
+    "18",
+    "12",
+    "13"
+   ],
+   "topic": "共通フレームの適用方法と開発モデル",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "EVM によるプロジェクトのパフォーマンス測定",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "18"
+   ],
+   "topic": "クリティカルパスとコスト最適化",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q20": {
+   "candidates": [
+    "15",
+    "12",
+    "13"
+   ],
+   "topic": "ITサービスマネジメントの問題管理プロセス",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査人の予備調査の適切な作業",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q22": {
+   "candidates": [
+    "09",
+    "12",
+    "16"
+   ],
+   "topic": "受注伝票の完全性と重複性の検証",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "12"
+   ],
+   "topic": "情報システム全体の最適化目標の留意事項",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q24": {
+   "candidates": [
+    "18",
+    "12",
+    "17"
+   ],
+   "topic": "システム調達におけるRFI の説明",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q25": {
+   "candidates": [
+    "17",
+    "18",
+    "16"
+   ],
+   "topic": "環境表示ガイドラインの定義",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q26": {
+   "candidates": [
+    "17",
+    "19",
+    "21"
+   ],
+   "topic": "M&A による垂直統合の分類",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q27": {
+   "candidates": [
+    "17",
+    "18",
+    "14"
+   ],
+   "topic": "デルファイ法（予測・システム分析手法）",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q28": {
+   "candidates": [
+    "22",
+    "21",
+    "18"
+   ],
+   "topic": "生産管理と在庫制御の仕組み",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q29": {
+   "candidates": [
+    "01",
+    "19",
+    "12"
+   ],
+   "topic": "意思決定理論（期待値・最悪ケース）",
+   "method": "topic-v2"
+  },
+  "ipa:2015h27a:koudo:am1:q30": {
+   "candidates": [
+    "11",
+    "16",
+    "17"
+   ],
+   "topic": "サイバーセキュリティの対象となる情報",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q01": {
+   "candidates": [
+    "06",
+    "01",
+    "02"
+   ],
+   "topic": "カルノー図から得られる論理式の導出",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q02": {
+   "candidates": [
+    "04",
+    "01",
+    "05"
+   ],
+   "topic": "待ち行列理論とシステム性能評価",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "グラフ上の最短経路の探索と計算量",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "05",
+    "04"
+   ],
+   "topic": "キャッシュの書込み方式と目的",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q05": {
+   "candidates": [
+    "01",
+    "04"
+   ],
+   "topic": "独立事象の確率計算と稼働率",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "OS の機能とカーネルの役割",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q07": {
+   "candidates": [
+    "06",
+    "01",
+    "04"
+   ],
+   "topic": "論理回路の動作と状態変化",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q08": {
+   "candidates": [
+    "01"
+   ],
+   "topic": "桁数計算と情報量・符号化",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "関数従属と候補キーの決定",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q10": {
+   "candidates": [
+    "10",
+    "02",
+    "04"
+   ],
+   "topic": "コネクションレス通信プロトコル UDP",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "IP サブネットとネットワークアドレスの計算",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q12": {
+   "candidates": [
+    "10",
+    "11",
+    "04"
+   ],
+   "topic": "SMTP-AUTH の認証方式と仕組み",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "10",
+    "16"
+   ],
+   "topic": "DNSキャッシュポイズニングの被害",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "12",
+    "16"
+   ],
+   "topic": "Web アプリのセキュリティ脅威と対策",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "08",
+    "10"
+   ],
+   "topic": "無線LANの暗号化アルゴリズム",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q16": {
+   "candidates": [
+    "12",
+    "13",
+    "16"
+   ],
+   "topic": "テストデータの作成手法と判定基準",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q17": {
+   "candidates": [
+    "23",
+    "06",
+    "12"
+   ],
+   "topic": "組込み機器の著作権帰属と特許",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q18": {
+   "candidates": [
+    "13",
+    "12",
+    "04"
+   ],
+   "topic": "ソフトウェアの構成管理の対象",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "クリティカルパスとファストトラッキング",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q20": {
+   "candidates": [
+    "15",
+    "16",
+    "17"
+   ],
+   "topic": "SLA の内容とサービスレベル目標",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "目標復旧時点(RPO)の定義と関連法規",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "09"
+   ],
+   "topic": "システム監査におけるデータ網羅性チェック",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q23": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "経営戦略手法としてのバランススコアカード",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q24": {
+   "candidates": [
+    "17",
+    "12",
+    "05"
+   ],
+   "topic": "サービス指向型アーキテクチャの定義",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q25": {
+   "candidates": [
+    "18",
+    "12",
+    "17"
+   ],
+   "topic": "システム取引契約の適切なフェーズ",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q26": {
+   "candidates": [
+    "21",
+    "22",
+    "17"
+   ],
+   "topic": "サプライチェーン管理の最適化",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q27": {
+   "candidates": [
+    "17",
+    "19",
+    "20"
+   ],
+   "topic": "コア技術の事例と戦略的意義",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q28": {
+   "candidates": [
+    "12",
+    "14",
+    "13"
+   ],
+   "topic": "同時並行開発によるリードタイム短縮",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q29": {
+   "candidates": [
+    "01",
+    "12",
+    "22"
+   ],
+   "topic": "因果関係の追求を図示する手法",
+   "method": "topic-v2"
+  },
+  "ipa:2014h26a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18",
+    "17"
+   ],
+   "topic": "営業秘密の要件と不正競争防止法",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "02",
+    "12"
+   ],
+   "topic": "数値計算の誤差の種類と発生原因",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "11"
+   ],
+   "topic": "ハッシュ関数と衝突条件の判定",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "ソートアルゴリズムの計算量と交換回数",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "04",
+    "05"
+   ],
+   "topic": "キャッシュと主記憶の平均アクセス時間",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q05": {
+   "candidates": [
+    "01",
+    "04",
+    "06"
+   ],
+   "topic": "障害時の安全側制御の考え方",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q06": {
+   "candidates": [
+    "04",
+    "12",
+    "16"
+   ],
+   "topic": "システムの稼働率と冗長化設計",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q07": {
+   "candidates": [
+    "05",
+    "06",
+    "04"
+   ],
+   "topic": "動的割当てによる未使用領域の再利用機能",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q08": {
+   "candidates": [
+    "03",
+    "06",
+    "04"
+   ],
+   "topic": "DRAM と SRAM の特徴と構成要素",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "05",
+    "12"
+   ],
+   "topic": "データベースのストアドプロシージャ",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q10": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "正規形と関数従属性の理解",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "IPv4 サブネットマスクの形式と範囲",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q12": {
+   "candidates": [
+    "10",
+    "01",
+    "04"
+   ],
+   "topic": "OSI 参照モデルのトランスポート層プロトコル",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "ディジタル署名の鍵生成方法",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q14": {
+   "candidates": [
+    "16",
+    "17",
+    "11"
+   ],
+   "topic": "ISMS の情報セキュリティ基本方針",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "10",
+    "12"
+   ],
+   "topic": "クロスサイトスクリプティングの手法",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q16": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "E-R 図の解釈とデータ構造",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q17": {
+   "candidates": [
+    "05",
+    "12",
+    "02"
+   ],
+   "topic": "分岐網羅と条件網羅のテストデータ設計",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "02",
+    "12"
+   ],
+   "topic": "計算量とプロジェクト管理技術",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "18"
+   ],
+   "topic": "PMBOK におけるリスク転嫁の具体例",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q20": {
+   "candidates": [
+    "22",
+    "16",
+    "17"
+   ],
+   "topic": "障害時の企業活動への影響度",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q21": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "受注伝票の漏れ重複防止監査手続",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q22": {
+   "candidates": [
+    "12",
+    "14",
+    "18"
+   ],
+   "topic": "システム開発計画の策定とコントロール",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "19"
+   ],
+   "topic": "IT 投資の最適化とポートフォリオ管理",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q24": {
+   "candidates": [
+    "12",
+    "18",
+    "01"
+   ],
+   "topic": "業務機能の分析と論理モデル",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q25": {
+   "candidates": [
+    "12",
+    "14",
+    "18"
+   ],
+   "topic": "集団判断で収束させる手法",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q26": {
+   "candidates": [
+    "19",
+    "21",
+    "18"
+   ],
+   "topic": "マーケティングの 4P と 4C の対応",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q27": {
+   "candidates": [
+    "20",
+    "17",
+    "21"
+   ],
+   "topic": "プロダクトイノベーションの具体例",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q28": {
+   "candidates": [
+    "05",
+    "09",
+    "10"
+   ],
+   "topic": "EDI の情報表現規約と形式",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q29": {
+   "candidates": [
+    "22",
+    "17",
+    "18"
+   ],
+   "topic": "減価償却と固定資産売却損の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2013h25a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18",
+    "01"
+   ],
+   "topic": "Web ページの著作権と保護対象",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "02",
+    "12"
+   ],
+   "topic": "集合演算と論理式の変換",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "08"
+   ],
+   "topic": "誤り訂正符号と情報ピットの復号化",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "05",
+    "03"
+   ],
+   "topic": "スタックの実装に必要な構成要素",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "02",
+    "01"
+   ],
+   "topic": "並列実行アーキテクチャと命令割り当て方式",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q05": {
+   "candidates": [
+    "03",
+    "05",
+    "06"
+   ],
+   "topic": "キャッシュメモリのライトスルー・バック方式",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q06": {
+   "candidates": [
+    "04",
+    "10",
+    "06"
+   ],
+   "topic": "回線の稼働率と信頼性の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q07": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "主記憶管理方式と動的リンキング",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q08": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "仮想記憶によるフラグメンテーション解決",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q09": {
+   "candidates": [
+    "09",
+    "12",
+    "05"
+   ],
+   "topic": "ストアドプロシージャの利点",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q10": {
+   "candidates": [
+    "09",
+    "12",
+    "18"
+   ],
+   "topic": "データウェアハウスの構築と分析ツール",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q11": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "Web ブラウザの非同期通信技術",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q12": {
+   "candidates": [
+    "11",
+    "10",
+    "01"
+   ],
+   "topic": "SSL 通信手順と公開鍵暗号方式の仕組み",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "05",
+    "12"
+   ],
+   "topic": "シングルサインオンの仕組みと技術",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "暗号方式の種類と用途",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "Web 攻撃手法と対策の組み合わせ",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q16": {
+   "candidates": [
+    "12",
+    "01",
+    "02"
+   ],
+   "topic": "システム設計技法と記述図",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q17": {
+   "candidates": [
+    "23",
+    "18",
+    "13"
+   ],
+   "topic": "著作権侵害とソフトウェア契約",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "クリティカルパスと作業の余裕日数",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "16"
+   ],
+   "topic": "プロジェクト管理におけるパフォーマンス測定",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q20": {
+   "candidates": [
+    "15",
+    "12",
+    "16"
+   ],
+   "topic": "ITサービスマネジメントのインシデント管理",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q21": {
+   "candidates": [
+    "15",
+    "16",
+    "17"
+   ],
+   "topic": "ITサービスマネジメントのKPI",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "システム監査人の責任と監査報告",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "21"
+   ],
+   "topic": "BPO（ビジネスプロセスアウトソーシング）の説明",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q24": {
+   "candidates": [
+    "18",
+    "12",
+    "05"
+   ],
+   "topic": "非機能要件の定義と分類",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q25": {
+   "candidates": [
+    "18",
+    "12",
+    "17"
+   ],
+   "topic": "調達における技術要件提示文書",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q26": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "企業の競争戦略におけるフォロワ戦略",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q27": {
+   "candidates": [
+    "20",
+    "12",
+    "01"
+   ],
+   "topic": "技術の成熟度と学習曲線",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q28": {
+   "candidates": [
+    "12",
+    "18",
+    "21"
+   ],
+   "topic": "PLM の目的と製造業の業務プロセス",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q29": {
+   "candidates": [
+    "12",
+    "18",
+    "17"
+   ],
+   "topic": "親和図の整理・分類機能",
+   "method": "topic-v2"
+  },
+  "ipa:2012h24a:koudo:am1:q30": {
+   "candidates": [
+    "19",
+    "16",
+    "23"
+   ],
+   "topic": "国際会計基準と資本市場の標準化",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q01": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "逆ポーランド表記法の計算式変換",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "08"
+   ],
+   "topic": "誤り訂正符号の原理と計算",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q03": {
+   "candidates": [
+    "01",
+    "11"
+   ],
+   "topic": "ハッシュ関と衝突条件の判定",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "05",
+    "04"
+   ],
+   "topic": "キャッシュメモリの動作と主記憶との連携",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q05": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "OS のタスク管理とターンアラウンドタイム",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q06": {
+   "candidates": [
+    "04",
+    "05",
+    "06"
+   ],
+   "topic": "稼働率と信頼性指標の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q07": {
+   "candidates": [
+    "05",
+    "04",
+    "02"
+   ],
+   "topic": "タスクディスパッチの定義と仕組み",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q08": {
+   "candidates": [
+    "06",
+    "01",
+    "04"
+   ],
+   "topic": "論理回路の動作と状態変化",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q09": {
+   "candidates": [
+    "04",
+    "11",
+    "12"
+   ],
+   "topic": "フォールトトレランスとセキュリティ対策",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "NULL 値を含む SQL 検索結果の行数",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q11": {
+   "candidates": [
+    "09",
+    "04",
+    "05"
+   ],
+   "topic": "データベースの複製手法（レプリケーション）",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q12": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "ルータの機能とネットワーク接続",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q13": {
+   "candidates": [
+    "11",
+    "10",
+    "12"
+   ],
+   "topic": "電子メールの機密性を高めるプロトコル",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "12",
+    "23"
+   ],
+   "topic": "ディジタル署名の鍵の種類と用途",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q15": {
+   "candidates": [
+    "11",
+    "16",
+    "12"
+   ],
+   "topic": "ファイアウォールとセキュリティ対策",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q16": {
+   "candidates": [
+    "12",
+    "13",
+    "16"
+   ],
+   "topic": "テストケース設計手法と判定基準",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q17": {
+   "candidates": [
+    "23",
+    "16",
+    "17"
+   ],
+   "topic": "特許化しない技術の秘匿判断",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクト管理と工程管理手法",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q19": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "ソフトウェア開発規模見積手法",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q20": {
+   "candidates": [
+    "15",
+    "16",
+    "17"
+   ],
+   "topic": "SLA 策定方針とサービスレベル設定",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q21": {
+   "candidates": [
+    "15",
+    "12",
+    "14"
+   ],
+   "topic": "ITサービスマネジメントの変更管理",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q22": {
+   "candidates": [
+    "12",
+    "13",
+    "16"
+   ],
+   "topic": "ドキュメント管理の統制ポイント",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "19"
+   ],
+   "topic": "投資価値の評価指標 ROI の定義",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q24": {
+   "candidates": [
+    "12",
+    "18",
+    "17"
+   ],
+   "topic": "業務モデル定義の目的と情報システム設計",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q25": {
+   "candidates": [
+    "18"
+   ],
+   "topic": "システム調達プロセスと契約",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q26": {
+   "candidates": [
+    "01",
+    "22"
+   ],
+   "topic": "予測手法の分類と定義",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q27": {
+   "candidates": [
+    "20",
+    "17",
+    "19"
+   ],
+   "topic": "技術の S 曲線の説明",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q28": {
+   "candidates": [
+    "13",
+    "23",
+    "18"
+   ],
+   "topic": "GPL のソースコード公開ルール",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q29": {
+   "candidates": [
+    "01",
+    "19",
+    "22"
+   ],
+   "topic": "意思決定理論（期待値・リスク）",
+   "method": "topic-v2"
+  },
+  "ipa:2011h23a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "16",
+    "17"
+   ],
+   "topic": "個人情報保護法に基づく適法な行為",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q01": {
+   "candidates": [
+    "02",
+    "01",
+    "13"
+   ],
+   "topic": "後置表記法（逆ポーランド記法）",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "08"
+   ],
+   "topic": "符号化理論と情報量（香农の定理）",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "探索アルゴリズムの計算量とデータ構造",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "04",
+    "05"
+   ],
+   "topic": "キャッシュと主記憶の平均アクセス時間計算",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q05": {
+   "candidates": [
+    "04",
+    "12",
+    "16"
+   ],
+   "topic": "システムの信頼性向上技術",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q06": {
+   "candidates": [
+    "05",
+    "02",
+    "04"
+   ],
+   "topic": "仮想記憶のページサイズと性能",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q07": {
+   "candidates": [
+    "13",
+    "18",
+    "23"
+   ],
+   "topic": "デュアルライセンスのソフトウェア利用条件",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q08": {
+   "candidates": [
+    "06",
+    "01",
+    "02"
+   ],
+   "topic": "論理回路の等価性",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q09": {
+   "candidates": [
+    "07",
+    "12",
+    "05"
+   ],
+   "topic": "システム状態の視認性（ヒューリスティック）",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q10": {
+   "candidates": [
+    "08",
+    "02",
+    "01"
+   ],
+   "topic": "コンピュータグラフィックスの手法と符号化",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q11": {
+   "candidates": [
+    "09",
+    "01",
+    "12"
+   ],
+   "topic": "参照制約による行削除の拒否可能性",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q12": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "IP アドレスと MAC アドレスの対応",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q13": {
+   "candidates": [
+    "10",
+    "08",
+    "02"
+   ],
+   "topic": "メッセージ記述のヘッダとボディを持つプロトコル",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "01",
+    "12"
+   ],
+   "topic": "公開鍵暗号方式の鍵の数",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q15": {
+   "candidates": [
+    "02",
+    "12",
+    "01"
+   ],
+   "topic": "プログラムの正当性検証手法",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q16": {
+   "candidates": [
+    "12",
+    "18",
+    "17"
+   ],
+   "topic": "既存サービスや部品を組み合わせた開発手法",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q17": {
+   "candidates": [
+    "23",
+    "20",
+    "13"
+   ],
+   "topic": "特許権の侵害と保護対象",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q18": {
+   "candidates": [
+    "12",
+    "14",
+    "13"
+   ],
+   "topic": "WBS とワークパッケージの定義と構成",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q19": {
+   "candidates": [
+    "14",
+    "12",
+    "18"
+   ],
+   "topic": "プロジェクトの所要日数短縮計算",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q20": {
+   "candidates": [
+    "04",
+    "12",
+    "16"
+   ],
+   "topic": "バックアップ計画と復元保証期間",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q21": {
+   "candidates": [
+    "04",
+    "16",
+    "12"
+   ],
+   "topic": "システムの稼働率（可用性）の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q22": {
+   "candidates": [
+    "15",
+    "16",
+    "12"
+   ],
+   "topic": "システム管理基準の定義と内容",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "16"
+   ],
+   "topic": "IT 戦略とアーキテクチャの定義",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q24": {
+   "candidates": [
+    "17",
+    "12",
+    "05"
+   ],
+   "topic": "サービス指向型アーキテクチャの定義",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q25": {
+   "candidates": [
+    "21",
+    "17",
+    "22"
+   ],
+   "topic": "サプライチェーンマネジメントの改善指標",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q26": {
+   "candidates": [
+    "01",
+    "09",
+    "12"
+   ],
+   "topic": "観測データの類似性に基づく分類手法",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q27": {
+   "candidates": [
+    "06",
+    "04",
+    "05"
+   ],
+   "topic": "フラッシュメモリの書き換え特性と用途",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q28": {
+   "candidates": [
+    "05",
+    "10",
+    "12"
+   ],
+   "topic": "EDI の情報表現規約の内容",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q29": {
+   "candidates": [
+    "22",
+    "14",
+    "17"
+   ],
+   "topic": "損益分岐点と利益計画の計算",
+   "method": "topic-v2"
+  },
+  "ipa:2010h22a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "18",
+    "13"
+   ],
+   "topic": "著作物の権利帰属と契約",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q01": {
+   "candidates": [
+    "01",
+    "02",
+    "03"
+   ],
+   "topic": "2 進数の表現と演算の効率化",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q02": {
+   "candidates": [
+    "01",
+    "10"
+   ],
+   "topic": "誤り検出方式 CRC の仕組みと多項式",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q03": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "連結リストの操作時間と実装",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q04": {
+   "candidates": [
+    "03",
+    "02",
+    "01"
+   ],
+   "topic": "パイプラインの深さとピッチによる実行時間",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q05": {
+   "candidates": [
+    "01",
+    "04",
+    "06"
+   ],
+   "topic": "障害発生時の安全側制御の考え方",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q06": {
+   "candidates": [
+    "01",
+    "04"
+   ],
+   "topic": "独立事象の確率計算と稼働率",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q07": {
+   "candidates": [
+    "05",
+    "12",
+    "13"
+   ],
+   "topic": "オープンソースソフトウェアの性質と制約",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q08": {
+   "candidates": [
+    "06",
+    "01",
+    "04"
+   ],
+   "topic": "論理回路の動作と状態変化",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q09": {
+   "candidates": [
+    "07",
+    "12",
+    "16"
+   ],
+   "topic": "Web アクセシビリティの設計方針",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q10": {
+   "candidates": [
+    "08",
+    "02",
+    "01"
+   ],
+   "topic": "コンピュータグラフィックスの要素技術",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q11": {
+   "candidates": [
+    "09",
+    "05",
+    "12"
+   ],
+   "topic": "分散トランザクションと2 相コミットプロトコル",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q12": {
+   "candidates": [
+    "09",
+    "12",
+    "04"
+   ],
+   "topic": "データベースの障害回復処理とトランザクション管理",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q13": {
+   "candidates": [
+    "10",
+    "08",
+    "04"
+   ],
+   "topic": "VoIP 接続構成とゲートウェイの役割",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q14": {
+   "candidates": [
+    "11",
+    "12",
+    "23"
+   ],
+   "topic": "公開鍵暗号によるディジタル署名の仕組み",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q15": {
+   "candidates": [
+    "12",
+    "14",
+    "18"
+   ],
+   "topic": "リスク算定の定量的評価手法",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q16": {
+   "candidates": [
+    "04",
+    "05",
+    "16"
+   ],
+   "topic": "ソフトウェア製品の品質副特性の信頼性",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q17": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクトマネジメント知識体系",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q18": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクトの費用効率と予算管理",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q19": {
+   "candidates": [
+    "12",
+    "14",
+    "13"
+   ],
+   "topic": "開発規模と工数の関係を表すグラフ",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q20": {
+   "candidates": [
+    "12",
+    "18",
+    "16"
+   ],
+   "topic": "システム移行方式のパイロット移行",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q21": {
+   "candidates": [
+    "15",
+    "12",
+    "14"
+   ],
+   "topic": "ITIL 問題管理後の変更プロセス",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q22": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "監査証拠と監査調書の定義",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q23": {
+   "candidates": [
+    "17",
+    "18",
+    "12"
+   ],
+   "topic": "EA 構成要素と策定成果物",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q24": {
+   "candidates": [
+    "18",
+    "17",
+    "12"
+   ],
+   "topic": "組織全体のシステム計画の定義",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q25": {
+   "candidates": [
+    "18",
+    "12",
+    "14"
+   ],
+   "topic": "調達における RFI の説明",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q26": {
+   "candidates": [
+    "01",
+    "22"
+   ],
+   "topic": "予測手法の定義と適用分野",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q27": {
+   "candidates": [
+    "20",
+    "17",
+    "19"
+   ],
+   "topic": "ラディカルイノベーションの定義",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q28": {
+   "candidates": [
+    "21",
+    "22",
+    "12"
+   ],
+   "topic": "セル生産方式の適用対象と利点",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q29": {
+   "candidates": [
+    "22",
+    "14",
+    "17"
+   ],
+   "topic": "損益分岐点と利益計算の基礎知識",
+   "method": "topic-v2"
+  },
+  "ipa:2009h21a:koudo:am1:q30": {
+   "candidates": [
+    "23",
+    "11",
+    "16"
+   ],
+   "topic": "不正アクセスの処罰対象となる法律",
+   "method": "topic-v2"
+  }
+ },
+ "taxonomy": "ipa-ccsf",
+ "provenance": "estimated",
+ "method": "local-llm:qwen3.5:9b 概念抽出→中分類top-3 + 冊子内の出題順制約",
+ "items": {
+  "ipa:2025r07h:koudo:am1:q01": {
+   "field": "01",
+   "topic": "二分探索法による根の近似計算"
+  },
+  "ipa:2025r07h:koudo:am1:q02": {
+   "field": "01",
+   "topic": "機械学習の過学習と汎化性能"
+  },
+  "ipa:2025r07h:koudo:am1:q03": {
+   "field": "01",
+   "topic": "スタックの出力順序の組み合わせ数"
+  },
+  "ipa:2025r07h:koudo:am1:q04": {
+   "field": "01",
+   "topic": "CPU 処理時間の計算と性能評価"
+  },
+  "ipa:2025r07h:koudo:am1:q05": {
+   "field": "04",
+   "topic": "稼働率と信頼性指標の関係"
+  },
+  "ipa:2025r07h:koudo:am1:q06": {
+   "field": "05",
+   "topic": "仮想記憶管理のページ置換えアルゴリズム"
+  },
+  "ipa:2025r07h:koudo:am1:q07": {
+   "field": "06",
+   "topic": "間欠動作による平均電流計算と省電力"
+  },
+  "ipa:2025r07h:koudo:am1:q08": {
+   "field": "08",
+   "topic": "XML 形式のベクター画像フォーマット"
+  },
+  "ipa:2025r07h:koudo:am1:q09": {
+   "field": "09",
+   "topic": "正規形と関数従属性の定義"
+  },
+  "ipa:2025r07h:koudo:am1:q10": {
+   "field": "09",
+   "topic": "参照制約のON DELETE 動作指定"
+  },
+  "ipa:2025r07h:koudo:am1:q11": {
+   "field": "09",
+   "topic": "PoE 給電方式の知識"
+  },
+  "ipa:2025r07h:koudo:am1:q12": {
+   "field": "11",
+   "topic": "電子政府推奨暗号リストの構成"
+  },
+  "ipa:2025r07h:koudo:am1:q13": {
+   "field": "11",
+   "topic": "SBOM による脆弱性管理とセキュリティ対策"
+  },
+  "ipa:2025r07h:koudo:am1:q14": {
+   "field": "11",
+   "topic": "OS コマンドインジェクション対策"
+  },
+  "ipa:2025r07h:koudo:am1:q15": {
+   "field": "11",
+   "topic": "ネットワークプロトコルとOSIモデルの位置関係"
+  },
+  "ipa:2025r07h:koudo:am1:q16": {
+   "field": "12",
+   "topic": "デザインレビューの目的と分類"
+  },
+  "ipa:2025r07h:koudo:am1:q17": {
+   "field": "13",
+   "topic": "スクラムのイベントと役割"
+  },
+  "ipa:2025r07h:koudo:am1:q18": {
+   "field": "14",
+   "topic": "プロジェクトの進捗・コスト管理と対策"
+  },
+  "ipa:2025r07h:koudo:am1:q19": {
+   "field": "14",
+   "topic": "プロジェクト期間短縮の手法（クラッシング）"
+  },
+  "ipa:2025r07h:koudo:am1:q20": {
+   "field": "15",
+   "topic": "サービス可用性の目標値と停止時間の計算"
+  },
+  "ipa:2025r07h:koudo:am1:q21": {
+   "field": "16",
+   "topic": "システム監査におけるウォークスルー法"
+  },
+  "ipa:2025r07h:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム監査における監査手続の定義"
+  },
+  "ipa:2025r07h:koudo:am1:q23": {
+   "field": "17",
+   "topic": "DX 認定制度の基準と戦略"
+  },
+  "ipa:2025r07h:koudo:am1:q24": {
+   "field": "17",
+   "topic": "クラウドサービスプロビジョニング"
+  },
+  "ipa:2025r07h:koudo:am1:q25": {
+   "field": "18",
+   "topic": "システム開発の契約形態とフェーズ"
+  },
+  "ipa:2025r07h:koudo:am1:q26": {
+   "field": "19",
+   "topic": "市場成長率と相対的シェアから分析する手法"
+  },
+  "ipa:2025r07h:koudo:am1:q27": {
+   "field": "19",
+   "topic": "エッジAIの推論処理の内容"
+  },
+  "ipa:2025r07h:koudo:am1:q28": {
+   "field": "21",
+   "topic": "スマートファクトリーにおける AI マシンビジョンの目的"
+  },
+  "ipa:2025r07h:koudo:am1:q29": {
+   "field": "22",
+   "topic": "損益分岐点と変動費の計算"
+  },
+  "ipa:2025r07h:koudo:am1:q30": {
+   "field": "23",
+   "topic": "生成AIの著作権侵害判定基準"
+  },
+  "ipa:2024r06h:koudo:am1:q01": {
+   "field": "01",
+   "topic": "待ち行列理論と計算量評価"
+  },
+  "ipa:2024r06h:koudo:am1:q02": {
+   "field": "01",
+   "topic": "誤り訂正符号と計算量・論理回路"
+  },
+  "ipa:2024r06h:koudo:am1:q03": {
+   "field": "01",
+   "topic": "再帰処理とデータ構造の理解"
+  },
+  "ipa:2024r06h:koudo:am1:q04": {
+   "field": "01",
+   "topic": "量子コンピュータの基本原理と構成要素"
+  },
+  "ipa:2024r06h:koudo:am1:q05": {
+   "field": "04",
+   "topic": "システムの信頼性設計（フォールトトレランス等）"
+  },
+  "ipa:2024r06h:koudo:am1:q06": {
+   "field": "05",
+   "topic": "デッドロックの発生条件と資源占有順序"
+  },
+  "ipa:2024r06h:koudo:am1:q07": {
+   "field": "06",
+   "topic": "論理回路の動作とタイミング図"
+  },
+  "ipa:2024r06h:koudo:am1:q08": {
+   "field": "08",
+   "topic": "フォントの特性と表示倍率への対応"
+  },
+  "ipa:2024r06h:koudo:am1:q09": {
+   "field": "09",
+   "topic": "ストアドプロシージャの利点"
+  },
+  "ipa:2024r06h:koudo:am1:q10": {
+   "field": "10",
+   "topic": "CSMA/CD 方式の動作と衝突処理"
+  },
+  "ipa:2024r06h:koudo:am1:q11": {
+   "field": "10",
+   "topic": "誤り確率と期待値の計算"
+  },
+  "ipa:2024r06h:koudo:am1:q12": {
+   "field": "11",
+   "topic": "3Dセキュア2.0の本人認証特徴"
+  },
+  "ipa:2024r06h:koudo:am1:q13": {
+   "field": "11",
+   "topic": "公開鍵暗号の鍵管理と計算量"
+  },
+  "ipa:2024r06h:koudo:am1:q14": {
+   "field": "11",
+   "topic": "脆弱性対応の組織機能と法務"
+  },
+  "ipa:2024r06h:koudo:am1:q15": {
+   "field": "11",
+   "topic": "IPv6 通信のネットワーク層暗号化技術"
+  },
+  "ipa:2024r06h:koudo:am1:q16": {
+   "field": "11",
+   "topic": "オブジェクト指向のクラス関係と継承"
+  },
+  "ipa:2024r06h:koudo:am1:q17": {
+   "field": "12",
+   "topic": "ソフトウェア信頼度成長モデルとバグ収束判定"
+  },
+  "ipa:2024r06h:koudo:am1:q18": {
+   "field": "14",
+   "topic": "プロジェクト管理のEVMとコスト効率"
+  },
+  "ipa:2024r06h:koudo:am1:q19": {
+   "field": "14",
+   "topic": "期待値計算と意思決定分析"
+  },
+  "ipa:2024r06h:koudo:am1:q20": {
+   "field": "15",
+   "topic": "サービスレベル管理の活動"
+  },
+  "ipa:2024r06h:koudo:am1:q21": {
+   "field": "16",
+   "topic": "システム監査基準の対象範囲"
+  },
+  "ipa:2024r06h:koudo:am1:q22": {
+   "field": "16",
+   "topic": "IT 業務処理統制の具体例"
+  },
+  "ipa:2024r06h:koudo:am1:q23": {
+   "field": "18",
+   "topic": "業務プロセスの統合と連携手法"
+  },
+  "ipa:2024r06h:koudo:am1:q24": {
+   "field": "18",
+   "topic": "EMS の定義と製造委託の形態"
+  },
+  "ipa:2024r06h:koudo:am1:q25": {
+   "field": "18",
+   "topic": "組込み機器の製造委託リスク対策"
+  },
+  "ipa:2024r06h:koudo:am1:q26": {
+   "field": "19",
+   "topic": "ポーターのファイブフォース分析"
+  },
+  "ipa:2024r06h:koudo:am1:q27": {
+   "field": "19",
+   "topic": "実現性を調査する投資前評価"
+  },
+  "ipa:2024r06h:koudo:am1:q28": {
+   "field": "19",
+   "topic": "エッジコンピューティングの説明"
+  },
+  "ipa:2024r06h:koudo:am1:q29": {
+   "field": "22",
+   "topic": "損益分岐点の計算と経営指標"
+  },
+  "ipa:2024r06h:koudo:am1:q30": {
+   "field": "23",
+   "topic": "不正競争防止法の該当行為"
+  },
+  "ipa:2023r05h:koudo:am1:q01": {
+   "field": "01",
+   "topic": "ビット演算と整数の表現範囲"
+  },
+  "ipa:2023r05h:koudo:am1:q02": {
+   "field": "01",
+   "topic": "正規分布の平均と標準偏差"
+  },
+  "ipa:2023r05h:koudo:am1:q03": {
+   "field": "02",
+   "topic": "クイックソートと計算量評価"
+  },
+  "ipa:2023r05h:koudo:am1:q04": {
+   "field": "03",
+   "topic": "CPU の性能評価指標 CPI とクロック周波数"
+  },
+  "ipa:2023r05h:koudo:am1:q05": {
+   "field": "04",
+   "topic": "クラウドにおけるリソースのスケーリング"
+  },
+  "ipa:2023r05h:koudo:am1:q06": {
+   "field": "04",
+   "topic": "ハッシュ表の探索時間と計算量"
+  },
+  "ipa:2023r05h:koudo:am1:q07": {
+   "field": "06",
+   "topic": "論理回路とブール代数の知識"
+  },
+  "ipa:2023r05h:koudo:am1:q08": {
+   "field": "08",
+   "topic": "コンピュータグラフィックスの技術"
+  },
+  "ipa:2023r05h:koudo:am1:q09": {
+   "field": "08",
+   "topic": "UML クラス図の多重度の決定"
+  },
+  "ipa:2023r05h:koudo:am1:q10": {
+   "field": "10",
+   "topic": "TCP/IP 通信における宛先情報の順序"
+  },
+  "ipa:2023r05h:koudo:am1:q11": {
+   "field": "10",
+   "topic": "基地局間での接続切り替え技術"
+  },
+  "ipa:2023r05h:koudo:am1:q12": {
+   "field": "11",
+   "topic": "C&C サーバのマルウェア制御役割"
+  },
+  "ipa:2023r05h:koudo:am1:q13": {
+   "field": "11",
+   "topic": "マルウェア検出とログ解析の知識"
+  },
+  "ipa:2023r05h:koudo:am1:q14": {
+   "field": "11",
+   "topic": "SMTP 認証とメールセキュリティ対策"
+  },
+  "ipa:2023r05h:koudo:am1:q15": {
+   "field": "11",
+   "topic": "IP セグメントからのアクセス制御技術"
+  },
+  "ipa:2023r05h:koudo:am1:q16": {
+   "field": "12",
+   "topic": "モジュール結合度と情報受渡し方法"
+  },
+  "ipa:2023r05h:koudo:am1:q17": {
+   "field": "12",
+   "topic": "サーバの自動構成ツール（Ansible など）"
+  },
+  "ipa:2023r05h:koudo:am1:q18": {
+   "field": "14",
+   "topic": "プロジェクト憲章の定義と役割"
+  },
+  "ipa:2023r05h:koudo:am1:q19": {
+   "field": "14",
+   "topic": "プロジェクトの進捗予測と工数計算"
+  },
+  "ipa:2023r05h:koudo:am1:q20": {
+   "field": "16",
+   "topic": "JIS Q 2-1:2020 のレビュー実施頻度"
+  },
+  "ipa:2023r05h:koudo:am1:q21": {
+   "field": "16",
+   "topic": "システム監査基準における予備調査"
+  },
+  "ipa:2023r05h:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム監査基準の監査手続技法"
+  },
+  "ipa:2023r05h:koudo:am1:q23": {
+   "field": "17",
+   "topic": "投資効果評価指標ROIの定義"
+  },
+  "ipa:2023r05h:koudo:am1:q24": {
+   "field": "18",
+   "topic": "システム要件定義とトレーサビリティ"
+  },
+  "ipa:2023r05h:koudo:am1:q25": {
+   "field": "18",
+   "topic": "システム調達時の文書（RFI）の説明"
+  },
+  "ipa:2023r05h:koudo:am1:q26": {
+   "field": "19",
+   "topic": "バランススコアカードの戦略マップ"
+  },
+  "ipa:2023r05h:koudo:am1:q27": {
+   "field": "21",
+   "topic": "IoT におけるエネルギーハーベスティング技術"
+  },
+  "ipa:2023r05h:koudo:am1:q28": {
+   "field": "21",
+   "topic": "アグリゲーションサービスの定義と位置づけ"
+  },
+  "ipa:2023r05h:koudo:am1:q29": {
+   "field": "22",
+   "topic": "製造原価と経費の区分（原価計算基準）"
+  },
+  "ipa:2023r05h:koudo:am1:q30": {
+   "field": "22",
+   "topic": "労働者派遣法に基づく事業主の措置"
+  },
+  "ipa:2022r04h:koudo:am1:q01": {
+   "field": "01",
+   "topic": "誤り訂正符号の原理と計算"
+  },
+  "ipa:2022r04h:koudo:am1:q02": {
+   "field": "02",
+   "topic": "リストの配列実装の特徴と計算量"
+  },
+  "ipa:2022r04h:koudo:am1:q03": {
+   "field": "02",
+   "topic": "プログラム言語の記述方法の特徴"
+  },
+  "ipa:2022r04h:koudo:am1:q04": {
+   "field": "03",
+   "topic": "キャッシュメモリの実効アクセス時間計算"
+  },
+  "ipa:2022r04h:koudo:am1:q05": {
+   "field": "03",
+   "topic": "並列計算の性能向上とアムダールの法則"
+  },
+  "ipa:2022r04h:koudo:am1:q06": {
+   "field": "05",
+   "topic": "リアルタイムOSの同期制御機能"
+  },
+  "ipa:2022r04h:koudo:am1:q07": {
+   "field": "06",
+   "topic": "アクチュエータの定義と機能"
+  },
+  "ipa:2022r04h:koudo:am1:q08": {
+   "field": "09",
+   "topic": "正規形とリレーションの特徴"
+  },
+  "ipa:2022r04h:koudo:am1:q09": {
+   "field": "09",
+   "topic": "データマイニングの定義と目的"
+  },
+  "ipa:2022r04h:koudo:am1:q10": {
+   "field": "10",
+   "topic": "ネットワークプロトコルとセキュリティ"
+  },
+  "ipa:2022r04h:koudo:am1:q11": {
+   "field": "10",
+   "topic": "SDN のアーキテクチャと機能"
+  },
+  "ipa:2022r04h:koudo:am1:q12": {
+   "field": "11",
+   "topic": "デジタル署名と公開鍵暗号の仕組み"
+  },
+  "ipa:2022r04h:koudo:am1:q13": {
+   "field": "11",
+   "topic": "クライアント証明書とリバースプロキシの仕組み"
+  },
+  "ipa:2022r04h:koudo:am1:q14": {
+   "field": "11",
+   "topic": "VDI によるマルウェア防止の仕組み"
+  },
+  "ipa:2022r04h:koudo:am1:q15": {
+   "field": "11",
+   "topic": "脆弱性発見手法（フアジング）"
+  },
+  "ipa:2022r04h:koudo:am1:q16": {
+   "field": "12",
+   "topic": "分岐網羅テストケースの決定"
+  },
+  "ipa:2022r04h:koudo:am1:q17": {
+   "field": "12",
+   "topic": "ソフトウェア保守の分類とリバースエンジニアリング"
+  },
+  "ipa:2022r04h:koudo:am1:q18": {
+   "field": "14",
+   "topic": "プロジェクトのスケジュールとコスト管理"
+  },
+  "ipa:2022r04h:koudo:am1:q19": {
+   "field": "14",
+   "topic": "ソフトウェア開発のスケジュール計算"
+  },
+  "ipa:2022r04h:koudo:am1:q20": {
+   "field": "15",
+   "topic": "ITIL 可用性管理の KPI（保守性）"
+  },
+  "ipa:2022r04h:koudo:am1:q21": {
+   "field": "15",
+   "topic": "データベース管理者とデータ管理者の役割"
+  },
+  "ipa:2022r04h:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム監査基準と監査証拠の評価"
+  },
+  "ipa:2022r04h:koudo:am1:q23": {
+   "field": "17",
+   "topic": "BPO（ビジネスプロセスアウトソーシング）の説明"
+  },
+  "ipa:2022r04h:koudo:am1:q24": {
+   "field": "17",
+   "topic": "IT 投資効果のキャッシュフロー回収期間指標"
+  },
+  "ipa:2022r04h:koudo:am1:q25": {
+   "field": "18",
+   "topic": "UMLの図で業務フローを表すもの"
+  },
+  "ipa:2022r04h:koudo:am1:q26": {
+   "field": "19",
+   "topic": "PPM における事業の資金源分類"
+  },
+  "ipa:2022r04h:koudo:am1:q27": {
+   "field": "21",
+   "topic": "ファウンドリ企業のビジネスモデルの特徴"
+  },
+  "ipa:2022r04h:koudo:am1:q28": {
+   "field": "22",
+   "topic": "企業の財務情報の取扱い対象"
+  },
+  "ipa:2022r04h:koudo:am1:q29": {
+   "field": "22",
+   "topic": "PM 理論の特徴とリーダーシップ論"
+  },
+  "ipa:2022r04h:koudo:am1:q30": {
+   "field": "23",
+   "topic": "著作物の権利帰属と契約"
+  },
+  "ipa:2021r03h:koudo:am1:q01": {
+   "field": "01",
+   "topic": "論理演算と排他的論理和の相補演算"
+  },
+  "ipa:2021r03h:koudo:am1:q02": {
+   "field": "02",
+   "topic": "スタックを用いた入出力順序の組み合わせ数"
+  },
+  "ipa:2021r03h:koudo:am1:q03": {
+   "field": "02",
+   "topic": "アルゴリズム設計手法の分類"
+  },
+  "ipa:2021r03h:koudo:am1:q04": {
+   "field": "03",
+   "topic": "キャッシュメモリのライトスルー・バック方式"
+  },
+  "ipa:2021r03h:koudo:am1:q05": {
+   "field": "04",
+   "topic": "システムの稼働率と信頼性計算"
+  },
+  "ipa:2021r03h:koudo:am1:q06": {
+   "field": "05",
+   "topic": "仮想記憶のページング方式と障害"
+  },
+  "ipa:2021r03h:koudo:am1:q07": {
+   "field": "06",
+   "topic": "RFID による識別・管理の活用事例"
+  },
+  "ipa:2021r03h:koudo:am1:q08": {
+   "field": "08",
+   "topic": "XML 形式の図形描画フォーマット"
+  },
+  "ipa:2021r03h:koudo:am1:q09": {
+   "field": "09",
+   "topic": "データレイクとデータウェアハウスの違い"
+  },
+  "ipa:2021r03h:koudo:am1:q10": {
+   "field": "10",
+   "topic": "IP アドレスとサブネットマスクの演算"
+  },
+  "ipa:2021r03h:koudo:am1:q11": {
+   "field": "10",
+   "topic": "SDN と OpenFlow プロトコルのアーキテクチャ"
+  },
+  "ipa:2021r03h:koudo:am1:q12": {
+   "field": "11",
+   "topic": "暗号学的ハッシュ関数の性質"
+  },
+  "ipa:2021r03h:koudo:am1:q13": {
+   "field": "11",
+   "topic": "サイバーセキュリティ経営ガイドライン"
+  },
+  "ipa:2021r03h:koudo:am1:q14": {
+   "field": "11",
+   "topic": "JPCERT/CC の役割と関連法規"
+  },
+  "ipa:2021r03h:koudo:am1:q15": {
+   "field": "11",
+   "topic": "ログアウト時のセッションID無効化処理"
+  },
+  "ipa:2021r03h:koudo:am1:q16": {
+   "field": "12",
+   "topic": "命令網羅テストの最小ケース数"
+  },
+  "ipa:2021r03h:koudo:am1:q17": {
+   "field": "12",
+   "topic": "プロダクトオーナの役割と責任"
+  },
+  "ipa:2021r03h:koudo:am1:q18": {
+   "field": "14",
+   "topic": "プロジェクトマネジメントプロセス群"
+  },
+  "ipa:2021r03h:koudo:am1:q19": {
+   "field": "14",
+   "topic": "クリティカルパスとスケジュール短縮"
+  },
+  "ipa:2021r03h:koudo:am1:q20": {
+   "field": "14",
+   "topic": "プロジェクトメンバー総当たり会議の時間計算"
+  },
+  "ipa:2021r03h:koudo:am1:q21": {
+   "field": "16",
+   "topic": "マスタファイルの可用性と監査項目"
+  },
+  "ipa:2021r03h:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム監査人の改善提案フォローアップ"
+  },
+  "ipa:2021r03h:koudo:am1:q23": {
+   "field": "17",
+   "topic": "企業アーキテクチャの 4 つの分類体系"
+  },
+  "ipa:2021r03h:koudo:am1:q24": {
+   "field": "18",
+   "topic": "システム調達におけるRFI の説明"
+  },
+  "ipa:2021r03h:koudo:am1:q25": {
+   "field": "18",
+   "topic": "システム開発委託契約のレベニューシェア"
+  },
+  "ipa:2021r03h:koudo:am1:q26": {
+   "field": "19",
+   "topic": "PPM マトリックスの市場占有率と成長率"
+  },
+  "ipa:2021r03h:koudo:am1:q27": {
+   "field": "21",
+   "topic": "超スマート社会Society 5.0の定義"
+  },
+  "ipa:2021r03h:koudo:am1:q28": {
+   "field": "21",
+   "topic": "アグリゲーションサービスの定義と特徴"
+  },
+  "ipa:2021r03h:koudo:am1:q29": {
+   "field": "21",
+   "topic": "バランススコアカードの四つの視点"
+  },
+  "ipa:2021r03h:koudo:am1:q30": {
+   "field": "23",
+   "topic": "電子署名法に関する法的効力と認証局"
+  },
+  "ipa:2019r01a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "集合演算と補集合の定義"
+  },
+  "ipa:2019r01a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "待ち行列理論と回線利用率の関係"
+  },
+  "ipa:2019r01a:koudo:am1:q03": {
+   "field": "01",
+   "topic": "教師なし学習の手法（クラスタリング）"
+  },
+  "ipa:2019r01a:koudo:am1:q04": {
+   "field": "02",
+   "topic": "データ構造のリスト操作と計算量"
+  },
+  "ipa:2019r01a:koudo:am1:q05": {
+   "field": "03",
+   "topic": "キャッシュと主記憶の平均アクセス時間計算"
+  },
+  "ipa:2019r01a:koudo:am1:q06": {
+   "field": "05",
+   "topic": "OS のタスク管理と一時ファイル容量計算"
+  },
+  "ipa:2019r01a:koudo:am1:q07": {
+   "field": "05",
+   "topic": "システム性能評価とチューニング"
+  },
+  "ipa:2019r01a:koudo:am1:q08": {
+   "field": "06",
+   "topic": "エネルギーハーベスティングの適用例"
+  },
+  "ipa:2019r01a:koudo:am1:q09": {
+   "field": "09",
+   "topic": "障害発生時のデータベース回復手法"
+  },
+  "ipa:2019r01a:koudo:am1:q10": {
+   "field": "10",
+   "topic": "CSMA/CD の動作原理と衝突処理"
+  },
+  "ipa:2019r01a:koudo:am1:q11": {
+   "field": "10",
+   "topic": "フォワードプロキシの機能と位置づけ"
+  },
+  "ipa:2019r01a:koudo:am1:q12": {
+   "field": "11",
+   "topic": "NAPT による外部からの不正アクセス防止"
+  },
+  "ipa:2019r01a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "チャレンジレスポンス認証方式の分類"
+  },
+  "ipa:2019r01a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "脆弱性発見手法（フアジング）"
+  },
+  "ipa:2019r01a:koudo:am1:q15": {
+   "field": "11",
+   "topic": "生体認証の仕組みとセキュリティ対策"
+  },
+  "ipa:2019r01a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "ソフトウェアのレビュー技法"
+  },
+  "ipa:2019r01a:koudo:am1:q17": {
+   "field": "13",
+   "topic": "ソフトウェアの許諾と知的財産権"
+  },
+  "ipa:2019r01a:koudo:am1:q18": {
+   "field": "14",
+   "topic": "プロジェクトマネジメントの役割とPMO"
+  },
+  "ipa:2019r01a:koudo:am1:q19": {
+   "field": "14",
+   "topic": "クリティカルパスと作業短縮による工期計算"
+  },
+  "ipa:2019r01a:koudo:am1:q20": {
+   "field": "15",
+   "topic": "インシデント・サービス要求管理の活動"
+  },
+  "ipa:2019r01a:koudo:am1:q21": {
+   "field": "16",
+   "topic": "クラウドサービス導入時の監査ポイント"
+  },
+  "ipa:2019r01a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム監査基準の監査手続技法"
+  },
+  "ipa:2019r01a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "事業継続計画（BCP）の定義と目的"
+  },
+  "ipa:2019r01a:koudo:am1:q24": {
+   "field": "17",
+   "topic": "定量的評価と目標達成度の計算"
+  },
+  "ipa:2019r01a:koudo:am1:q25": {
+   "field": "17",
+   "topic": "ファウンドリサービスの定義と特徴"
+  },
+  "ipa:2019r01a:koudo:am1:q26": {
+   "field": "19",
+   "topic": "ポートフォリオマネジメント手法"
+  },
+  "ipa:2019r01a:koudo:am1:q27": {
+   "field": "19",
+   "topic": "顧客関係管理（CRM）の定義と目的"
+  },
+  "ipa:2019r01a:koudo:am1:q28": {
+   "field": "19",
+   "topic": "RPA の定義と技術的要素"
+  },
+  "ipa:2019r01a:koudo:am1:q29": {
+   "field": "22",
+   "topic": "損益分岐点と安全余裕率の比較"
+  },
+  "ipa:2019r01a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "著作権法上の適法行為の判断"
+  },
+  "ipa:2018h30a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "論理演算と排他的論理和の相補演算"
+  },
+  "ipa:2018h30a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "待ち行列理論の利用率と平均待ち時間"
+  },
+  "ipa:2018h30a:koudo:am1:q03": {
+   "field": "01",
+   "topic": "正規分布と確率の活用"
+  },
+  "ipa:2018h30a:koudo:am1:q04": {
+   "field": "01",
+   "topic": "配列の要素数とデータ構造"
+  },
+  "ipa:2018h30a:koudo:am1:q05": {
+   "field": "01",
+   "topic": "誤り検出・訂正符号の知識"
+  },
+  "ipa:2018h30a:koudo:am1:q06": {
+   "field": "05",
+   "topic": "仮想記憶のページフォールト処理時間"
+  },
+  "ipa:2018h30a:koudo:am1:q07": {
+   "field": "06",
+   "topic": "加算器の構成と論理回路"
+  },
+  "ipa:2018h30a:koudo:am1:q08": {
+   "field": "08",
+   "topic": "VR/ARにおけるレンダリング処理"
+  },
+  "ipa:2018h30a:koudo:am1:q09": {
+   "field": "08",
+   "topic": "ハッシュ関数と衝突回避の除数選択"
+  },
+  "ipa:2018h30a:koudo:am1:q10": {
+   "field": "09",
+   "topic": "データベースのトランザクション並行実行制御"
+  },
+  "ipa:2018h30a:koudo:am1:q11": {
+   "field": "10",
+   "topic": "ネットワーク機器の機能と階層"
+  },
+  "ipa:2018h30a:koudo:am1:q12": {
+   "field": "11",
+   "topic": "TLS 通信の暗号化と認証効果"
+  },
+  "ipa:2018h30a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "クロスサイトスクリプティング対策"
+  },
+  "ipa:2018h30a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "ブルートフォース攻撃の分類と対策"
+  },
+  "ipa:2018h30a:koudo:am1:q15": {
+   "field": "11",
+   "topic": "脆弱性検査手法のフアジング"
+  },
+  "ipa:2018h30a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "不具合発生時の安全確保と信頼性"
+  },
+  "ipa:2018h30a:koudo:am1:q17": {
+   "field": "12",
+   "topic": "アジャイル開発のイテレーション目的"
+  },
+  "ipa:2018h30a:koudo:am1:q18": {
+   "field": "12",
+   "topic": "トレンドチャートの定義と用途"
+  },
+  "ipa:2018h30a:koudo:am1:q19": {
+   "field": "12",
+   "topic": "ファンクションポイント法の調整前FP 算出要素"
+  },
+  "ipa:2018h30a:koudo:am1:q20": {
+   "field": "15",
+   "topic": "ITIL サービスライフサイクルの各段階"
+  },
+  "ipa:2018h30a:koudo:am1:q21": {
+   "field": "16",
+   "topic": "システム監査におけるサンプリング用語"
+  },
+  "ipa:2018h30a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "情報システムの可監査性の説明"
+  },
+  "ipa:2018h30a:koudo:am1:q23": {
+   "field": "18",
+   "topic": "UML を用いた業務プロセス可視化"
+  },
+  "ipa:2018h30a:koudo:am1:q24": {
+   "field": "18",
+   "topic": "内部ビジネスプロセスの KPI 設定"
+  },
+  "ipa:2018h30a:koudo:am1:q25": {
+   "field": "18",
+   "topic": "システム化構想の立案プロセス"
+  },
+  "ipa:2018h30a:koudo:am1:q26": {
+   "field": "18",
+   "topic": "観測データの類似性に基づく分類手法"
+  },
+  "ipa:2018h30a:koudo:am1:q27": {
+   "field": "21",
+   "topic": "IoT の自律化と産業システム"
+  },
+  "ipa:2018h30a:koudo:am1:q28": {
+   "field": "22",
+   "topic": "MRP 計算と在庫管理の正味所要量"
+  },
+  "ipa:2018h30a:koudo:am1:q29": {
+   "field": "22",
+   "topic": "損益分岐点と変動費の計算"
+  },
+  "ipa:2018h30a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "下請代金支払遅延等防止法の禁止行為"
+  },
+  "ipa:2017h29a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "相関係数と変量間の関係"
+  },
+  "ipa:2017h29a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "符号化と情報理論（ハフマン符号）"
+  },
+  "ipa:2017h29a:koudo:am1:q03": {
+   "field": "02",
+   "topic": "再帰的定義と計算量の基礎知識"
+  },
+  "ipa:2017h29a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "キャッシュと主記憶の平均アクセス時間計算"
+  },
+  "ipa:2017h29a:koudo:am1:q05": {
+   "field": "04",
+   "topic": "信頼性・保守・故障回復機能"
+  },
+  "ipa:2017h29a:koudo:am1:q06": {
+   "field": "05",
+   "topic": "OS のタスク状態遷移とプリエンプション"
+  },
+  "ipa:2017h29a:koudo:am1:q07": {
+   "field": "06",
+   "topic": "論理回路の動作と出力信号"
+  },
+  "ipa:2017h29a:koudo:am1:q08": {
+   "field": "07",
+   "topic": "アクセシビリティ設計規格の適用目的"
+  },
+  "ipa:2017h29a:koudo:am1:q09": {
+   "field": "09",
+   "topic": "SQL の DISTINCT と集合演算"
+  },
+  "ipa:2017h29a:koudo:am1:q10": {
+   "field": "09",
+   "topic": "データマイニングの定義と手法"
+  },
+  "ipa:2017h29a:koudo:am1:q11": {
+   "field": "10",
+   "topic": "CSMA/CD 方式の動作と特性"
+  },
+  "ipa:2017h29a:koudo:am1:q12": {
+   "field": "11",
+   "topic": "ドライブバイダウンロード攻撃の分類"
+  },
+  "ipa:2017h29a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "暗号方式の種類と用途"
+  },
+  "ipa:2017h29a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "標的型攻撃への対応と情報共有"
+  },
+  "ipa:2017h29a:koudo:am1:q15": {
+   "field": "11",
+   "topic": "Web アプリケーション攻撃の監視・阻止"
+  },
+  "ipa:2017h29a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "モジュール設計における結束性の評価"
+  },
+  "ipa:2017h29a:koudo:am1:q17": {
+   "field": "13",
+   "topic": "CMMI の説明と中分類の判定"
+  },
+  "ipa:2017h29a:koudo:am1:q18": {
+   "field": "14",
+   "topic": "プロジェクト管理におけるパフォーマンス測定"
+  },
+  "ipa:2017h29a:koudo:am1:q19": {
+   "field": "14",
+   "topic": "ソフトウェア保守性の定量的評価指標"
+  },
+  "ipa:2017h29a:koudo:am1:q20": {
+   "field": "16",
+   "topic": "システムの稼働率と可用性の計算"
+  },
+  "ipa:2017h29a:koudo:am1:q21": {
+   "field": "16",
+   "topic": "システム監査人の改善指導行動"
+  },
+  "ipa:2017h29a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム監査におけるデータ網羅性チェック"
+  },
+  "ipa:2017h29a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "EA における業務とシステムの理想モデル"
+  },
+  "ipa:2017h29a:koudo:am1:q24": {
+   "field": "18",
+   "topic": "情報システム・モデル取引契約の多段階契約"
+  },
+  "ipa:2017h29a:koudo:am1:q25": {
+   "field": "21",
+   "topic": "半導体ファブレス企業の定義と特徴"
+  },
+  "ipa:2017h29a:koudo:am1:q26": {
+   "field": "21",
+   "topic": "顧客関係管理（CRM）の定義と目的"
+  },
+  "ipa:2017h29a:koudo:am1:q27": {
+   "field": "23",
+   "topic": "国際標準適合の利点と法規制"
+  },
+  "ipa:2017h29a:koudo:am1:q28": {
+   "field": "23",
+   "topic": "エッジコンピューティングの技術と特徴"
+  },
+  "ipa:2017h29a:koudo:am1:q29": {
+   "field": "23",
+   "topic": "予測手法の分類と特徴"
+  },
+  "ipa:2017h29a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "著作権の帰属に関する法的規定"
+  },
+  "ipa:2016h28a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "二分探索法の計算量と収束回数"
+  },
+  "ipa:2016h28a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "有限オートマトンの受理状態の決定"
+  },
+  "ipa:2016h28a:koudo:am1:q03": {
+   "field": "02",
+   "topic": "ソートアルゴリズムの原理と特徴"
+  },
+  "ipa:2016h28a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "メモリバンクのアクセス時間短縮"
+  },
+  "ipa:2016h28a:koudo:am1:q05": {
+   "field": "04",
+   "topic": "稼働率と信頼性の計算"
+  },
+  "ipa:2016h28a:koudo:am1:q06": {
+   "field": "05",
+   "topic": "主記憶管理方式と動的リンキング"
+  },
+  "ipa:2016h28a:koudo:am1:q07": {
+   "field": "06",
+   "topic": "排他的論理和（XOR）の知識"
+  },
+  "ipa:2016h28a:koudo:am1:q08": {
+   "field": "08",
+   "topic": "マルチメディアコンテンツの記述形式"
+  },
+  "ipa:2016h28a:koudo:am1:q09": {
+   "field": "09",
+   "topic": "B+木インデックスの検索コスト（計算量）"
+  },
+  "ipa:2016h28a:koudo:am1:q10": {
+   "field": "09",
+   "topic": "障害発生後のトランザクションの復旧処理"
+  },
+  "ipa:2016h28a:koudo:am1:q11": {
+   "field": "10",
+   "topic": "IP アドレスから MAC アドレスを取得するプロトコル"
+  },
+  "ipa:2016h28a:koudo:am1:q12": {
+   "field": "10",
+   "topic": "IPv6 拡張ヘッダによるセキュリティ機能"
+  },
+  "ipa:2016h28a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "チャレンジレスポンス認証方式の特徴"
+  },
+  "ipa:2016h28a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "認証デバイスの動作原理と環境要因"
+  },
+  "ipa:2016h28a:koudo:am1:q15": {
+   "field": "11",
+   "topic": "ハイブリッド暗号方式の特徴"
+  },
+  "ipa:2016h28a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "UML のユースケース図の定義と役割"
+  },
+  "ipa:2016h28a:koudo:am1:q17": {
+   "field": "12",
+   "topic": "特許・著作権とソフトウェアの許諾"
+  },
+  "ipa:2016h28a:koudo:am1:q18": {
+   "field": "13",
+   "topic": "プロジェクトの構成要素変更管理"
+  },
+  "ipa:2016h28a:koudo:am1:q19": {
+   "field": "14",
+   "topic": "クリティカルパスとプロジェクトの最短工期"
+  },
+  "ipa:2016h28a:koudo:am1:q20": {
+   "field": "14",
+   "topic": "計算量とプロジェクト進捗管理"
+  },
+  "ipa:2016h28a:koudo:am1:q21": {
+   "field": "14",
+   "topic": "バックアップ計画と復元可能性の計算"
+  },
+  "ipa:2016h28a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "IT 内部統制の評価基準と法務"
+  },
+  "ipa:2016h28a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "バランススコアカードの学習と成長"
+  },
+  "ipa:2016h28a:koudo:am1:q24": {
+   "field": "17",
+   "topic": "BI によるデータ分析と経営戦略支援"
+  },
+  "ipa:2016h28a:koudo:am1:q25": {
+   "field": "17",
+   "topic": "システム取引契約の形態と法的根拠"
+  },
+  "ipa:2016h28a:koudo:am1:q26": {
+   "field": "17",
+   "topic": "ベンチマーキングの定義と活用"
+  },
+  "ipa:2016h28a:koudo:am1:q27": {
+   "field": "19",
+   "topic": "アンゾフの成長マトリクス"
+  },
+  "ipa:2016h28a:koudo:am1:q28": {
+   "field": "21",
+   "topic": "MRP 計算による正味必要量"
+  },
+  "ipa:2016h28a:koudo:am1:q29": {
+   "field": "21",
+   "topic": "故障率曲線と保守活動の時期"
+  },
+  "ipa:2016h28a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "産業財産権の構成要素"
+  },
+  "ipa:2015h27a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "集合論と論理演算の基礎知識"
+  },
+  "ipa:2015h27a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "誤り訂正符号のパリティビットによる誤り検出・訂正能力"
+  },
+  "ipa:2015h27a:koudo:am1:q03": {
+   "field": "01",
+   "topic": "ハッシュ関数と衝突の判定"
+  },
+  "ipa:2015h27a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "並列処理方式の分類とメディアデータ"
+  },
+  "ipa:2015h27a:koudo:am1:q05": {
+   "field": "04",
+   "topic": "クラスタ障害時の信頼性向上機能"
+  },
+  "ipa:2015h27a:koudo:am1:q06": {
+   "field": "05",
+   "topic": "仮想記憶のデマンドページング方式"
+  },
+  "ipa:2015h27a:koudo:am1:q07": {
+   "field": "05",
+   "topic": "クロック周波数と分周器の計算"
+  },
+  "ipa:2015h27a:koudo:am1:q08": {
+   "field": "05",
+   "topic": "データコード化と業務システム"
+  },
+  "ipa:2015h27a:koudo:am1:q09": {
+   "field": "08",
+   "topic": "映像圧縮符号化方式の知識"
+  },
+  "ipa:2015h27a:koudo:am1:q10": {
+   "field": "09",
+   "topic": "トランザクションの障害回復処理"
+  },
+  "ipa:2015h27a:koudo:am1:q11": {
+   "field": "10",
+   "topic": "伝送時間とターンアラウンドタイムの計算"
+  },
+  "ipa:2015h27a:koudo:am1:q12": {
+   "field": "11",
+   "topic": "公開鍵暗号方式のアルゴリズム"
+  },
+  "ipa:2015h27a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "ゼロデイ攻撃の特徴と脆弱性"
+  },
+  "ipa:2015h27a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "セッションハイジャックと盗聴攻撃"
+  },
+  "ipa:2015h27a:koudo:am1:q15": {
+   "field": "12",
+   "topic": "テストの種類と目的の特定"
+  },
+  "ipa:2015h27a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "データフロー図におけるデータストアの性質"
+  },
+  "ipa:2015h27a:koudo:am1:q17": {
+   "field": "12",
+   "topic": "共通フレームの適用方法と開発モデル"
+  },
+  "ipa:2015h27a:koudo:am1:q18": {
+   "field": "14",
+   "topic": "EVM によるプロジェクトのパフォーマンス測定"
+  },
+  "ipa:2015h27a:koudo:am1:q19": {
+   "field": "14",
+   "topic": "クリティカルパスとコスト最適化"
+  },
+  "ipa:2015h27a:koudo:am1:q20": {
+   "field": "15",
+   "topic": "ITサービスマネジメントの問題管理プロセス"
+  },
+  "ipa:2015h27a:koudo:am1:q21": {
+   "field": "16",
+   "topic": "システム監査人の予備調査の適切な作業"
+  },
+  "ipa:2015h27a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "受注伝票の完全性と重複性の検証"
+  },
+  "ipa:2015h27a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "情報システム全体の最適化目標の留意事項"
+  },
+  "ipa:2015h27a:koudo:am1:q24": {
+   "field": "17",
+   "topic": "システム調達におけるRFI の説明"
+  },
+  "ipa:2015h27a:koudo:am1:q25": {
+   "field": "17",
+   "topic": "環境表示ガイドラインの定義"
+  },
+  "ipa:2015h27a:koudo:am1:q26": {
+   "field": "17",
+   "topic": "M&A による垂直統合の分類"
+  },
+  "ipa:2015h27a:koudo:am1:q27": {
+   "field": "17",
+   "topic": "デルファイ法（予測・システム分析手法）"
+  },
+  "ipa:2015h27a:koudo:am1:q28": {
+   "field": "18",
+   "topic": "生産管理と在庫制御の仕組み"
+  },
+  "ipa:2015h27a:koudo:am1:q29": {
+   "field": "19",
+   "topic": "意思決定理論（期待値・最悪ケース）"
+  },
+  "ipa:2015h27a:koudo:am1:q30": {
+   "field": "19",
+   "topic": "サイバーセキュリティの対象となる情報"
+  },
+  "ipa:2014h26a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "カルノー図から得られる論理式の導出"
+  },
+  "ipa:2014h26a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "待ち行列理論とシステム性能評価"
+  },
+  "ipa:2014h26a:koudo:am1:q03": {
+   "field": "02",
+   "topic": "グラフ上の最短経路の探索と計算量"
+  },
+  "ipa:2014h26a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "キャッシュの書込み方式と目的"
+  },
+  "ipa:2014h26a:koudo:am1:q05": {
+   "field": "04",
+   "topic": "独立事象の確率計算と稼働率"
+  },
+  "ipa:2014h26a:koudo:am1:q06": {
+   "field": "05",
+   "topic": "OS の機能とカーネルの役割"
+  },
+  "ipa:2014h26a:koudo:am1:q07": {
+   "field": "06",
+   "topic": "論理回路の動作と状態変化"
+  },
+  "ipa:2014h26a:koudo:am1:q08": {
+   "field": "06",
+   "topic": "桁数計算と情報量・符号化"
+  },
+  "ipa:2014h26a:koudo:am1:q09": {
+   "field": "09",
+   "topic": "関数従属と候補キーの決定"
+  },
+  "ipa:2014h26a:koudo:am1:q10": {
+   "field": "10",
+   "topic": "コネクションレス通信プロトコル UDP"
+  },
+  "ipa:2014h26a:koudo:am1:q11": {
+   "field": "10",
+   "topic": "IP サブネットとネットワークアドレスの計算"
+  },
+  "ipa:2014h26a:koudo:am1:q12": {
+   "field": "10",
+   "topic": "SMTP-AUTH の認証方式と仕組み"
+  },
+  "ipa:2014h26a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "DNSキャッシュポイズニングの被害"
+  },
+  "ipa:2014h26a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "Web アプリのセキュリティ脅威と対策"
+  },
+  "ipa:2014h26a:koudo:am1:q15": {
+   "field": "11",
+   "topic": "無線LANの暗号化アルゴリズム"
+  },
+  "ipa:2014h26a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "テストデータの作成手法と判定基準"
+  },
+  "ipa:2014h26a:koudo:am1:q17": {
+   "field": "12",
+   "topic": "組込み機器の著作権帰属と特許"
+  },
+  "ipa:2014h26a:koudo:am1:q18": {
+   "field": "13",
+   "topic": "ソフトウェアの構成管理の対象"
+  },
+  "ipa:2014h26a:koudo:am1:q19": {
+   "field": "14",
+   "topic": "クリティカルパスとファストトラッキング"
+  },
+  "ipa:2014h26a:koudo:am1:q20": {
+   "field": "15",
+   "topic": "SLA の内容とサービスレベル目標"
+  },
+  "ipa:2014h26a:koudo:am1:q21": {
+   "field": "16",
+   "topic": "目標復旧時点(RPO)の定義と関連法規"
+  },
+  "ipa:2014h26a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム監査におけるデータ網羅性チェック"
+  },
+  "ipa:2014h26a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "経営戦略手法としてのバランススコアカード"
+  },
+  "ipa:2014h26a:koudo:am1:q24": {
+   "field": "17",
+   "topic": "サービス指向型アーキテクチャの定義"
+  },
+  "ipa:2014h26a:koudo:am1:q25": {
+   "field": "18",
+   "topic": "システム取引契約の適切なフェーズ"
+  },
+  "ipa:2014h26a:koudo:am1:q26": {
+   "field": "21",
+   "topic": "サプライチェーン管理の最適化"
+  },
+  "ipa:2014h26a:koudo:am1:q27": {
+   "field": "21",
+   "topic": "コア技術の事例と戦略的意義"
+  },
+  "ipa:2014h26a:koudo:am1:q28": {
+   "field": "21",
+   "topic": "同時並行開発によるリードタイム短縮"
+  },
+  "ipa:2014h26a:koudo:am1:q29": {
+   "field": "22",
+   "topic": "因果関係の追求を図示する手法"
+  },
+  "ipa:2014h26a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "営業秘密の要件と不正競争防止法"
+  },
+  "ipa:2013h25a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "数値計算の誤差の種類と発生原因"
+  },
+  "ipa:2013h25a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "ハッシュ関数と衝突条件の判定"
+  },
+  "ipa:2013h25a:koudo:am1:q03": {
+   "field": "02",
+   "topic": "ソートアルゴリズムの計算量と交換回数"
+  },
+  "ipa:2013h25a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "キャッシュと主記憶の平均アクセス時間"
+  },
+  "ipa:2013h25a:koudo:am1:q05": {
+   "field": "04",
+   "topic": "障害時の安全側制御の考え方"
+  },
+  "ipa:2013h25a:koudo:am1:q06": {
+   "field": "04",
+   "topic": "システムの稼働率と冗長化設計"
+  },
+  "ipa:2013h25a:koudo:am1:q07": {
+   "field": "05",
+   "topic": "動的割当てによる未使用領域の再利用機能"
+  },
+  "ipa:2013h25a:koudo:am1:q08": {
+   "field": "06",
+   "topic": "DRAM と SRAM の特徴と構成要素"
+  },
+  "ipa:2013h25a:koudo:am1:q09": {
+   "field": "09",
+   "topic": "データベースのストアドプロシージャ"
+  },
+  "ipa:2013h25a:koudo:am1:q10": {
+   "field": "09",
+   "topic": "正規形と関数従属性の理解"
+  },
+  "ipa:2013h25a:koudo:am1:q11": {
+   "field": "10",
+   "topic": "IPv4 サブネットマスクの形式と範囲"
+  },
+  "ipa:2013h25a:koudo:am1:q12": {
+   "field": "10",
+   "topic": "OSI 参照モデルのトランスポート層プロトコル"
+  },
+  "ipa:2013h25a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "ディジタル署名の鍵生成方法"
+  },
+  "ipa:2013h25a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "ISMS の情報セキュリティ基本方針"
+  },
+  "ipa:2013h25a:koudo:am1:q15": {
+   "field": "11",
+   "topic": "クロスサイトスクリプティングの手法"
+  },
+  "ipa:2013h25a:koudo:am1:q16": {
+   "field": "11",
+   "topic": "E-R 図の解釈とデータ構造"
+  },
+  "ipa:2013h25a:koudo:am1:q17": {
+   "field": "12",
+   "topic": "分岐網羅と条件網羅のテストデータ設計"
+  },
+  "ipa:2013h25a:koudo:am1:q18": {
+   "field": "14",
+   "topic": "計算量とプロジェクト管理技術"
+  },
+  "ipa:2013h25a:koudo:am1:q19": {
+   "field": "14",
+   "topic": "PMBOK におけるリスク転嫁の具体例"
+  },
+  "ipa:2013h25a:koudo:am1:q20": {
+   "field": "16",
+   "topic": "障害時の企業活動への影響度"
+  },
+  "ipa:2013h25a:koudo:am1:q21": {
+   "field": "16",
+   "topic": "受注伝票の漏れ重複防止監査手続"
+  },
+  "ipa:2013h25a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム開発計画の策定とコントロール"
+  },
+  "ipa:2013h25a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "IT 投資の最適化とポートフォリオ管理"
+  },
+  "ipa:2013h25a:koudo:am1:q24": {
+   "field": "18",
+   "topic": "業務機能の分析と論理モデル"
+  },
+  "ipa:2013h25a:koudo:am1:q25": {
+   "field": "18",
+   "topic": "集団判断で収束させる手法"
+  },
+  "ipa:2013h25a:koudo:am1:q26": {
+   "field": "19",
+   "topic": "マーケティングの 4P と 4C の対応"
+  },
+  "ipa:2013h25a:koudo:am1:q27": {
+   "field": "20",
+   "topic": "プロダクトイノベーションの具体例"
+  },
+  "ipa:2013h25a:koudo:am1:q28": {
+   "field": "20",
+   "topic": "EDI の情報表現規約と形式"
+  },
+  "ipa:2013h25a:koudo:am1:q29": {
+   "field": "22",
+   "topic": "減価償却と固定資産売却損の計算"
+  },
+  "ipa:2013h25a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "Web ページの著作権と保護対象"
+  },
+  "ipa:2012h24a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "集合演算と論理式の変換"
+  },
+  "ipa:2012h24a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "誤り訂正符号と情報ピットの復号化"
+  },
+  "ipa:2012h24a:koudo:am1:q03": {
+   "field": "02",
+   "topic": "スタックの実装に必要な構成要素"
+  },
+  "ipa:2012h24a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "並列実行アーキテクチャと命令割り当て方式"
+  },
+  "ipa:2012h24a:koudo:am1:q05": {
+   "field": "03",
+   "topic": "キャッシュメモリのライトスルー・バック方式"
+  },
+  "ipa:2012h24a:koudo:am1:q06": {
+   "field": "04",
+   "topic": "回線の稼働率と信頼性の計算"
+  },
+  "ipa:2012h24a:koudo:am1:q07": {
+   "field": "05",
+   "topic": "主記憶管理方式と動的リンキング"
+  },
+  "ipa:2012h24a:koudo:am1:q08": {
+   "field": "05",
+   "topic": "仮想記憶によるフラグメンテーション解決"
+  },
+  "ipa:2012h24a:koudo:am1:q09": {
+   "field": "09",
+   "topic": "ストアドプロシージャの利点"
+  },
+  "ipa:2012h24a:koudo:am1:q10": {
+   "field": "09",
+   "topic": "データウェアハウスの構築と分析ツール"
+  },
+  "ipa:2012h24a:koudo:am1:q11": {
+   "field": "10",
+   "topic": "Web ブラウザの非同期通信技術"
+  },
+  "ipa:2012h24a:koudo:am1:q12": {
+   "field": "11",
+   "topic": "SSL 通信手順と公開鍵暗号方式の仕組み"
+  },
+  "ipa:2012h24a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "シングルサインオンの仕組みと技術"
+  },
+  "ipa:2012h24a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "暗号方式の種類と用途"
+  },
+  "ipa:2012h24a:koudo:am1:q15": {
+   "field": "11",
+   "topic": "Web 攻撃手法と対策の組み合わせ"
+  },
+  "ipa:2012h24a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "システム設計技法と記述図"
+  },
+  "ipa:2012h24a:koudo:am1:q17": {
+   "field": "13",
+   "topic": "著作権侵害とソフトウェア契約"
+  },
+  "ipa:2012h24a:koudo:am1:q18": {
+   "field": "14",
+   "topic": "クリティカルパスと作業の余裕日数"
+  },
+  "ipa:2012h24a:koudo:am1:q19": {
+   "field": "14",
+   "topic": "プロジェクト管理におけるパフォーマンス測定"
+  },
+  "ipa:2012h24a:koudo:am1:q20": {
+   "field": "15",
+   "topic": "ITサービスマネジメントのインシデント管理"
+  },
+  "ipa:2012h24a:koudo:am1:q21": {
+   "field": "15",
+   "topic": "ITサービスマネジメントのKPI"
+  },
+  "ipa:2012h24a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "システム監査人の責任と監査報告"
+  },
+  "ipa:2012h24a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "BPO（ビジネスプロセスアウトソーシング）の説明"
+  },
+  "ipa:2012h24a:koudo:am1:q24": {
+   "field": "18",
+   "topic": "非機能要件の定義と分類"
+  },
+  "ipa:2012h24a:koudo:am1:q25": {
+   "field": "18",
+   "topic": "調達における技術要件提示文書"
+  },
+  "ipa:2012h24a:koudo:am1:q26": {
+   "field": "19",
+   "topic": "企業の競争戦略におけるフォロワ戦略"
+  },
+  "ipa:2012h24a:koudo:am1:q27": {
+   "field": "20",
+   "topic": "技術の成熟度と学習曲線"
+  },
+  "ipa:2012h24a:koudo:am1:q28": {
+   "field": "21",
+   "topic": "PLM の目的と製造業の業務プロセス"
+  },
+  "ipa:2012h24a:koudo:am1:q29": {
+   "field": "21",
+   "topic": "親和図の整理・分類機能"
+  },
+  "ipa:2012h24a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "国際会計基準と資本市場の標準化"
+  },
+  "ipa:2011h23a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "逆ポーランド表記法の計算式変換"
+  },
+  "ipa:2011h23a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "誤り訂正符号の原理と計算"
+  },
+  "ipa:2011h23a:koudo:am1:q03": {
+   "field": "01",
+   "topic": "ハッシュ関と衝突条件の判定"
+  },
+  "ipa:2011h23a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "キャッシュメモリの動作と主記憶との連携"
+  },
+  "ipa:2011h23a:koudo:am1:q05": {
+   "field": "04",
+   "topic": "OS のタスク管理とターンアラウンドタイム"
+  },
+  "ipa:2011h23a:koudo:am1:q06": {
+   "field": "04",
+   "topic": "稼働率と信頼性指標の計算"
+  },
+  "ipa:2011h23a:koudo:am1:q07": {
+   "field": "04",
+   "topic": "タスクディスパッチの定義と仕組み"
+  },
+  "ipa:2011h23a:koudo:am1:q08": {
+   "field": "04",
+   "topic": "論理回路の動作と状態変化"
+  },
+  "ipa:2011h23a:koudo:am1:q09": {
+   "field": "04",
+   "topic": "フォールトトレランスとセキュリティ対策"
+  },
+  "ipa:2011h23a:koudo:am1:q10": {
+   "field": "09",
+   "topic": "NULL 値を含む SQL 検索結果の行数"
+  },
+  "ipa:2011h23a:koudo:am1:q11": {
+   "field": "09",
+   "topic": "データベースの複製手法（レプリケーション）"
+  },
+  "ipa:2011h23a:koudo:am1:q12": {
+   "field": "10",
+   "topic": "ルータの機能とネットワーク接続"
+  },
+  "ipa:2011h23a:koudo:am1:q13": {
+   "field": "11",
+   "topic": "電子メールの機密性を高めるプロトコル"
+  },
+  "ipa:2011h23a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "ディジタル署名の鍵の種類と用途"
+  },
+  "ipa:2011h23a:koudo:am1:q15": {
+   "field": "11",
+   "topic": "ファイアウォールとセキュリティ対策"
+  },
+  "ipa:2011h23a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "テストケース設計手法と判定基準"
+  },
+  "ipa:2011h23a:koudo:am1:q17": {
+   "field": "12",
+   "topic": "特許化しない技術の秘匿判断"
+  },
+  "ipa:2011h23a:koudo:am1:q18": {
+   "field": "12",
+   "topic": "プロジェクト管理と工程管理手法"
+  },
+  "ipa:2011h23a:koudo:am1:q19": {
+   "field": "13",
+   "topic": "ソフトウェア開発規模見積手法"
+  },
+  "ipa:2011h23a:koudo:am1:q20": {
+   "field": "15",
+   "topic": "SLA 策定方針とサービスレベル設定"
+  },
+  "ipa:2011h23a:koudo:am1:q21": {
+   "field": "15",
+   "topic": "ITサービスマネジメントの変更管理"
+  },
+  "ipa:2011h23a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "ドキュメント管理の統制ポイント"
+  },
+  "ipa:2011h23a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "投資価値の評価指標 ROI の定義"
+  },
+  "ipa:2011h23a:koudo:am1:q24": {
+   "field": "18",
+   "topic": "業務モデル定義の目的と情報システム設計"
+  },
+  "ipa:2011h23a:koudo:am1:q25": {
+   "field": "18",
+   "topic": "システム調達プロセスと契約"
+  },
+  "ipa:2011h23a:koudo:am1:q26": {
+   "field": "18",
+   "topic": "予測手法の分類と定義"
+  },
+  "ipa:2011h23a:koudo:am1:q27": {
+   "field": "20",
+   "topic": "技術の S 曲線の説明"
+  },
+  "ipa:2011h23a:koudo:am1:q28": {
+   "field": "23",
+   "topic": "GPL のソースコード公開ルール"
+  },
+  "ipa:2011h23a:koudo:am1:q29": {
+   "field": "23",
+   "topic": "意思決定理論（期待値・リスク）"
+  },
+  "ipa:2011h23a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "個人情報保護法に基づく適法な行為"
+  },
+  "ipa:2010h22a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "後置表記法（逆ポーランド記法）"
+  },
+  "ipa:2010h22a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "符号化理論と情報量（香农の定理）"
+  },
+  "ipa:2010h22a:koudo:am1:q03": {
+   "field": "02",
+   "topic": "探索アルゴリズムの計算量とデータ構造"
+  },
+  "ipa:2010h22a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "キャッシュと主記憶の平均アクセス時間計算"
+  },
+  "ipa:2010h22a:koudo:am1:q05": {
+   "field": "04",
+   "topic": "システムの信頼性向上技術"
+  },
+  "ipa:2010h22a:koudo:am1:q06": {
+   "field": "05",
+   "topic": "仮想記憶のページサイズと性能"
+  },
+  "ipa:2010h22a:koudo:am1:q07": {
+   "field": "05",
+   "topic": "デュアルライセンスのソフトウェア利用条件"
+  },
+  "ipa:2010h22a:koudo:am1:q08": {
+   "field": "06",
+   "topic": "論理回路の等価性"
+  },
+  "ipa:2010h22a:koudo:am1:q09": {
+   "field": "07",
+   "topic": "システム状態の視認性（ヒューリスティック）"
+  },
+  "ipa:2010h22a:koudo:am1:q10": {
+   "field": "08",
+   "topic": "コンピュータグラフィックスの手法と符号化"
+  },
+  "ipa:2010h22a:koudo:am1:q11": {
+   "field": "09",
+   "topic": "参照制約による行削除の拒否可能性"
+  },
+  "ipa:2010h22a:koudo:am1:q12": {
+   "field": "10",
+   "topic": "IP アドレスと MAC アドレスの対応"
+  },
+  "ipa:2010h22a:koudo:am1:q13": {
+   "field": "10",
+   "topic": "メッセージ記述のヘッダとボディを持つプロトコル"
+  },
+  "ipa:2010h22a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "公開鍵暗号方式の鍵の数"
+  },
+  "ipa:2010h22a:koudo:am1:q15": {
+   "field": "12",
+   "topic": "プログラムの正当性検証手法"
+  },
+  "ipa:2010h22a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "既存サービスや部品を組み合わせた開発手法"
+  },
+  "ipa:2010h22a:koudo:am1:q17": {
+   "field": "12",
+   "topic": "特許権の侵害と保護対象"
+  },
+  "ipa:2010h22a:koudo:am1:q18": {
+   "field": "12",
+   "topic": "WBS とワークパッケージの定義と構成"
+  },
+  "ipa:2010h22a:koudo:am1:q19": {
+   "field": "12",
+   "topic": "プロジェクトの所要日数短縮計算"
+  },
+  "ipa:2010h22a:koudo:am1:q20": {
+   "field": "12",
+   "topic": "バックアップ計画と復元保証期間"
+  },
+  "ipa:2010h22a:koudo:am1:q21": {
+   "field": "12",
+   "topic": "システムの稼働率（可用性）の計算"
+  },
+  "ipa:2010h22a:koudo:am1:q22": {
+   "field": "15",
+   "topic": "システム管理基準の定義と内容"
+  },
+  "ipa:2010h22a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "IT 戦略とアーキテクチャの定義"
+  },
+  "ipa:2010h22a:koudo:am1:q24": {
+   "field": "17",
+   "topic": "サービス指向型アーキテクチャの定義"
+  },
+  "ipa:2010h22a:koudo:am1:q25": {
+   "field": "21",
+   "topic": "サプライチェーンマネジメントの改善指標"
+  },
+  "ipa:2010h22a:koudo:am1:q26": {
+   "field": "21",
+   "topic": "観測データの類似性に基づく分類手法"
+  },
+  "ipa:2010h22a:koudo:am1:q27": {
+   "field": "21",
+   "topic": "フラッシュメモリの書き換え特性と用途"
+  },
+  "ipa:2010h22a:koudo:am1:q28": {
+   "field": "21",
+   "topic": "EDI の情報表現規約の内容"
+  },
+  "ipa:2010h22a:koudo:am1:q29": {
+   "field": "22",
+   "topic": "損益分岐点と利益計画の計算"
+  },
+  "ipa:2010h22a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "著作物の権利帰属と契約"
+  },
+  "ipa:2009h21a:koudo:am1:q01": {
+   "field": "01",
+   "topic": "2 進数の表現と演算の効率化"
+  },
+  "ipa:2009h21a:koudo:am1:q02": {
+   "field": "01",
+   "topic": "誤り検出方式 CRC の仕組みと多項式"
+  },
+  "ipa:2009h21a:koudo:am1:q03": {
+   "field": "02",
+   "topic": "連結リストの操作時間と実装"
+  },
+  "ipa:2009h21a:koudo:am1:q04": {
+   "field": "03",
+   "topic": "パイプラインの深さとピッチによる実行時間"
+  },
+  "ipa:2009h21a:koudo:am1:q05": {
+   "field": "04",
+   "topic": "障害発生時の安全側制御の考え方"
+  },
+  "ipa:2009h21a:koudo:am1:q06": {
+   "field": "04",
+   "topic": "独立事象の確率計算と稼働率"
+  },
+  "ipa:2009h21a:koudo:am1:q07": {
+   "field": "05",
+   "topic": "オープンソースソフトウェアの性質と制約"
+  },
+  "ipa:2009h21a:koudo:am1:q08": {
+   "field": "06",
+   "topic": "論理回路の動作と状態変化"
+  },
+  "ipa:2009h21a:koudo:am1:q09": {
+   "field": "07",
+   "topic": "Web アクセシビリティの設計方針"
+  },
+  "ipa:2009h21a:koudo:am1:q10": {
+   "field": "08",
+   "topic": "コンピュータグラフィックスの要素技術"
+  },
+  "ipa:2009h21a:koudo:am1:q11": {
+   "field": "09",
+   "topic": "分散トランザクションと2 相コミットプロトコル"
+  },
+  "ipa:2009h21a:koudo:am1:q12": {
+   "field": "09",
+   "topic": "データベースの障害回復処理とトランザクション管理"
+  },
+  "ipa:2009h21a:koudo:am1:q13": {
+   "field": "10",
+   "topic": "VoIP 接続構成とゲートウェイの役割"
+  },
+  "ipa:2009h21a:koudo:am1:q14": {
+   "field": "11",
+   "topic": "公開鍵暗号によるディジタル署名の仕組み"
+  },
+  "ipa:2009h21a:koudo:am1:q15": {
+   "field": "12",
+   "topic": "リスク算定の定量的評価手法"
+  },
+  "ipa:2009h21a:koudo:am1:q16": {
+   "field": "12",
+   "topic": "ソフトウェア製品の品質副特性の信頼性"
+  },
+  "ipa:2009h21a:koudo:am1:q17": {
+   "field": "12",
+   "topic": "プロジェクトマネジメント知識体系"
+  },
+  "ipa:2009h21a:koudo:am1:q18": {
+   "field": "12",
+   "topic": "プロジェクトの費用効率と予算管理"
+  },
+  "ipa:2009h21a:koudo:am1:q19": {
+   "field": "12",
+   "topic": "開発規模と工数の関係を表すグラフ"
+  },
+  "ipa:2009h21a:koudo:am1:q20": {
+   "field": "12",
+   "topic": "システム移行方式のパイロット移行"
+  },
+  "ipa:2009h21a:koudo:am1:q21": {
+   "field": "15",
+   "topic": "ITIL 問題管理後の変更プロセス"
+  },
+  "ipa:2009h21a:koudo:am1:q22": {
+   "field": "16",
+   "topic": "監査証拠と監査調書の定義"
+  },
+  "ipa:2009h21a:koudo:am1:q23": {
+   "field": "17",
+   "topic": "EA 構成要素と策定成果物"
+  },
+  "ipa:2009h21a:koudo:am1:q24": {
+   "field": "18",
+   "topic": "組織全体のシステム計画の定義"
+  },
+  "ipa:2009h21a:koudo:am1:q25": {
+   "field": "18",
+   "topic": "調達における RFI の説明"
+  },
+  "ipa:2009h21a:koudo:am1:q26": {
+   "field": "18",
+   "topic": "予測手法の定義と適用分野"
+  },
+  "ipa:2009h21a:koudo:am1:q27": {
+   "field": "20",
+   "topic": "ラディカルイノベーションの定義"
+  },
+  "ipa:2009h21a:koudo:am1:q28": {
+   "field": "21",
+   "topic": "セル生産方式の適用対象と利点"
+  },
+  "ipa:2009h21a:koudo:am1:q29": {
+   "field": "22",
+   "topic": "損益分岐点と利益計算の基礎知識"
+  },
+  "ipa:2009h21a:koudo:am1:q30": {
+   "field": "23",
+   "topic": "不正アクセスの処罰対象となる法律"
+  }
+ }
+}

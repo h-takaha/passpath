@@ -1,0 +1,86 @@
+"""教材の整合性: 公式問題の取込結果が検証ルールを満たしていること。"""
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+from app.content.catalog import Catalog
+
+ROOT = Path(__file__).resolve().parents[1]
+POOLS = ROOT / "content" / "pools"
+EXPECTED = {"ipa-st-am2": 25, "ipa-koudo-am1": 30}
+
+
+def pool_files(pool):
+    return [p for p in sorted((POOLS / pool).glob("*.json")) if p.name != "fields.json"]
+
+
+@pytest.mark.parametrize("pool,count", EXPECTED.items())
+def test_mcq_pools_complete_and_verified(pool, count):
+    files = pool_files(pool)
+    assert len(files) == 16  # H21〜R7（R2はST未実施）
+    for f in files:
+        d = json.loads(f.read_text("utf-8"))
+        assert [i["no"] for i in d["items"]] == list(range(1, count + 1)), f.name
+        for it in d["items"]:
+            assert it["answer"] in "アイウエ" and len(it["answer"]) == 1
+            assert it["regions"] and all(r["rect"][3] - r["rect"][1] > 12 for r in it["regions"])
+            assert it["verified"], (it["id"], it["issues"])
+        assert d["segmentation_review"], f"{f.name}: 切り抜き範囲の目視確認記録とハッシュが一致しない"
+
+
+def test_review_hashes_bind_regions():
+    """目視確認の記録は切り抜き範囲のハッシュに結び付いている（範囲が変われば確認済みが外れる）。"""
+    from tools.ingest.mcq import regions_hash
+    review = yaml.safe_load((ROOT / "content/sources/overrides/segmentation_review.yaml").read_text("utf-8"))
+    for pool in EXPECTED:
+        for f in pool_files(pool):
+            d = json.loads(f.read_text("utf-8"))
+            assert review["regions_sha256"][f"{d['exam']}_{d['part']}"] == regions_hash(d["items"])
+
+
+def test_written_and_essay_pools():
+    for f in pool_files("ipa-st-pm1"):
+        d = json.loads(f.read_text("utf-8"))
+        assert 3 <= len(d["items"]) <= 4
+        for it in d["items"]:
+            assert it["pages"] and it["intent"] and it["fields"] and it["answer_regions"], it["id"]
+    for f in pool_files("ipa-st-pm2"):
+        d = json.loads(f.read_text("utf-8"))
+        assert 2 <= len(d["items"]) <= 3
+        assert set(d["limits"]) == {"ア", "イ", "ウ"}
+        for it in d["items"]:
+            assert it["pages"] and it["intent"], it["id"]
+
+
+def test_manifest_matches_cached_pdfs():
+    manifest = json.loads((ROOT / "content/sources/manifest.json").read_text("utf-8"))["documents"]
+    cache = ROOT / "var" / "sources"
+    checked = 0
+    for doc_id, m in manifest.items():
+        p = cache / f"{doc_id}.pdf"
+        if p.exists():
+            assert hashlib.sha256(p.read_bytes()).hexdigest() == m["sha256"], doc_id
+            checked += 1
+        assert m["url"].startswith("https://www.ipa.go.jp/")
+    if not checked:
+        pytest.skip("原本PDFが未取得（python -m tools.ingest.fetch）")
+
+
+def test_known_answers_spot_check():
+    """独立に確かめた正答（問題を解いて確認）との一致。"""
+    cat = Catalog()
+    assert cat.item("ipa:2025r07h:st:am2:q04")["answer"] == "ア"   # DCF: 83+69+57-150=59
+    assert cat.item("ipa:2013h25a:st:am2:q12")["answer"] == "エ"   # バイラルマーケティング
+    assert cat.item("ipa:2025r07h:st:am2:q01")["answer"] == "エ"   # ロジスティック回帰分析
+
+
+def test_course_definition_references_valid_pools():
+    cat = Catalog()
+    st = cat.courses["ipa-st"]
+    assert [s.id for s in st.subjects] == ["A1", "A2", "B1", "B2"]
+    assert [s.legacy_name for s in st.subjects] == ["午前Ⅰ", "午前Ⅱ", "午後Ⅰ", "午後Ⅱ"]
+    assert cat.citation(st, cat.item("ipa:2025r07h:st:am2:q12")) == "出典：令和7年度 春期 ITストラテジスト試験 午前Ⅱ 問12"
+    assert cat.citation(st, cat.item("ipa:2019r01a:koudo:am1:q03")) == "出典：令和元年度 秋期 ITストラテジスト試験 午前Ⅰ 問3"

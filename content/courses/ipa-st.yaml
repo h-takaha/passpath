@@ -1,0 +1,62 @@
+# コース定義: IPA ITストラテジスト試験（ST）
+# 資格を追加するときは、このファイルと同じ形の定義を content/courses/ に置き、問題プールを用意する。
+# 出典: IPA「ITストラテジスト試験」区分ページ、令和8年度 実施予定・CBT方式の案内（2026-10-04 確認）。
+id: ipa-st
+name: ITストラテジスト試験
+short_name: ST
+provider: IPA（情報処理推進機構）
+citation_exam_name: ITストラテジスト試験  # 出典表記「出典：令和7年度 春期 ITストラテジスト試験 午前Ⅱ 問12」
+edition: "2026"
+edition_note: 2026年度（CBT方式・前期実施）の制度。現行制度は2026年度で終了し、2027年度から新試験制度へ移行予定。
+official_url: https://www.ipa.go.jp/shiken/kubun/st.html
+past_questions_url: https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html
+taxonomy: ipa-ccsf
+exam_windows:
+  - {group: A, label: 科目A群（A-1・A-2）, start: "2026-10-17", end: "2026-10-27", subjects: [A1, A2]}
+  - {group: B, label: 科目B群（B-1・B-2）, start: "2026-11-11", end: "2026-11-23", subjects: [B1, B2]}
+subjects:
+  - id: A1
+    name: 科目A-1
+    legacy_name: 午前Ⅰ
+    module: mcq
+    pools: [ipa-koudo-am1]
+    format: 多肢選択式（四肢択一）
+    minutes: 50
+    questions: 30
+    answer_count: 30
+    points_per_question: 3.4   # IPA配点: 各3.4点（上限100点）
+    pass: {score: 60, max: 100}
+    exemptable: true
+    exemption_note: 一定の条件を満たす場合は科目A-1が免除される（設定で切替）。
+  - id: A2
+    name: 科目A-2
+    legacy_name: 午前Ⅱ
+    module: mcq
+    pools: [ipa-st-am2]
+    format: 多肢選択式（四肢択一）
+    minutes: 40
+    questions: 25
+    answer_count: 25
+    points_per_question: 4
+    pass: {score: 60, max: 100}
+  - id: B1
+    name: 科目B-1
+    legacy_name: 午後Ⅰ
+    module: written
+    pools: [ipa-st-pm1]
+    format: 記述式
+    minutes: 90
+    questions: 3
+    answer_count: 2
+    pass: {score: 60, max: 100}
+  - id: B2
+    name: 科目B-2
+    legacy_name: 午後Ⅱ
+    module: essay
+    pools: [ipa-st-pm2]
+    format: 論述式
+    minutes: 120
+    questions: 2
+    answer_count: 1
+    pass: {rank: A, note: A〜Dの4段階評価でAが合格}
+extensions: [st_experience]
