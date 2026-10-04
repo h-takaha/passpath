@@ -77,8 +77,8 @@ tools/ingest/        教材取込み（取得・OCR・切り分け・突合・�
 ## AI家庭教師
 
 - `ai/providers.py`: `local`（dispatcher `/api/chat`、画像入力つき）と `codex`（`codex exec` を read-only sandbox・
-  空の一時ディレクトリ・`--ephemeral --ignore-rules` で1回呼ぶ。`-c model_reasoning_effort` は `STUDY_CODEX_EFFORT`（既定 low）で
-  上書きし、モデルは `~/.codex/config.toml` の既定に従う）。外部APIキーは使わない。
+  空の一時ディレクトリ・`--ephemeral --ignore-rules` で1回呼ぶ。モデルは `-m`（`STUDY_CODEX_MODEL`、既定 gpt-6-luna）、
+  推論の深さは `-c model_reasoning_effort`（`STUDY_CODEX_EFFORT`、既定 medium）で `~/.codex/config.toml` の既定を上書きする）。外部APIキーは使わない。
 - `ai/prompts.py`: 全体の規則（公式優先・不確実は明示・OCRは誤りを含む）と、四択・記述・論述・経験提案の文脈。
   四択は原本の切り抜き画像をモデルに渡す。論述は代筆しないコーチとして振る舞わせる。
 - `ai/service.py`: 応答はジョブとして実行し、画面はポーリングで待つ。経験提案は登録済みIDだけを残す（架空の経験を除外）。

@@ -79,7 +79,8 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 | `LOCAL_LLM_DISPATCHER_URL` | `http://127.0.0.1:11435` | ローカルLLM dispatcher |
 | `STUDY_LOCAL_MODEL` | `qwen3.5:9b` | ローカルLLMのモデル（画像入力対応のもの） |
 | `STUDY_CODEX_TIMEOUT` | 420 | Codex CLI の応答待ち（秒） |
-| `STUDY_CODEX_EFFORT` | low | Codex の `model_reasoning_effort`（`-c` で上書き。モデルは `~/.codex/config.toml` の既定） |
+| `STUDY_CODEX_MODEL` | gpt-6-luna | Codex のモデル（`-m` で `~/.codex/config.toml` の既定を上書き） |
+| `STUDY_CODEX_EFFORT` | medium | Codex の `model_reasoning_effort`（`-c` で上書き） |
 
 ## 出典
 

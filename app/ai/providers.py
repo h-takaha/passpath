@@ -18,8 +18,9 @@ import httpx
 DISPATCHER = os.environ.get("LOCAL_LLM_DISPATCHER_URL", "http://127.0.0.1:11435")
 LOCAL_MODEL = os.environ.get("STUDY_LOCAL_MODEL", "qwen3.5:9b")
 CODEX_TIMEOUT = int(os.environ.get("STUDY_CODEX_TIMEOUT", "420"))
-# 推論の深さは study だけ ~/.codex/config.toml の既定から外して軽くする（モデルは既定のまま）
-CODEX_EFFORT = os.environ.get("STUDY_CODEX_EFFORT", "low")
+# モデルと推論の深さは study だけ ~/.codex/config.toml の既定から外して固定する
+CODEX_MODEL = os.environ.get("STUDY_CODEX_MODEL", "gpt-6-luna")
+CODEX_EFFORT = os.environ.get("STUDY_CODEX_EFFORT", "medium")
 
 
 @dataclass
@@ -82,7 +83,8 @@ class CodexProvider:
         with tempfile.TemporaryDirectory(prefix="study-codex-") as tmp:
             out = Path(tmp) / "last.md"
             cmd = [self._exe(), "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-rules",
-                   "--sandbox", "read-only", "--color", "never", "-c", f'model_reasoning_effort="{CODEX_EFFORT}"',
+                   "--sandbox", "read-only", "--color", "never",
+                   "-m", CODEX_MODEL, "-c", f'model_reasoning_effort="{CODEX_EFFORT}"',
                    "-C", tmp, "-o", str(out), "-"]
             for k, b in enumerate(images or []):
                 p = Path(tmp) / f"image{k}.png"
@@ -96,7 +98,7 @@ class CodexProvider:
             if proc.returncode != 0 or not out.exists():
                 tail = (proc.stderr or proc.stdout or "")[-600:]
                 raise ProviderError(f"Codex の実行に失敗しました（exit {proc.returncode}）: {tail}")
-            return Result(out.read_text("utf-8").strip(), self.name, "codex-cli")
+            return Result(out.read_text("utf-8").strip(), self.name, CODEX_MODEL)
 
     def available(self) -> dict:
         try:
