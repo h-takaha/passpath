@@ -15,20 +15,43 @@ SYSTEM = """あなたは資格試験の学習者に付く家庭教師です。�
 4. 答えを教えるだけで終わらず、学習者がなぜ間違えたか、次に同じ間違いをしないために何を押さえるかを示す。
 5. 日本語で、見出しと箇条書きを使って簡潔に書く。前置きや繰り返しは省く。"""
 
+# プロンプトを変えたら上げる。保存済みの解説（ai_cache）はこの版ごとに持つので、古い版は使われなくなる。
+PROMPT_VERSION = "2026-10-05.1"
+
+DIAGRAM_RULES = """図の書き方（必ず守る）:
+- 概念の関係・処理や計算の手順・分類のどれかを、```mermaid のコードブロックで図を1つだけ描く。
+- 使ってよいのは flowchart TD か flowchart LR だけ。1行目は必ず `flowchart TD` または `flowchart LR`。
+- ノードは必ず A["ラベル"] の形（英字のID＋二重引用符のラベル）。ラベルは日本語で20字以内、" と [ ] と ( ) を含めない。
+- 矢印は A --> B、説明つきは A -->|"説明"| B。subgraph・style・classDef・コメントは使わない。ノードは4〜10個。
+- 数値の比較や選択肢の対比が必要なら、図とは別に Markdown の表で書く。
+- 中国語（簡体字）は使わない。"""
+
 QUICK_PROMPTS = {
     "simpler": "もっと簡単に、身近な例えを使って説明してください。",
     "example": "この概念が実務でどう使われるか、具体例を出してください。",
-    "why_not": "私が選んだ選択肢（または他の選択肢）が、なぜ正解にならないのかを詳しく説明してください。",
+    "why_not": "私が選んだ選択肢が、なぜ正解にならないのかを詳しく説明してください。",
     "diff": "この問題で紛らわしい用語どうしの違いを、表で整理してください。",
     "similar": "同じ知識を問う類題を1問作ってください。四肢択一で、正解と解説は最後に「---」の下にまとめてください。",
     "memorize": "この問題を解くために覚えるべきことを、要点3〜5個にまとめてください。",
     "mistake": "私がなぜ間違えたのかを分析し、次に同じ間違いをしない方法を教えてください。",
+    "diagram": "この問題で問われている内容を、図と表で整理して説明してください。文章の説明は図の前後に短く添える程度にしてください。\n"
+               + DIAGRAM_RULES,
 }
 
+# 保存（キャッシュ）できる依頼。GENERIC は学習者に依らない内容（問題ごとに1つ保存）、
+# PERSONAL は学習者が選んだ選択肢に依る内容（問題×選択肢ごとに保存）。自由入力の質問は保存しない。
+GENERIC_QUICKS = {"explain", "simpler", "example", "diff", "similar", "memorize", "diagram"}
+PERSONAL_QUICKS = {"why_not", "mistake"}
 
-def _mcq_context(cat: Catalog, course: Course, item: dict, db: Database) -> tuple[str, list[bytes]]:
+
+def _mcq_context(cat: Catalog, course: Course, item: dict, db: Database, personal: bool = True,
+                 choice: str | None = None) -> tuple[str, list[bytes]]:
+    """personal=False のときは学習者の回答・履歴を含めない（誰に見せても同じ内容になり、保存して使い回せる）。
+    choice を渡すと、その選択肢を選んで間違えた前提の文脈にする（選択肢ごとに保存できる）。"""
     last = db.one("SELECT * FROM attempts WHERE course=? AND item_id=? ORDER BY id DESC LIMIT 1", (course.id, item["id"]))
     hist = db.q("SELECT correct, choice FROM attempts WHERE course=? AND item_id=? ORDER BY id", (course.id, item["id"]))
+    if not personal:
+        last, hist = None, []
     lines = [
         f"【問題】{cat.citation(course, item)}（公式問題。画像添付）",
         f"【公式の正答】{item['answer']}（IPA公表の解答例による）",
@@ -37,7 +60,9 @@ def _mcq_context(cat: Catalog, course: Course, item: dict, db: Database) -> tupl
     if item.get("topic"):
         lines.append(f"【分野（推定）】{item.get('field_name', '')} / {item['topic']}")
     lines.append("【問題文のOCRテキスト（誤りを含む。画像を優先）】\n" + item["ocr_text"])
-    if last:
+    if choice:
+        lines.append(f"【学習者の回答】{choice}（不正解）")
+    elif last:
         conf = {1: "自信なし", 2: "まあまあ", 3: "自信あり"}.get(last["confidence"], "不明")
         lines.append(f"【学習者の直近の回答】{last['choice']}（{'正解' if last['correct'] else '不正解'}、自信度: {conf}）")
         if last["cause"]:
@@ -50,21 +75,33 @@ def _mcq_context(cat: Catalog, course: Course, item: dict, db: Database) -> tupl
 
 MCQ_EXPLAIN = """この問題を解説してください。次の見出しで構成してください。
 ## 正解が{answer}である理由
+## 図解
 ## 他の選択肢が誤りである理由（ア〜エを1行ずつ）
 ## この問題で理解すべき概念
 ## 間違えやすいポイント
 ## 関連して覚えておくとよい知識
-{wrong_part}"""
 
-MCQ_WRONG = """## あなたの誤答の分析
-学習者は「{choice}」を選んで不正解でした。原因が「知識不足」「用語の混同」「問題文の読み違い」「消去法の判断ミス」のどれに近いかを、
-選んだ選択肢の内容から推定して根拠とともに示し（断定はしない）、次に同じ間違いをしないための確認手順を1〜3個示してください。"""
+「図解」には、正解にたどり着く考え方・概念の関係・計算の手順のどれかを図で示してください。
+""" + DIAGRAM_RULES
+
+MCQ_WRONG = """学習者は「{choice}」を選んで不正解でした。次の見出しで答えてください。
+## 「{choice}」を選んだ原因の推定
+原因が「知識不足」「用語の混同」「問題文の読み違い」「消去法の判断ミス」のどれに近いかを、選んだ選択肢の内容から推定し、根拠とともに示す（断定はしない）。
+## 「{choice}」と正解{answer}の違い
+違いを Markdown の表で対比する。
+## 次に同じ間違いをしないための確認手順
+1〜3個。"""
 
 
-def mcq_explain_prompt(item: dict, db: Database, course: Course) -> str:
-    last = db.one("SELECT * FROM attempts WHERE course=? AND item_id=? ORDER BY id DESC LIMIT 1", (course.id, item["id"]))
-    wrong = MCQ_WRONG.format(choice=last["choice"]) if last and not last["correct"] and last["choice"] else ""
-    return MCQ_EXPLAIN.format(answer=item["answer"], wrong_part=wrong)
+def mcq_explain_prompt(item: dict) -> str:
+    """学習者に依らない一般の解説（保存して使い回す）。誤答の分析は mcq_personal_prompt で別に行う。"""
+    return MCQ_EXPLAIN.format(answer=item["answer"])
+
+
+def mcq_personal_prompt(quick: str, item: dict, choice: str) -> str:
+    if quick == "mistake":
+        return MCQ_WRONG.format(choice=choice, answer=item["answer"])
+    return f"私は「{choice}」を選びました。" + QUICK_PROMPTS[quick]
 
 
 def _written_context(cat: Catalog, course: Course, item: dict, db: Database) -> tuple[str, list[bytes]]:
@@ -169,11 +206,11 @@ def experience_suggest_prompt(item: dict, rows: list) -> str:
 
 
 def build_context(kind: str, cat: Catalog, course: Course, item: dict | None, db: Database,
-                  essay: dict | None = None) -> tuple[str, list[bytes]]:
+                  essay: dict | None = None, personal: bool = True, choice: str | None = None) -> tuple[str, list[bytes]]:
     if not item:
         return "", []
     if kind == "mcq":
-        return _mcq_context(cat, course, item, db)
+        return _mcq_context(cat, course, item, db, personal=personal, choice=choice)
     if kind == "written":
         return _written_context(cat, course, item, db)
     if kind in ("essay", "experience"):

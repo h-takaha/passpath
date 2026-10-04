@@ -144,6 +144,23 @@ MIGRATIONS: list[tuple[str, str]] = [
         updated_at TEXT NOT NULL
     );
     """),
+    ("003_ai_cache", """
+    -- 一度作ったAIの解説を保存し、次からはAIを呼ばずに出す。教材とは別に持つ（AIの出力は教材へ書き戻さない）。
+    CREATE TABLE ai_cache (
+        id INTEGER PRIMARY KEY,
+        item_id TEXT NOT NULL,
+        key TEXT NOT NULL,
+        version TEXT NOT NULL,
+        content TEXT NOT NULL,
+        provider TEXT NOT NULL,
+        model TEXT,
+        created_at TEXT NOT NULL,
+        hits INTEGER NOT NULL DEFAULT 0,
+        UNIQUE (item_id, key, version)
+    );
+    ALTER TABLE ai_messages ADD COLUMN cache_key TEXT;
+    ALTER TABLE ai_messages ADD COLUMN cached INTEGER NOT NULL DEFAULT 0;
+    """),
 ]
 
 _lock = threading.Lock()

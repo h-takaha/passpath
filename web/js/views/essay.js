@@ -141,7 +141,7 @@ export async function essayView(main, [cid, eid]) {
       clearTimeout(timer);
       if (!last) return;
       if (last.status !== 'done') {
-        add(sugBox, renderMsg(last, suggest));
+        add(sugBox, renderMsg(last, { retry: suggest }));
         if (last.status === 'pending') timer = setTimeout(loadSuggest, 2500);
         return;
       }
