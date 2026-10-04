@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..content.catalog import Catalog
 from ..db import Database, now_iso
-from .prompts import SYSTEM, build_context
+from .prompts import PROMPT_VERSION, SYSTEM, build_context
 from .providers import ProviderError, get_provider
 
 _executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="ai")
@@ -28,23 +28,60 @@ def thread_messages(db: Database, thread: str) -> list[dict]:
     return [dict(r) for r in db.q("SELECT * FROM ai_messages WHERE thread=? ORDER BY id", (thread,))]
 
 
+def cache_lookup(db: Database, item_id: str, key: str) -> dict | None:
+    r = db.one("SELECT * FROM ai_cache WHERE item_id=? AND key=? AND version=?", (item_id, key, PROMPT_VERSION))
+    return dict(r) if r else None
+
+
 def ask(db: Database, cat: Catalog, *, thread: str, course_id: str, item_id: str | None, kind: str, text: str,
-        provider: str = "local", display: str | None = None, essay_id: int | None = None, meta: dict | None = None) -> dict:
+        provider: str = "local", display: str | None = None, essay_id: int | None = None, meta: dict | None = None,
+        cache_key: str | None = None, force: bool = False, cache_only: bool = False,
+        personal: bool = True, choice: str | None = None) -> dict:
+    """AIへの依頼。cache_key があれば、保存済みの解説を AI を呼ばずに返す（force=True で作り直す）。
+
+    cache_only=True は「保存済みがあれば出し、無ければ何もしない」（正解したときに解説を自動表示する用）。
+    """
+    if cache_key and item_id and not force:
+        # 同じスレッドに同じ依頼が既にあれば、それを返す（開き直すたびに重複させない）
+        same = db.one("SELECT id, cached FROM ai_messages WHERE thread=? AND role='assistant' AND cache_key=? "
+                      "AND status IN ('done','pending') ORDER BY id DESC LIMIT 1", (thread, cache_key))
+        if same:
+            return {"message_id": same["id"], "cached": bool(same["cached"]), "reused": True}
+        hit = cache_lookup(db, item_id, cache_key)
+        if hit:
+            ts = now_iso()
+            with db.tx() as c:
+                c.execute("INSERT INTO ai_messages(thread, course, item_id, role, kind, content, status, created_at, finished_at) "
+                          "VALUES (?,?,?,?,?,?,?,?,?)",
+                          (thread, course_id, item_id, "user", kind,
+                           json.dumps({"text": text, "display": display or text}, ensure_ascii=False), "done", ts, ts))
+                cur = c.execute(
+                    "INSERT INTO ai_messages(thread, course, item_id, role, kind, content, provider, model, status, "
+                    "created_at, finished_at, cache_key, cached) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1)",
+                    (thread, course_id, item_id, "assistant", kind, hit["content"], hit["provider"], hit["model"], "done",
+                     hit["created_at"], hit["created_at"], cache_key))
+                c.execute("UPDATE ai_cache SET hits=hits+1 WHERE id=?", (hit["id"],))
+            return {"message_id": cur.lastrowid, "cached": True}
+    if cache_only:
+        return {"message_id": None, "cached": False}
     ts = now_iso()
     with db.tx() as c:
         c.execute("INSERT INTO ai_messages(thread, course, item_id, role, kind, content, status, created_at, finished_at) "
                   "VALUES (?,?,?,?,?,?,?,?,?)",
                   (thread, course_id, item_id, "user", kind, json.dumps({"text": text, "display": display or text},
                                                                         ensure_ascii=False), "done", ts, ts))
-        cur = c.execute("INSERT INTO ai_messages(thread, course, item_id, role, kind, provider, status, created_at) "
-                        "VALUES (?,?,?,?,?,?,?,?)", (thread, course_id, item_id, "assistant", kind, provider, "pending", ts))
+        cur = c.execute("INSERT INTO ai_messages(thread, course, item_id, role, kind, provider, status, created_at, cache_key) "
+                        "VALUES (?,?,?,?,?,?,?,?,?)",
+                        (thread, course_id, item_id, "assistant", kind, provider, "pending", ts, cache_key))
         mid = cur.lastrowid
-    _executor.submit(_run, db, cat, mid, thread, course_id, item_id, kind, provider, essay_id, meta or {})
-    return {"message_id": mid}
+    _executor.submit(_run, db, cat, mid, thread, course_id, item_id, kind, provider, essay_id, meta or {},
+                     cache_key, personal, choice)
+    return {"message_id": mid, "cached": False}
 
 
 def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item_id: str | None, kind: str,
-         provider_name: str, essay_id: int | None, meta: dict) -> None:
+         provider_name: str, essay_id: int | None, meta: dict, cache_key: str | None = None,
+         personal: bool = True, choice: str | None = None) -> None:
     try:
         course = cat.courses[course_id]
         item = cat.items.get(item_id) if item_id else None
@@ -54,14 +91,20 @@ def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item
             if r:
                 essay = {k: (json.loads(r[k]) if k in ("analysis", "experience_ids", "outline", "body") else r[k])
                          for k in r.keys()}
-        context, images = build_context(kind, cat, course, item, db, essay)
-        history = [m for m in thread_messages(db, thread) if m["status"] == "done" and m["id"] < mid]
-        msgs = []
-        for m in history:
-            if m["role"] == "user":
-                msgs.append({"role": "user", "content": json.loads(m["content"])["text"]})
-            else:
-                msgs.append({"role": "assistant", "content": m["content"]})
+        context, images = build_context(kind, cat, course, item, db, essay, personal=personal, choice=choice)
+        if cache_key:
+            # 保存する依頼は会話履歴に依らず単独で作る（保存した内容が、前の会話の流れに左右されないように）
+            me = db.one("SELECT content FROM ai_messages WHERE thread=? AND role='user' AND id<? ORDER BY id DESC LIMIT 1",
+                        (thread, mid))
+            msgs = [{"role": "user", "content": json.loads(me["content"])["text"]}]
+        else:
+            history = [m for m in thread_messages(db, thread) if m["status"] == "done" and m["id"] < mid]
+            msgs = []
+            for m in history:
+                if m["role"] == "user":
+                    msgs.append({"role": "user", "content": json.loads(m["content"])["text"]})
+                else:
+                    msgs.append({"role": "assistant", "content": m["content"]})
         if msgs and context:
             msgs[0]["content"] = f"{context}\n\n---\n{msgs[0]['content']}"
         provider = get_provider(provider_name)
@@ -69,9 +112,16 @@ def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item
         content = result.text
         if kind == "experience" and meta.get("valid_ids") is not None:
             content = _validate_suggestions(content, set(meta["valid_ids"]))
+        ts = now_iso()
         with db.tx() as c:
             c.execute("UPDATE ai_messages SET content=?, provider=?, model=?, status='done', finished_at=? WHERE id=?",
-                      (content, result.provider, result.model, now_iso(), mid))
+                      (content, result.provider, result.model, ts, mid))
+            if cache_key and item_id:
+                c.execute("INSERT INTO ai_cache(item_id, key, version, content, provider, model, created_at) "
+                          "VALUES (?,?,?,?,?,?,?) ON CONFLICT(item_id, key, version) DO UPDATE SET "
+                          "content=excluded.content, provider=excluded.provider, model=excluded.model, "
+                          "created_at=excluded.created_at",
+                          (item_id, cache_key, PROMPT_VERSION, content, result.provider, result.model, ts))
     except (ProviderError, Exception) as e:  # noqa: BLE001 — 失敗は画面に表示して再試行できるようにする
         with db.tx() as c:
             c.execute("UPDATE ai_messages SET status='error', error=?, finished_at=? WHERE id=?",

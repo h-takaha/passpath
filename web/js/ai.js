@@ -2,7 +2,7 @@
 import { h, AI, add, api, clear, fmtDateTime, mdEl, prefs, toast } from './core.js';
 
 export const QUICKS_MCQ = [
-  ['simpler', 'もっと簡単に'], ['example', '具体例'], ['why_not', 'なぜこの選択肢はダメ？'], ['diff', '用語の違い'],
+  ['diagram', '図で説明'], ['simpler', 'もっと簡単に'], ['example', '具体例'], ['why_not', 'なぜこの選択肢はダメ？'], ['diff', '用語の違い'],
   ['memorize', '覚えるべきこと'], ['similar', '類題を1問'], ['mistake', 'なぜ間違えた？'],
 ];
 
@@ -40,11 +40,26 @@ export function aiPanel(opts) {
     } catch (e) { toast(e.message); } finally { sendBtn.disabled = false; }
   }
 
+  // 描画済みのメッセージは状態が変わらない限り作り直さない（待機中のポーリングで図を何度も描き直さないため）
+  const rendered = new Map();
+  // パネルを開く前に出来ていた解説は、前回までに作って保存しておいたもの（今回はAIを呼んでいない）
+  const openedAt = Date.now();
   async function load() {
     if (!alive) return;
     const data = await api(`/api/ai/thread?thread=${encodeURIComponent(thread)}`);
     clear(list);
-    for (const m of data.messages) add(list, renderMsg(m, () => ask({ text: lastUserText(data.messages, m.id) })));
+    for (const m of data.messages) {
+      const sig = `${m.id}:${m.status}`;
+      if (!rendered.has(sig)) {
+        rendered.set(sig, renderMsg(m, {
+          saved: m.cached || (!!m.quick && m.status === 'done' && new Date(m.finished_at).getTime() < openedAt),
+          retry: () => (m.quick ? ask({ quick: m.quick }) : ask({ text: lastUserText(data.messages, m.id) })),
+          regenerate: m.quick ? () => ask({ quick: m.quick, force: true }) : null,
+          redrawDiagram: opts.kind === 'mcq' ? () => ask({ quick: 'diagram', force: m.quick === 'diagram' }) : null,
+        }));
+      }
+      add(list, rendered.get(sig));
+    }
     const pending = data.messages.some(m => m.status === 'pending');
     clearTimeout(timer);
     if (pending) timer = setTimeout(load, 2500);
@@ -76,7 +91,7 @@ function lastUserText(msgs, beforeId) {
   return u ? u.text : '';
 }
 
-export function renderMsg(m, retry) {
+export function renderMsg(m, { retry, regenerate, redrawDiagram, saved } = {}) {
   if (m.role === 'user') return h('div', { class: 'ai-msg user' }, h('span', { class: 'bubble' }, m.text));
   if (m.status === 'pending') {
     return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai small' }, h('span', { class: 'spinner' }), ' 考えています…',
@@ -86,6 +101,10 @@ export function renderMsg(m, retry) {
     return h('div', { class: 'ai-msg' }, h('div', { class: 'notice small' }, 'AIの応答に失敗しました: ', m.error,
       retry ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: retry }, '再試行') : null));
   }
-  return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai' }, mdEl(m.text)),
-    h('div', { class: 'ai-meta' }, 'AI生成（', m.provider === 'codex' ? 'Codex' : `ローカル ${m.model || ''}`, '）・', fmtDateTime(m.finished_at)));
+  const who = m.provider === 'codex' ? `Codex ${m.model || ''}` : `ローカル ${m.model || ''}`;
+  return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai' }, mdEl(m.text, 'md', { onDiagramFail: redrawDiagram })),
+    h('div', { class: 'ai-meta row' },
+      saved ? h('span', { class: 'badge saved', title: '前に作った解説を保存しておき、AIを呼ばずに表示しています' }, '保存済み') : null,
+      `AI生成（${who.trim()}）・${saved ? '作成 ' : ''}${fmtDateTime(m.finished_at)}`,
+      regenerate ? h('button', { class: 'btn small ghost', onclick: regenerate, title: '今選んでいるAI経路で作り直し、保存し直します' }, '作り直す') : null));
 }

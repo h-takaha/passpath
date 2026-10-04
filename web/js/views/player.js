@@ -123,7 +123,15 @@ export async function playerView(main, [cid, sid]) {
       it.response = { choice, confidence, correct: r.correct, attempt_id: r.attempt_id };
       it.answer = r.answer;
       draw();
-      if (!r.correct && prefs.get('ai.autoExplain', true) && panel) panel.ask({ quick: 'explain' });
+      if (panel) {
+        // 保存済みの解説はAIを呼ばずに出る。間違えたときは、無ければ作る（以後はそれを再利用する）
+        if (!r.correct && prefs.get('ai.autoExplain', true)) {
+          await panel.ask({ quick: 'explain' });
+          await panel.ask({ quick: 'mistake' });
+        } else {
+          panel.ask({ quick: 'explain', cache_only: true });
+        }
+      }
     } catch (e) { toast(e.message); }
   }
 

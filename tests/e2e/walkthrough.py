@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+import time
 import sys
 from pathlib import Path
 
@@ -172,6 +173,55 @@ def run_more(out: Path) -> int:
     return 1 if any(e.startswith(("pageerror", "console.error")) for e in errors) else 0
 
 
+
+
+def run_ai(out: Path) -> int:
+    """AI解説の保存と図: 間違えて解説（図つき）を作る → 別セッションで同じ問題を解くと、AIを呼ばずに保存済みが出る。
+    実際のローカルLLMを使う（1回目に数十秒かかる）。"""
+    errors: list[str] = []
+    item = "ipa:2025r07h:st:am2:q04"  # 正答 ア
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", headless=True)
+        ctx = browser.new_context(http_credentials=CRED, viewport={"width": 1280, "height": 900}, locale="ja-JP")
+        page = ctx.new_page()
+        page.on("console", lambda m: errors.append(f"console.{m.type}: {m.text}") if m.type in ("error", "warning") else None)
+        page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+        req = ctx.request
+
+        def solve_wrong_once():
+            sid = req.post(URL + "/api/courses/ipa-st/practice", data={"subject": "A2", "exam": "2025r07h", "count": 25,
+                                                                       "order": "number"}).json()["session_id"]
+            s = req.get(URL + f"/api/sessions/{sid}").json()
+            idx = [i["id"] for i in s["items"]].index(item)
+            req.post(URL + f"/api/sessions/{sid}/cursor", data={"cursor": idx})
+            page.goto(URL + f"/c/ipa-st/s/{sid}")
+            page.wait_for_selector("img.qimg")
+            page.get_by_role("button", name="選択肢イ").click()
+            page.wait_for_selector(".result")
+            return time.time()
+
+        # 1回目: AIが解説（図つき）を作る
+        t0 = solve_wrong_once()
+        page.wait_for_selector(".diagram.rendered svg, .diagram.failed", timeout=240000)
+        page.wait_for_function("!document.querySelector('.ai-panel .spinner')", timeout=240000)
+        first = time.time() - t0
+        rendered = page.locator(".diagram.rendered svg").count()
+        page.screenshot(path=str(out / "ai_01_first.png"), full_page=True)
+        # 2回目: 別セッションで同じ問題 → 保存済みが即座に出る
+        t1 = solve_wrong_once()
+        page.wait_for_selector(".badge.saved", timeout=15000)
+        second = time.time() - t1
+        saved = page.locator(".badge.saved").count()
+        page.screenshot(path=str(out / "ai_02_second.png"), full_page=True)
+        browser.close()
+    print(f"[ai] 1回目 {first:.0f}s（図 {rendered}）/ 2回目 {second:.1f}s（保存済み {saved}件）")
+    print(f"[ai] console errors/warnings: {len(errors)}")
+    for e in errors:
+        print("  ", e)
+    return 1 if any(e.startswith(("pageerror", "console.error")) for e in errors) or not saved else 0
+
+
 if __name__ == "__main__":
     mode = sys.argv[2] if len(sys.argv) > 2 else "desktop"
-    sys.exit(run_more(Path(sys.argv[1])) if mode == "more" else run(Path(sys.argv[1]), mode))
+    runners = {"more": run_more, "ai": run_ai}
+    sys.exit(runners[mode](Path(sys.argv[1])) if mode in runners else run(Path(sys.argv[1]), mode))

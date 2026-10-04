@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
 from ..ai import service as ai
-from ..ai.prompts import QUICK_PROMPTS, mcq_explain_prompt
+from ..ai.prompts import GENERIC_QUICKS, PERSONAL_QUICKS, QUICK_PROMPTS, mcq_explain_prompt, mcq_personal_prompt
 from ..ai.providers import PROVIDERS
 from .common import ctx, get_course
 
@@ -23,6 +23,11 @@ class AskIn(BaseModel):
     quick: str | None = None   # explain | simpler | example | ...
     provider: str = "local"
     essay_id: int | None = None
+    force: bool = False        # 保存済みの解説があっても作り直す
+    cache_only: bool = False   # 保存済みがあれば出す。無ければ何もしない
+
+
+QUICK_DISPLAY = {"explain": "この問題を解説してください", "diagram": "図で説明してください"}
 
 
 @router.post("/api/ai/ask")
@@ -35,18 +40,35 @@ def ask(a: AskIn, request: Request):
     if a.provider not in PROVIDERS:
         raise HTTPException(400, "unknown provider")
     thread = a.thread or f"{a.course}:{a.item_id}:{a.kind}"
-    if a.quick == "explain" and item:
-        text, display = mcq_explain_prompt(item, db, course), "この問題を解説してください"
-    elif a.quick:
-        if a.quick not in QUICK_PROMPTS:
+    cache_key, personal, choice = None, True, None
+    if a.quick and a.kind == "mcq" and item and item["format"] == "mcq4":
+        if a.quick in GENERIC_QUICKS:
+            # 学習者に依らない解説: 問題ごとに保存して使い回す
+            cache_key, personal = a.quick, False
+            text = mcq_explain_prompt(item) if a.quick == "explain" else QUICK_PROMPTS[a.quick]
+        elif a.quick in PERSONAL_QUICKS:
+            # 選んだ選択肢に依る解説: 問題×選択肢ごとに保存する
+            last = db.one("SELECT choice FROM attempts WHERE course=? AND item_id=? AND correct=0 AND choice IS NOT NULL "
+                          "ORDER BY id DESC LIMIT 1", (course.id, item["id"]))
+            if not last:
+                raise HTTPException(400, "この問題で間違えた回答がありません")
+            choice = last["choice"]
+            cache_key, personal = f"{a.quick}:{choice}", False
+            text = mcq_personal_prompt(a.quick, item, choice)
+        else:
             raise HTTPException(400)
-        text = display = QUICK_PROMPTS[a.quick]
+        display = QUICK_DISPLAY.get(a.quick) or QUICK_PROMPTS[a.quick].split("\n")[0]
+    elif a.quick:
+        if a.quick not in QUICK_PROMPTS or a.quick == "explain":
+            raise HTTPException(400)
+        text, display = QUICK_PROMPTS[a.quick], QUICK_DISPLAY.get(a.quick) or QUICK_PROMPTS[a.quick].split("\n")[0]
     elif a.text and a.text.strip():
         text = display = a.text.strip()[:4000]
     else:
         raise HTTPException(400, "質問を入力してください")
     r = ai.ask(db, cat, thread=thread, course_id=a.course, item_id=a.item_id, kind=a.kind, text=text,
-               provider=a.provider, display=display, essay_id=a.essay_id)
+               provider=a.provider, display=display, essay_id=a.essay_id, cache_key=cache_key, force=a.force,
+               cache_only=a.cache_only, personal=personal, choice=choice)
     return {**r, "thread": thread}
 
 
@@ -61,7 +83,8 @@ def get_thread(thread: str, request: Request):
         else:
             out.append({"id": m["id"], "role": "assistant", "text": m["content"], "status": m["status"],
                         "error": m["error"], "provider": m["provider"], "model": m["model"], "kind": m["kind"],
-                        "created_at": m["created_at"], "finished_at": m["finished_at"], "provenance": "ai"})
+                        "created_at": m["created_at"], "finished_at": m["finished_at"], "provenance": "ai",
+                        "cached": bool(m["cached"]), "quick": (m["cache_key"] or "").split(":")[0] or None})
     return {"thread": thread, "messages": out}
 
 

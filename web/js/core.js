@@ -65,7 +65,8 @@ export function esc(s) {
 export function md(src) {
   // AIが数式をLaTeX記法（\( \) など）で書くことがあるため、区切りと代表的な記号だけを読みやすく置き換える
   const plain = String(src || '').replace(/\\[()[\]]/g, '').replace(/\\times/g, '×').replace(/\\div/g, '÷')
-    .replace(/\\cdot/g, '・').replace(/\\leq?/g, '≦').replace(/\\geq?/g, '≧').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)');
+    .replace(/\\cdot/g, '・').replace(/\\leq?/g, '≦').replace(/\\geq?/g, '≧').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+    .replace(/\\(to|rightarrow)\b/g, '→').replace(/\^\{([^}]*)\}/g, '^$1').replace(/\$([^$\n]+)\$/g, '$1');
   const lines = esc(plain).replace(/\r/g, '').split('\n');
   const out = [];
   let list = null, table = null;
@@ -82,8 +83,24 @@ export function md(src) {
       table = null;
     }
   };
+  // ``` で囲んだブロック。mermaid は図の置き場所（描画は renderDiagrams）、それ以外はコード表示
+  let fence = null, fenceLines = [];
+  const closeFence = () => {
+    if (fence === null) return;
+    const body = fenceLines.join('\n');
+    out.push(fence === 'mermaid'
+      ? `<div class="diagram"><pre class="mermaid-src">${body}</pre></div>`
+      : `<pre class="code"><code>${body}</code></pre>`);
+    fence = null; fenceLines = [];
+  };
   for (const raw of lines) {
     const line = raw.trimEnd();
+    if (fence !== null) {
+      if (/^\s*```/.test(line)) closeFence(); else fenceLines.push(line);
+      continue;
+    }
+    let fm;
+    if ((fm = line.match(/^\s*```\s*([\w-]*)/))) { closeList(); closeTable(); fence = fm[1].toLowerCase(); continue; }
     if (/^\s*\|.*\|\s*$/.test(line)) { closeList(); (table ||= []).push(line); continue; }
     closeTable();
     let m;
@@ -101,11 +118,72 @@ export function md(src) {
     if (line.trim() === '') continue;
     out.push(`<p>${inline(line)}</p>`);
   }
-  closeList(); closeTable();
+  closeFence(); closeList(); closeTable();
   return out.join('');
 }
 
-export function mdEl(src, cls = 'md') { return h('div', { class: cls, html: md(src) }); }
+export function mdEl(src, cls = 'md', { onDiagramFail } = {}) {
+  const el = h('div', { class: cls, html: md(src) });
+  if (el.querySelector('pre.mermaid-src')) renderDiagrams(el, onDiagramFail);
+  return el;
+}
+
+// --- 図（mermaid）。ライブラリは大きい（約5MB）ので、図を含む解説を初めて表示したときだけ読み込む ---
+let mermaidReady = null;
+function loadMermaid() {
+  if (!mermaidReady) {
+    mermaidReady = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/static/vendor/mermaid.min.js';
+      s.onload = () => {
+        const dark = document.documentElement.dataset.theme === 'dark' ||
+          (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral',
+          flowchart: { htmlLabels: false, useMaxWidth: true } });
+        resolve(window.mermaid);
+      };
+      s.onerror = () => { mermaidReady = null; reject(new Error('図の描画ライブラリを読み込めませんでした')); };
+      document.head.appendChild(s);
+    });
+  }
+  return mermaidReady;
+}
+
+// AIが書いた mermaid を、描画できる形に寄せる（禁止した構文の行を落とし、引用符の無いラベルを囲む）
+export function sanitizeMermaid(code) {
+  let lines = code.split('\n').filter(l => !/^\s*(subgraph\b|end\s*$|style\b|classDef\b|class\b|click\b|linkStyle\b|%%)/.test(l));
+  if (!/^\s*(flowchart|graph)\s+(TD|TB|LR|RL|BT)\b/.test(lines.find(l => l.trim()) || '')) lines.unshift('flowchart TD');
+  return lines.join('\n')
+    .replace(/\b([A-Za-z][\w]*)\[(?!")([^\]\n]+)\]/g, (_, id, label) => `${id}["${label.replace(/"/g, '')}"]`)
+    .replace(/\b([A-Za-z][\w]*)\{(?!")([^}\n]+)\}/g, (_, id, label) => `${id}{"${label.replace(/"/g, '')}"}`);
+}
+
+let diagramSeq = 0;
+export async function renderDiagrams(root, onFail) {
+  const blocks = [...root.querySelectorAll('pre.mermaid-src')];
+  let mermaid;
+  try { mermaid = await loadMermaid(); } catch (e) { blocks.forEach(b => diagramFallback(b, e.message, onFail)); return; }
+  for (const pre of blocks) {
+    const code = sanitizeMermaid(pre.textContent);
+    try {
+      await mermaid.parse(code);
+      const { svg } = await mermaid.render(`dg${++diagramSeq}`, code);
+      const box = pre.parentElement;
+      box.innerHTML = svg;  // mermaid が securityLevel:'strict' で生成したSVG
+      box.classList.add('rendered');
+    } catch (e) {
+      diagramFallback(pre, '図を表示できませんでした（AIが書いた図の記法に誤りがあります）', onFail);
+    }
+  }
+}
+
+function diagramFallback(pre, message, onFail) {
+  const box = pre.parentElement;
+  box.classList.add('failed');
+  box.insertBefore(h('div', { class: 'notice small' }, message,
+    onFail ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: onFail }, '図を作り直す') : null), pre);
+  pre.hidden = false;
+}
 
 export function fmtDate(iso) {
   if (!iso) return '—';
