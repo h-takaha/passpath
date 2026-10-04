@@ -8,11 +8,14 @@
   （IPA「令和8年度 実施予定」「CBT方式での実施について」、2026-10-04確認）。現行制度は2026年度で終わり、
   2027年度から新制度へ移行予定（IPA ST区分ページ）。
 - 開発確認は dev 8118 / 別DB。
-- 配布状況（2026-10-04）: GitHub private `h-takaha/study` 作成・push 済み（global post-commit hook で以後のcommitは自動push）。
-  agent-ops の `autodeploy.json` には未登録なので push しても稼働へは反映されない。
-  稼働 clone `C:\labun\study` は effeb24 で作成し .venv 導入済み。原本PDFの配置と Server Manager 登録（port 8018）は
-  別セッションへ依頼中。PDFは `var\sources` へコピーする。稼働 clone で `tools.ingest.fetch` は実行しない
-  （tracked の manifest.json を書き直し、clone を dirty にし得る）。
+- 配布状況（2026-10-05）: GitHub private `h-takaha/study`。global post-commit hook で commit は自動 push され、
+  agent-ops の `autodeploy.json`（`"restart": "server-manager", "serverManagerName": "study"`, agent-ops PR #139）により
+  push すると稼働 clone `C:\lab\run\study` へ自動 deploy（停止→pull→再起動）される。`*.md` だけの変更は再起動しない。
+  Server Manager 登録済み（server-manager PR #31、port 8018、`auto_start: false`＝PC再起動後は手動起動）。
+  Tailscale `http://<Tailscale のアドレス>:8018`。原本PDFは稼働 clone の `var\sources` へコピー済み（160/160、sha256一致）。
+  稼働 clone で `tools.ingest.fetch` は実行しない（tracked の manifest.json を書き直し、clone を dirty にし得る）。
+- 未対応（server-manager 側の判断）: tools.json に `post_update` が無いため、requirements.txt を変えても自動 deploy で
+  pip install は走らない。依存を足すときは稼働 clone で手動 install するか、post_update を追加する。
 
 ## 教材の取込み結果（2026-10-04）
 

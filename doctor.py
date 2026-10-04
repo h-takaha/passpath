@@ -16,10 +16,16 @@ ok = True
 def report(name: str, good: bool, detail: str = "") -> None:
     global ok
     ok &= good
-    print(f"[{'OK' if good else 'NG'}] {name}{' — ' + detail if detail else ''}")
+    print(f"[{'OK' if good else 'NG'}] {name}{'：' + detail if detail else ''}")
 
 
 def main() -> int:
+    # cp932 のコンソールで表せない文字（OCR由来の詳細など）があっても落ちないようにする
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except AttributeError:
+            pass
     report("Python", sys.version_info >= (3, 11), sys.version.split()[0])
     try:
         import fastapi, numpy, pymupdf, uvicorn, yaml  # noqa: F401
@@ -67,7 +73,7 @@ def main() -> int:
     for name, p in PROVIDERS.items():
         a = p.available()
         # AIは任意機能。使えなくても学習は続けられるため、全体の合否には含めない
-        print(f"[{'OK' if a['ok'] else '--'}] AI {p.label} — {a['detail']}")
+        print(f"[{'OK' if a['ok'] else '--'}] AI {p.label}：{a['detail']}")
     return 0 if ok else 1
 
 
