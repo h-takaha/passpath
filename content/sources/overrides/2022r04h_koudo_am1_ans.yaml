@@ -1,0 +1,9 @@
+# 公式解答例PDFがテキスト層を持たない（画像のみ）ため、原本を目視で転記した正答表。
+# 照合: Windows OCR の行単位読取で判読できた11問（問14,16,18,20,23,24,26,27,28,29,30）は全て一致、不一致0。
+# 原本: content/sources/manifest.json の 2022r04h_koudo_am1_ans（sha256で同一性を確認）
+doc: 2022r04h_koudo_am1_ans
+method: manual-transcription
+checked_at: "2026-10-04"
+answers: [ア, ア, エ, イ, ウ, イ, ウ, ウ, ア, イ,
+          エ, ア, エ, ウ, ウ, イ, ア, エ, ウ, エ,
+          イ, ア, イ, ウ, ア, ウ, エ, ウ, イ, エ]

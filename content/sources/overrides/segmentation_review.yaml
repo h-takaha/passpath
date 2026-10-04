@@ -1,0 +1,74 @@
+# 四肢択一の問分割（切り抜き範囲）の目視確認記録。
+# 方法: python -m tools.ingest.sheet <exam> <outdir> で全問の切り抜き先頭帯を並べ、
+#       期待する問番号と帯内の「問N」見出しが一致することを全行確認した。
+# ここに載る試験の問は、OCR見出しを位置から補完したもの（issuesに記録）も verified として扱う。
+# 取込みをやり直して切り抜き範囲が変わった場合は、sha256 が一致しなくなるので再確認が必要。
+reviewed_at: "2026-10-04"
+reviewer: "Claude Code (目視, contact sheet)"
+exams: [2025r07h, 2024r06h, 2023r05h, 2022r04h, 2021r03h, 2019r01a, 2018h30a, 2017h29a,
+        2016h28a, 2015h27a, 2014h26a, 2013h25a, 2012h24a, 2011h23a, 2010h22a, 2009h21a]
+regions_sha256:
+  2009h21a_koudo_am1: d9497767ad0d9c32
+  2009h21a_st_am2: 3de96834ab5c1fbe
+  2009h21a_st_pm1: 3da768d4932631c5
+  2009h21a_st_pm2: 36f0af7bbba7e0a8
+  2010h22a_koudo_am1: a2bb052e4f0ce3bb
+  2010h22a_st_am2: 1f2fdd2805ab6f87
+  2010h22a_st_pm1: 86a2451f8fbfc4ec
+  2010h22a_st_pm2: 36f0af7bbba7e0a8
+  2011h23a_koudo_am1: 84c08cf0df89826e
+  2011h23a_st_am2: 25a1458bd2430fbf
+  2011h23a_st_pm1: a5d9aa53070e0c97
+  2011h23a_st_pm2: 36f0af7bbba7e0a8
+  2012h24a_koudo_am1: 54460db5e5be049c
+  2012h24a_st_am2: d92147fbd560cae6
+  2012h24a_st_pm1: 3ff462eb68a70ae8
+  2012h24a_st_pm2: 36f0af7bbba7e0a8
+  2013h25a_koudo_am1: 4d3148bcb8933a10
+  2013h25a_st_am2: f6339959180f1615
+  2013h25a_st_pm1: 1f343a726d543884
+  2013h25a_st_pm2: 36f0af7bbba7e0a8
+  2014h26a_koudo_am1: 737693f005257582
+  2014h26a_st_am2: 2b0af27507022d65
+  2014h26a_st_pm1: 0e1dc6b0b21be1c4
+  2014h26a_st_pm2: 36f0af7bbba7e0a8
+  2015h27a_koudo_am1: cc218f753f6e19f8
+  2015h27a_st_am2: 35b24d35ac574878
+  2015h27a_st_pm1: d2523cdd0f3306fc
+  2015h27a_st_pm2: 36f0af7bbba7e0a8
+  2016h28a_koudo_am1: 938c9a8fc7599970
+  2016h28a_st_am2: 3385b28be08da46c
+  2016h28a_st_pm1: a25c741743097ad4
+  2016h28a_st_pm2: 36f0af7bbba7e0a8
+  2017h29a_koudo_am1: 9d7e47d1cf3aca30
+  2017h29a_st_am2: 36b5dcb1bb787d71
+  2017h29a_st_pm1: 9f599c69d4f01858
+  2017h29a_st_pm2: 36f0af7bbba7e0a8
+  2018h30a_koudo_am1: 7ed6cb7d8cb84f12
+  2018h30a_st_am2: 7e62760fcc8877b3
+  2018h30a_st_pm1: 0f4be99716a9a6ab
+  2018h30a_st_pm2: 36f0af7bbba7e0a8
+  2019r01a_koudo_am1: 854789e6ecdc98e0
+  2019r01a_st_am2: a05c2cab6df32d64
+  2019r01a_st_pm1: 96d47bcb8ba0e4e3
+  2019r01a_st_pm2: 36f0af7bbba7e0a8
+  2021r03h_koudo_am1: e903fbc7501fa9ef
+  2021r03h_st_am2: d72ecda80769cb9c
+  2021r03h_st_pm1: 1fbfbb64bc7c0701
+  2021r03h_st_pm2: 36f0af7bbba7e0a8
+  2022r04h_koudo_am1: 8cac1cd6ca4d2c23
+  2022r04h_st_am2: 960b1507cd5cf882
+  2022r04h_st_pm1: 0e1dc6b0b21be1c4
+  2022r04h_st_pm2: 36f0af7bbba7e0a8
+  2023r05h_koudo_am1: 3b39b971a61d6186
+  2023r05h_st_am2: ae7cb4f336116bef
+  2023r05h_st_pm1: a5f6493105683eec
+  2023r05h_st_pm2: 36f0af7bbba7e0a8
+  2024r06h_koudo_am1: 660d7430b56ba3a9
+  2024r06h_st_am2: ad8e762b030b6f07
+  2024r06h_st_pm1: f3e7d3574476eaec
+  2024r06h_st_pm2: 1fc4cb6bc7307ee3
+  2025r07h_koudo_am1: 853712d84f246ec0
+  2025r07h_st_am2: 4a2e1a7e6b7d0881
+  2025r07h_st_pm1: f3e7d3574476eaec
+  2025r07h_st_pm2: 940a527a971bd27c

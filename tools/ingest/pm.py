@@ -1,0 +1,359 @@
+"""午後Ⅰ（記述, B-1）・午後Ⅱ（論述, B-2）の取込み。
+
+問題冊子は画像のみ: OCRで「問N」見出しのあるページを求め、問ごとのページ範囲（原本ページ画像で表示）を決める。
+解答例・出題趣旨・採点講評はテキスト層から逐語で取り込む（PDF組版の改行を除く以外は変更しない）。
+B-1の設問構造（設問N(k)）は公式解答例の並びから作る。字数制限は問題冊子のOCRからの読取りで、
+「原本で確認」の目安として扱う（公式の値として断定しない）。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+
+import yaml
+
+from .common import POOLS, doc_text_lines, exam_label, exams, join_paragraph, manifest, open_doc, write_json
+from .mcq import REVIEW
+from .ocr import ocr_page
+
+ZEN = str.maketrans("１２３４５６７８９０", "1234567890")
+_Q_HEAD = re.compile(r"^問\s*([1-4１-４])\s*$")
+
+
+def split_by_question(lines: list[str]) -> dict[str, list[str]]:
+    """「問N」単独行で区切る。'全問共通' は common に入れる。"""
+    out: dict[str, list[str]] = {}
+    cur = "preamble"
+    for s in lines:
+        m = _Q_HEAD.match(s)
+        if m:
+            cur = m[1].translate(ZEN)
+            out[cur] = []
+            continue
+        if s == "全問共通":
+            cur = "common"
+            out[cur] = []
+            continue
+        out.setdefault(cur, []).append(s)
+    return out
+
+
+def parse_pm1_answers(lines: list[str]) -> dict:
+    """問ごとに 出題趣旨 と 設問ごとの解答例 を取り出す。"""
+    result = {}
+    for q, body in split_by_question(lines).items():
+        if not q.isdigit():
+            continue
+        try:
+            i_intent = body.index("出題趣旨")
+        except ValueError:
+            continue
+        # 表の見出し行（設問 / 解答例・解答の要点 / 備考）の位置
+        i_table = next((i for i, s in enumerate(body) if s.startswith("解答例")), None)
+        intent_end = i_table - 1 if i_table and body[i_table - 1] == "設問" else i_table
+        intent = join_paragraph(body[i_intent + 1:intent_end])
+        rows = body[i_table + 1:] if i_table is not None else []
+        if rows and rows[0] == "備考":
+            rows = rows[1:]
+        answers: list[dict] = []
+        cur_set = None
+        for s in rows:
+            m = re.match(r"^設問\s*([0-9０-９]+)\s*(.*)$", s)
+            if m:
+                cur_set = m[1].translate(ZEN)
+                rest = m[2].strip()
+                if rest:
+                    answers.append(_answer_entry(cur_set, rest))
+                continue
+            if cur_set is None:
+                continue
+            m = re.match(r"^(\([0-9a-z]+\)|（[0-9０-９a-z]+）)\s*(.*)$", s)
+            if m:
+                answers.append({"setsumon": cur_set, "sub": m[1].translate(ZEN).replace("（", "(").replace("）", ")"),
+                                "answer": m[2].strip()})
+            elif answers and answers[-1]["setsumon"] == cur_set:
+                answers[-1]["answer"] = (answers[-1]["answer"] + ("\n" if re.match(r"^[②-⑨・]", s) else "") + s).strip()
+            else:
+                answers.append({"setsumon": cur_set, "sub": "", "answer": s})
+        result[q] = {"intent": intent, "answers": answers}
+    return result
+
+
+def _answer_entry(setsumon: str, rest: str) -> dict:
+    m = re.match(r"^(\([0-9a-z]+\))\s*(.*)$", rest)
+    if m:
+        return {"setsumon": setsumon, "sub": m[1], "answer": m[2].strip()}
+    return {"setsumon": setsumon, "sub": "", "answer": rest}
+
+
+def parse_paragraphs(lines: list[str]) -> dict[str, str]:
+    """採点講評・午後Ⅱ出題趣旨: 問ごと（と全問共通）の本文。"""
+    out = {}
+    for q, body in split_by_question(lines).items():
+        if q == "preamble":
+            continue
+        if body and body[0] == "出題趣旨":
+            body = body[1:]
+        out[q] = join_paragraph(body)
+    return out
+
+
+_INSTRUCTION = ("注意事項", "答案用紙", "受験番号", "選択した場合に記入", "論述の対象とする", "問題番号")
+_NON_CONTENT = ("メモ用紙", "白紙")
+
+
+def question_pages(doc_id: str, expected: list[str]) -> tuple[dict[str, list[int]], dict[str, str], list[str]]:
+    """OCRで各問の開始ページを求め、問ごとのページ番号列・OCRテキスト・補完の記録を返す。
+
+    expected は公式解答例（出題趣旨）にある問番号。見出しは 問1 から順にしか受け付けない。
+    「問2を選択した場合に記入」のような指示文は、問番号の直後が助詞なので見出しとみなさない。
+    """
+    doc = open_doc(doc_id)
+    width = doc[0].rect.width
+    starts: dict[str, int] = {}
+    texts: list[str] = []
+    instruction_pages: list[int] = [0]
+    notes: list[str] = []
+    end = doc.page_count
+    for pi in range(doc.page_count):
+        lines = ocr_page(doc[pi])
+        texts.append("\n".join(l.text for l in lines))
+        if pi == 0:
+            continue
+        joined = texts[-1]
+        if "問題に関する質問にはお答えできません" in joined or "注意事項は問題冊子の表紙" in joined:
+            end = min(end, pi)
+        if not starts and any(k in joined for k in _INSTRUCTION):
+            instruction_pages.append(pi)
+        for ln in lines[:6]:  # 問は新しいページの先頭から始まる
+            m = re.match(r"^問\s*([1-4１-４])(?![0-9])(.?)", ln.text)
+            if not m or ln.x0 > width * 0.3 or (m[2] and m[2] in "をはがのにでとも,，、)）"):
+                continue
+            q = m[1].translate(ZEN)
+            want = str(len(starts) + 1) if len(starts) + 1 <= len(expected) else None
+            if q == want and q not in starts:
+                starts[q] = pi
+            elif q == str(len(starts) + 2) and "1" not in starts and not starts:
+                # 問1の見出しだけOCRが落とした: 指示ページの次から問1とする
+                first = max(instruction_pages) + 1
+                if first < pi:
+                    starts["1"] = first
+                    starts[q] = pi
+                    notes.append(f"問1: 見出しをOCRが読めないため、指示ページ（p{first - 1}）の次ページから問1とした")
+    order = sorted(starts, key=int)
+    pages: dict[str, list[int]] = {}
+    for k, q in enumerate(order):
+        stop = starts[order[k + 1]] if k + 1 < len(order) else end
+        pages[q] = [p for p in range(starts[q], stop)
+                    if len(texts[p].strip()) > 20 and not any(k in texts[p] for k in _NON_CONTENT)]
+    q_text = {q: "\n".join(texts[p] for p in ps) for q, ps in pages.items()}
+    return pages, q_text, notes
+
+
+_LIMIT = re.compile(r"([0-9]{2,3})字以内")
+
+
+def answer_regions(doc_id: str) -> dict[str, list[dict]]:
+    """テキスト層のある解答例PDFで、各問のブロック（「問N」見出し～次の見出し）の切り抜き範囲を返す。
+
+    古い年度の解答例は表組みで、テキスト抽出ではセルの順序が崩れる。公式解答例の表示は
+    この範囲を原本から描画して行い、抽出テキストは補助（AIの文脈・入力欄の構成）にだけ使う。
+    """
+    doc = open_doc(doc_id)
+    heads: list[tuple[str, int, float]] = []
+    content: dict[int, tuple[float, float]] = {}
+    for pi, page in enumerate(doc):
+        ys = []
+        for b in page.get_text("dict")["blocks"]:
+            for ln in b.get("lines", []):
+                t = "".join(s["text"] for s in ln["spans"]).strip()
+                if not t or "©" in t or re.fullmatch(r"\d+/\d+", t):
+                    continue
+                ys.append((ln["bbox"][1], ln["bbox"][3]))
+                m = re.fullmatch(r"問\s*([1-4１-４])", t)
+                if m:
+                    heads.append((m[1].translate(ZEN), pi, ln["bbox"][1]))
+        if ys:
+            content[pi] = (min(y0 for y0, _ in ys), max(y1 for _, y1 in ys))
+    width = doc[0].rect.width
+    x0, x1 = 30.0, width - 30.0
+    out: dict[str, list[dict]] = {}
+    for k, (q, pi, y) in enumerate(heads):
+        nxt = heads[k + 1] if k + 1 < len(heads) else None
+        regs = []
+        if nxt and nxt[1] == pi:
+            regs.append((pi, y - 4, nxt[2] - 4))
+        else:
+            regs.append((pi, y - 4, content[pi][1] + 4))
+            last = nxt[1] if nxt else max(content)
+            for p in range(pi + 1, last + 1):
+                if p not in content:
+                    continue
+                top = content[p][0] - 4
+                bottom = nxt[2] - 4 if (nxt and p == nxt[1]) else content[p][1] + 4
+                if bottom - top > 12:
+                    regs.append((p, top, bottom))
+        out[q] = [{"page": p, "rect": [x0, round(a, 1), x1, round(b, 1)]} for p, a, b in regs]
+    return out
+
+
+def pages_hash(items: list[dict]) -> str:
+    payload = json.dumps([[i["no"], i["pages"]] for i in items], sort_keys=True)
+    return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+def apply_review(data: dict) -> None:
+    """tools.ingest.pm_sheet で目視確認したページ割当て（ハッシュ一致）なら、補完した問も verified にする。"""
+    key = f"{data['exam']}_{data['part']}"
+    review = yaml.safe_load(REVIEW.read_text("utf-8")).get("regions_sha256", {}) if REVIEW.exists() else {}
+    h = pages_hash(data["items"])
+    data["segmentation_review"] = None
+    if review.get(key) == h and not data["issues"]:
+        data["segmentation_review"] = {"method": "visual-contact-sheet", "regions_sha256": h}
+        for it in data["items"]:
+            # ページ割当て由来の issue だけを解消扱いにする（解答例が取れない等は残す）
+            if all(s.startswith("問") and "見出し" in s for s in it["issues"]):
+                it["verified"] = True
+
+
+def record_review(exams_: list[str]) -> None:
+    data = yaml.safe_load(REVIEW.read_text("utf-8"))
+    hashes = data.get("regions_sha256") or {}
+    for exam in exams_:
+        for pool, part in (("ipa-st-pm1", "st_pm1"), ("ipa-st-pm2", "st_pm2")):
+            d = json.loads((POOLS / pool / f"{exam}.json").read_text("utf-8"))
+            hashes[f"{exam}_{part}"] = pages_hash(d["items"])
+    head = REVIEW.read_text("utf-8").split("regions_sha256:")[0].rstrip()
+    REVIEW.write_text(head + "\n" + yaml.safe_dump({"regions_sha256": dict(sorted(hashes.items()))},
+                                                   allow_unicode=True), "utf-8")
+
+
+def b1_limits(ocr_text: str) -> list[int]:
+    return [int(n) for n in _LIMIT.findall(ocr_text) if 5 <= int(n) <= 150]
+
+
+def ingest_pm1(exam: str) -> dict:
+    docs = manifest()
+    qs, ans, cmnt = (f"{exam}_st_pm1_{k}" for k in ("qs", "ans", "cmnt"))
+    answers = parse_pm1_answers(doc_text_lines(ans))
+    ans_regions = answer_regions(ans)
+    pages, q_text, notes = question_pages(qs, sorted(answers, key=int))
+    comments = parse_paragraphs(doc_text_lines(cmnt))
+    items = []
+    for q, ps in pages.items():
+        a = answers.get(q, {"intent": "", "answers": []})
+        limits = b1_limits(q_text[q])
+        fields = a["answers"]
+        issues = []
+        if not ps:
+            issues.append("問題ページを特定できない")
+        if not a["intent"]:
+            issues.append("出題趣旨を解答例PDFから取り出せない")
+        if not fields:
+            issues.append("設問別の解答例を取り出せない")
+        if not ans_regions.get(q):
+            issues.append("解答例PDFで問の範囲を特定できない")
+        issues += [n for n in notes if n.startswith(f"問{q}:")]
+        mapped = len(limits) == len(fields) and bool(fields)
+        items.append({
+            "id": f"ipa:{exam}:st:pm1:q{int(q)}",
+            "no": int(q),
+            "pages": ps,
+            "intent": a["intent"],
+            "fields": [dict(f, limit=(limits[i] if mapped else None)) for i, f in enumerate(fields)],
+            "fields_note": "解答例の文字列は公式PDFからの抽出（表組みの年度はセル順が崩れる場合がある）。表示は answer_regions の原本を正とする",
+            "answer_regions": ans_regions.get(q, []),
+            "limits_note": "機械読取（原本の設問で確認）" if mapped else "字数は原本の設問を参照",
+            "comment": comments.get(q, ""),
+            "ocr_text": q_text[q],
+            "verified": not issues,
+            "issues": issues,
+        })
+    missing = sorted(set(answers) - set(pages), key=int)
+    data = {
+        "issues": [f"問{m}: 問題ページを特定できない" for m in missing],
+        "pool": "ipa-st-pm1", "exam": exam, "exam_label": exam_label(exam), "exam_name": "ITストラテジスト試験",
+        "part": "st_pm1", "part_label": "午後Ⅰ", "format": "written",
+        "question_doc": {"id": qs, "sha256": docs[qs]["sha256"]},
+        "answer_doc": {"id": ans, "sha256": docs[ans]["sha256"]},
+        "comment_doc": {"id": cmnt, "sha256": docs[cmnt]["sha256"]},
+        "comment_common": comments.get("common", ""),
+        "items": items,
+    }
+    apply_review(data)
+    write_json(POOLS / "ipa-st-pm1" / f"{exam}.json", data)
+    return data
+
+
+def ingest_pm2(exam: str, limits: dict[str, dict]) -> dict:
+    docs = manifest()
+    qs, ans, cmnt = (f"{exam}_st_pm2_{k}" for k in ("qs", "ans", "cmnt"))
+    intents = parse_paragraphs(doc_text_lines(ans))
+    pages, q_text, notes = question_pages(qs, sorted((k for k in intents if k.isdigit()), key=int))
+    comments = parse_paragraphs(doc_text_lines(cmnt))
+    items = []
+    for q, ps in pages.items():
+        issues = []
+        if not ps:
+            issues.append("問題ページを特定できない")
+        if not intents.get(q):
+            issues.append("出題趣旨を取り出せない")
+        issues += [n for n in notes if n.startswith(f"問{q}:")]
+        items.append({
+            "id": f"ipa:{exam}:st:pm2:q{int(q)}",
+            "no": int(q),
+            "pages": ps,
+            "intent": intents.get(q, ""),
+            "comment": comments.get(q, ""),
+            "ocr_text": q_text[q],
+            "verified": not issues,
+            "issues": issues,
+        })
+    missing = sorted({k for k in intents if k.isdigit()} - set(pages), key=int)
+    data = {
+        "issues": [f"問{m}: 問題ページを特定できない" for m in missing],
+        "pool": "ipa-st-pm2", "exam": exam, "exam_label": exam_label(exam), "exam_name": "ITストラテジスト試験",
+        "part": "st_pm2", "part_label": "午後Ⅱ", "format": "essay",
+        "question_doc": {"id": qs, "sha256": docs[qs]["sha256"]},
+        "answer_doc": {"id": ans, "sha256": docs[ans]["sha256"]},
+        "comment_doc": {"id": cmnt, "sha256": docs[cmnt]["sha256"]},
+        "comment_common": comments.get("common", ""),
+        "limits": limits,
+        "items": items,
+    }
+    apply_review(data)
+    write_json(POOLS / "ipa-st-pm2" / f"{exam}.json", data)
+    return data
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["--record-review"]:
+        record_review(argv[1:] or exams())
+        return 0
+
+    from .common import OVERRIDES
+    limits_all = yaml.safe_load((OVERRIDES / "pm2_limits.yaml").read_text("utf-8"))
+    bad = 0
+    for exam in [e for e in exams() if not argv or e in argv]:
+        d1 = ingest_pm1(exam)
+        d2 = ingest_pm2(exam, limits_all["exams"].get(exam) or {})
+        for d in (d1, d2):
+            nv = [i for i in d["items"] if not i["verified"]]
+            bad += bool(nv) or bool(d["issues"])
+            pages = {i["no"]: i["pages"] for i in d["items"]}
+            extra = ""
+            if d["format"] == "written":
+                extra = " fields=" + ",".join(f"{len(i['fields'])}{'L' if i['fields'] and i['fields'][0]['limit'] else ''}" for i in d["items"])
+            print(f"{'OK' if not nv else 'CHECK':5} {exam} {d['part']} q={len(d['items'])} pages={pages}{extra}"
+                  f"{' limits=MISSING' if d['format'] == 'essay' and not d['limits'] else ''}")
+            for i in nv:
+                print("      ", i["id"], i["issues"])
+            for m in d["issues"]:
+                print("      ", m)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
