@@ -125,12 +125,9 @@ export async function playerView(main, [cid, sid]) {
       draw();
       if (panel) {
         // 保存済みの解説はAIを呼ばずに出る。間違えたときは、無ければ作る（以後はそれを再利用する）
-        if (!r.correct && prefs.get('ai.autoExplain', true)) {
-          await panel.ask({ quick: 'explain' });
-          await panel.ask({ quick: 'mistake' });
-        } else {
-          await panel.ask({ quick: 'explain', cache_only: true });
-        }
+        // 「なぜ間違えた？」は自動では頼まない（利用者の希望。必要なときにボタンで頼む）
+        const makeExplain = !r.correct && prefs.get('ai.autoExplain', true);
+        await panel.ask({ quick: 'explain', cache_only: !makeExplain });
         // 図解は Codex で作る。保存済みならいつでも出し、新しく作るのは設定したときだけ（ChatGPT の利用枠を使うため）
         const makeInfo = !r.correct && prefs.get('ai.autoInfographic', false);
         panel.ask({ quick: 'infographic', cache_only: !makeInfo });
