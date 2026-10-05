@@ -366,3 +366,10 @@ pre.code { font-family: var(--mono); font-size: .82rem; background: var(--surfac
 .ig-image img { width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
 .ig-text summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
 .ig-text[open] summary { margin-bottom: 8px; }
+.memo { display: grid; gap: 10px; font-size: .92rem; }
+.memo-sec { display: grid; gap: 2px; }
+.memo-label { font-size: .78rem; font-weight: 600; color: var(--muted); }
+.memo p, .memo ul { margin: 0; }
+.memo ul { padding-left: 1.2em; display: grid; gap: 4px; }
+.memo ul.memo-options { list-style: none; padding-left: 0; gap: 8px; }
+.memo-options li { border-left: 3px solid var(--border); padding-left: 8px; }

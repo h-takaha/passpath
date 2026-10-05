@@ -1,8 +1,7 @@
-"""図解（インフォグラフィック）: AIの JSON を検証して描ける図だけを残すこと、Codex で作って保存・再利用すること。"""
+"""図解（画像）: 教えるメモを検証すること（公式の正答と食い違うメモは使わない）、Codex で作って保存・再利用すること。"""
 import base64
 import json
 import time
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,33 +11,41 @@ from app.ai.providers import Result
 from app.content.catalog import get_catalog
 from app.main import create_app
 
-FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "infographic_all_types.json").read_text("utf-8"))
 AUTH = {"Authorization": "Basic " + base64.b64encode(b"admin:pw").decode()}
+ITEM = "ipa:2025r07h:st:am2:q04"  # 正答 ア
+MEMO = {
+    "title": "DCF法で現在価値を求める",
+    "goal": "将来のキャッシュフローを割り引いて合計する手順を理解し、選択肢の数値を自分で確かめられる。",
+    "core": ["現在価値＝将来の金額÷(1＋割引率)^年数", "年ごとに割り引いてから合計する"],
+    "example": "1年後の100は 100÷1.2＝83",
+    "options": [{"label": "イ", "claim": "2年後は71", "is_answer": False, "reason": "正しくは 100÷1.2²＝69"},
+                {"label": "ア", "claim": "83・69・57、合計59", "is_answer": True, "reason": "年ごとに割り引いた値と一致する"}],
+    "answer": "ア",
+    "pitfalls": ["割引率をそのまま引かない"],
+}
 
 
-def test_fixture_covers_all_types_and_each_is_drawable():
-    assert {p["type"] for p in FIXTURE["panels"]} == set(infographic.PANEL_TYPES)
-    for p in FIXTURE["panels"]:
-        assert infographic._panel_ok(p), p["type"]
+def test_normalize_keeps_memo_and_orders_options():
+    m = infographic.normalize("説明\n```json\n" + json.dumps(MEMO, ensure_ascii=False) + "\n```", "ア")
+    assert m["answer"] == "ア" and [o["label"] for o in m["options"]] == ["ア", "イ"] and m["core"] == MEMO["core"]
 
 
-def test_normalize_keeps_drawable_unique_panels_up_to_four():
-    d = infographic.normalize("説明文\n```json\n" + json.dumps(FIXTURE, ensure_ascii=False) + "\n```")
-    assert [p["type"] for p in d["panels"]] == ["flow", "process", "relation", "comparison"]
-
-
-def test_normalize_drops_broken_panels():
-    raw = {"title": "t", "summary": "s", "panels": [
-        {"type": "chart", "title": "a", "caption": "c", "chart": {"kind": "bar", "series": [{"name": "x", "values": [1, 2]}]}},  # labels なし
-        {"type": "comparison", "title": "b", "caption": "c", "columns": ["A", "B"], "rows": [{"label": "r", "values": ["1"]}]},  # 列数違い
-        {"type": "unknown", "title": "z", "caption": "c"},
-        {"type": "cycle", "title": "PDCA", "caption": "c", "steps": [{"label": "P"}, {"label": "D"}]},
-        {"type": "cycle", "title": "重複", "caption": "c", "steps": [{"label": "A"}, {"label": "B"}]},
-    ]}
-    d = infographic.normalize(json.dumps(raw, ensure_ascii=False))
-    assert [p["title"] for p in d["panels"]] == ["PDCA"]
+@pytest.mark.parametrize("change, official", [
+    ({"answer": "イ"}, "ア"),                                         # 公式の正答と食い違う
+    ({"options": [dict(MEMO["options"][1], is_answer=False)]}, "ア"),  # 正答とした選択肢の判断が食い違う
+    ({"core": []}, "ア"),                                             # 理解の中身が無い
+])
+def test_normalize_rejects_memo_that_cannot_be_trusted(change, official):
     with pytest.raises(ValueError):
-        infographic.normalize(json.dumps({"title": "t", "summary": "s", "panels": raw["panels"][:3]}))
+        infographic.normalize(json.dumps({**MEMO, **change}, ensure_ascii=False), official)
+
+
+def test_image_prompt_is_purpose_and_memo_without_layout():
+    p = infographic.to_image_prompt(infographic.normalize(json.dumps(MEMO, ensure_ascii=False), "ア"))
+    assert "理解を深める" in p and "自由" in p and "理解してほしいこと" in p
+    assert MEMO["core"][0] in p and "主張: 2年後は71" in p  # 選択肢の主張と理由を分けて渡す
+    for layout_word in ("比較図", "フロー図", "マトリクス", "配置"):  # 図の種類や配置は渡さない
+        assert layout_word not in p
 
 
 PNG = bytes.fromhex("89504e470d0a1a0a") + b"0" * 64  # PNG の先頭8バイト＋詰め物（中身は検査しない）
@@ -48,15 +55,16 @@ class FakeCodex:
     name = "codex"
     label = "fake codex"
 
-    def __init__(self, image_fails=False):
+    def __init__(self, image_fails=False, memo=MEMO):
         self.calls = 0
         self.image_calls = 0
         self.image_fails = image_fails
+        self.memo = memo
         self.last_image_prompt = ""
 
     def generate(self, system, messages, images=None, **_):
         self.calls += 1
-        return Result(json.dumps(FIXTURE, ensure_ascii=False), "codex", "fake-codex")
+        return Result(json.dumps(self.memo, ensure_ascii=False), "codex", "fake-codex")
 
     def generate_image(self, prompt, **_):
         self.image_calls += 1
@@ -86,7 +94,7 @@ def _wait(c, thread):
     raise AssertionError("ジョブが終わらない")
 
 
-BODY = {"course": "ipa-st", "item_id": "ipa:2025r07h:st:am2:q04", "kind": "mcq", "quick": "infographic", "provider": "local"}
+BODY = {"course": "ipa-st", "item_id": ITEM, "kind": "mcq", "quick": "infographic", "provider": "local"}
 
 
 def test_infographic_image_is_made_by_codex_saved_and_reused(tmp_path, monkeypatch):
@@ -96,29 +104,40 @@ def test_infographic_image_is_made_by_codex_saved_and_reused(tmp_path, monkeypat
     m = _wait(c, "t1")[-1]
     assert m["quick"] == "infographic" and m["provider"] == "codex"  # ローカルを選んでいても Codex
     content = json.loads(m["text"])
-    assert content["image"].endswith(".png") and len(content["spec"]["panels"]) == 4
-    assert "「" in fake.last_image_prompt and "伝える材料" in fake.last_image_prompt  # 検証済みの中身を材料として渡す
-    # 伝えるのは目的（理解を深める図示）と正確さだけ。表現は画像生成に任せる
-    assert "理解を深める" in fake.last_image_prompt and "自由" in fake.last_image_prompt
+    assert content["image"].endswith(".png") and content["memo"]["answer"] == "ア"
+    assert MEMO["core"][0] in fake.last_image_prompt
     r = c.get(f"/api/ai/images/{content['image']}")
     assert r.status_code == 200 and r.content == PNG
     # 2回目は Codex を呼ばずに保存済みを出す
     assert c.post("/api/ai/ask", json={**BODY, "thread": "t2"}).json()["cached"] is True
     assert fake.calls == 1 and fake.image_calls == 1
+    # 作り直すと、メモから作り直す
+    c.post("/api/ai/ask", json={**BODY, "thread": "t2", "force": True})
+    _wait(c, "t2")
+    assert fake.calls == 2 and fake.image_calls == 2
 
 
-def test_image_failure_falls_back_and_is_not_cached(tmp_path, monkeypatch):
+def test_image_failure_falls_back_to_memo_and_is_not_cached(tmp_path, monkeypatch):
     fake = FakeCodex(image_fails=True)
     c = _app(tmp_path, monkeypatch, fake)
     c.post("/api/ai/ask", json={**BODY, "thread": "t1"})
     content = json.loads(_wait(c, "t1")[-1]["text"])
-    assert content["image"] is None and content["spec"]["panels"] and "失敗" in content["image_error"]
-    # 画像は保存しないので、次は作り直す（図の中身は保存済みを使い、Codex の文章生成は呼ばない）
+    assert content["image"] is None and content["memo"]["core"] and "失敗" in content["image_error"]
+    # 画像は保存しないので、次は作り直す（メモは保存済みを使い、Codex の文章生成は呼ばない）
     fake.image_fails = False
     r = c.post("/api/ai/ask", json={**BODY, "thread": "t2"}).json()
     assert r["cached"] is False
     assert json.loads(_wait(c, "t2")[-1]["text"])["image"]
     assert fake.calls == 1 and fake.image_calls == 2
+
+
+def test_memo_contradicting_official_answer_is_an_error_and_not_drawn(tmp_path, monkeypatch):
+    fake = FakeCodex(memo={**MEMO, "answer": "イ", "options": []})
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**BODY, "thread": "t1"})
+    m = _wait(c, "t1")[-1]
+    assert m["status"] == "error" and "公式の正答" in m["error"]
+    assert fake.image_calls == 0  # 食い違うメモからは画像を作らない
 
 
 def test_image_route_rejects_other_names(tmp_path, monkeypatch):

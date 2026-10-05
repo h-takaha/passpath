@@ -22,7 +22,7 @@ _executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="ai")
 # 図解（画像）は1件 2〜10 分かかるので別の列で回し、解説の生成を待たせない
 _image_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ai-image")
 IMAGE_KEY = "infographic:image"   # 図解（画像）の保存キー
-SPEC_KEY = "infographic:spec"     # 図解の中身（検証済み JSON）の保存キー
+MEMO_KEY = "infographic:memo"     # 図解の①「教えるメモ」（検証済み JSON）の保存キー
 AI_IMAGES = Path(os.environ.get("STUDY_AI_IMAGES", Path(__file__).resolve().parents[2] / "var" / "ai_images"))
 _lock = threading.Lock()
 
@@ -87,13 +87,13 @@ def ask(db: Database, cat: Catalog, *, thread: str, course_id: str, item_id: str
         mid = cur.lastrowid
     (_image_executor if cache_key == IMAGE_KEY else _executor).submit(
         _run, db, cat, mid, thread, course_id, item_id, kind, provider, essay_id, meta or {},
-                     cache_key, personal, choice, codex)
+                     cache_key, personal, choice, codex, force)
     return {"message_id": mid, "cached": False}
 
 
 def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item_id: str | None, kind: str,
          provider_name: str, essay_id: int | None, meta: dict, cache_key: str | None = None,
-         personal: bool = True, choice: str | None = None, codex: dict | None = None) -> None:
+         personal: bool = True, choice: str | None = None, codex: dict | None = None, force: bool = False) -> None:
     try:
         course = cat.courses[course_id]
         item = cat.items.get(item_id) if item_id else None
@@ -122,7 +122,7 @@ def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item
         provider = get_provider(provider_name)
         save_cache = True
         if cache_key == IMAGE_KEY:
-            content, result, save_cache = _infographic_image(db, item_id, provider, msgs, images, codex)
+            content, result, save_cache = _infographic_image(db, item, provider, msgs, images, codex, force)
         else:
             result = provider.generate(SYSTEM, msgs, images, codex=codex)
             content = result.text
@@ -144,36 +144,36 @@ def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item
                       (str(e)[:800], now_iso(), mid))
 
 
-def _infographic_image(db: Database, item_id: str, provider, msgs: list[dict], images: list[bytes],
-                       codex: dict | None = None):
-    """図解（画像）: ① 図の中身を JSON で決めて検証する（保存して再利用）→ ② その中身を画像生成で1枚に描く。
+def _infographic_image(db: Database, item: dict, provider, msgs: list[dict], images: list[bytes],
+                       codex: dict | None = None, force: bool = False):
+    """図解（画像）: ① 何を理解させたいかの「教えるメモ」を作って検証する（保存して再利用）→ ② 目的とメモから画像を1枚作る。
 
-    返り値は (content, result, save_cache)。画像が作れなかったときは、検証済みの中身を図として出せるよう
-    content に spec を入れて返すが、保存はしない（次に開いたときに画像生成をやり直す）。
+    返り値は (content, result, save_cache)。画像が作れなかったときは、メモを文章で出せるよう content に入れて返すが、
+    保存はしない（次に開いたときに画像生成をやり直す）。force（作り直す）のときはメモから作り直す。
     """
-    hit = cache_lookup(db, item_id, SPEC_KEY)
+    hit = None if force else cache_lookup(db, item["id"], MEMO_KEY)
     if hit:
-        spec = json.loads(hit["content"])
-        result = Result("", hit["provider"], hit["model"])
+        memo = json.loads(hit["content"])
     else:
         result = provider.generate(SYSTEM, msgs, images, codex=codex)
-        spec = infographic.normalize(result.text)  # 描ける図が1つも無ければ ValueError（エラーとして表示）
+        # 形が足りない・正答が公式と食い違うメモは ValueError（エラーとして表示し、保存しない）
+        memo = infographic.normalize(result.text, item.get("answer"))
         with db.tx() as c:
             c.execute("INSERT INTO ai_cache(item_id, key, version, content, provider, model, created_at) VALUES (?,?,?,?,?,?,?) "
                       "ON CONFLICT(item_id, key, version) DO UPDATE SET content=excluded.content, provider=excluded.provider, "
                       "model=excluded.model, created_at=excluded.created_at",
-                      (item_id, SPEC_KEY, PROMPT_VERSION, json.dumps(spec, ensure_ascii=False), result.provider, result.model,
-                       now_iso()))
+                      (item["id"], MEMO_KEY, PROMPT_VERSION, json.dumps(memo, ensure_ascii=False), result.provider,
+                       result.model, now_iso()))
     image_model = "{} {}（画像）".format(*codex_choice(**(codex or {})))
     try:
-        png = get_provider("codex").generate_image(infographic.to_image_prompt(spec), codex=codex)
+        png = get_provider("codex").generate_image(infographic.to_image_prompt(memo), codex=codex)
     except ProviderError as e:
-        return (json.dumps({"spec": spec, "image": None, "image_error": str(e)[:300]}, ensure_ascii=False),
+        return (json.dumps({"memo": memo, "image": None, "image_error": str(e)[:300]}, ensure_ascii=False),
                 Result("", "codex", image_model), False)
     name = hashlib.sha256(png).hexdigest()[:24] + ".png"
     AI_IMAGES.mkdir(parents=True, exist_ok=True)
     (AI_IMAGES / name).write_bytes(png)
-    return json.dumps({"spec": spec, "image": name}, ensure_ascii=False), Result("", "codex", image_model), True
+    return json.dumps({"memo": memo, "image": name}, ensure_ascii=False), Result("", "codex", image_model), True
 
 
 def _validate_suggestions(text: str, valid_ids: set[int]) -> str:

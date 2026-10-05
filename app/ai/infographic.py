@@ -1,272 +1,121 @@
-"""AIの解説に添えるインフォグラフィック（図を複数組み合わせた1枚）。
+"""AIの解説に添える図解（画像1枚）。Codex で2段階に作る。
 
-AIには「図の種類と中身」を JSON で書かせ、描画は画面側（web/js/infographic.js）が型ごとに行う。
-描画のための記法（mermaid 等）を AI に書かせないので、記法の崩れで図が出ないことがない。
-ローカルLLMでは JSON Schema を Ollama の構造化出力に渡し、形の正しい JSON だけが返るようにする。
+① 教えるメモ: 問題と公式の正答から、学習者に何を理解させたいか（仕組み・式・因果・具体例・選択肢ごとの判断）を
+   JSON で書かせる。図の種類や配置は決めさせない（決めさせると、画像がその配置の清書になった。2026-10-05）。
+   アプリは形と、正答が公式の正答と一致することを確かめる。
+② 画像: 目的（理解を深める図示）とメモだけを渡し、表現はすべて画像生成に任せる。
+
+以前の形式（図の種類ごとの JSON。web/js/infographic.js が描く）は、保存済みの表示のためだけに画面側に残す。
 """
 from __future__ import annotations
 
 import json
 import re
 
-PANEL_TYPES = {
-    "flow": "フロー図（手順・判断の流れ。分岐があれば nodes/edges）",
-    "process": "プロセス図（工程・フェーズ。入力→処理→出力など）",
-    "relation": "関係図（要素どうしの関係。nodes/edges）",
-    "comparison": "比較図（選択肢や用語を観点ごとに比べる表）",
-    "matrix": "マトリクス図（2つの軸で4象限に分類。PPMなど）",
-    "hierarchy": "階層図（上位・下位の関係。組織や分類の上下）",
-    "tree": "ツリー図（分岐していく分類・決定木）",
-    "timeline": "タイムライン（時系列・年表・期間）",
-    "cycle": "循環図（繰り返すサイクル。PDCAなど）",
-    "venn": "ベン図（2〜3個の集合の共通点と相違点）",
-    "pyramid": "ピラミッド図（下ほど土台・上ほど少数や高次）",
-    "concept": "概念図（中心の概念と、それを構成する要素）",
-    "structure": "構造図（層・構成要素の積み重ね。アーキテクチャなど）",
-    "layout": "地図・配置図（場所や構成要素の配置）",
-    "chart": "グラフ（数値の比較・推移・割合。棒・折れ線・円）",
-}
+KANA = ("ア", "イ", "ウ", "エ")
 
 _str = {"type": "string"}
-_strs = {"type": "array", "items": _str}
-
-PANEL_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "type": {"type": "string", "enum": list(PANEL_TYPES)},
-        "title": _str,
-        "caption": _str,
-        "steps": {"type": "array", "items": {"type": "object", "properties": {"label": _str, "detail": _str},
-                                              "required": ["label"]}},
-        "nodes": {"type": "array", "items": {"type": "object", "properties": {"id": _str, "label": _str, "parent": _str},
-                                              "required": ["id", "label"]}},
-        "edges": {"type": "array", "items": {"type": "object", "properties": {"from": _str, "to": _str, "label": _str},
-                                              "required": ["from", "to"]}},
-        "columns": _strs,
-        "rows": {"type": "array", "items": {"type": "object", "properties": {"label": _str, "values": _strs},
-                                             "required": ["label", "values"]}},
-        "x_axis": {"type": "object", "properties": {"label": _str, "low": _str, "high": _str}},
-        "y_axis": {"type": "object", "properties": {"label": _str, "low": _str, "high": _str}},
-        "quadrants": {"type": "array", "items": {"type": "object", "properties": {
-            "position": {"type": "string", "enum": ["top_left", "top_right", "bottom_left", "bottom_right"]},
-            "label": _str, "items": _strs}, "required": ["position", "label"]}},
-        "events": {"type": "array", "items": {"type": "object", "properties": {"when": _str, "label": _str, "detail": _str},
-                                               "required": ["when", "label"]}},
-        "sets": {"type": "array", "items": {"type": "object", "properties": {"label": _str, "items": _strs},
-                                             "required": ["label"]}},
-        "overlap": _strs,
-        "levels": {"type": "array", "items": {"type": "object", "properties": {"label": _str, "detail": _str},
-                                               "required": ["label"]}},
-        "layers": {"type": "array", "items": {"type": "object", "properties": {"label": _str, "items": _strs},
-                                               "required": ["label"]}},
-        "grid": {"type": "array", "items": _strs},
-        "chart": {"type": "object", "properties": {
-            "kind": {"type": "string", "enum": ["bar", "line", "pie"]},
-            "labels": _strs, "unit": _str,
-            "series": {"type": "array", "items": {"type": "object", "properties": {
-                "name": _str, "values": {"type": "array", "items": {"type": "number"}}}, "required": ["name", "values"]}}}},
-    },
-    "required": ["type", "title", "caption"],
-}
-
 SCHEMA = {
     "type": "object",
     "properties": {
         "title": _str,
-        "summary": _str,
-        "panels": {"type": "array", "items": PANEL_SCHEMA, "minItems": 1, "maxItems": 4},
+        "goal": _str,
+        "core": {"type": "array", "items": _str, "minItems": 1},
+        "example": _str,
+        "options": {"type": "array", "items": {"type": "object", "properties": {
+            "label": {"type": "string", "enum": list(KANA)}, "claim": _str, "is_answer": {"type": "boolean"}, "reason": _str},
+            "required": ["label", "claim", "is_answer", "reason"]}},
+        "answer": {"type": "string", "enum": list(KANA)},
+        "pitfalls": {"type": "array", "items": _str},
     },
-    "required": ["title", "summary", "panels"],
+    "required": ["title", "goal", "core", "options", "answer"],
 }
 
-PROMPT = """この問題の理解を助けるインフォグラフィックを作ってください。文章の解説とは別に、図だけで要点がつかめるようにします。
+PROMPT = """この問題を解いた学習者のために、理解を深める図解を作ります。ここでは図の作り方は考えず、
+図解で「何を理解させたいか」を整理した教えるメモを書いてください。描き方は別の担当が決めます。
 
-図の選び方:
-- この問題の内容を説明するのに最も適した図の種類を、下の一覧から選んで組み合わせる。図の数は内容に応じて2〜4個（単純な知識問題なら2個、計算や複数の概念が絡む問題なら3〜4個）。
-- 同じ種類の図を重ねない。フロー図ばかりにしない。内容が「比較」なら比較図やベン図、「分類」ならマトリクス図やツリー図、
-  「順序」ならフロー図やタイムライン、「繰り返し」なら循環図、「構成」なら構造図や概念図、「数値」ならグラフ、を優先する。
-- 図の種類:
-{types}
+メモの書き方:
+- title: 図解の見出し（20字以内）。
+- goal: この図解を見終えた学習者が理解していること（1〜2文）。選択肢の正誤を覚えることではなく、
+  正誤を自分で判断できるようになるための理解を目標にする。
+- core: その理解の中身（3〜6項目）。この問題を解くのに必要な定義・仕組み・計算式・因果関係・判断の基準を、
+  似た問題にも使える形で書く。計算式や指標があれば、式と各項の意味、値の読み方（大きい・小さい・1のとき何を意味するか）まで書く。
+- example: 理解を助ける具体例や数値例（あれば。数値は正しく計算する）。
+- options: 選択肢ごとに、label（ア〜エ）、claim（その選択肢が言っていること。言い換えずに要約する）、
+  is_answer（この選択肢が正答か）、reason（なぜそう言えるか。誤っている選択肢は、どこが誤りで正しくはどうかを書く）。
+  claim と reason を混ぜない（claim には選択肢の主張だけを書く）。
+- answer: 正答の選択肢（ア〜エ）。公式の正答と一致させる。
+- pitfalls: 間違えやすい点（あれば）。
 
-各図の書き方:
-- title は図の見出し（15字以内）、caption はその図から何を読み取ればよいかを1文で。
-- 使う項目は図の種類ごとに決まっている。flow/process は steps（分岐する flow は nodes と edges）、relation/concept は nodes と edges
-  （concept は中心の概念を最初の node にする）、hierarchy/tree は nodes の parent で親子をつなぐ（根は parent なし）、
-  comparison は columns（比べる対象）と rows（観点ごとの values。columns と同じ数）、matrix は x_axis・y_axis と quadrants、
-  timeline は events、cycle は steps（最後の次は最初に戻る）、venn は sets（2〜3個）と overlap（共通する要素）、
-  pyramid は levels（上から順に）、structure は layers（上の層から順に）、layout は grid（行ごとの配置）、chart は chart。
-- ラベルは日本語で短く（1項目20字以内）。1つの図の要素は3〜8個。
-- 数値は問題文に書かれているもの、または正しく計算したものだけを使う。数値を作らない。数値が無ければ chart は使わない。
-- 公式の正答と矛盾する内容を描かない。
-- summary は全体のまとめを1文で。
-"""
+内容は問題文と公式の正答に基づける。確信できないことは書かない。
 
-
-def prompt() -> str:
-    return PROMPT.format(types="\n".join(f"  - {k}: {v}" for k, v in PANEL_TYPES.items()))
+出力は次の JSON Schema に従う JSON オブジェクト1つだけにしてください（前後に文章やコードフェンスを付けない）:
+""" + json.dumps(SCHEMA, ensure_ascii=False)
 
 
-def _clean(s, n: int = 60) -> str:
+def _clean(s, n: int = 300) -> str:
     return re.sub(r"\s+", " ", str(s or "")).strip()[:n]
 
 
-def _panel_ok(p: dict) -> bool:
-    t = p.get("type")
-    if t in ("flow", "process", "cycle"):
-        return len(p.get("steps") or []) >= 2 or (t == "flow" and len(p.get("nodes") or []) >= 2)
-    if t in ("relation", "concept"):
-        return len(p.get("nodes") or []) >= 2
-    if t in ("hierarchy", "tree"):
-        return len(p.get("nodes") or []) >= 2
-    if t == "comparison":
-        return len(p.get("columns") or []) >= 2 and len(p.get("rows") or []) >= 1
-    if t == "matrix":
-        return len(p.get("quadrants") or []) >= 2
-    if t == "timeline":
-        return len(p.get("events") or []) >= 2
-    if t == "venn":
-        return 2 <= len(p.get("sets") or []) <= 3
-    if t == "pyramid":
-        return len(p.get("levels") or []) >= 2
-    if t == "structure":
-        return len(p.get("layers") or []) >= 2
-    if t == "layout":
-        return len(p.get("grid") or []) >= 1
-    if t == "chart":
-        c = p.get("chart") or {}
-        return bool(c.get("labels")) and any(len(s.get("values") or []) == len(c["labels"]) for s in c.get("series") or [])
-    return False
+def normalize(text: str, official_answer: str | None = None) -> dict:
+    """AIの返したメモを検証して整える。形が足りない・正答が公式と食い違うときは ValueError（画面にエラーとして出す）。"""
+    m = re.search(r"\{.*\}", text or "", re.S)
+    try:
+        raw = json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError:
+        raw = None
+    if not isinstance(raw, dict):
+        raise ValueError("図解のメモを読み取れませんでした")
+    memo = {"title": _clean(raw.get("title"), 40), "goal": _clean(raw.get("goal")),
+            "core": [_clean(c) for c in raw.get("core") or [] if _clean(c)][:6],
+            "example": _clean(raw.get("example"), 400),
+            "options": [], "answer": _clean(raw.get("answer"), 2),
+            "pitfalls": [_clean(p) for p in raw.get("pitfalls") or [] if _clean(p)][:4]}
+    for o in raw.get("options") or []:
+        if isinstance(o, dict) and o.get("label") in KANA and _clean(o.get("claim")):
+            memo["options"].append({"label": o["label"], "claim": _clean(o.get("claim")),
+                                    "is_answer": o.get("is_answer") is True, "reason": _clean(o.get("reason"))})
+    memo["options"].sort(key=lambda o: KANA.index(o["label"]))
+    if not memo["title"] or not memo["goal"] or not memo["core"]:
+        raise ValueError("図解のメモに見出し・目標・理解の中身が足りません")
+    if memo["answer"] not in KANA:
+        raise ValueError("図解のメモに正答がありません")
+    if official_answer and memo["answer"] != official_answer:
+        raise ValueError(f"図解のメモの正答（{memo['answer']}）が公式の正答（{official_answer}）と食い違うため使いません")
+    marked = [o["label"] for o in memo["options"] if o["is_answer"]]
+    if memo["options"] and marked != [memo["answer"]]:
+        raise ValueError("図解のメモで、正答とした選択肢と各選択肢の判断が食い違うため使いません")
+    return memo
 
 
-def normalize(text: str) -> dict:
-    """AIの出力（JSON。前後に文章やコードフェンスが付くこともある）を検証し、表示できる図だけを残す。
-
-    描けない図（項目不足・未知の種類）は落とす。1つも残らなければ ValueError。
-    """
-    m = re.search(r"\{.*\}", text, re.S)
-    if not m:
-        raise ValueError("インフォグラフィックのJSONがありません")
-    data = json.loads(m.group(0))
-    panels = []
-    seen = set()
-    for p in data.get("panels") or []:
-        if not isinstance(p, dict) or p.get("type") not in PANEL_TYPES or p["type"] in seen:
-            continue
-        p["title"] = _clean(p.get("title"), 30)
-        p["caption"] = _clean(p.get("caption"), 120)
-        if p["type"] == "comparison":
-            n = len(p.get("columns") or [])
-            p["rows"] = [r for r in p.get("rows") or [] if len(r.get("values") or []) == n]
-        if p["type"] == "chart":
-            c = p.get("chart") or {}
-            c["series"] = [s for s in c.get("series") or [] if len(s.get("values") or []) == len(c.get("labels") or [])]
-            p["chart"] = c
-        if _panel_ok(p):
-            panels.append(p)
-            seen.add(p["type"])
-    if not panels:
-        raise ValueError("表示できる図がありません")
-    return {"title": _clean(data.get("title"), 40), "summary": _clean(data.get("summary"), 160), "panels": panels[:4]}
-
-
-# ---- 画像生成用のプロンプト ------------------------------------------------------------------
-# 検証済みの図解データ（normalize の結果）から、画像生成AIへの依頼を組み立てる。
-# 依頼で伝えるのは目的（理解を深める図示）と材料だけ。構図・表現・文字の量や言い回しは画像生成に任せる。
-# 描き方を指示すると、その分だけ画像が指示の清書に近づいた（2026-10-05。経緯は CONTEXT.md）。
-# 縛るのは正確さの最低限だけ: 材料の事実・用語・数値と食い違わないこと。
+# 画像生成への依頼。伝えるのは目的（理解を深める図示）とメモと正確さだけで、表現は任せる。
+# 描き方を指示するほど、画像はその指示の清書に近づいた（2026-10-05。経緯は CONTEXT.md）。
 IMAGE_BRIEF = """資格試験の過去問題を解いた学習者のために、理解を深めるための図解を1枚、画像で作ってください。
 
-目的は、答えを並べることではなく、学習者が「なぜそうなるのか」を腑に落として、似た問題でも使える理解として記憶に残すことです。
-仕組み・因果・違い・考え方の筋道が見えるように図示してください。
+目的は、答えや選択肢の正誤を並べることではなく、学習者が「なぜそうなるのか」を腑に落として、
+似た問題でも自分で判断できる理解として記憶に残すことです。下の「理解してほしいこと」が図解の中心です。
+仕組み・計算式・因果・違いが目で見て分かるように図示してください。
+
 どう表現するか（構図、図の形、比喩やイラスト、文字の量と言い回し、配色、画風）は、理解が深まるようにすべて自由に決めてください。
 
-正確さだけは守ってください: 下の材料は問題と公式の正答から検証した内容です。画像の中の事実・用語・数値は、材料と食い違わないようにしてください（用語と数値は材料の表記のまま書く）。文字は日本語で、誤字のないように。学習者はスマホでも見ます。
+正確さだけは守ってください:
+- 下のメモは、問題と公式の正答から作った内容です。事実・用語・式・数値はメモと食い違わないようにする（用語・式・数値はメモの表記のまま）。
+- 選択肢を描くなら、選択肢の主張と、正しい事実（なぜ誤りか）を取り違えない。誤っている選択肢の主張を、正しい事実のように見せない。
+- 文字は日本語で、誤字のないように。学習者はスマホでも見ます。
 """
 
 
-def _q(s) -> str:
-    return f"「{_clean(s, 160)}」"
-
-
-def _material(p: dict) -> str:
-    """1つの図の中身を「伝える材料」のメモとして書く。図の種類や描き方は伝えず、内容の関係だけを伝える
-    （図の種類を添えると、図ごとに枠を作って並べるだけの構成になった。2026-10-05）。"""
-    t = p["type"]
-    if t in ("flow", "process"):
-        if p.get("edges") and p.get("nodes"):
-            labels = {str(n.get("id")): n.get("label") for n in p["nodes"]}
-            body = "流れ（分岐あり）: " + "、".join(
-                f"{_q(labels.get(str(e.get('from')), ''))}から{_q(labels.get(str(e.get('to')), ''))}へ"
-                + (f"（{_q(e['label'])}のとき）" if e.get("label") else "") for e in p["edges"])
-        else:
-            body = "順番: " + " → ".join(_q(st.get("label", "")) + (f"（{_q(st['detail'])}）" if st.get("detail") else "")
-                                          for st in p.get("steps") or [])
-    elif t in ("relation", "concept"):
-        nodes = p.get("nodes") or []
-        labels = {str(n.get("id")): n.get("label") for n in nodes}
-        body = (f"中心: {_q(nodes[0].get('label'))}。" if t == "concept" and nodes else "") + \
-            "要素: " + "、".join(_q(n.get("label")) for n in nodes) + "。"
-        links = "、".join(f"{_q(labels.get(str(e.get('from')), ''))}と{_q(labels.get(str(e.get('to')), ''))}"
-                          + (f"は{_q(e['label'])}" if e.get("label") else "がつながる") for e in p.get("edges") or [])
-        body += f"関係: {links}。" if links else ""
-    elif t in ("hierarchy", "tree"):
-        nodes = p.get("nodes") or []
-        labels = {str(n.get("id")): n.get("label") for n in nodes}
-        root = next((n.get("label") for n in nodes if str(n.get("parent") or "") not in labels), "")
-        body = f"いちばん上: {_q(root)}。" + "、".join(f"{_q(labels.get(str(n.get('parent'))))}の下に{_q(n.get('label'))}"
-                                                  for n in nodes if str(n.get("parent") or "") in labels) + "。"
-    elif t == "comparison":
-        cols = p.get("columns") or []
-        rows = []
-        for r in p.get("rows") or []:
-            vals = r.get("values") or []
-            # 先頭の列見出しは行見出しの列のことが多いので、値と列を後ろからそろえる
-            heads = cols[len(cols) - len(vals):] if len(cols) >= len(vals) else [""] * len(vals)
-            rows.append(f"{_q(r.get('label'))}: " + "、".join(f"{_q(h)}は{_q(v)}" if h else _q(v) for h, v in zip(heads, vals)))
-        body = "比べる内容: " + "。".join(rows) + "。"
-    elif t == "matrix":
-        x, y = p.get("x_axis") or {}, p.get("y_axis") or {}
-        pos = {"top_left": ("低", "高"), "top_right": ("高", "高"), "bottom_left": ("低", "低"), "bottom_right": ("高", "低")}
-        quads = []
-        for q in p.get("quadrants") or []:
-            xs, ys = pos.get(q.get("position"), ("", ""))
-            xl = x.get("high") if xs == "高" else x.get("low")
-            yl = y.get("high") if ys == "高" else y.get("low")
-            quads.append(f"{_q(x.get('label'))}が{_q(xl or xs)}・{_q(y.get('label'))}が{_q(yl or ys)}なら{_q(q.get('label'))}"
-                         + ("（" + "、".join(_q(i) for i in q.get("items") or []) + "）" if q.get("items") else ""))
-        body = f"2つの軸 {_q(x.get('label'))} と {_q(y.get('label'))} で4つに分ける: " + "。".join(quads) + "。"
-    elif t == "timeline":
-        body = "時間の順: " + " → ".join(f"{_q(e.get('when'))}に{_q(e.get('label'))}" for e in p.get("events") or [])
-    elif t == "cycle":
-        body = "繰り返す: " + " → ".join(_q(st.get("label")) for st in p.get("steps") or []) + " →（最初に戻る）"
-    elif t == "venn":
-        sets = p.get("sets") or []
-        body = "。".join(f"{_q(st.get('label'))}だけ: " + "、".join(_q(i) for i in st.get("items") or []) for st in sets) + \
-            "。共通: " + "、".join(_q(i) for i in p.get("overlap") or []) + "。"
-    elif t == "pyramid":
-        body = "上ほど高次・少数、下ほど土台: 上から " + "、".join(_q(l.get("label")) for l in p.get("levels") or [])
-    elif t == "structure":
-        body = "上から積み重なる層: " + "。".join(
-            _q(l.get("label")) + ("（" + "、".join(_q(i) for i in l.get("items") or []) + "）" if l.get("items") else "")
-            for l in p.get("layers") or [])
-    elif t == "layout":
-        body = "配置（行ごと）: " + "。".join(f"{i + 1}行目 " + "、".join(_q(c) if c else "（空き）" for c in r)
-                                       for i, r in enumerate(p.get("grid") or []))
-    elif t == "chart":
-        c = p.get("chart") or {}
-        labels = c.get("labels") or []
-        body = f"数値（単位{_q(c.get('unit') or 'なし')}）: " + "。".join(
-            f"{_q(se.get('name'))} " + "、".join(f"{_q(l)}={_q(v)}" for l, v in zip(labels, se.get("values") or []))
-            for se in c.get("series") or []) + "。数値を絵で表すときは大小関係を正しく"
-    else:
-        body = ""
-    point = f"（要点: {_q(p['caption'])}）" if p.get("caption") else ""
-    return f"{_q(p['title'])}: {body}{point}"
-
-
-def to_image_prompt(spec: dict) -> str:
-    """①で検証した中身から、画像生成への依頼書を作る（中身はメモとして渡し、描き方は任せる）。"""
-    materials = "\n".join(f"- {_material(p)}" for p in spec["panels"])
-    return (f"{IMAGE_BRIEF}\n伝える材料:\n"
-            f"- 全体の見出し: {_q(spec['title'])}\n- いちばん伝えたいこと: {_q(spec['summary'])}\n"
-            f"- メモ:\n{materials}\n")
+def to_image_prompt(memo: dict) -> str:
+    """教えるメモから画像生成への依頼を作る。"""
+    lines = [IMAGE_BRIEF, "メモ:", f"- 見出し: {memo['title']}", f"- この図解のゴール: {memo['goal']}", "- 理解してほしいこと:"]
+    lines += [f"  - {c}" for c in memo["core"]]
+    if memo.get("example"):
+        lines.append(f"- 具体例: {memo['example']}")
+    if memo.get("options"):
+        lines.append("- 選択肢の検討（正答は " + memo["answer"] + "）:")
+        lines += [f"  - {o['label']}（{'正答' if o['is_answer'] else '正答ではない'}）主張: {o['claim']} ／ 理由: {o['reason']}"
+                  for o in memo["options"]]
+    if memo.get("pitfalls"):
+        lines.append("- 間違えやすい点:")
+        lines += [f"  - {p}" for p in memo["pitfalls"]]
+    return "\n".join(lines) + "\n"

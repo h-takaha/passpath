@@ -27,9 +27,8 @@ QUICK_PROMPTS = {
     "similar": "同じ知識を問う類題を1問作ってください。四肢択一で、正解と解説は最後に「---」の下にまとめてください。",
     "memorize": "この問題を解くために覚えるべきことを、要点3〜5個にまとめてください。",
     "mistake": "私がなぜ間違えたのかを分析し、次に同じ間違いをしない方法を教えてください。",
-    # 図解（インフォグラフィック）。文章ではなく JSON で返させ、画面側が図の種類ごとに描く（ai/infographic.py）
-    "infographic": infographic.prompt() + "\n\n出力は次の JSON Schema に従う JSON オブジェクト1つだけにしてください"
-                   "（前後に文章やコードフェンスを付けない）:\n" + json.dumps(infographic.SCHEMA, ensure_ascii=False),
+    # 図解（画像）の①: 何を理解させたいかを書いた「教えるメモ」を JSON で返させる（ai/infographic.py）
+    "infographic": infographic.PROMPT,
 }
 # 図解は Codex で作る（ローカルLLMでは図の選び方・中身の正確さが足りないため。2026-10-05 の比較による）
 CODEX_ONLY_QUICKS = {"infographic"}
