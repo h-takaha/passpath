@@ -165,7 +165,7 @@ function infographicBody(text, regenerate) {
     return h('div', { class: 'ig-image' },
       h('a', { href: src, target: '_blank', rel: 'noopener', title: 'タップで原寸表示' },
         h('img', { src, alt: d.spec.title || '図解', loading: 'lazy' })),
-      h('details', { class: 'ig-text' }, h('summary', null, '図の内容をテキストで見る'), renderInfographic(d.spec)));
+      h('details', { class: 'ig-text' }, h('summary', null, '図解の元にした内容を見る'), renderInfographic(d.spec)));
   }
   return h('div', null,
     h('div', { class: 'notice small' }, '画像を作れなかったため、図の中身をそのまま描いています。',
