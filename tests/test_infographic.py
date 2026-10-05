@@ -97,9 +97,9 @@ def test_infographic_image_is_made_by_codex_saved_and_reused(tmp_path, monkeypat
     assert m["quick"] == "infographic" and m["provider"] == "codex"  # ローカルを選んでいても Codex
     content = json.loads(m["text"])
     assert content["image"].endswith(".png") and len(content["spec"]["panels"]) == 4
-    assert "「" in fake.last_image_prompt and "一字一句" in fake.last_image_prompt  # 検証済みの中身から指示を作る
-    # 中身は材料として渡し、構図や図の形は画像生成に任せる（清書しただけの画像にしない）
-    assert "伝える材料" in fake.last_image_prompt and "自由" in fake.last_image_prompt
+    assert "「" in fake.last_image_prompt and "伝える材料" in fake.last_image_prompt  # 検証済みの中身を材料として渡す
+    # 伝えるのは目的（理解を深める図示）と正確さだけ。表現は画像生成に任せる
+    assert "理解を深める" in fake.last_image_prompt and "自由" in fake.last_image_prompt
     r = c.get(f"/api/ai/images/{content['image']}")
     assert r.status_code == 200 and r.content == PNG
     # 2回目は Codex を呼ばずに保存済みを出す
