@@ -1,8 +1,8 @@
 // 論述式（essay）: AIに書かせるのではなく、自分で合格水準の論文を書けるようになるための工程。
 // テーマ確認 → 設問要求の分析 → 経験の選択 → 構成 → 執筆 → AIフィードバック → 改善
-import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, fmtSec, mdEl, prefs, toast } from '../core.js';
+import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, fmtSec, mdEl, toast } from '../core.js';
 import { setCrumb, go } from '../app.js';
-import { aiPanel, providerSwitch, renderMsg } from '../ai.js';
+import { aiChoice, aiPanel, providerSwitch, renderMsg } from '../ai.js';
 
 const STAGE_LABELS = { theme: 'テーマ確認', analysis: '設問要求の分析', experience: '経験の選択', outline: '構成', write: '執筆',
   feedback: 'AIフィードバック', revise: '改善' };
@@ -129,7 +129,7 @@ export async function essayView(main, [cid, eid]) {
     })();
     async function suggest() {
       try {
-        await api(`/api/essays/${eid}/suggest_experiences`, { method: 'POST', body: { provider: prefs.get('ai.provider', 'local') } });
+        await api(`/api/essays/${eid}/suggest_experiences`, { method: 'POST', body: aiChoice() });
         loadSuggest();
       } catch (err) { toast(err.message); }
     }
@@ -265,7 +265,7 @@ export async function essayView(main, [cid, eid]) {
   async function feedbackReq(st, p) {
     await save.now();
     try {
-      await api(`/api/essays/${eid}/feedback`, { method: 'POST', body: { stage: st, provider: prefs.get('ai.provider', 'local') } });
+      await api(`/api/essays/${eid}/feedback`, { method: 'POST', body: { stage: st, ...aiChoice() } });
       p.reload();
       if (st === 'write') { data = await api(`/api/essays/${eid}`); }
     } catch (err) { toast(err.message); }

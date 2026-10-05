@@ -54,11 +54,11 @@ class FakeCodex:
         self.image_fails = image_fails
         self.last_image_prompt = ""
 
-    def generate(self, system, messages, images=None):
+    def generate(self, system, messages, images=None, **_):
         self.calls += 1
         return Result(json.dumps(FIXTURE, ensure_ascii=False), "codex", "fake-codex")
 
-    def generate_image(self, prompt):
+    def generate_image(self, prompt, **_):
         self.image_calls += 1
         self.last_image_prompt = prompt
         if self.image_fails:

@@ -141,6 +141,8 @@ def add_version(eid: int, v: VersionIn, request: Request):
 class FeedbackIn(BaseModel):
     stage: str = "write"  # analysis | outline | write
     provider: str = "local"
+    codex_model: str | None = None   # Codex のモデル（一覧に無いものは既定に戻す）
+    codex_effort: str | None = None  # Codex の推論の深さ
 
 
 @router.post("/api/essays/{eid}/feedback")
@@ -158,11 +160,14 @@ def feedback(eid: int, f: FeedbackIn, request: Request):
     label = {"analysis": "設問要求の分析を確認してください", "outline": "論文構成を確認してください",
              "write": "論文を評価してください（AI推定評価）"}.get(f.stage, "確認してください")
     return ai.ask(db, cat, thread=f"{e['course']}:essay:{eid}", course_id=e["course"], item_id=e["item_id"], kind="essay",
-                  text=essay_feedback_prompt(e, f.stage), provider=f.provider, display=label, essay_id=eid)
+                  text=essay_feedback_prompt(e, f.stage), provider=f.provider, display=label, essay_id=eid,
+                  codex={"model": f.codex_model, "effort": f.codex_effort})
 
 
 class SuggestIn(BaseModel):
     provider: str = "local"
+    codex_model: str | None = None   # Codex のモデル（一覧に無いものは既定に戻す）
+    codex_effort: str | None = None  # Codex の推論の深さ
 
 
 @router.post("/api/essays/{eid}/suggest_experiences")
@@ -178,4 +183,5 @@ def suggest(eid: int, s: SuggestIn, request: Request):
     return ai.ask(db, cat, thread=f"{r['course']}:essay:{eid}:experience", course_id=r["course"], item_id=r["item_id"],
                   kind="experience", text=experience_suggest_prompt(item, rows), provider=s.provider,
                   display="このテーマに使える登録済みの経験を提案してください", essay_id=eid,
-                  meta={"valid_ids": [x["id"] for x in rows]})
+                  meta={"valid_ids": [x["id"] for x in rows]},
+                  codex={"model": s.codex_model, "effort": s.codex_effort})

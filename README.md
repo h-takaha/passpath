@@ -82,8 +82,8 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 | `STUDY_CODEX_TIMEOUT` | 420 | Codex CLI の応答待ち（秒） |
 | `STUDY_CODEX_IMAGE_TIMEOUT` | 1200 | Codex の画像生成（図解）の待ち時間（秒）。1枚 2〜10 分かかる |
 | `STUDY_AI_IMAGES` | `var/ai_images` | 図解の画像の置き場所（git 管理外） |
-| `STUDY_CODEX_MODEL` | gpt-6-luna | Codex のモデル（`-m` で `~/.codex/config.toml` の既定を上書き） |
-| `STUDY_CODEX_EFFORT` | medium | Codex の `model_reasoning_effort`（`-c` で上書き） |
+| `STUDY_CODEX_MODEL` | gpt-6-luna | Codex のモデルの既定（`-m` で `~/.codex/config.toml` の既定を上書き）。画面で別のモデルを選べる |
+| `STUDY_CODEX_EFFORT` | medium | Codex の `model_reasoning_effort` の既定（`-c` で上書き）。画面で変えられる |
 
 ## 出典
 

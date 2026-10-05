@@ -21,7 +21,7 @@ class FakeProvider:
     def __init__(self):
         self.calls = []
 
-    def generate(self, system, messages, images=None):
+    def generate(self, system, messages, images=None, **_):
         self.calls.append(messages)
         return Result(f"解説{len(self.calls)}\n```mermaid\nflowchart TD\n  A[\"初期投資\"] --> B[\"割引\"]\n```", "local", "fake-model")
 
