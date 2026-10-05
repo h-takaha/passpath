@@ -173,85 +173,112 @@ def normalize(text: str) -> dict:
 # 検証済みの図解データ（normalize の結果）から、画像生成AIへの指示を組み立てる。
 # 文字と数値は「」で囲んでそのまま書かせる（2026-10-05 の試行で、この形の指示なら Codex の画像生成は誤り0だった）。
 
-IMAGE_STYLE = ("縦長（2:3）の学習用インフォグラフィック1枚。白い背景、フラットデザイン、紺色を基調に緑とオレンジのアクセント、"
-               "太めで読みやすい日本語のゴシック体。図ごとに見出しを付け、余白を十分にとる。")
+# 画像生成への指示は「デザインの依頼書」にする。①で検証した中身は「伝える材料」として渡し、
+# 構図・図の形・絵や比喩・配色は画像生成に任せる（中身をそのまま図にさせると、表を清書しただけの画像になる。2026-10-05）。
+# 正確さのために縛るのは文字だけ: 画像に書く語句と数値は材料にあるものに限り、書くなら一字一句そのまま。
+IMAGE_BRIEF = """あなたは、資格試験の受験者向けに学習用インフォグラフィックを作るアートディレクターです。
+次の「伝える材料」を読み、この問題の核心が1枚でひと目で分かるビジュアルをデザインしてください。
+
+考え方:
+1. まず「いちばん伝えたいこと」を、1つのメインビジュアルで表す方法を考える。
+   比喩・場面・図解のどれでもよい（例: 時間とともに目減りするお金、計器盤、天秤、道のり、積み上がるブロック、地図）。
+   画面の主役はこのメインビジュアルにし、細かい数値や用語はその中や周りに配置する。
+2. 材料は箇条書きのメモにすぎない。材料ごとに枠を作って上から並べる構成にはしない。
+   同じ語句・数値を何度も書かない（1つの語句・数値は画像の中で1回まで）。重なる内容はまとめる。
+3. 構図・図の種類・アイコン・イラスト・矢印・色分け・画風・配色は自由に決めてよい。表は、比べる数値が多くて他の形では伝わらないときだけ使う。
+
+守ること（正確さのため）:
+- 画像に書く文字と数字は、材料に「」で示した語句・数値だけを使い、書くときは一字一句そのまま書く（「」記号は描かない）。
+- 文字は必要最小限にする。材料の語句をすべて書く必要はない。長い文は書かず、短い語句にする。
+- 材料に無い事実・数値・用語・選択肢記号を新しく書き足さない（絵で表すのはよい）。
+- 正答と、その根拠になる数値・用語は必ず入れる。
+- 日本語で書く。縦長（2:3 前後）、スマホの画面で読める文字の大きさにする。
+"""
 
 
 def _q(s) -> str:
     return f"「{_clean(s, 160)}」"
 
 
-def _panel_to_text(p: dict) -> str:
+def _material(p: dict) -> str:
+    """1つの図の中身を「伝える材料」のメモとして書く。図の種類や描き方は伝えず、内容の関係だけを伝える
+    （図の種類を添えると、図ごとに枠を作って並べるだけの構成になった。2026-10-05）。"""
     t = p["type"]
-    head = f"【{PANEL_TYPES[t].split('（')[0]}】見出し{_q(p['title'])}。"
     if t in ("flow", "process"):
         if p.get("edges") and p.get("nodes"):
             labels = {str(n.get("id")): n.get("label") for n in p["nodes"]}
-            arrows = "、".join(f"{_q(labels.get(str(e.get('from')), ''))}→{_q(labels.get(str(e.get('to')), ''))}"
-                              + (f"（矢印に{_q(e['label'])}）" if e.get("label") else "") for e in p["edges"])
-            body = f"箱と矢印の流れ: {arrows}。"
+            body = "流れ（分岐あり）: " + "、".join(
+                f"{_q(labels.get(str(e.get('from')), ''))}から{_q(labels.get(str(e.get('to')), ''))}へ"
+                + (f"（{_q(e['label'])}のとき）" if e.get("label") else "") for e in p["edges"])
         else:
-            steps = "→".join(_q(f"{s.get('label', '')}{'　' + s['detail'] if s.get('detail') else ''}") for s in p.get("steps") or [])
-            body = f"番号付きの箱を順に矢印でつなぐ: {steps}。"
+            body = "順番: " + " → ".join(_q(st.get("label", "")) + (f"（{_q(st['detail'])}）" if st.get("detail") else "")
+                                          for st in p.get("steps") or [])
     elif t in ("relation", "concept"):
-        labels = {str(n.get("id")): n.get("label") for n in p.get("nodes") or []}
-        center = (p.get("nodes") or [{}])[0].get("label", "")
-        nodes = "、".join(_q(n.get("label")) for n in (p.get("nodes") or [])[1:])
-        links = "、".join(f"{_q(labels.get(str(e.get('from')), ''))}と{_q(labels.get(str(e.get('to')), ''))}を線でつなぐ"
-                         + (f"（線に{_q(e['label'])}）" if e.get("label") else "") for e in p.get("edges") or [])
-        body = (f"中央に円{_q(center)}、周りに円 {nodes}。" if t == "concept" else f"要素 {_q(center)}、{nodes}。") + (f"{links}。" if links else "")
+        nodes = p.get("nodes") or []
+        labels = {str(n.get("id")): n.get("label") for n in nodes}
+        body = (f"中心: {_q(nodes[0].get('label'))}。" if t == "concept" and nodes else "") + \
+            "要素: " + "、".join(_q(n.get("label")) for n in nodes) + "。"
+        links = "、".join(f"{_q(labels.get(str(e.get('from')), ''))}と{_q(labels.get(str(e.get('to')), ''))}"
+                          + (f"は{_q(e['label'])}" if e.get("label") else "がつながる") for e in p.get("edges") or [])
+        body += f"関係: {links}。" if links else ""
     elif t in ("hierarchy", "tree"):
         nodes = p.get("nodes") or []
         labels = {str(n.get("id")): n.get("label") for n in nodes}
-        rel = "、".join(f"{_q(labels.get(str(n.get('parent'))))}の下に{_q(n.get('label'))}" for n in nodes if str(n.get("parent") or "") in labels)
         root = next((n.get("label") for n in nodes if str(n.get("parent") or "") not in labels), "")
-        body = f"上から下へ枝分かれする{'組織図' if t == 'hierarchy' else 'ツリー'}。一番上に{_q(root)}。{rel}。"
+        body = f"いちばん上: {_q(root)}。" + "、".join(f"{_q(labels.get(str(n.get('parent'))))}の下に{_q(n.get('label'))}"
+                                                  for n in nodes if str(n.get("parent") or "") in labels) + "。"
     elif t == "comparison":
-        cols = "、".join(_q(c) for c in p.get("columns") or [])
-        rows = "。".join(f"行{_q(r.get('label'))}: " + "、".join(_q(v) for v in r.get("values") or []) for r in p.get("rows") or [])
-        body = f"表。列見出し {cols}。{rows}。"
+        cols = p.get("columns") or []
+        rows = []
+        for r in p.get("rows") or []:
+            vals = r.get("values") or []
+            # 先頭の列見出しは行見出しの列のことが多いので、値と列を後ろからそろえる
+            heads = cols[len(cols) - len(vals):] if len(cols) >= len(vals) else [""] * len(vals)
+            rows.append(f"{_q(r.get('label'))}: " + "、".join(f"{_q(h)}は{_q(v)}" if h else _q(v) for h, v in zip(heads, vals)))
+        body = "比べる内容: " + "。".join(rows) + "。"
     elif t == "matrix":
         x, y = p.get("x_axis") or {}, p.get("y_axis") or {}
-        pos = {"top_left": "左上", "top_right": "右上", "bottom_left": "左下", "bottom_right": "右下"}
-        quads = "。".join(f"{pos.get(q.get('position'), '')}のマスに{_q(q.get('label'))}"
-                          + ("（" + "、".join(_q(i) for i in q.get("items") or []) + "）" if q.get("items") else "") for q in p.get("quadrants") or [])
-        body = (f"2×2のマトリクス。横軸{_q(x.get('label'))}（左{_q(x.get('low') or '低')}・右{_q(x.get('high') or '高')}）、"
-                f"縦軸{_q(y.get('label'))}（下{_q(y.get('low') or '低')}・上{_q(y.get('high') or '高')}）。{quads}。")
+        pos = {"top_left": ("低", "高"), "top_right": ("高", "高"), "bottom_left": ("低", "低"), "bottom_right": ("高", "低")}
+        quads = []
+        for q in p.get("quadrants") or []:
+            xs, ys = pos.get(q.get("position"), ("", ""))
+            xl = x.get("high") if xs == "高" else x.get("low")
+            yl = y.get("high") if ys == "高" else y.get("low")
+            quads.append(f"{_q(x.get('label'))}が{_q(xl or xs)}・{_q(y.get('label'))}が{_q(yl or ys)}なら{_q(q.get('label'))}"
+                         + ("（" + "、".join(_q(i) for i in q.get("items") or []) + "）" if q.get("items") else ""))
+        body = f"2つの軸 {_q(x.get('label'))} と {_q(y.get('label'))} で4つに分ける: " + "。".join(quads) + "。"
     elif t == "timeline":
-        ev = "→".join(f"{_q(e.get('when'))}{_q(e.get('label'))}" for e in p.get("events") or [])
-        body = f"左から右への時間軸に点を打つ: {ev}。"
+        body = "時間の順: " + " → ".join(f"{_q(e.get('when'))}に{_q(e.get('label'))}" for e in p.get("events") or [])
     elif t == "cycle":
-        st = "→".join(_q(s.get("label")) for s in p.get("steps") or [])
-        body = f"円形に並べ、時計回りの矢印で循環させる: {st}→（最初に戻る）。"
+        body = "繰り返す: " + " → ".join(_q(st.get("label")) for st in p.get("steps") or []) + " →（最初に戻る）"
     elif t == "venn":
         sets = p.get("sets") or []
-        parts = "。".join(f"円{_q(s.get('label'))}だけの部分に " + "、".join(_q(i) for i in s.get("items") or []) for s in sets)
-        body = f"{len(sets)}つの円が重なるベン図。{parts}。重なった部分に " + "、".join(_q(i) for i in p.get("overlap") or []) + "。"
+        body = "。".join(f"{_q(st.get('label'))}だけ: " + "、".join(_q(i) for i in st.get("items") or []) for st in sets) + \
+            "。共通: " + "、".join(_q(i) for i in p.get("overlap") or []) + "。"
     elif t == "pyramid":
-        lv = "、".join(_q(l.get("label")) for l in p.get("levels") or [])
-        body = f"上から下へ広がるピラミッド。上から順に {lv}。"
+        body = "上ほど高次・少数、下ほど土台: 上から " + "、".join(_q(l.get("label")) for l in p.get("levels") or [])
     elif t == "structure":
-        ly = "。".join(f"層{_q(l.get('label'))}" + ("（" + "、".join(_q(i) for i in l.get("items") or []) + "）" if l.get("items") else "")
-                      for l in p.get("layers") or [])
-        body = f"横長の層を上から積み重ねた構造図。上から順に {ly}。"
+        body = "上から積み重なる層: " + "。".join(
+            _q(l.get("label")) + ("（" + "、".join(_q(i) for i in l.get("items") or []) + "）" if l.get("items") else "")
+            for l in p.get("layers") or [])
     elif t == "layout":
-        rows = "。".join(f"{i + 1}行目: " + "、".join(_q(c) if c else "（空き）" for c in r) for i, r in enumerate(p.get("grid") or []))
-        body = f"マス目の配置図。{rows}。"
+        body = "配置（行ごと）: " + "。".join(f"{i + 1}行目 " + "、".join(_q(c) if c else "（空き）" for c in r)
+                                       for i, r in enumerate(p.get("grid") or []))
     elif t == "chart":
         c = p.get("chart") or {}
-        kind = {"bar": "棒グラフ", "line": "折れ線グラフ", "pie": "円グラフ"}.get(c.get("kind"), "棒グラフ")
         labels = c.get("labels") or []
-        ser = "。".join(f"系列{_q(s.get('name'))}: " + "、".join(f"{_q(l)}={_q(v)}" for l, v in zip(labels, s.get("values") or []))
-                        for s in c.get("series") or [])
-        body = f"{kind}（単位{_q(c.get('unit') or 'なし')}）。値を各棒・各点の上に数字で書く。{ser}。"
+        body = f"数値（単位{_q(c.get('unit') or 'なし')}）: " + "。".join(
+            f"{_q(se.get('name'))} " + "、".join(f"{_q(l)}={_q(v)}" for l, v in zip(labels, se.get("values") or []))
+            for se in c.get("series") or []) + "。数値を絵で表すときは大小関係を正しく"
     else:
         body = ""
-    cap = f"図の下に小さく{_q(p['caption'])}。" if p.get("caption") else ""
-    return head + body + cap
+    point = f"（要点: {_q(p['caption'])}）" if p.get("caption") else ""
+    return f"{_q(p['title'])}: {body}{point}"
 
 
 def to_image_prompt(spec: dict) -> str:
-    panels = "\n".join(f"{i + 1}. {_panel_to_text(p)}" for i, p in enumerate(spec["panels"]))
-    return (f"{IMAGE_STYLE}\n一番上に大きな見出し{_q(spec['title'])}、その下に小さく{_q(spec['summary'])}。\n"
-            f"上から順に次の{len(spec['panels'])}つの図を配置する。\n{panels}\n"
-            "「」で囲んだ文字と数字は、一字一句そのまま正確に書く（「」記号そのものは描かない）。指示していない文字は入れない。")
+    """①で検証した中身から、画像生成への依頼書を作る（中身はメモとして渡し、描き方は任せる）。"""
+    materials = "\n".join(f"- {_material(p)}" for p in spec["panels"])
+    return (f"{IMAGE_BRIEF}\n伝える材料:\n"
+            f"- 全体の見出し: {_q(spec['title'])}\n- いちばん伝えたいこと: {_q(spec['summary'])}\n"
+            f"- メモ:\n{materials}\n")
