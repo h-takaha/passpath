@@ -7,7 +7,8 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
 from ..ai import service as ai
-from ..ai.prompts import GENERIC_QUICKS, PERSONAL_QUICKS, QUICK_PROMPTS, mcq_explain_prompt, mcq_personal_prompt
+from ..ai.prompts import (CODEX_ONLY_QUICKS, GENERIC_QUICKS, PERSONAL_QUICKS, QUICK_PROMPTS, mcq_explain_prompt,
+                          mcq_personal_prompt)
 from ..ai.providers import PROVIDERS
 from .common import ctx, get_course
 
@@ -27,7 +28,7 @@ class AskIn(BaseModel):
     cache_only: bool = False   # 保存済みがあれば出す。無ければ何もしない
 
 
-QUICK_DISPLAY = {"explain": "この問題を解説してください", "diagram": "図で説明してください"}
+QUICK_DISPLAY = {"explain": "この問題を解説してください", "infographic": "図解（インフォグラフィック）を作ってください"}
 
 
 @router.post("/api/ai/ask")
@@ -37,6 +38,8 @@ def ask(a: AskIn, request: Request):
     item = cat.items.get(a.item_id) if a.item_id else None
     if a.item_id and not item:
         raise HTTPException(404)
+    if a.quick in CODEX_ONLY_QUICKS:
+        a.provider = "codex"  # 図解は画面の選択に関わらず Codex で作る（保存済みがあれば呼ばない）
     if a.provider not in PROVIDERS:
         raise HTTPException(400, "unknown provider")
     thread = a.thread or f"{a.course}:{a.item_id}:{a.kind}"

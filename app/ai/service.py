@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..content.catalog import Catalog
 from ..db import Database, now_iso
+from . import infographic
 from .prompts import PROMPT_VERSION, SYSTEM, build_context
 from .providers import ProviderError, get_provider
 
@@ -112,6 +113,9 @@ def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item
         content = result.text
         if kind == "experience" and meta.get("valid_ids") is not None:
             content = _validate_suggestions(content, set(meta["valid_ids"]))
+        if cache_key == "infographic":
+            # 図の JSON を検証し、描ける図だけを残して保存する（描ける図が無ければ失敗として扱い、保存しない）
+            content = json.dumps(infographic.normalize(content), ensure_ascii=False)
         ts = now_iso()
         with db.tx() as c:
             c.execute("UPDATE ai_messages SET content=?, provider=?, model=?, status='done', finished_at=? WHERE id=?",

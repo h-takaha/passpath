@@ -1,8 +1,9 @@
 // AI家庭教師パネル（四択・記述・論述で共通）。AIの出力は常に「AI生成」として公式情報と区別して表示する。
 import { h, AI, add, api, clear, fmtDateTime, mdEl, prefs, toast } from './core.js';
+import { renderInfographic } from './infographic.js';
 
 export const QUICKS_MCQ = [
-  ['diagram', '図で説明'], ['simpler', 'もっと簡単に'], ['example', '具体例'], ['why_not', 'なぜこの選択肢はダメ？'], ['diff', '用語の違い'],
+  ['infographic', '図解（Codex）'], ['simpler', 'もっと簡単に'], ['example', '具体例'], ['why_not', 'なぜこの選択肢はダメ？'], ['diff', '用語の違い'],
   ['memorize', '覚えるべきこと'], ['similar', '類題を1問'], ['mistake', 'なぜ間違えた？'],
 ];
 
@@ -54,8 +55,9 @@ export function aiPanel(opts) {
         rendered.set(sig, renderMsg(m, {
           saved: m.cached || (!!m.quick && m.status === 'done' && new Date(m.finished_at).getTime() < openedAt),
           retry: () => (m.quick ? ask({ quick: m.quick }) : ask({ text: lastUserText(data.messages, m.id) })),
-          regenerate: m.quick ? () => ask({ quick: m.quick, force: true }) : null,
-          redrawDiagram: opts.kind === 'mcq' ? () => ask({ quick: 'diagram', force: m.quick === 'diagram' }) : null,
+          // 以前の「図で説明」（mermaid）を作り直すときは図解（インフォグラフィック）にする
+          regenerate: m.quick ? () => ask({ quick: m.quick === 'diagram' ? 'infographic' : m.quick, force: true }) : null,
+          redrawDiagram: opts.kind === 'mcq' ? () => ask({ quick: 'infographic', force: m.quick === 'infographic' }) : null,
         }));
       }
       add(list, rendered.get(sig));
@@ -102,7 +104,8 @@ export function renderMsg(m, { retry, regenerate, redrawDiagram, saved } = {}) {
       retry ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: retry }, '再試行') : null));
   }
   const who = m.provider === 'codex' ? `Codex ${m.model || ''}` : `ローカル ${m.model || ''}`;
-  return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai' }, mdEl(m.text, 'md', { onDiagramFail: redrawDiagram })),
+  const body = m.quick === 'infographic' ? renderInfographic(m.text) : mdEl(m.text, 'md', { onDiagramFail: redrawDiagram });
+  return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai' }, body),
     h('div', { class: 'ai-meta row' },
       saved ? h('span', { class: 'badge saved', title: '前に作った解説を保存しておき、AIを呼ばずに表示しています' }, '保存済み') : null,
       `AI生成（${who.trim()}）・${saved ? '作成 ' : ''}${fmtDateTime(m.finished_at)}`,
