@@ -156,20 +156,40 @@ export function renderMsg(m, { retry, regenerate, redrawDiagram, saved } = {}) {
 
 // 図解: 画像（Codex の画像生成）を出し、図の中身はテキストでも見られるようにする。
 // 画像が作れなかったときは、検証済みの中身を図として描く。以前の形式（中身だけ）もそのまま描く。
+// 新しい形式は { memo, image }（memo は何を理解させたいかを書いた「教えるメモ」）。
+// 以前の形式 { spec, image } と spec だけのものは、保存済みの表示のために図として描く。
 function infographicBody(text, regenerate) {
   let d;
   try { d = JSON.parse(text); } catch { return renderInfographic(text); }
-  if (!d.spec) return renderInfographic(d);
+  const content = d.memo || d.spec;
+  if (!content) return renderInfographic(d);
+  const detail = () => (d.memo ? memoView(d.memo) : renderInfographic(d.spec));
   if (d.image) {
     const src = `/api/ai/images/${encodeURIComponent(d.image)}`;
     return h('div', { class: 'ig-image' },
       h('a', { href: src, target: '_blank', rel: 'noopener', title: 'タップで原寸表示' },
-        h('img', { src, alt: d.spec.title || '図解', loading: 'lazy' })),
-      h('details', { class: 'ig-text' }, h('summary', null, '図解の元にした内容を見る'), renderInfographic(d.spec)));
+        h('img', { src, alt: content.title || '図解', loading: 'lazy' })),
+      h('details', { class: 'ig-text' }, h('summary', null, '図解の元にした内容を見る'), detail()));
   }
   return h('div', null,
-    h('div', { class: 'notice small' }, '画像を作れなかったため、図の中身をそのまま描いています。',
+    h('div', { class: 'notice small' }, d.memo ? '画像を作れなかったため、図解の元にした内容を文章で出しています。'
+      : '画像を作れなかったため、図の中身をそのまま描いています。',
       d.image_error ? h('span', { class: 'faint' }, `（${d.image_error.slice(0, 80)}）`) : null,
       regenerate ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: regenerate }, '画像を作り直す') : null),
-    renderInfographic(d.spec));
+    detail());
+}
+
+// 教えるメモ: 目標 → 理解してほしいこと → 具体例 → 選択肢ごとの判断 → 間違えやすい点
+function memoView(m) {
+  const sec = (label, body) => h('div', { class: 'memo-sec' }, h('div', { class: 'memo-label' }, label), body);
+  return h('div', { class: 'memo' },
+    h('b', null, m.title),
+    sec('この図解のゴール', h('p', null, m.goal)),
+    sec('理解してほしいこと', h('ul', null, (m.core || []).map(c => h('li', null, c)))),
+    m.example ? sec('具体例', h('p', null, m.example)) : null,
+    (m.options || []).length ? sec(`選択肢の検討（正答 ${m.answer}）`, h('ul', { class: 'memo-options' }, m.options.map(o =>
+      h('li', null, h('b', null, o.label), ' ', h('span', { class: `badge ${o.is_answer ? 'ok' : 'ng'}` }, o.is_answer ? '正答' : '正答ではない'),
+        h('div', null, h('span', { class: 'muted' }, '主張: '), o.claim),
+        h('div', null, h('span', { class: 'muted' }, '理由: '), o.reason))))) : null,
+    (m.pitfalls || []).length ? sec('間違えやすい点', h('ul', null, m.pitfalls.map(p => h('li', null, p)))) : null);
 }
