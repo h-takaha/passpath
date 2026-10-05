@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from ..ai import service as ai
 from ..ai.prompts import (CODEX_ONLY_QUICKS, GENERIC_QUICKS, PERSONAL_QUICKS, QUICK_PROMPTS, mcq_explain_prompt,
                           mcq_personal_prompt)
-from ..ai.providers import PROVIDERS
+from ..ai.providers import CODEX_EFFORT_LABELS, PROVIDERS, codex_choice, codex_models
 from .common import ctx, get_course
 
 router = APIRouter()
@@ -28,6 +28,8 @@ class AskIn(BaseModel):
     essay_id: int | None = None
     force: bool = False        # 保存済みの解説があっても作り直す
     cache_only: bool = False   # 保存済みがあれば出す。無ければ何もしない
+    codex_model: str | None = None   # Codex のモデル（一覧に無いものは既定に戻す）
+    codex_effort: str | None = None  # Codex の推論の深さ
 
 
 QUICK_DISPLAY = {"explain": "この問題を解説してください", "infographic": "図解（インフォグラフィック）を作ってください"}
@@ -74,7 +76,8 @@ def ask(a: AskIn, request: Request):
         raise HTTPException(400, "質問を入力してください")
     r = ai.ask(db, cat, thread=thread, course_id=a.course, item_id=a.item_id, kind=a.kind, text=text,
                provider=a.provider, display=display, essay_id=a.essay_id, cache_key=cache_key, force=a.force,
-               cache_only=a.cache_only, personal=personal, choice=choice)
+               cache_only=a.cache_only, personal=personal, choice=choice,
+               codex={"model": a.codex_model, "effort": a.codex_effort})
     return {**r, "thread": thread}
 
 
@@ -103,6 +106,13 @@ def ai_image(name: str, request: Request):
     if not path.exists():
         raise HTTPException(404)
     return FileResponse(path, media_type="image/png", headers={"Cache-Control": "private, max-age=31536000, immutable"})
+
+
+@router.get("/api/ai/codex/models")
+def codex_model_list():
+    """画面で選べる Codex のモデルと推論の深さ（Codex CLI が持つ一覧から）。"""
+    model, effort = codex_choice()
+    return {"models": codex_models(), "default": {"model": model, "effort": effort}, "effort_labels": CODEX_EFFORT_LABELS}
 
 
 @router.get("/api/ai/providers")

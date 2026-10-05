@@ -83,6 +83,8 @@ def save_written(cid: str, item_id: str, w: WrittenSave, request: Request):
 class SubmitIn(BaseModel):
     ai_feedback: bool = True
     provider: str = "local"
+    codex_model: str | None = None   # Codex のモデル（一覧に無いものは既定に戻す）
+    codex_effort: str | None = None  # Codex の推論の深さ
 
 
 @router.post("/api/courses/{cid}/written/{item_id}/submit")
@@ -100,7 +102,8 @@ def submit_written(cid: str, item_id: str, s: SubmitIn, request: Request):
         answers = json.loads(r["answers"])
         out.update(ai.ask(db, cat, thread=f"{cid}:{item_id}:written", course_id=cid, item_id=item_id, kind="written",
                           text=written_feedback_prompt(item, answers), provider=s.provider,
-                          display="答案を添削してください（AI推定評価）"))
+                          display="答案を添削してください（AI推定評価）",
+                          codex={"model": s.codex_model, "effort": s.codex_effort}))
     return out
 
 

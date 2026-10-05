@@ -7,17 +7,58 @@ export const QUICKS_MCQ = [
   ['memorize', '覚えるべきこと'], ['similar', '類題を1問'], ['mistake', 'なぜ間違えた？'],
 ];
 
-export function providerSwitch(onChange) {
+// AIへの依頼に付ける推論経路と、Codex のモデル・推論の深さ（未選択ならサーバーの既定）
+export function aiChoice() {
+  return { provider: prefs.get('ai.provider', 'local'),
+    codex_model: prefs.get('ai.codexModel', null), codex_effort: prefs.get('ai.codexEffort', null) };
+}
+
+// alwaysCodex: ローカルを選んでいても Codex を使う依頼（図解）がある画面では、Codex の設定を常に出す
+export function providerSwitch(onChange, { alwaysCodex = false } = {}) {
   const cur = prefs.get('ai.provider', 'local');
+  const picker = codexPicker();
+  const showPicker = (id) => { picker.style.display = alwaysCodex || id === 'codex' ? '' : 'none'; };
   const seg = h('div', { class: 'seg', title: 'AIの推論経路' },
     [['local', 'ローカル'], ['codex', 'Codex（高精度）']].map(([id, label]) =>
       h('button', { class: cur === id ? 'on' : '', onclick: (e) => {
         prefs.set('ai.provider', id);
         seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget));
+        showPicker(id);
         if (id === 'codex') toast('Codex は ChatGPT アカウントの利用枠を使います（応答に1〜3分）', 3500);
         onChange && onChange(id);
       } }, label)));
-  return seg;
+  showPicker(cur);
+  return h('div', { class: 'row provider-switch' }, seg, picker);
+}
+
+let codexModels = null;  // 一覧は画面を開いている間は変わらないので1回だけ取る
+
+// Codex のモデルと推論の深さ。選んだ値は端末に保存し、次から同じものを使う
+function codexPicker() {
+  const model = h('select', { 'aria-label': 'Codex のモデル', title: 'Codex のモデル' });
+  const effort = h('select', { 'aria-label': 'Codex の推論の深さ', title: '推論の深さ（深いほど丁寧だが時間と利用枠を使う）' });
+  const box = h('span', { class: 'row codex-picker small' }, model, effort);
+  (codexModels ||= api('/api/ai/codex/models')).then((d) => {
+    const pick = (id) => d.models.find(m => m.id === id);
+    const cur = pick(prefs.get('ai.codexModel', null)) || pick(d.default.model) || d.models[0];
+    add(model, d.models.map(m => h('option', { value: m.id, selected: m.id === cur.id }, m.label)));
+    const fillEffort = (m, want) => {
+      clear(effort);
+      const sel = m.efforts.includes(want) ? want
+        : m.id === d.default.model && m.efforts.includes(d.default.effort) ? d.default.effort
+        : m.efforts.includes(m.default_effort) ? m.default_effort : m.efforts[0];
+      add(effort, m.efforts.map(e => h('option', { value: e, selected: e === sel },
+        d.effort_labels[e] ? `${e}（${d.effort_labels[e]}）` : e)));
+    };
+    fillEffort(cur, prefs.get('ai.codexEffort', null));
+    model.onchange = () => {
+      prefs.set('ai.codexModel', model.value);
+      fillEffort(pick(model.value), effort.value);
+      prefs.set('ai.codexEffort', effort.value);
+    };
+    effort.onchange = () => { prefs.set('ai.codexModel', model.value); prefs.set('ai.codexEffort', effort.value); };
+  }).catch(() => { codexModels = null; box.style.display = 'none'; });
+  return box;
 }
 
 /**
@@ -35,7 +76,7 @@ export function aiPanel(opts) {
     sendBtn.disabled = true;
     try {
       await api('/api/ai/ask', { method: 'POST', body: { course: opts.course, item_id: opts.itemId, kind: opts.kind, thread,
-        essay_id: opts.essayId, provider: prefs.get('ai.provider', 'local'), ...body } });
+        essay_id: opts.essayId, ...aiChoice(), ...body } });
       input.value = '';
       await load();
     } catch (e) { toast(e.message); } finally { sendBtn.disabled = false; }
@@ -71,7 +112,7 @@ export function aiPanel(opts) {
   const panel = h('div', { class: 'card ai-panel' },
     h('div', { class: 'row between' },
       h('div', { class: 'row' }, h('h3', { style: { margin: 0 } }, 'AI家庭教師'), AI()),
-      providerSwitch()),
+      providerSwitch(null, { alwaysCodex: (opts.quicks || []).some(([q]) => q === 'infographic') })),
     opts.intro ? h('p', { class: 'small muted', style: { margin: '6px 0 0' } }, opts.intro) : null,
     list,
     h('div', { class: 'quick' },

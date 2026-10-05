@@ -79,6 +79,9 @@ tools/ingest/        教材取込み（取得・OCR・切り分け・突合・�
 - `ai/providers.py`: `local`（dispatcher `/api/chat`、画像入力つき）と `codex`（`codex exec` を read-only sandbox・
   空の一時ディレクトリ・`--ephemeral --ignore-rules` で1回呼ぶ。モデルは `-m`（`STUDY_CODEX_MODEL`、既定 gpt-6-luna）、
   推論の深さは `-c model_reasoning_effort`（`STUDY_CODEX_EFFORT`、既定 medium）で `~/.codex/config.toml` の既定を上書きする）。外部APIキーは使わない。
+  モデルと推論の深さは画面（AI家庭教師の Codex 設定）でも選べる。選択肢は Codex CLI の一覧 `~/.codex/models_cache.json`
+  （表示対象のモデル）から作り、`ultra`（作業を自動で分担させる深さ）は除く。一覧に無い値は既定に戻し、任意の文字列を CLI に渡さない。
+  選んだ値は端末ごとに保存し、解説・図解（中身と画像の両方）・記述の添削・論述の評価に使う。解説にはどのモデル・深さで作ったかを残す。
 - `ai/prompts.py`: 全体の規則（公式優先・不確実は明示・OCRは誤りを含む）と、四択・記述・論述・経験提案の文脈。
   四択は原本の切り抜き画像をモデルに渡す。論述は代筆しないコーチとして振る舞わせる。
 - `ai/service.py`: 応答はジョブとして実行し、画面はポーリングで待つ。経験提案は登録済みIDだけを残す（架空の経験を除外）。

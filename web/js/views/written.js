@@ -2,7 +2,7 @@
 // 提出後に公式の解答例（原本）・出題趣旨・採点講評を開示し、AIの講評は推定評価として並べる。
 import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, toast } from '../core.js';
 import { setCrumb, go } from '../app.js';
-import { aiPanel } from '../ai.js';
+import { aiChoice, aiPanel } from '../ai.js';
 
 export async function writtenListView(main, [cid]) {
   main.className = 'narrow';
@@ -81,7 +81,7 @@ export async function writtenView(main, [cid, itemId]) {
   async function submit(withAi) {
     await save.now();
     await api(`/api/courses/${cid}/written/${encodeURIComponent(itemId)}/submit`, { method: 'POST',
-      body: { ai_feedback: withAi, provider: JSON.parse(localStorage.getItem('study.ai.provider') || '"local"') } });
+      body: { ai_feedback: withAi, ...aiChoice() } });
     data = await api(`/api/courses/${cid}/written/${encodeURIComponent(itemId)}`);
     Object.assign(it, data.item);
     drawAnswer();

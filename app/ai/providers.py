@@ -26,6 +26,41 @@ CODEX_IMAGE_TIMEOUT = int(os.environ.get("STUDY_CODEX_IMAGE_TIMEOUT", "1200"))
 # モデルと推論の深さは study だけ ~/.codex/config.toml の既定から外して固定する
 CODEX_MODEL = os.environ.get("STUDY_CODEX_MODEL", "gpt-6-luna")
 CODEX_EFFORT = os.environ.get("STUDY_CODEX_EFFORT", "medium")
+# 画面で選べるモデルと推論の深さは、Codex CLI が持つ一覧（~/.codex/models_cache.json）から作る
+CODEX_HOME = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+# ultra は作業を自動で分担させる深さ。1問の解説には過剰で、利用枠を大きく使うので選ばせない
+CODEX_EFFORT_EXCLUDE = {"ultra"}
+CODEX_EFFORT_LABELS = {"low": "速い", "medium": "標準", "high": "深い", "xhigh": "より深い", "max": "最大"}
+
+
+def codex_models() -> list[dict]:
+    """Codex で選べるモデルと、それぞれの推論の深さ。一覧を読めないときは既定の1つだけを返す。"""
+    try:
+        data = json.loads((CODEX_HOME / "models_cache.json").read_text("utf-8"))
+        models = [{"id": m["slug"], "label": m.get("display_name") or m["slug"],
+                   "efforts": [e["effort"] for e in m.get("supported_reasoning_levels", [])
+                               if e["effort"] not in CODEX_EFFORT_EXCLUDE],
+                   "default_effort": m.get("default_reasoning_level")}
+                  for m in sorted(data.get("models", []), key=lambda m: m.get("priority", 99))
+                  if m.get("visibility") == "list"]
+        models = [m for m in models if m["efforts"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        models = []
+    if not any(m["id"] == CODEX_MODEL for m in models):
+        models.append({"id": CODEX_MODEL, "label": CODEX_MODEL, "efforts": ["low", "medium", "high"],
+                       "default_effort": CODEX_EFFORT})
+    return models
+
+
+def codex_choice(model: str | None = None, effort: str | None = None) -> tuple[str, str]:
+    """画面から来たモデル・深さを一覧と照らし、使えないものは既定に戻す（任意の文字列を CLI に渡さない）。"""
+    models = {m["id"]: m for m in codex_models()}
+    m = models.get(model or "") or models[CODEX_MODEL]
+    if effort in m["efforts"]:
+        return m["id"], effort
+    if m["id"] == CODEX_MODEL and CODEX_EFFORT in m["efforts"]:
+        return m["id"], CODEX_EFFORT
+    return m["id"], m["default_effort"] if m["default_effort"] in m["efforts"] else m["efforts"][0]
 
 
 @dataclass
@@ -43,7 +78,7 @@ class LocalProvider:
     name = "local"
     label = "ローカルLLM"
 
-    def generate(self, system: str, messages: list[dict], images: list[bytes] | None = None) -> Result:
+    def generate(self, system: str, messages: list[dict], images: list[bytes] | None = None, **_) -> Result:
         msgs = [{"role": "system", "content": system}] + [dict(m) for m in messages]
         if images:
             for m in reversed(msgs):
@@ -84,7 +119,9 @@ class CodexProvider:
             raise ProviderError("codex コマンドが見つかりません")
         return exe
 
-    def generate(self, system: str, messages: list[dict], images: list[bytes] | None = None) -> Result:
+    def generate(self, system: str, messages: list[dict], images: list[bytes] | None = None,
+                 codex: dict | None = None) -> Result:
+        model, effort = codex_choice(**(codex or {}))
         transcript = []
         for m in messages:
             who = "学習者" if m["role"] == "user" else "家庭教師（あなた）"
@@ -95,7 +132,7 @@ class CodexProvider:
             out = Path(tmp) / "last.md"
             cmd = [self._exe(), "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-rules",
                    "--sandbox", "read-only", "--color", "never",
-                   "-m", CODEX_MODEL, "-c", f'model_reasoning_effort="{CODEX_EFFORT}"',
+                   "-m", model, "-c", f'model_reasoning_effort="{effort}"',
                    "-C", tmp, "-o", str(out), "-"]
             for k, b in enumerate(images or []):
                 p = Path(tmp) / f"image{k}.png"
@@ -109,9 +146,9 @@ class CodexProvider:
             if proc.returncode != 0 or not out.exists():
                 tail = (proc.stderr or proc.stdout or "")[-600:]
                 raise ProviderError(f"Codex の実行に失敗しました（exit {proc.returncode}）: {tail}")
-            return Result(out.read_text("utf-8").strip(), self.name, CODEX_MODEL)
+            return Result(out.read_text("utf-8").strip(), self.name, f"{model} {effort}")
 
-    def generate_image(self, prompt: str) -> bytes:
+    def generate_image(self, prompt: str, codex: dict | None = None) -> bytes:
         """Codex の画像生成（imagegen）で画像を1枚作り、PNG のバイト列を返す。1枚に 2〜10 分かかる。
 
         生成した画像は Codex が ~/.codex/generated_images/<thread_id>/ に置く（thread_id は --json の最初のイベント）。
@@ -119,12 +156,14 @@ class CodexProvider:
         作業フォルダへの保存は頼まない: sandbox の中で書かれたファイルは、親のプロセスから読めないことがある
         （2026-10-05 に Permission denied を確認）。sandbox は read-only で足りる。
         """
-        gen_root = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "generated_images"
+        model, effort = codex_choice(**(codex or {}))
+        gen_root = CODEX_HOME / "generated_images"
         instruction = ("画像生成ツールで次の画像を1枚だけ生成してください。ファイルの保存・コピーやコマンドの実行はしないでください。"
                        "生成が終わったら「完了」とだけ出力してください。\n\n" + prompt)
         with tempfile.TemporaryDirectory(prefix="study-codex-img-", ignore_cleanup_errors=True) as tmp:
             cmd = [self._exe(), "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-rules",
-                   "--sandbox", "read-only", "--color", "never", "--json", "-C", tmp, "-"]
+                   "--sandbox", "read-only", "--color", "never", "--json",
+                   "-m", model, "-c", f'model_reasoning_effort="{effort}"', "-C", tmp, "-"]
             try:
                 proc = subprocess.run(cmd, input=instruction, capture_output=True, text=True, encoding="utf-8",
                                       timeout=CODEX_IMAGE_TIMEOUT)

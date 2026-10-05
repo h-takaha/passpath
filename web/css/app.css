@@ -189,6 +189,9 @@ main.narrow { max-width: 820px; }
 
 /* AIパネル */
 .ai-panel { margin-top: 14px; }
+.provider-switch { gap: 6px; flex-wrap: wrap; }
+.codex-picker { gap: 4px; flex-wrap: nowrap; }
+.codex-picker select { width: auto; min-height: 36px; padding: 4px 6px; max-width: 10em; }
 .ai-msg { margin-top: 10px; }
 .ai-msg.user { text-align: right; }
 .ai-msg.user .bubble { display: inline-block; background: var(--surface-2); padding: 6px 12px; border-radius: 12px; font-size: .92rem; max-width: 90%; text-align: left; }
