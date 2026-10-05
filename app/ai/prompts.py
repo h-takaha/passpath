@@ -7,6 +7,7 @@ from ..content.catalog import Catalog, Course
 from ..content.render import render_png
 from ..db import Database
 from ..engine.study import CAUSES
+from . import infographic
 
 SYSTEM = """あなたは資格試験の学習者に付く家庭教師です。次の規則を必ず守ってください。
 1. 公式情報（試験実施機関が公開した問題・正答・解答例・出題趣旨・採点講評）を最優先する。公式の正答・解答例と矛盾することは言わない。
@@ -16,15 +17,7 @@ SYSTEM = """あなたは資格試験の学習者に付く家庭教師です。�
 5. 日本語で、見出しと箇条書きを使って簡潔に書く。前置きや繰り返しは省く。"""
 
 # プロンプトを変えたら上げる。保存済みの解説（ai_cache）はこの版ごとに持つので、古い版は使われなくなる。
-PROMPT_VERSION = "2026-10-05.1"
-
-DIAGRAM_RULES = """図の書き方（必ず守る）:
-- 概念の関係・処理や計算の手順・分類のどれかを、```mermaid のコードブロックで図を1つだけ描く。
-- 使ってよいのは flowchart TD か flowchart LR だけ。1行目は必ず `flowchart TD` または `flowchart LR`。
-- ノードは必ず A["ラベル"] の形（英字のID＋二重引用符のラベル）。ラベルは日本語で20字以内、" と [ ] と ( ) を含めない。
-- 矢印は A --> B、説明つきは A -->|"説明"| B。subgraph・style・classDef・コメントは使わない。ノードは4〜10個。
-- 数値の比較や選択肢の対比が必要なら、図とは別に Markdown の表で書く。
-- 中国語（簡体字）は使わない。"""
+PROMPT_VERSION = "2026-10-05.2"
 
 QUICK_PROMPTS = {
     "simpler": "もっと簡単に、身近な例えを使って説明してください。",
@@ -34,13 +27,16 @@ QUICK_PROMPTS = {
     "similar": "同じ知識を問う類題を1問作ってください。四肢択一で、正解と解説は最後に「---」の下にまとめてください。",
     "memorize": "この問題を解くために覚えるべきことを、要点3〜5個にまとめてください。",
     "mistake": "私がなぜ間違えたのかを分析し、次に同じ間違いをしない方法を教えてください。",
-    "diagram": "この問題で問われている内容を、図と表で整理して説明してください。文章の説明は図の前後に短く添える程度にしてください。\n"
-               + DIAGRAM_RULES,
+    # 図解（インフォグラフィック）。文章ではなく JSON で返させ、画面側が図の種類ごとに描く（ai/infographic.py）
+    "infographic": infographic.prompt() + "\n\n出力は次の JSON Schema に従う JSON オブジェクト1つだけにしてください"
+                   "（前後に文章やコードフェンスを付けない）:\n" + json.dumps(infographic.SCHEMA, ensure_ascii=False),
 }
+# 図解は Codex で作る（ローカルLLMでは図の選び方・中身の正確さが足りないため。2026-10-05 の比較による）
+CODEX_ONLY_QUICKS = {"infographic"}
 
 # 保存（キャッシュ）できる依頼。GENERIC は学習者に依らない内容（問題ごとに1つ保存）、
 # PERSONAL は学習者が選んだ選択肢に依る内容（問題×選択肢ごとに保存）。自由入力の質問は保存しない。
-GENERIC_QUICKS = {"explain", "simpler", "example", "diff", "similar", "memorize", "diagram"}
+GENERIC_QUICKS = {"explain", "simpler", "example", "diff", "similar", "memorize", "infographic"}
 PERSONAL_QUICKS = {"why_not", "mistake"}
 
 
@@ -75,14 +71,12 @@ def _mcq_context(cat: Catalog, course: Course, item: dict, db: Database, persona
 
 MCQ_EXPLAIN = """この問題を解説してください。次の見出しで構成してください。
 ## 正解が{answer}である理由
-## 図解
 ## 他の選択肢が誤りである理由（ア〜エを1行ずつ）
 ## この問題で理解すべき概念
 ## 間違えやすいポイント
 ## 関連して覚えておくとよい知識
 
-「図解」には、正解にたどり着く考え方・概念の関係・計算の手順のどれかを図で示してください。
-""" + DIAGRAM_RULES
+数値の比較や用語・選択肢の対比は、Markdown の表で書いてください。"""
 
 MCQ_WRONG = """学習者は「{choice}」を選んで不正解でした。次の見出しで答えてください。
 ## 「{choice}」を選んだ原因の推定

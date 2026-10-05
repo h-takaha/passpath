@@ -129,8 +129,11 @@ export async function playerView(main, [cid, sid]) {
           await panel.ask({ quick: 'explain' });
           await panel.ask({ quick: 'mistake' });
         } else {
-          panel.ask({ quick: 'explain', cache_only: true });
+          await panel.ask({ quick: 'explain', cache_only: true });
         }
+        // 図解は Codex で作る。保存済みならいつでも出し、新しく作るのは設定したときだけ（ChatGPT の利用枠を使うため）
+        const makeInfo = !r.correct && prefs.get('ai.autoInfographic', false);
+        panel.ask({ quick: 'infographic', cache_only: !makeInfo });
       }
     } catch (e) { toast(e.message); }
   }
@@ -157,7 +160,10 @@ export async function playerView(main, [cid, sid]) {
       intro: 'IPAは午前問題の解説を公表していません。解説はAIによるもので、正答はIPA公式の解答例です。' });
     add(root, panel, h('label', { class: 'small muted row', style: { marginTop: '6px' } },
       h('input', { type: 'checkbox', checked: prefs.get('ai.autoExplain', true), onchange: e => prefs.set('ai.autoExplain', e.target.checked) }),
-      '間違えたら自動でAI解説を始める'));
+      '間違えたら自動でAI解説を始める'),
+    h('label', { class: 'small muted row', style: { marginTop: '2px' } },
+      h('input', { type: 'checkbox', checked: prefs.get('ai.autoInfographic', false), onchange: e => prefs.set('ai.autoInfographic', e.target.checked) }),
+      '間違えたら図解も作る（Codex・ChatGPTの利用枠を使う。作った図解は保存して次から再利用）'));
   }
 
   function flagBtn(it, flag, label) {
