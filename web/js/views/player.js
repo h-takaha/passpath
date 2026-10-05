@@ -163,7 +163,7 @@ export async function playerView(main, [cid, sid]) {
       '間違えたら自動でAI解説を始める'),
     h('label', { class: 'small muted row', style: { marginTop: '2px' } },
       h('input', { type: 'checkbox', checked: prefs.get('ai.autoInfographic', false), onchange: e => prefs.set('ai.autoInfographic', e.target.checked) }),
-      '間違えたら図解も作る（Codex・ChatGPTの利用枠を使う。作った図解は保存して次から再利用）'));
+      '間違えたら図解も作る（Codex の画像生成で2〜10分・ChatGPTの利用枠を使う。作った図解は保存して次から再利用）'));
   }
 
   function flagBtn(it, flag, label) {

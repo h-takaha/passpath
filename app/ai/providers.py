@@ -6,10 +6,12 @@
 from __future__ import annotations
 
 import base64
+import json
 import os
 import shutil
 import subprocess
 import tempfile
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,7 +19,10 @@ import httpx
 
 DISPATCHER = os.environ.get("LOCAL_LLM_DISPATCHER_URL", "http://127.0.0.1:11435")
 LOCAL_MODEL = os.environ.get("STUDY_LOCAL_MODEL", "qwen3.5:9b")
+LOCAL_MAX_TOKENS = int(os.environ.get("STUDY_LOCAL_MAX_TOKENS", "3072"))
 CODEX_TIMEOUT = int(os.environ.get("STUDY_CODEX_TIMEOUT", "420"))
+# 画像生成は1枚 2〜10 分かかる（2026-10-05 実測）。余裕を見て20分で打ち切る
+CODEX_IMAGE_TIMEOUT = int(os.environ.get("STUDY_CODEX_IMAGE_TIMEOUT", "1200"))
 # モデルと推論の深さは study だけ ~/.codex/config.toml の既定から外して固定する
 CODEX_MODEL = os.environ.get("STUDY_CODEX_MODEL", "gpt-6-luna")
 CODEX_EFFORT = os.environ.get("STUDY_CODEX_EFFORT", "medium")
@@ -45,14 +50,20 @@ class LocalProvider:
                 if m["role"] == "user":
                     m["images"] = [base64.b64encode(b).decode() for b in images]
                     break
+        # 出力の上限: まれに同じ文を繰り返して止まらなくなり、共通の dispatcher を15分ふさいだ（2026-10-05）。
+        # 通常の解説は 800〜1500 token なので、その数倍で打ち切る（think は使わないので上限で答えが空になることはない）
         body = {"model": LOCAL_MODEL, "messages": msgs, "stream": False, "think": False,
-                "options": {"temperature": 0.3, "num_ctx": 24576}}
+                "options": {"temperature": 0.3, "num_ctx": 24576, "num_predict": LOCAL_MAX_TOKENS}}
         try:
             r = httpx.post(f"{DISPATCHER}/api/chat", json=body, headers={"X-LLM-Priority": "interactive"}, timeout=900)
             r.raise_for_status()
         except httpx.HTTPError as e:
             raise ProviderError(f"ローカルLLMに接続できません（{DISPATCHER}）: {e}") from e
-        return Result(r.json()["message"]["content"].strip(), self.name, LOCAL_MODEL)
+        data = r.json()
+        text = data["message"]["content"].strip()
+        if data.get("done_reason") == "length":
+            text += "\n\n（長くなりすぎたため、ここで打ち切りました。もう一度質問し直すか「作り直す」を押してください）"
+        return Result(text, self.name, LOCAL_MODEL)
 
     def available(self) -> dict:
         try:
@@ -99,6 +110,46 @@ class CodexProvider:
                 tail = (proc.stderr or proc.stdout or "")[-600:]
                 raise ProviderError(f"Codex の実行に失敗しました（exit {proc.returncode}）: {tail}")
             return Result(out.read_text("utf-8").strip(), self.name, CODEX_MODEL)
+
+    def generate_image(self, prompt: str) -> bytes:
+        """Codex の画像生成（imagegen）で画像を1枚作り、PNG のバイト列を返す。1枚に 2〜10 分かかる。
+
+        生成した画像は Codex が ~/.codex/generated_images/<thread_id>/ に置く（thread_id は --json の最初のイベント）。
+        そのセッションのフォルダから読むので、別の Codex セッションの画像を取り違えない。
+        作業フォルダへの保存は頼まない: sandbox の中で書かれたファイルは、親のプロセスから読めないことがある
+        （2026-10-05 に Permission denied を確認）。sandbox は read-only で足りる。
+        """
+        gen_root = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "generated_images"
+        instruction = ("画像生成ツールで次の画像を1枚だけ生成してください。ファイルの保存・コピーやコマンドの実行はしないでください。"
+                       "生成が終わったら「完了」とだけ出力してください。\n\n" + prompt)
+        with tempfile.TemporaryDirectory(prefix="study-codex-img-", ignore_cleanup_errors=True) as tmp:
+            cmd = [self._exe(), "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-rules",
+                   "--sandbox", "read-only", "--color", "never", "--json", "-C", tmp, "-"]
+            try:
+                proc = subprocess.run(cmd, input=instruction, capture_output=True, text=True, encoding="utf-8",
+                                      timeout=CODEX_IMAGE_TIMEOUT)
+            except subprocess.TimeoutExpired as e:
+                raise ProviderError(f"Codex の画像生成が {CODEX_IMAGE_TIMEOUT} 秒で終わりませんでした") from e
+        thread_id = None
+        for line in proc.stdout.splitlines():
+            try:
+                ev = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if ev.get("type") == "thread.started":
+                thread_id = ev.get("thread_id")
+                break
+        folder = gen_root / thread_id if thread_id else None
+        pngs = sorted(folder.glob("*.png"), key=lambda p: p.stat().st_mtime) if folder and folder.is_dir() else []
+        if not pngs:
+            tail = (proc.stderr or "")[-400:]
+            raise ProviderError(f"Codex が画像を作れませんでした（exit {proc.returncode}, thread {thread_id}）: {tail}")
+        for attempt in range(5):  # 書込み直後はロックが残ることがあるので少し待って読み直す
+            try:
+                return pngs[-1].read_bytes()
+            except PermissionError:
+                time.sleep(1 + attempt)
+        raise ProviderError(f"Codex の画像を読めませんでした: {pngs[-1]}")
 
     def available(self) -> dict:
         try:

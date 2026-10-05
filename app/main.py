@@ -7,7 +7,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -45,7 +45,10 @@ def create_app(db_path: Path | None = None, catalog: Catalog | None = None) -> F
 
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):
-        # 画面はSPA。/api と /static 以外はすべて index.html を返し、クライアント側で表示を切り替える
+        # 画面はSPA。/api と /static 以外はすべて index.html を返し、クライアント側で表示を切り替える。
+        # 存在しない /api や /static の URL に画面の HTML を返すと、誤りが 200 で隠れるので 404 にする
+        if path.startswith(("api/", "static/")):
+            raise HTTPException(404)
         return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
     return app

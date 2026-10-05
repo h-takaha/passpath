@@ -78,7 +78,10 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 | `STUDY_DB` | `var/study.db` | 学習記録（SQLite） |
 | `LOCAL_LLM_DISPATCHER_URL` | `http://127.0.0.1:11435` | ローカルLLM dispatcher |
 | `STUDY_LOCAL_MODEL` | `qwen3.5:9b` | ローカルLLMのモデル（画像入力対応のもの） |
+| `STUDY_LOCAL_MAX_TOKENS` | 3072 | ローカルLLMの出力の上限。まれな繰り返しの暴走で共通の dispatcher をふさがないため |
 | `STUDY_CODEX_TIMEOUT` | 420 | Codex CLI の応答待ち（秒） |
+| `STUDY_CODEX_IMAGE_TIMEOUT` | 1200 | Codex の画像生成（図解）の待ち時間（秒）。1枚 2〜10 分かかる |
+| `STUDY_AI_IMAGES` | `var/ai_images` | 図解の画像の置き場所（git 管理外） |
 | `STUDY_CODEX_MODEL` | gpt-6-luna | Codex のモデル（`-m` で `~/.codex/config.toml` の既定を上書き） |
 | `STUDY_CODEX_EFFORT` | medium | Codex の `model_reasoning_effort`（`-c` で上書き） |
 
