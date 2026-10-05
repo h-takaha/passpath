@@ -167,3 +167,91 @@ def normalize(text: str) -> dict:
     if not panels:
         raise ValueError("表示できる図がありません")
     return {"title": _clean(data.get("title"), 40), "summary": _clean(data.get("summary"), 160), "panels": panels[:4]}
+
+
+# ---- 画像生成用のプロンプト ------------------------------------------------------------------
+# 検証済みの図解データ（normalize の結果）から、画像生成AIへの指示を組み立てる。
+# 文字と数値は「」で囲んでそのまま書かせる（2026-10-05 の試行で、この形の指示なら Codex の画像生成は誤り0だった）。
+
+IMAGE_STYLE = ("縦長（2:3）の学習用インフォグラフィック1枚。白い背景、フラットデザイン、紺色を基調に緑とオレンジのアクセント、"
+               "太めで読みやすい日本語のゴシック体。図ごとに見出しを付け、余白を十分にとる。")
+
+
+def _q(s) -> str:
+    return f"「{_clean(s, 160)}」"
+
+
+def _panel_to_text(p: dict) -> str:
+    t = p["type"]
+    head = f"【{PANEL_TYPES[t].split('（')[0]}】見出し{_q(p['title'])}。"
+    if t in ("flow", "process"):
+        if p.get("edges") and p.get("nodes"):
+            labels = {str(n.get("id")): n.get("label") for n in p["nodes"]}
+            arrows = "、".join(f"{_q(labels.get(str(e.get('from')), ''))}→{_q(labels.get(str(e.get('to')), ''))}"
+                              + (f"（矢印に{_q(e['label'])}）" if e.get("label") else "") for e in p["edges"])
+            body = f"箱と矢印の流れ: {arrows}。"
+        else:
+            steps = "→".join(_q(f"{s.get('label', '')}{'　' + s['detail'] if s.get('detail') else ''}") for s in p.get("steps") or [])
+            body = f"番号付きの箱を順に矢印でつなぐ: {steps}。"
+    elif t in ("relation", "concept"):
+        labels = {str(n.get("id")): n.get("label") for n in p.get("nodes") or []}
+        center = (p.get("nodes") or [{}])[0].get("label", "")
+        nodes = "、".join(_q(n.get("label")) for n in (p.get("nodes") or [])[1:])
+        links = "、".join(f"{_q(labels.get(str(e.get('from')), ''))}と{_q(labels.get(str(e.get('to')), ''))}を線でつなぐ"
+                         + (f"（線に{_q(e['label'])}）" if e.get("label") else "") for e in p.get("edges") or [])
+        body = (f"中央に円{_q(center)}、周りに円 {nodes}。" if t == "concept" else f"要素 {_q(center)}、{nodes}。") + (f"{links}。" if links else "")
+    elif t in ("hierarchy", "tree"):
+        nodes = p.get("nodes") or []
+        labels = {str(n.get("id")): n.get("label") for n in nodes}
+        rel = "、".join(f"{_q(labels.get(str(n.get('parent'))))}の下に{_q(n.get('label'))}" for n in nodes if str(n.get("parent") or "") in labels)
+        root = next((n.get("label") for n in nodes if str(n.get("parent") or "") not in labels), "")
+        body = f"上から下へ枝分かれする{'組織図' if t == 'hierarchy' else 'ツリー'}。一番上に{_q(root)}。{rel}。"
+    elif t == "comparison":
+        cols = "、".join(_q(c) for c in p.get("columns") or [])
+        rows = "。".join(f"行{_q(r.get('label'))}: " + "、".join(_q(v) for v in r.get("values") or []) for r in p.get("rows") or [])
+        body = f"表。列見出し {cols}。{rows}。"
+    elif t == "matrix":
+        x, y = p.get("x_axis") or {}, p.get("y_axis") or {}
+        pos = {"top_left": "左上", "top_right": "右上", "bottom_left": "左下", "bottom_right": "右下"}
+        quads = "。".join(f"{pos.get(q.get('position'), '')}のマスに{_q(q.get('label'))}"
+                          + ("（" + "、".join(_q(i) for i in q.get("items") or []) + "）" if q.get("items") else "") for q in p.get("quadrants") or [])
+        body = (f"2×2のマトリクス。横軸{_q(x.get('label'))}（左{_q(x.get('low') or '低')}・右{_q(x.get('high') or '高')}）、"
+                f"縦軸{_q(y.get('label'))}（下{_q(y.get('low') or '低')}・上{_q(y.get('high') or '高')}）。{quads}。")
+    elif t == "timeline":
+        ev = "→".join(f"{_q(e.get('when'))}{_q(e.get('label'))}" for e in p.get("events") or [])
+        body = f"左から右への時間軸に点を打つ: {ev}。"
+    elif t == "cycle":
+        st = "→".join(_q(s.get("label")) for s in p.get("steps") or [])
+        body = f"円形に並べ、時計回りの矢印で循環させる: {st}→（最初に戻る）。"
+    elif t == "venn":
+        sets = p.get("sets") or []
+        parts = "。".join(f"円{_q(s.get('label'))}だけの部分に " + "、".join(_q(i) for i in s.get("items") or []) for s in sets)
+        body = f"{len(sets)}つの円が重なるベン図。{parts}。重なった部分に " + "、".join(_q(i) for i in p.get("overlap") or []) + "。"
+    elif t == "pyramid":
+        lv = "、".join(_q(l.get("label")) for l in p.get("levels") or [])
+        body = f"上から下へ広がるピラミッド。上から順に {lv}。"
+    elif t == "structure":
+        ly = "。".join(f"層{_q(l.get('label'))}" + ("（" + "、".join(_q(i) for i in l.get("items") or []) + "）" if l.get("items") else "")
+                      for l in p.get("layers") or [])
+        body = f"横長の層を上から積み重ねた構造図。上から順に {ly}。"
+    elif t == "layout":
+        rows = "。".join(f"{i + 1}行目: " + "、".join(_q(c) if c else "（空き）" for c in r) for i, r in enumerate(p.get("grid") or []))
+        body = f"マス目の配置図。{rows}。"
+    elif t == "chart":
+        c = p.get("chart") or {}
+        kind = {"bar": "棒グラフ", "line": "折れ線グラフ", "pie": "円グラフ"}.get(c.get("kind"), "棒グラフ")
+        labels = c.get("labels") or []
+        ser = "。".join(f"系列{_q(s.get('name'))}: " + "、".join(f"{_q(l)}={_q(v)}" for l, v in zip(labels, s.get("values") or []))
+                        for s in c.get("series") or [])
+        body = f"{kind}（単位{_q(c.get('unit') or 'なし')}）。値を各棒・各点の上に数字で書く。{ser}。"
+    else:
+        body = ""
+    cap = f"図の下に小さく{_q(p['caption'])}。" if p.get("caption") else ""
+    return head + body + cap
+
+
+def to_image_prompt(spec: dict) -> str:
+    panels = "\n".join(f"{i + 1}. {_panel_to_text(p)}" for i, p in enumerate(spec["panels"]))
+    return (f"{IMAGE_STYLE}\n一番上に大きな見出し{_q(spec['title'])}、その下に小さく{_q(spec['summary'])}。\n"
+            f"上から順に次の{len(spec['panels'])}つの図を配置する。\n{panels}\n"
+            "「」で囲んだ文字と数字は、一字一句そのまま正確に書く（「」記号そのものは描かない）。指示していない文字は入れない。")

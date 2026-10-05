@@ -204,21 +204,24 @@ def run_ai(out: Path) -> int:
         t0 = solve_wrong_once()
         page.wait_for_function("document.querySelectorAll('.ai-msg .block-ai .md').length >= 2", timeout=300000)
         page.get_by_role("button", name="図解（Codex）").click()
-        page.wait_for_selector(".infographic .ig-panel", timeout=420000)
+        # 図解は Codex の画像生成（1件 2〜10 分）。画像が出るか、作れずに図で代替表示されるまで待つ
+        page.wait_for_function("!!document.querySelector('.ig-image img, .ai-msg .infographic') || [...document.querySelectorAll('.ai-msg .notice')].some(n => n.textContent.includes('失敗'))", timeout=1_200_000)
         page.wait_for_function("!document.querySelector('.ai-panel .spinner')", timeout=60000)
         first = time.time() - t0
-        rendered = page.locator(".infographic .ig-panel").count()
-        print("[ai] 図の種類:", page.locator(".infographic .ig-kind").all_inner_texts())
+        rendered = page.locator(".ig-image img").count()
+        if rendered:
+            page.wait_for_function("document.querySelector('.ig-image img').naturalWidth > 0", timeout=30000)
+        print("[ai] 図解:", "画像" if rendered else "画像なし（図で代替）", page.locator(".ig-text .ig-kind").all_inner_texts())
         page.screenshot(path=str(out / "ai_01_first.png"), full_page=True)
         # 2回目: 別セッションで同じ問題 → 保存済みが即座に出る
         t1 = solve_wrong_once()
-        page.wait_for_selector(".infographic .ig-panel", timeout=15000)
+        page.wait_for_selector(".ig-image img", timeout=15000)
         page.wait_for_function("document.querySelectorAll('.badge.saved').length >= 3", timeout=15000)
         second = time.time() - t1
         saved = page.locator(".badge.saved").count()
         page.screenshot(path=str(out / "ai_02_second.png"), full_page=True)
         browser.close()
-    print(f"[ai] 1回目 {first:.0f}s（図解の図 {rendered}個）/ 2回目 {second:.1f}s（保存済み {saved}件）")
+    print(f"[ai] 1回目 {first:.0f}s（図解の画像 {rendered}枚）/ 2回目 {second:.1f}s（保存済み {saved}件）")
     print(f"[ai] console errors/warnings: {len(errors)}")
     for e in errors:
         print("  ", e)

@@ -41,34 +41,85 @@ def test_normalize_drops_broken_panels():
         infographic.normalize(json.dumps({"title": "t", "summary": "s", "panels": raw["panels"][:3]}))
 
 
+PNG = bytes.fromhex("89504e470d0a1a0a") + b"0" * 64  # PNG の先頭8バイト＋詰め物（中身は検査しない）
+
+
 class FakeCodex:
     name = "codex"
     label = "fake codex"
 
-    def __init__(self):
+    def __init__(self, image_fails=False):
         self.calls = 0
+        self.image_calls = 0
+        self.image_fails = image_fails
+        self.last_image_prompt = ""
 
     def generate(self, system, messages, images=None):
         self.calls += 1
         return Result(json.dumps(FIXTURE, ensure_ascii=False), "codex", "fake-codex")
 
+    def generate_image(self, prompt):
+        self.image_calls += 1
+        self.last_image_prompt = prompt
+        if self.image_fails:
+            raise providers.ProviderError("画像生成に失敗（テスト）")
+        return PNG
+
     def available(self):
         return {"ok": True, "detail": "fake"}
 
 
-def test_infographic_is_made_by_codex_and_reused(tmp_path, monkeypatch):
+def _app(tmp_path, monkeypatch, fake):
     monkeypatch.setenv("BASIC_AUTH_PASSWORD", "pw")
-    fake = FakeCodex()
     monkeypatch.setitem(providers.PROVIDERS, "codex", fake)
-    c = TestClient(create_app(tmp_path / "t.db", get_catalog()), headers=AUTH)
-    body = {"course": "ipa-st", "item_id": "ipa:2025r07h:st:am2:q04", "kind": "mcq", "quick": "infographic", "provider": "local"}
-    r = c.post("/api/ai/ask", json={**body, "thread": "t1"}).json()
-    for _ in range(100):
-        msgs = c.get("/api/ai/thread?thread=t1").json()["messages"]
-        if msgs[-1]["status"] != "pending":
-            break
+    from app.ai import service
+    monkeypatch.setattr(service, "AI_IMAGES", tmp_path / "ai_images")
+    return TestClient(create_app(tmp_path / "t.db", get_catalog()), headers=AUTH)
+
+
+def _wait(c, thread):
+    for _ in range(200):
+        msgs = c.get(f"/api/ai/thread?thread={thread}").json()["messages"]
+        if msgs and msgs[-1]["status"] != "pending":
+            return msgs
         time.sleep(0.05)
-    m = msgs[-1]
-    assert fake.calls == 1 and m["provider"] == "codex" and m["quick"] == "infographic"  # ローカルを選んでいても Codex で作る
-    assert len(json.loads(m["text"])["panels"]) == 4  # 検証済みの JSON が保存される
-    assert c.post("/api/ai/ask", json={**body, "thread": "t2"}).json()["cached"] is True and fake.calls == 1
+    raise AssertionError("ジョブが終わらない")
+
+
+BODY = {"course": "ipa-st", "item_id": "ipa:2025r07h:st:am2:q04", "kind": "mcq", "quick": "infographic", "provider": "local"}
+
+
+def test_infographic_image_is_made_by_codex_saved_and_reused(tmp_path, monkeypatch):
+    fake = FakeCodex()
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**BODY, "thread": "t1"})
+    m = _wait(c, "t1")[-1]
+    assert m["quick"] == "infographic" and m["provider"] == "codex"  # ローカルを選んでいても Codex
+    content = json.loads(m["text"])
+    assert content["image"].endswith(".png") and len(content["spec"]["panels"]) == 4
+    assert "「" in fake.last_image_prompt and "一字一句" in fake.last_image_prompt  # 検証済みの中身から指示を作る
+    r = c.get(f"/api/ai/images/{content['image']}")
+    assert r.status_code == 200 and r.content == PNG
+    # 2回目は Codex を呼ばずに保存済みを出す
+    assert c.post("/api/ai/ask", json={**BODY, "thread": "t2"}).json()["cached"] is True
+    assert fake.calls == 1 and fake.image_calls == 1
+
+
+def test_image_failure_falls_back_and_is_not_cached(tmp_path, monkeypatch):
+    fake = FakeCodex(image_fails=True)
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**BODY, "thread": "t1"})
+    content = json.loads(_wait(c, "t1")[-1]["text"])
+    assert content["image"] is None and content["spec"]["panels"] and "失敗" in content["image_error"]
+    # 画像は保存しないので、次は作り直す（図の中身は保存済みを使い、Codex の文章生成は呼ばない）
+    fake.image_fails = False
+    r = c.post("/api/ai/ask", json={**BODY, "thread": "t2"}).json()
+    assert r["cached"] is False
+    assert json.loads(_wait(c, "t2")[-1]["text"])["image"]
+    assert fake.calls == 1 and fake.image_calls == 2
+
+
+def test_image_route_rejects_other_names(tmp_path, monkeypatch):
+    c = _app(tmp_path, monkeypatch, FakeCodex())
+    for bad in ["..%2Fstudy.db", "x.png", "abc.jpg"]:
+        assert c.get(f"/api/ai/images/{bad}").status_code == 404

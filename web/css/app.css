@@ -357,3 +357,9 @@ pre.code { font-family: var(--mono); font-size: .82rem; background: var(--surfac
 .ig-org > ul > li > .ig-tnode { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
 @media (max-width: 760px) { .ig-grid { grid-template-columns: 1fr; } .ig-flow { flex-direction: column; } .ig-flow-arrow { transform: rotate(90deg); } }
 .ig-unit { font-size: .75rem; color: var(--muted); text-align: right; }
+
+/* 図解（画像）。画像の下に、同じ中身をテキストの図で開ける */
+.ig-image { display: grid; gap: 8px; }
+.ig-image img { width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+.ig-text summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
+.ig-text[open] summary { margin-bottom: 8px; }

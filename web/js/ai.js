@@ -96,18 +96,39 @@ function lastUserText(msgs, beforeId) {
 export function renderMsg(m, { retry, regenerate, redrawDiagram, saved } = {}) {
   if (m.role === 'user') return h('div', { class: 'ai-msg user' }, h('span', { class: 'bubble' }, m.text));
   if (m.status === 'pending') {
-    return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai small' }, h('span', { class: 'spinner' }), ' 考えています…',
-      m.provider === 'codex' ? '（Codex: 1〜3分）' : '（ローカルLLM: 10〜60秒）'));
+    const wait = m.quick === 'infographic' ? '図解を作っています（Codex の画像生成: 2〜10分。ほかの問題に進んでも続きます）'
+      : m.provider === 'codex' ? '考えています…（Codex: 1〜3分）' : '考えています…（ローカルLLM: 10〜60秒）';
+    return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai small' }, h('span', { class: 'spinner' }), ' ', wait));
   }
   if (m.status === 'error') {
     return h('div', { class: 'ai-msg' }, h('div', { class: 'notice small' }, 'AIの応答に失敗しました: ', m.error,
       retry ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: retry }, '再試行') : null));
   }
   const who = m.provider === 'codex' ? `Codex ${m.model || ''}` : `ローカル ${m.model || ''}`;
-  const body = m.quick === 'infographic' ? renderInfographic(m.text) : mdEl(m.text, 'md', { onDiagramFail: redrawDiagram });
+  const body = m.quick === 'infographic' ? infographicBody(m.text, regenerate) : mdEl(m.text, 'md', { onDiagramFail: redrawDiagram });
   return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai' }, body),
     h('div', { class: 'ai-meta row' },
       saved ? h('span', { class: 'badge saved', title: '前に作った解説を保存しておき、AIを呼ばずに表示しています' }, '保存済み') : null,
       `AI生成（${who.trim()}）・${saved ? '作成 ' : ''}${fmtDateTime(m.finished_at)}`,
       regenerate ? h('button', { class: 'btn small ghost', onclick: regenerate, title: '今選んでいるAI経路で作り直し、保存し直します' }, '作り直す') : null));
+}
+
+// 図解: 画像（Codex の画像生成）を出し、図の中身はテキストでも見られるようにする。
+// 画像が作れなかったときは、検証済みの中身を図として描く。以前の形式（中身だけ）もそのまま描く。
+function infographicBody(text, regenerate) {
+  let d;
+  try { d = JSON.parse(text); } catch { return renderInfographic(text); }
+  if (!d.spec) return renderInfographic(d);
+  if (d.image) {
+    const src = `/api/ai/images/${encodeURIComponent(d.image)}`;
+    return h('div', { class: 'ig-image' },
+      h('a', { href: src, target: '_blank', rel: 'noopener', title: 'タップで原寸表示' },
+        h('img', { src, alt: d.spec.title || '図解', loading: 'lazy' })),
+      h('details', { class: 'ig-text' }, h('summary', null, '図の内容をテキストで見る'), renderInfographic(d.spec)));
+  }
+  return h('div', null,
+    h('div', { class: 'notice small' }, '画像を作れなかったため、図の中身をそのまま描いています。',
+      d.image_error ? h('span', { class: 'faint' }, `（${d.image_error.slice(0, 80)}）`) : null,
+      regenerate ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: regenerate }, '画像を作り直す') : null),
+    renderInfographic(d.spec));
 }

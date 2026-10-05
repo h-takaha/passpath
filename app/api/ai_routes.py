@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import json
+import re
 
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from ..ai import service as ai
@@ -47,7 +49,8 @@ def ask(a: AskIn, request: Request):
     if a.quick and a.kind == "mcq" and item and item["format"] == "mcq4":
         if a.quick in GENERIC_QUICKS:
             # 学習者に依らない解説: 問題ごとに保存して使い回す
-            cache_key, personal = a.quick, False
+            # 図解は画像で作るので、以前の図（JSONだけ）とは別のキーで保存する
+            cache_key, personal = (ai.IMAGE_KEY if a.quick == "infographic" else a.quick), False
             text = mcq_explain_prompt(item) if a.quick == "explain" else QUICK_PROMPTS[a.quick]
         elif a.quick in PERSONAL_QUICKS:
             # 選んだ選択肢に依る解説: 問題×選択肢ごとに保存する
@@ -89,6 +92,17 @@ def get_thread(thread: str, request: Request):
                         "created_at": m["created_at"], "finished_at": m["finished_at"], "provenance": "ai",
                         "cached": bool(m["cached"]), "quick": (m["cache_key"] or "").split(":")[0] or None})
     return {"thread": thread, "messages": out}
+
+
+@router.get("/api/ai/images/{name}")
+def ai_image(name: str, request: Request):
+    """AIの図解（画像）。名前は内容の sha256 なので、同じ名前の中身は変わらない。"""
+    if not re.fullmatch(r"[0-9a-f]{24}\.png", name):
+        raise HTTPException(404)
+    path = ai.AI_IMAGES / name
+    if not path.exists():
+        raise HTTPException(404)
+    return FileResponse(path, media_type="image/png", headers={"Cache-Control": "private, max-age=31536000, immutable"})
 
 
 @router.get("/api/ai/providers")
