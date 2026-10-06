@@ -44,6 +44,7 @@ def test_image_prompt_is_purpose_and_memo_without_layout():
     p = infographic.to_image_prompt(infographic.normalize(json.dumps(MEMO, ensure_ascii=False), "ア"))
     assert "理解を深める" in p and "自由" in p and "理解してほしいこと" in p
     assert MEMO["core"][0] in p and "主張: 2年後は71" in p  # 選択肢の主張と理由を分けて渡す
+    assert "略していない語句" in p and "略していない語句" in infographic.PROMPT  # 略語は正式な語句と意味を添える
     for layout_word in ("比較図", "フロー図", "マトリクス", "配置"):  # 図の種類や配置は渡さない
         assert layout_word not in p
 
