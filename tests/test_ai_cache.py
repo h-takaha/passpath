@@ -115,3 +115,11 @@ def test_free_questions_are_not_cached(env):
     ask(c, text="NPVとの違いは？", thread="t2")
     wait_done(c, "t2")
     assert len(fake.calls) == 2
+
+
+def test_explain_prompt_asks_what_wrong_options_describe():
+    from app.ai.prompts import QUICK_PROMPTS, mcq_explain_prompt, mcq_personal_prompt
+    item = get_catalog().items[ITEM]
+    # 正解以外の選択肢も、別の用語の説明であることが多い。それが何かも解説させる
+    assert "実は何の説明か" in mcq_explain_prompt(item)
+    assert "別の用語" in QUICK_PROMPTS["why_not"] and "別の用語" in mcq_personal_prompt("mistake", item, "イ")
