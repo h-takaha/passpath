@@ -18,7 +18,8 @@ MEMO = {
     "goal": "将来のキャッシュフローを割り引いて合計する手順を理解し、選択肢の数値を自分で確かめられる。",
     "core": ["現在価値＝将来の金額÷(1＋割引率)^年数", "年ごとに割り引いてから合計する"],
     "example": "1年後の100は 100÷1.2＝83",
-    "options": [{"label": "イ", "claim": "2年後は71", "is_answer": False, "reason": "正しくは 100÷1.2²＝69"},
+    "options": [{"label": "イ", "claim": "2年後は71", "is_answer": False, "reason": "正しくは 100÷1.2²＝69",
+                 "describes": "割引率を年数で掛けた単利の計算"},
                 {"label": "ア", "claim": "83・69・57、合計59", "is_answer": True, "reason": "年ごとに割り引いた値と一致する"}],
     "answer": "ア",
     "pitfalls": ["割引率をそのまま引かない"],
@@ -45,6 +46,7 @@ def test_image_prompt_is_purpose_and_memo_without_layout():
     assert "理解を深める" in p and "自由" in p and "理解してほしいこと" in p
     assert MEMO["core"][0] in p and "主張: 2年後は71" in p  # 選択肢の主張と理由を分けて渡す
     assert "略していない語句" in p and "略していない語句" in infographic.PROMPT  # 略語は正式な語句と意味を添える
+    assert "実は: 割引率を年数で掛けた単利の計算" in p  # 正答以外の選択肢が何の説明かも渡す
     for layout_word in ("比較図", "フロー図", "マトリクス", "配置"):  # 図の種類や配置は渡さない
         assert layout_word not in p
 

@@ -190,6 +190,7 @@ function memoView(m) {
     (m.options || []).length ? sec(`選択肢の検討（正答 ${m.answer}）`, h('ul', { class: 'memo-options' }, m.options.map(o =>
       h('li', null, h('b', null, o.label), ' ', h('span', { class: `badge ${o.is_answer ? 'ok' : 'ng'}` }, o.is_answer ? '正答' : '正答ではない'),
         h('div', null, h('span', { class: 'muted' }, '主張: '), o.claim),
-        h('div', null, h('span', { class: 'muted' }, '理由: '), o.reason))))) : null,
+        h('div', null, h('span', { class: 'muted' }, '理由: '), o.reason),
+        o.describes ? h('div', null, h('span', { class: 'muted' }, '実は何の説明か: '), o.describes) : null)))) : null,
     (m.pitfalls || []).length ? sec('間違えやすい点', h('ul', null, m.pitfalls.map(p => h('li', null, p)))) : null);
 }

@@ -23,7 +23,8 @@ SCHEMA = {
         "core": {"type": "array", "items": _str, "minItems": 1},
         "example": _str,
         "options": {"type": "array", "items": {"type": "object", "properties": {
-            "label": {"type": "string", "enum": list(KANA)}, "claim": _str, "is_answer": {"type": "boolean"}, "reason": _str},
+            "label": {"type": "string", "enum": list(KANA)}, "claim": _str, "is_answer": {"type": "boolean"}, "reason": _str,
+            "describes": _str},
             "required": ["label", "claim", "is_answer", "reason"]}},
         "answer": {"type": "string", "enum": list(KANA)},
         "pitfalls": {"type": "array", "items": _str},
@@ -45,6 +46,8 @@ PROMPT = """この問題を解いた学習者のために、理解を深める�
 - options: 選択肢ごとに、label（ア〜エ）、claim（その選択肢が言っていること。言い換えずに要約する）、
   is_answer（この選択肢が正答か）、reason（なぜそう言えるか。誤っている選択肢は、どこが誤りで正しくはどうかを書く）。
   claim と reason を混ぜない（claim には選択肢の主張だけを書く）。
+  describes（正答以外の選択肢が、実は別の用語・手法・概念の説明になっていれば、その名前と意味。正答以外の選択肢は
+  そうなっていることが多い。何かの説明になっていなければ空にし、確信できなければ「要確認」と書く）。
 - answer: 正答の選択肢（ア〜エ）。公式の正答と一致させる。
 - pitfalls: 間違えやすい点（あれば）。
 
@@ -75,7 +78,8 @@ def normalize(text: str, official_answer: str | None = None) -> dict:
     for o in raw.get("options") or []:
         if isinstance(o, dict) and o.get("label") in KANA and _clean(o.get("claim")):
             memo["options"].append({"label": o["label"], "claim": _clean(o.get("claim")),
-                                    "is_answer": o.get("is_answer") is True, "reason": _clean(o.get("reason"))})
+                                    "is_answer": o.get("is_answer") is True, "reason": _clean(o.get("reason")),
+                                    "describes": _clean(o.get("describes"))})
     memo["options"].sort(key=lambda o: KANA.index(o["label"]))
     if not memo["title"] or not memo["goal"] or not memo["core"]:
         raise ValueError("図解のメモに見出し・目標・理解の中身が足りません")
@@ -102,6 +106,7 @@ IMAGE_BRIEF = """資格試験の過去問題を解いた学習者のために、
 正確さだけは守ってください:
 - 下のメモは、問題と公式の正答から作った内容です。事実・用語・式・数値はメモと食い違わないようにする（用語・式・数値はメモの表記のまま）。
 - 選択肢を描くなら、選択肢の主張と、正しい事実（なぜ誤りか）を取り違えない。誤っている選択肢の主張を、正しい事実のように見せない。
+  正答以外の選択肢が「実は」別の用語の説明になっているときは、それも理解の材料になる（用語どうしの違いが分かる）。
 - 略語を描くときは、略していない語句と意味も分かるようにする（メモにある語句をそのまま使う）。
 - 文字は日本語で、誤字のないように。学習者はスマホでも見ます。
 """
@@ -116,7 +121,7 @@ def to_image_prompt(memo: dict) -> str:
     if memo.get("options"):
         lines.append("- 選択肢の検討（正答は " + memo["answer"] + "）:")
         lines += [f"  - {o['label']}（{'正答' if o['is_answer'] else '正答ではない'}）主張: {o['claim']} ／ 理由: {o['reason']}"
-                  for o in memo["options"]]
+                  + (f" ／ 実は: {o['describes']}" if o.get("describes") else "") for o in memo["options"]]
     if memo.get("pitfalls"):
         lines.append("- 間違えやすい点:")
         lines += [f"  - {p}" for p in memo["pitfalls"]]
