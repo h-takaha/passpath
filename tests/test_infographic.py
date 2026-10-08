@@ -147,3 +147,24 @@ def test_image_route_rejects_other_names(tmp_path, monkeypatch):
     c = _app(tmp_path, monkeypatch, FakeCodex())
     for bad in ["..%2Fstudy.db", "x.png", "abc.jpg"]:
         assert c.get(f"/api/ai/images/{bad}").status_code == 404
+
+
+def test_delete_infographic_removes_memo_and_unused_image(tmp_path, monkeypatch):
+    fake = FakeCodex()
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**BODY, "thread": "t1"})
+    m1 = _wait(c, "t1")[-1]
+    c.post("/api/ai/ask", json={**BODY, "thread": "t2"})  # 保存済みを別の会話で表示
+    m2 = _wait(c, "t2")[-1]
+    image = tmp_path / "ai_images" / json.loads(m1["text"])["image"]
+
+    # 別の会話にまだ出ている画像は残す
+    r = c.delete(f"/api/ai/messages/{m1['id']}").json()
+    assert r["deleted_cache"] == 2 and r["deleted_images"] == [] and image.exists()
+    r = c.delete(f"/api/ai/messages/{m2['id']}").json()
+    assert r["deleted_cache"] == 0 and r["deleted_images"] == [image.name] and not image.exists()
+
+    # メモも消えたので、頼み直すとメモから作り直す
+    c.post("/api/ai/ask", json={**BODY, "thread": "t3"})
+    _wait(c, "t3")
+    assert fake.calls == 2 and fake.image_calls == 2

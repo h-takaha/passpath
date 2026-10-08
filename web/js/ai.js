@@ -82,6 +82,15 @@ export function aiPanel(opts) {
     } catch (e) { toast(e.message); } finally { sendBtn.disabled = false; }
   }
 
+  // 不要な応答を消す。保存済みの解説なら保存も消え、次に開いても出てこない（頼み直せば作り直す）
+  async function remove(m) {
+    try {
+      await api(`/api/ai/messages/${m.id}`, { method: 'DELETE' });
+      toast(m.quick ? '解説を削除しました（保存していた分も削除）' : '応答を削除しました');
+      await load();
+    } catch (e) { toast(e.message); }
+  }
+
   // 描画済みのメッセージは状態が変わらない限り作り直さない（待機中のポーリングで図を何度も描き直さないため）
   const rendered = new Map();
   // パネルを開く前に出来ていた解説は、前回までに作って保存しておいたもの（今回はAIを呼んでいない）
@@ -99,6 +108,7 @@ export function aiPanel(opts) {
           // 以前の「図で説明」（mermaid）を作り直すときは図解（インフォグラフィック）にする
           regenerate: m.quick ? () => ask({ quick: m.quick === 'diagram' ? 'infographic' : m.quick, force: true }) : null,
           redrawDiagram: opts.kind === 'mcq' ? () => ask({ quick: 'infographic', force: m.quick === 'infographic' }) : null,
+          remove: () => remove(m),
         }));
       }
       add(list, rendered.get(sig));
@@ -134,7 +144,7 @@ function lastUserText(msgs, beforeId) {
   return u ? u.text : '';
 }
 
-export function renderMsg(m, { retry, regenerate, redrawDiagram, saved } = {}) {
+export function renderMsg(m, { retry, regenerate, redrawDiagram, saved, remove } = {}) {
   if (m.role === 'user') return h('div', { class: 'ai-msg user' }, h('span', { class: 'bubble' }, m.text));
   if (m.status === 'pending') {
     const wait = m.quick === 'infographic' ? '図解を作っています（Codex の画像生成: 2〜10分。ほかの問題に進んでも続きます）'
@@ -143,7 +153,8 @@ export function renderMsg(m, { retry, regenerate, redrawDiagram, saved } = {}) {
   }
   if (m.status === 'error') {
     return h('div', { class: 'ai-msg' }, h('div', { class: 'notice small' }, 'AIの応答に失敗しました: ', m.error,
-      retry ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: retry }, '再試行') : null));
+      retry ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: retry }, '再試行') : null,
+      remove ? removeButton(remove) : null));
   }
   const who = m.provider === 'codex' ? `Codex ${m.model || ''}` : `ローカル ${m.model || ''}`;
   const body = m.quick === 'infographic' ? infographicBody(m.text, regenerate) : mdEl(m.text, 'md', { onDiagramFail: redrawDiagram });
@@ -151,7 +162,20 @@ export function renderMsg(m, { retry, regenerate, redrawDiagram, saved } = {}) {
     h('div', { class: 'ai-meta row' },
       saved ? h('span', { class: 'badge saved', title: '前に作った解説を保存しておき、AIを呼ばずに表示しています' }, '保存済み') : null,
       `AI生成（${who.trim()}）・${saved ? '作成 ' : ''}${fmtDateTime(m.finished_at)}`,
-      regenerate ? h('button', { class: 'btn small ghost', onclick: regenerate, title: '今選んでいるAI経路で作り直し、保存し直します' }, '作り直す') : null));
+      regenerate ? h('button', { class: 'btn small ghost', onclick: regenerate, title: '今選んでいるAI経路で作り直し、保存し直します' }, '作り直す') : null,
+      remove ? removeButton(remove) : null));
+}
+
+// 削除は押し間違えると作り直しに時間がかかるので、2回押しで確定する（4秒で元に戻る）
+function removeButton(remove) {
+  let armed = null;
+  const btn = h('button', { class: 'btn small ghost', title: 'この応答と直前の質問を消します。保存済みの解説なら保存も消えます',
+    onclick: () => {
+      if (armed) { clearTimeout(armed); btn.disabled = true; remove(); return; }
+      btn.textContent = 'もう一度押すと削除';
+      armed = setTimeout(() => { armed = null; btn.textContent = '削除'; }, 4000);
+    } }, '削除');
+  return btn;
 }
 
 // 図解: 画像（Codex の画像生成）を出し、図の中身はテキストでも見られるようにする。

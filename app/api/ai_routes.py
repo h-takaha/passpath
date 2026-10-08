@@ -97,6 +97,18 @@ def get_thread(thread: str, request: Request):
     return {"thread": thread, "messages": out}
 
 
+@router.delete("/api/ai/messages/{mid}")
+def delete_message(mid: int, request: Request):
+    """不要なAIの応答を消す（保存済みの解説なら保存も消す）。教材には触れない。"""
+    db, _ = ctx(request)
+    try:
+        return ai.delete_message(db, mid)
+    except LookupError:
+        raise HTTPException(404)
+    except ValueError as e:
+        raise HTTPException(409, str(e))
+
+
 @router.get("/api/ai/images/{name}")
 def ai_image(name: str, request: Request):
     """AIの図解（画像）。名前は内容の sha256 なので、同じ名前の中身は変わらない。"""
