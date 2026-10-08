@@ -42,6 +42,46 @@ def cache_lookup(db: Database, item_id: str, key: str) -> dict | None:
     return dict(r) if r else None
 
 
+def delete_message(db: Database, mid: int) -> dict:
+    """利用者が不要と判断したAIの応答を消す。直前の質問も一緒に消す。
+
+    保存済みの解説（cache_key あり）は ai_cache からも消し、次に開いたときに出てこないようにする
+    （もう一度頼めば作り直す）。図解は元にした「教えるメモ」と、どこからも参照されなくなった画像も消す。
+    作成中の応答は、終わった時点で保存し直されてしまうので消さない。
+    """
+    m = db.one("SELECT * FROM ai_messages WHERE id=?", (mid,))
+    if not m or m["role"] != "assistant":
+        raise LookupError(mid)
+    if m["status"] == "pending":
+        raise ValueError("作成中の応答は削除できません。終わってから削除してください。")
+    keys = []
+    if m["cache_key"] and m["item_id"]:
+        keys = [m["cache_key"]] + ([MEMO_KEY] if m["cache_key"] == IMAGE_KEY else [])
+    images = set(re.findall(r"[0-9a-f]{24}\.png", m["content"] or ""))
+    with db.tx() as c:
+        # 直前の行が質問なら一緒に消す（質問と応答は続けて入れている）
+        prev = db.one("SELECT id, role FROM ai_messages WHERE thread=? AND id<? ORDER BY id DESC LIMIT 1",
+                      (m["thread"], mid))
+        ids = [mid] + ([prev["id"]] if prev and prev["role"] == "user" else [])
+        c.executemany("DELETE FROM ai_messages WHERE id=?", [(i,) for i in ids])
+        cached = 0
+        for k in keys:
+            for r in c.execute("SELECT content FROM ai_cache WHERE item_id=? AND key=?", (m["item_id"], k)).fetchall():
+                images.update(re.findall(r"[0-9a-f]{24}\.png", r[0] or ""))
+            cached += c.execute("DELETE FROM ai_cache WHERE item_id=? AND key=?", (m["item_id"], k)).rowcount
+    removed = []
+    for name in sorted(images):
+        like = f"%{name}%"
+        if db.one("SELECT 1 FROM ai_cache WHERE content LIKE ? UNION SELECT 1 FROM ai_messages WHERE content LIKE ?",
+                  (like, like)):
+            continue  # 別の会話にまだ出ている画像は残す
+        path = AI_IMAGES / name
+        if path.exists():
+            path.unlink()
+            removed.append(name)
+    return {"deleted_messages": ids, "deleted_cache": cached, "deleted_images": removed}
+
+
 def ask(db: Database, cat: Catalog, *, thread: str, course_id: str, item_id: str | None, kind: str, text: str,
         provider: str = "local", display: str | None = None, essay_id: int | None = None, meta: dict | None = None,
         cache_key: str | None = None, force: bool = False, cache_only: bool = False,

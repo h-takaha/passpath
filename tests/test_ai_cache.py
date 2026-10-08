@@ -123,3 +123,39 @@ def test_explain_prompt_asks_what_wrong_options_describe():
     # 正解以外の選択肢も、別の用語の説明であることが多い。それが何かも解説させる
     assert "実は何の説明か" in mcq_explain_prompt(item)
     assert "別の用語" in QUICK_PROMPTS["why_not"] and "別の用語" in mcq_personal_prompt("mistake", item, "イ")
+
+
+def test_delete_saved_explanation_removes_it_and_its_cache(env):
+    c, fake = env
+    ask(c, quick="explain", thread="t1")
+    m = wait_done(c, "t1")[-1]
+    ask(c, text="補足の質問", thread="t1")
+    wait_done(c, "t1")
+    r = c.delete(f"/api/ai/messages/{m['id']}")
+    assert r.status_code == 200 and r.json()["deleted_cache"] == 1 and len(r.json()["deleted_messages"]) == 2
+    # 解説と、それを頼んだ質問が消え、後の会話は残る
+    left = c.get("/api/ai/thread?thread=t1").json()["messages"]
+    assert [x["text"] for x in left if x["role"] == "user"] == ["補足の質問"] and len(left) == 2
+    # 保存も消えたので、次に開いても出てこない。頼み直せば作り直す
+    assert ask(c, quick="explain", thread="t2", cache_only=True)["message_id"] is None
+    assert ask(c, quick="explain", thread="t2")["cached"] is False
+    wait_done(c, "t2")
+    assert len(fake.calls) == 3
+
+
+def test_delete_rejects_user_messages_unknown_ids_and_pending(env, monkeypatch):
+    import threading
+    c, fake = env
+    ask(c, text="質問", thread="t1")
+    msgs = wait_done(c, "t1")
+    assert c.delete(f"/api/ai/messages/{msgs[0]['id']}").status_code == 404  # 質問だけは消さない
+    assert c.delete("/api/ai/messages/99999").status_code == 404
+
+    gate = threading.Event()
+    real = fake.generate
+    monkeypatch.setattr(fake, "generate", lambda *a, **k: (gate.wait(5), real(*a, **k))[1])
+    pending = ask(c, quick="explain", thread="t2")["message_id"]
+    assert c.delete(f"/api/ai/messages/{pending}").status_code == 409  # 作り終えると保存し直されるので消さない
+    gate.set()
+    wait_done(c, "t2")
+    assert c.delete(f"/api/ai/messages/{pending}").status_code == 200
