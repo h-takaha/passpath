@@ -24,6 +24,18 @@ WEB = Path(__file__).resolve().parents[1] / "web"
 EXTENSIONS = {st_experience.EXTENSION_ID: st_experience.router}
 
 
+class RevalidatedStatic(StaticFiles):
+    """画面の JS・CSS は毎回サーバーに新しいか確かめさせる（変わっていなければ 304 で中身は送らない）。
+
+    Cache-Control が無いと、ブラウザは deploy 後も古い JS をしばらく使い続け、新しいボタンなどが出ない。
+    """
+
+    def file_response(self, *args, **kwargs):
+        r = super().file_response(*args, **kwargs)
+        r.headers["Cache-Control"] = "no-cache"
+        return r
+
+
 def create_app(db_path: Path | None = None, catalog: Catalog | None = None) -> FastAPI:
     app = FastAPI(title="Study", docs_url=None, redoc_url=None)
     app.state.db = Database(db_path)
@@ -41,7 +53,7 @@ def create_app(db_path: Path | None = None, catalog: Catalog | None = None) -> F
     for ext in used:
         app.include_router(EXTENSIONS[ext])
 
-    app.mount("/static", StaticFiles(directory=WEB), name="static")
+    app.mount("/static", RevalidatedStatic(directory=WEB), name="static")
 
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):

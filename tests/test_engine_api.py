@@ -130,3 +130,11 @@ def test_image_rendering(client):
     r = client.get("/api/img/ipa:2013h25a:st:am2:q12.png")  # /Rotate 付きの原本
     assert r.status_code == 200 and r.content[:4] == b"\x89PNG"
     assert client.get("/api/img/ipa:2025r07h:st:pm2:q1/page/0.png").status_code == 200
+
+
+def test_static_files_are_revalidated(client):
+    # deploy 後に古い JS を使い続けないよう、毎回確かめさせる（変わっていなければ 304）
+    r = client.get("/static/js/ai.js")
+    assert r.status_code == 200 and r.headers["cache-control"] == "no-cache"
+    r2 = client.get("/static/js/ai.js", headers={"If-None-Match": r.headers["etag"]})
+    assert r2.status_code == 304
