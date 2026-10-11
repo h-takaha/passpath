@@ -64,9 +64,11 @@ class FakeCodex:
         self.image_fails = image_fails
         self.memo = memo
         self.last_image_prompt = ""
+        self.last_messages = []
 
     def generate(self, system, messages, images=None, **_):
         self.calls += 1
+        self.last_messages = messages
         return Result(json.dumps(self.memo, ensure_ascii=False), "codex", "fake-codex")
 
     def generate_image(self, prompt, **_):
@@ -74,7 +76,7 @@ class FakeCodex:
         self.last_image_prompt = prompt
         if self.image_fails:
             raise providers.ProviderError("画像生成に失敗（テスト）")
-        return PNG
+        return PNG + (b"elementary" if "小学生向け" in prompt else b"")
 
     def available(self):
         return {"ok": True, "detail": "fake"}
@@ -168,3 +170,61 @@ def test_delete_infographic_removes_memo_and_unused_image(tmp_path, monkeypatch)
     c.post("/api/ai/ask", json={**BODY, "thread": "t3"})
     _wait(c, "t3")
     assert fake.calls == 2 and fake.image_calls == 2
+
+
+def test_elementary_infographic_is_independent_and_keeps_existing_diagram(tmp_path, monkeypatch):
+    fake = FakeCodex()
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**BODY, "thread": "both"})
+    original = _wait(c, "both")[-1]
+    original_content = json.loads(original["text"])
+    assert "小学生向け" not in fake.last_image_prompt
+
+    body = {**BODY, "quick": "infographic_elementary"}
+    # 保存済みのみの自動表示は、まだ無い小学生向けの生成を始めない
+    assert c.post("/api/ai/ask", json={**body, "thread": "auto", "cache_only": True}).json()["message_id"] is None
+    assert fake.calls == fake.image_calls == 1
+    c.post("/api/ai/ask", json={**body, "thread": "both"})
+    elementary = _wait(c, "both")[-1]
+    assert elementary["quick"] == "infographic_elementary" and elementary["provider"] == "codex"
+    assert "図解（小学生向け）" in _wait(c, "both")[-2]["text"]
+    assert "小学校高学年" in fake.last_messages[0]["content"]
+    assert "途中の計算" in fake.last_image_prompt and "専門知識なし" in fake.last_image_prompt
+    assert fake.calls == fake.image_calls == 2  # 通常のメモ・画像を流用しない
+    assert json.loads(elementary["text"])["image"] != original_content["image"]
+
+    # どちらも別スレッドで保存済みを再利用できる
+    for quick in ("infographic", "infographic_elementary"):
+        assert c.post("/api/ai/ask", json={**BODY, "quick": quick, "thread": "saved"}).json()["cached"] is True
+    assert fake.calls == fake.image_calls == 2
+    c.post("/api/ai/ask", json={**body, "thread": "both", "force": True})
+    rebuilt = _wait(c, "both")[-1]
+    assert fake.calls == fake.image_calls == 3  # 小学生向けの作り直しは専用メモから
+    assert c.delete(f"/api/ai/messages/{rebuilt['id']}").json()["deleted_cache"] == 2
+    assert c.post("/api/ai/ask", json={**BODY, "thread": "original-kept"}).json()["cached"] is True
+    assert c.get(f"/api/ai/images/{original_content['image']}").content == PNG
+    # 小学生向けのメモも削除されたので、再依頼はメモから生成する
+    c.post("/api/ai/ask", json={**body, "thread": "new-elementary"})
+    _wait(c, "new-elementary")
+    assert fake.calls == fake.image_calls == 4
+
+
+def test_elementary_image_failure_retries_its_own_memo(tmp_path, monkeypatch):
+    fake = FakeCodex(image_fails=True)
+    c = _app(tmp_path, monkeypatch, fake)
+    body = {**BODY, "quick": "infographic_elementary"}
+    c.post("/api/ai/ask", json={**body, "thread": "failed"})
+    content = json.loads(_wait(c, "failed")[-1]["text"])
+    assert content["image"] is None and content["memo"]["answer"] == "ア"
+    fake.image_fails = False
+    c.post("/api/ai/ask", json={**body, "thread": "retry"})
+    assert json.loads(_wait(c, "retry")[-1]["text"])["image"]
+    assert fake.calls == 1 and fake.image_calls == 2
+
+
+def test_elementary_memo_must_match_official_answer(tmp_path, monkeypatch):
+    fake = FakeCodex(memo={**MEMO, "answer": "イ", "options": []})
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**BODY, "quick": "infographic_elementary", "thread": "wrong"})
+    assert _wait(c, "wrong")[-1]["status"] == "error"
+    assert fake.image_calls == 0
