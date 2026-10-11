@@ -3,9 +3,10 @@ import { h, AI, add, api, clear, fmtDateTime, mdEl, prefs, toast } from './core.
 import { renderInfographic } from './infographic.js';
 
 export const QUICKS_MCQ = [
-  ['infographic', '図解（Codex）'], ['simpler', 'もっと簡単に'], ['example', '具体例'], ['why_not', 'なぜこの選択肢はダメ？'], ['diff', '用語の違い'],
+  ['infographic', '図解（Codex）'], ['infographic_elementary', '図解（小学生向け）'], ['simpler', 'もっと簡単に'], ['example', '具体例'], ['why_not', 'なぜこの選択肢はダメ？'], ['diff', '用語の違い'],
   ['memorize', '覚えるべきこと'], ['similar', '類題を1問'], ['mistake', 'なぜ間違えた？'],
 ];
+const isInfographic = (quick) => quick === 'infographic' || quick === 'infographic_elementary';
 
 // AIへの依頼に付ける推論経路と、Codex のモデル・推論の深さ（未選択ならサーバーの既定）
 export function aiChoice() {
@@ -122,7 +123,7 @@ export function aiPanel(opts) {
   const panel = h('div', { class: 'card ai-panel' },
     h('div', { class: 'row between' },
       h('div', { class: 'row' }, h('h3', { style: { margin: 0 } }, 'AI家庭教師'), AI()),
-      providerSwitch(null, { alwaysCodex: (opts.quicks || []).some(([q]) => q === 'infographic') })),
+      providerSwitch(null, { alwaysCodex: (opts.quicks || []).some(([q]) => isInfographic(q)) })),
     opts.intro ? h('p', { class: 'small muted', style: { margin: '6px 0 0' } }, opts.intro) : null,
     list,
     h('div', { class: 'quick' },
@@ -147,7 +148,7 @@ function lastUserText(msgs, beforeId) {
 export function renderMsg(m, { retry, regenerate, redrawDiagram, saved, remove } = {}) {
   if (m.role === 'user') return h('div', { class: 'ai-msg user' }, h('span', { class: 'bubble' }, m.text));
   if (m.status === 'pending') {
-    const wait = m.quick === 'infographic' ? '図解を作っています（Codex の画像生成: 2〜10分。ほかの問題に進んでも続きます）'
+    const wait = isInfographic(m.quick) ? `${m.quick === 'infographic_elementary' ? '図解（小学生向け）' : '図解'}を作っています（Codex の画像生成: 2〜10分。ほかの問題に進んでも続きます）`
       : m.provider === 'codex' ? '考えています…（Codex: 1〜3分）' : '考えています…（ローカルLLM: 10〜60秒）';
     return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai small' }, h('span', { class: 'spinner' }), ' ', wait));
   }
@@ -157,7 +158,7 @@ export function renderMsg(m, { retry, regenerate, redrawDiagram, saved, remove }
       remove ? removeButton(remove) : null));
   }
   const who = m.provider === 'codex' ? `Codex ${m.model || ''}` : `ローカル ${m.model || ''}`;
-  const body = m.quick === 'infographic' ? infographicBody(m.text, regenerate) : mdEl(m.text, 'md', { onDiagramFail: redrawDiagram });
+  const body = isInfographic(m.quick) ? infographicBody(m.text, regenerate) : mdEl(m.text, 'md', { onDiagramFail: redrawDiagram });
   return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai' }, body),
     h('div', { class: 'ai-meta row' },
       saved ? h('span', { class: 'badge saved', title: '前に作った解説を保存しておき、AIを呼ばずに表示しています' }, '保存済み') : null,

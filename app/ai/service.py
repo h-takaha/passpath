@@ -23,6 +23,10 @@ _executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="ai")
 _image_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ai-image")
 IMAGE_KEY = "infographic:image"   # 図解（画像）の保存キー
 MEMO_KEY = "infographic:memo"     # 図解の①「教えるメモ」（検証済み JSON）の保存キー
+ELEMENTARY_IMAGE_KEY = "infographic_elementary:image"
+ELEMENTARY_MEMO_KEY = "infographic_elementary:memo"
+IMAGE_KEYS = {"infographic": IMAGE_KEY, "infographic_elementary": ELEMENTARY_IMAGE_KEY}
+MEMO_KEYS = {IMAGE_KEY: MEMO_KEY, ELEMENTARY_IMAGE_KEY: ELEMENTARY_MEMO_KEY}
 AI_IMAGES = Path(os.environ.get("STUDY_AI_IMAGES", Path(__file__).resolve().parents[2] / "var" / "ai_images"))
 _lock = threading.Lock()
 
@@ -56,7 +60,8 @@ def delete_message(db: Database, mid: int) -> dict:
         raise ValueError("作成中の応答は削除できません。終わってから削除してください。")
     keys = []
     if m["cache_key"] and m["item_id"]:
-        keys = [m["cache_key"]] + ([MEMO_KEY] if m["cache_key"] == IMAGE_KEY else [])
+        memo_key = MEMO_KEYS.get(m["cache_key"])
+        keys = [m["cache_key"]] + ([memo_key] if memo_key else [])
     images = set(re.findall(r"[0-9a-f]{24}\.png", m["content"] or ""))
     with db.tx() as c:
         # 直前の行が質問なら一緒に消す（質問と応答は続けて入れている）
@@ -125,7 +130,7 @@ def ask(db: Database, cat: Catalog, *, thread: str, course_id: str, item_id: str
                         "VALUES (?,?,?,?,?,?,?,?,?)",
                         (thread, course_id, item_id, "assistant", kind, provider, "pending", ts, cache_key))
         mid = cur.lastrowid
-    (_image_executor if cache_key == IMAGE_KEY else _executor).submit(
+    (_image_executor if cache_key in MEMO_KEYS else _executor).submit(
         _run, db, cat, mid, thread, course_id, item_id, kind, provider, essay_id, meta or {},
                      cache_key, personal, choice, codex, force)
     return {"message_id": mid, "cached": False}
@@ -161,8 +166,9 @@ def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item
             msgs[0]["content"] = f"{context}\n\n---\n{msgs[0]['content']}"
         provider = get_provider(provider_name)
         save_cache = True
-        if cache_key == IMAGE_KEY:
-            content, result, save_cache = _infographic_image(db, item, provider, msgs, images, codex, force)
+        if cache_key in MEMO_KEYS:
+            content, result, save_cache = _infographic_image(
+                db, item, provider, msgs, images, codex, force, elementary=cache_key == ELEMENTARY_IMAGE_KEY)
         else:
             result = provider.generate(SYSTEM, msgs, images, codex=codex)
             content = result.text
@@ -185,13 +191,14 @@ def _run(db: Database, cat: Catalog, mid: int, thread: str, course_id: str, item
 
 
 def _infographic_image(db: Database, item: dict, provider, msgs: list[dict], images: list[bytes],
-                       codex: dict | None = None, force: bool = False):
+                       codex: dict | None = None, force: bool = False, *, elementary: bool = False):
     """図解（画像）: ① 何を理解させたいかの「教えるメモ」を作って検証する（保存して再利用）→ ② 目的とメモから画像を1枚作る。
 
     返り値は (content, result, save_cache)。画像が作れなかったときは、メモを文章で出せるよう content に入れて返すが、
     保存はしない（次に開いたときに画像生成をやり直す）。force（作り直す）のときはメモから作り直す。
     """
-    hit = None if force else cache_lookup(db, item["id"], MEMO_KEY)
+    memo_key = ELEMENTARY_MEMO_KEY if elementary else MEMO_KEY
+    hit = None if force else cache_lookup(db, item["id"], memo_key)
     if hit:
         memo = json.loads(hit["content"])
     else:
@@ -202,11 +209,11 @@ def _infographic_image(db: Database, item: dict, provider, msgs: list[dict], ima
             c.execute("INSERT INTO ai_cache(item_id, key, version, content, provider, model, created_at) VALUES (?,?,?,?,?,?,?) "
                       "ON CONFLICT(item_id, key, version) DO UPDATE SET content=excluded.content, provider=excluded.provider, "
                       "model=excluded.model, created_at=excluded.created_at",
-                      (item["id"], MEMO_KEY, PROMPT_VERSION, json.dumps(memo, ensure_ascii=False), result.provider,
+                      (item["id"], memo_key, PROMPT_VERSION, json.dumps(memo, ensure_ascii=False), result.provider,
                        result.model, now_iso()))
     image_model = "{} {}（画像）".format(*codex_choice(**(codex or {})))
     try:
-        png = get_provider("codex").generate_image(infographic.to_image_prompt(memo), codex=codex)
+        png = get_provider("codex").generate_image(infographic.to_image_prompt(memo, elementary=elementary), codex=codex)
     except ProviderError as e:
         return (json.dumps({"memo": memo, "image": None, "image_error": str(e)[:300]}, ensure_ascii=False),
                 Result("", "codex", image_model), False)

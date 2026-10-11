@@ -32,7 +32,8 @@ class AskIn(BaseModel):
     codex_effort: str | None = None  # Codex の推論の深さ
 
 
-QUICK_DISPLAY = {"explain": "この問題を解説してください", "infographic": "図解（インフォグラフィック）を作ってください"}
+QUICK_DISPLAY = {"explain": "この問題を解説してください", "infographic": "図解（インフォグラフィック）を作ってください",
+                 "infographic_elementary": "図解（小学生向け）を作ってください"}
 
 
 @router.post("/api/ai/ask")
@@ -52,7 +53,7 @@ def ask(a: AskIn, request: Request):
         if a.quick in GENERIC_QUICKS:
             # 学習者に依らない解説: 問題ごとに保存して使い回す
             # 図解は画像で作るので、以前の図（JSONだけ）とは別のキーで保存する
-            cache_key, personal = (ai.IMAGE_KEY if a.quick == "infographic" else a.quick), False
+            cache_key, personal = ai.IMAGE_KEYS.get(a.quick, a.quick), False
             text = mcq_explain_prompt(item) if a.quick == "explain" else QUICK_PROMPTS[a.quick]
         elif a.quick in PERSONAL_QUICKS:
             # 選んだ選択肢に依る解説: 問題×選択肢ごとに保存する

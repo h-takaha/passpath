@@ -131,6 +131,7 @@ export async function playerView(main, [cid, sid]) {
         // 図解は Codex で作る。保存済みならいつでも出し、新しく作るのは設定したときだけ（ChatGPT の利用枠を使うため）
         const makeInfo = !r.correct && prefs.get('ai.autoInfographic', false);
         panel.ask({ quick: 'infographic', cache_only: !makeInfo });
+        panel.ask({ quick: 'infographic_elementary', cache_only: true });
       }
     } catch (e) { toast(e.message); }
   }

@@ -19,7 +19,7 @@ SYSTEM = """あなたは資格試験の学習者に付く家庭教師です。�
    例: MTBF（Mean Time Between Failures：平均故障間隔。故障から次の故障までの平均稼働時間）。
    略していない語句に確信が持てないときは書かずに「要確認」とする。"""
 
-# プロンプトを変えたら上げる。保存済みの解説（ai_cache）はこの版ごとに持つので、古い版は使われなくなる。
+# 既存のプロンプトを変えたら上げる。新しい図解は別キーで保存し、既存の保存済み解説は維持する。
 PROMPT_VERSION = "2026-10-05.2"
 
 QUICK_PROMPTS = {
@@ -33,13 +33,14 @@ QUICK_PROMPTS = {
     "mistake": "私がなぜ間違えたのかを分析し、次に同じ間違いをしない方法を教えてください。",
     # 図解（画像）の①: 何を理解させたいかを書いた「教えるメモ」を JSON で返させる（ai/infographic.py）
     "infographic": infographic.PROMPT,
+    "infographic_elementary": infographic.ELEMENTARY_PROMPT,
 }
 # 図解は Codex で作る（ローカルLLMでは図の選び方・中身の正確さが足りないため。2026-10-05 の比較による）
-CODEX_ONLY_QUICKS = {"infographic"}
+CODEX_ONLY_QUICKS = {"infographic", "infographic_elementary"}
 
 # 保存（キャッシュ）できる依頼。GENERIC は学習者に依らない内容（問題ごとに1つ保存）、
 # PERSONAL は学習者が選んだ選択肢に依る内容（問題×選択肢ごとに保存）。自由入力の質問は保存しない。
-GENERIC_QUICKS = {"explain", "simpler", "example", "diff", "similar", "memorize", "infographic"}
+GENERIC_QUICKS = {"explain", "simpler", "example", "diff", "similar", "memorize", "infographic", "infographic_elementary"}
 PERSONAL_QUICKS = {"why_not", "mistake"}
 
 
