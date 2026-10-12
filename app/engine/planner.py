@@ -1,7 +1,7 @@
 """「今日の学習」: 使える時間に合わせて、今日やることを理由付きで組み立てる。
 
 方針
-- 期限が来た復習 → 「後で解く」 → 苦手分野の未着手 → 新しい年度の未着手、の順で四択を選ぶ。
+- 未回答を新しい年度から一通り解く。予定の問数に足りないときだけ、復習・「後で解く」で補う。
 - 試験日（コース定義の実施期間）で重みを変える。A群の試験期間が終わるまでは四択を厚く、
   その後は記述・論述（B群）を中心にする。
 - 記述・論述は、途中の答案があればその続き、無ければ新しい年度の未着手を選ぶ。
@@ -9,12 +9,10 @@
 """
 from __future__ import annotations
 
-import random
 from datetime import date
 
 from ..content.catalog import Catalog, Course
 from ..db import Database
-from .analytics import field_stats
 from .srs import today
 from .study import item_states, setting
 
@@ -43,11 +41,9 @@ def mcq_subjects(db: Database, course: Course) -> list[str]:
     return subs
 
 
-def select_mcq(db: Database, cat: Catalog, course: Course, n: int, subjects: list[str], on: date | None = None,
-               seed: int | None = None) -> list[tuple[str, str]]:
+def select_mcq(db: Database, cat: Catalog, course: Course, n: int, subjects: list[str], on: date | None = None) -> list[tuple[str, str]]:
     """(item_id, 理由) を n 件返す。"""
     on = on or today()
-    rnd = random.Random(seed if seed is not None else on.toordinal())
     states = item_states(db, course.id)
     pool = [i for s in subjects for i in cat.subject_items(course, s)]
     by_id = {i["id"]: i for i in pool}
@@ -59,33 +55,8 @@ def select_mcq(db: Database, cat: Catalog, course: Course, n: int, subjects: lis
             chosen.append((item_id, reason))
             taken.add(item_id)
 
-    # 1) 期限が来た復習（誤答回数が多い順）
-    due = [s for s in states.values() if s["item_id"] in by_id and s["due_on"] and s["due_on"] <= on.isoformat()
-           and s["attempts"]]
-    due.sort(key=lambda s: (-(1 - (s["last_correct"] or 0)), -s["wrong"], s["due_on"]))
-    for s in due[: max(1, round(n * 0.6))]:
-        days = (on - date.fromisoformat(s["last_at"][:10])).days
-        if not s["last_correct"]:
-            why = f"復習: {days}日前に不正解"
-        elif (s["last_confidence"] or 2) <= 1:
-            why = f"復習: {days}日前に正解したが自信なし"
-        else:
-            why = f"復習: 前回から{days}日（忘れる前に確認）"
-        take(s["item_id"], why)
-    # 2) 後で解く
-    for s in states.values():
-        if s["retry"] and s["item_id"] in by_id:
-            take(s["item_id"], "「後で解く」に登録した問題")
-    # 3) 苦手分野の未着手
+    # 1) 未回答（新しい年度・問番号順。A-2をA-1より多めに）
     unseen = [i for i in pool if not (states.get(i["id"]) or {}).get("attempts")]
-    weak = [f for f in field_stats(db, cat, course, subjects) if f["weak"]]
-    weak.sort(key=lambda f: f["accuracy"])
-    for f in weak[:3]:
-        cands = [i for i in unseen if i.get("field") == f["field"] and i["id"] not in taken]
-        rnd.shuffle(cands)
-        for i in cands[: max(1, round(n * 0.15))]:
-            take(i["id"], f"苦手分野: {f['name']}（正答率{round(f['accuracy'] * 100)}%）")
-    # 4) 未着手（新しい年度から。A-2をA-1より多めに）
     def new_key(i):
         return (-int(i["exam"][:4]), i["pool"], i["no"])
     subject_ids = {s: {i["id"] for i in cat.subject_items(course, s)} for s in subjects}
@@ -97,23 +68,34 @@ def select_mcq(db: Database, cat: Catalog, course: Course, n: int, subjects: lis
             for _ in range(weights.get(s, 1)):
                 if per_subject[s] and len(chosen) < n:
                     i = per_subject[s].pop(0)
-                    take(i["id"], f"未着手: {i['exam_label']} {i['part_label']}")
-    # 5) まだ足りなければ、最後に解いてから時間が経った問題
+                    take(i["id"], f"未回答: {i['exam_label']} {i['part_label']}")
+    if len(chosen) >= n:
+        return chosen
+
+    # 2) 未回答だけでは足りないとき、期限が来た復習（誤答回数が多い順）
+    due = [s for s in states.values() if s["item_id"] in by_id and s["due_on"] and s["due_on"] <= on.isoformat()
+           and s["attempts"]]
+    due.sort(key=lambda s: (-(1 - (s["last_correct"] or 0)), -s["wrong"], s["due_on"]))
+    for s in due:
+        days = (on - date.fromisoformat(s["last_at"][:10])).days
+        if not s["last_correct"]:
+            why = f"復習: {days}日前に不正解"
+        elif (s["last_confidence"] or 2) <= 1:
+            why = f"復習: {days}日前に正解したが自信なし"
+        else:
+            why = f"復習: 前回から{days}日（忘れる前に確認）"
+        take(s["item_id"], why)
+    # 3) 回答済みの「後で解く」
+    for s in states.values():
+        if s["retry"] and s["attempts"] and s["item_id"] in by_id:
+            take(s["item_id"], "復習: 「後で解く」に登録した問題")
+    # 4) まだ足りなければ、最後に解いてから時間が経った問題
     if len(chosen) < n:
         stale = sorted([s for s in states.values() if s["item_id"] in by_id and s["attempts"]],
                        key=lambda s: s["last_at"] or "")
         for s in stale:
-            take(s["item_id"], "しばらく解いていない問題")
-    # 復習と新規が偏らないよう混ぜる（先頭は復習から）
-    reviews = [c for c in chosen if c[1].startswith("復習")]
-    others = [c for c in chosen if not c[1].startswith("復習")]
-    mixed: list[tuple[str, str]] = []
-    while reviews or others:
-        if reviews:
-            mixed.append(reviews.pop(0))
-        if others:
-            mixed.append(others.pop(0))
-    return mixed
+            take(s["item_id"], "復習: しばらく解いていない問題")
+    return chosen
 
 
 def _b_task(db: Database, cat: Catalog, course: Course, size: str) -> dict | None:
@@ -182,8 +164,9 @@ def build_plan(db: Database, cat: Catalog, course: Course, minutes: int, on: dat
             blocks.append(t)
     a = next((w for w in course.exam_windows if w["group"] == "A"), None)
     b = next((w for w in course.exam_windows if w["group"] == "B"), None)
-    focus = ("科目A群の試験期間までは四択の演習と復習を中心にします" if ph == "A"
-             else "科目B群に向けて記述・論述を中心にし、四択は復習で維持します")
+    focus = ("科目A群の試験期間までは四択を中心にします" if ph == "A"
+             else "科目B群に向けて記述・論述を中心にします")
+    focus += "。四択は未回答を優先し、一通り解いてから復習します。"
     return {
         "minutes": minutes, "phase": ph, "focus": focus, "blocks": blocks,
         "windows": {"A": a, "B": b},

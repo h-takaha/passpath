@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from app.ai.service import _validate_suggestions
 from app.content.catalog import get_catalog
 from app.engine import planner
+from app.engine import study
 from app.engine.srs import LADDER, next_state
 from app.engine.srs import today as srs_today
 from app.main import create_app
@@ -51,6 +52,89 @@ def test_plan_phase_and_reasons(client):
     mcq = plan["blocks"][0]
     assert mcq["kind"] == "mcq" and len(mcq["items"]) == 8
     assert all(i["reason"] for i in mcq["items"])
+
+
+def mark_answered(db, items, due_on="2000-01-02"):
+    with db.tx() as conn:
+        conn.executemany(
+            "INSERT INTO item_state(course,item_id,subject,attempts,wrong,last_correct,last_at,due_on,retry) "
+            "VALUES ('ipa-st',?,'A2',1,1,0,'2000-01-01T12:00:00+09:00',?,1)",
+            [(it["id"], due_on) for it in items],
+        )
+
+
+@pytest.mark.parametrize("minutes", [5, 15, 30, 60])
+def test_today_prefers_unanswered_over_due_retry_and_weak(client, minutes):
+    cat = get_catalog()
+    course = cat.courses["ipa-st"]
+    db = client.app_ref.state.db
+    answered = cat.subject_items(course, "A2")[:40]
+    mark_answered(db, answered)
+    answered_ids = {i["id"] for i in answered}
+    plan = client.get(f"/api/courses/ipa-st/plan?minutes={minutes}").json()
+    block = next(b for b in plan["blocks"] if b["kind"] == "mcq")
+    picks = [i["item_id"] for i in block["items"]]
+    assert len(picks) == len(set(picks))
+    assert not answered_ids.intersection(picks)
+    assert all(i["reason"].startswith("未回答:") for i in block["items"])
+    sid = client.post("/api/courses/ipa-st/plan/start", json={"minutes": minutes}).json()["session_id"]
+    assert study.get_session(db, sid)["items"] == picks
+    # 復習を明示的に選ぶ演習は引き続き利用できる。
+    opts = client.get("/api/courses/ipa-st/practice/options?subject=A2").json()
+    assert next(s for s in opts["statuses"] if s["id"] == "due")["count"] == len(answered)
+
+
+def test_today_finishes_unanswered_before_filling_with_reviews(client):
+    cat = get_catalog()
+    course = cat.courses["ipa-st"]
+    db = client.app_ref.state.db
+    items = cat.subject_items(course, "A2")
+    mark_answered(db, items[2:])
+    # フラグだけ付けた問題も未回答として扱う。
+    study.set_flag(db, course.id, "A2", items[0]["id"], "retry", True)
+    before = study.item_states(db, course.id)
+    picks = planner.select_mcq(db, cat, course, 8, ["A2"])
+    assert [iid for iid, _ in picks[:2]] == [i["id"] for i in items[:2]]
+    assert all(reason.startswith("未回答:") for _, reason in picks[:2])
+    assert all(reason.startswith("復習:") for _, reason in picks[2:])
+    assert len(picks) == len({iid for iid, _ in picks}) == 8
+    assert study.item_states(db, course.id) == before
+
+
+def test_unanswered_pass_visits_every_item_once(client):
+    cat = get_catalog()
+    course = cat.courses["ipa-st"]
+    db = client.app_ref.state.db
+    study.set_setting(db, course.id, "a1_exempt", True)
+    subjects = planner.mcq_subjects(db, course)
+    assert subjects == ["A2"]
+    items = cat.subject_items(course, "A2")
+    visited = []
+    while len(visited) < len(items):
+        picks = planner.select_mcq(db, cat, course, 25, subjects)
+        assert not set(visited).intersection(iid for iid, _ in picks)
+        assert all(reason.startswith("未回答:") for _, reason in picks)
+        visited.extend(iid for iid, _ in picks)
+        mark_answered(db, [cat.item(iid) for iid, _ in picks])
+    assert visited == [i["id"] for i in items]
+    reviews = planner.select_mcq(db, cat, course, 25, subjects)
+    assert len(reviews) == len({iid for iid, _ in reviews}) == 25
+    assert all(reason.startswith("復習:") for _, reason in reviews)
+
+
+def test_review_fill_includes_retry_and_stale_without_duplicates(client):
+    cat = get_catalog()
+    course = cat.courses["ipa-st"]
+    db = client.app_ref.state.db
+    items = cat.subject_items(course, "A2")
+    mark_answered(db, items, due_on="2099-01-01")
+    with db.tx() as conn:
+        conn.execute("UPDATE item_state SET retry=0 WHERE course='ipa-st'")
+        conn.execute("UPDATE item_state SET retry=1 WHERE item_id=?", (items[0]["id"],))
+    picks = planner.select_mcq(db, cat, course, 8, ["A2"])
+    assert picks[0] == (items[0]["id"], "復習: 「後で解く」に登録した問題")
+    assert len(picks) == len({iid for iid, _ in picks}) == 8
+    assert all(reason.startswith("復習:") for _, reason in picks)
 
 
 def test_answer_resume_review_cycle(client):
