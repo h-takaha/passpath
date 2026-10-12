@@ -67,7 +67,7 @@ function planBlock(cid, b, first) {
     return h('div', { class: 'plan-block' },
       h('div', { class: 'row between' },
         h('div', null, h('b', null, b.title), h('span', { class: 'muted small' }, ` 約${b.minutes}分`),
-          h('div', { class: 'small muted' }, reviews ? `復習 ${reviews}問 ＋ ` : '', `新規・弱点 ${b.items.length - reviews}問`)),
+          h('div', { class: 'small muted' }, `未回答 ${b.items.length - reviews}問 ・ 復習 ${reviews}問`)),
         h('button', { class: `btn ${first ? 'primary big' : ''}`, onclick: start }, '始める')),
       h('details', null, h('summary', { class: 'small muted', style: { cursor: 'pointer' } }, '選んだ理由を見る'),
         h('ul', { class: 'plan-items' }, b.items.map(i => h('li', null, h('span', { class: 'why' }, i.label), h('span', null, i.reason))))));
