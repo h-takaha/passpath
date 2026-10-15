@@ -15,6 +15,7 @@ from pathlib import Path
 from ..content.catalog import Catalog
 from ..db import Database, now_iso
 from . import infographic
+from .saved_images import image_exists
 from .prompts import PROMPT_VERSION, SYSTEM, build_context
 from .providers import ProviderError, Result, codex_choice, get_provider
 
@@ -42,6 +43,13 @@ def thread_messages(db: Database, thread: str) -> list[dict]:
 
 
 def cache_lookup(db: Database, item_id: str, key: str) -> dict | None:
+    if key in MEMO_KEYS:
+        # 利用者が作った図解は版が変わっても残す。画像がないメモだけの結果は対象外。
+        for r in db.q("SELECT * FROM ai_cache WHERE item_id=? AND key=? "
+                      "ORDER BY (version=?) DESC, created_at DESC, id DESC", (item_id, key, PROMPT_VERSION)):
+            if image_exists(r["content"], AI_IMAGES):
+                return dict(r)
+        return None
     r = db.one("SELECT * FROM ai_cache WHERE item_id=? AND key=? AND version=?", (item_id, key, PROMPT_VERSION))
     return dict(r) if r else None
 

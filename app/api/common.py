@@ -151,7 +151,7 @@ def start_plan(cid: str, p: PlanStart, request: Request):
     plan = planner.build_plan(db, cat, course, p.minutes)
     block = next((b for b in plan["blocks"] if b["kind"] == "mcq"), None)
     if not block:
-        raise HTTPException(400, "四択の課題がありません")
+        raise HTTPException(400, "図解生成済みの未回答問題がありません。復習は「演習」から選べます。")
     sid = study.create_session(db, course=cid, mode="today", title=f"今日の学習（{plan['minutes']}分）",
                                items=[i["item_id"] for i in block["items"]],
                                reasons={i["item_id"]: i["reason"] for i in block["items"]},

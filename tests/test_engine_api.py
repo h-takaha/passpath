@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.ai.service import _validate_suggestions
+from app.ai import saved_images
 from app.content.catalog import get_catalog
 from app.engine import planner
 from app.engine import study
@@ -21,6 +22,15 @@ AUTH = {"Authorization": "Basic " + base64.b64encode(b"admin:pw").decode()}
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("BASIC_AUTH_PASSWORD", "pw")
     app = create_app(tmp_path / "t.db", get_catalog())
+    monkeypatch.setattr(saved_images, "AI_IMAGES", tmp_path / "images")
+    saved_images.AI_IMAGES.mkdir()
+    name = "a" * 24 + ".png"
+    (saved_images.AI_IMAGES / name).write_bytes(b"\x89PNG\r\n\x1a\n")
+    with app.state.db.tx() as conn:
+        conn.executemany("INSERT INTO ai_cache(item_id,key,version,content,provider,model,created_at) "
+                         "VALUES (?,'infographic:image','old',?,'codex','test','2000-01-01')",
+                         [(i["id"], json.dumps({"image": name})) for i in get_catalog().items.values()
+                          if i["format"] == "mcq4"])
     c = TestClient(app, headers=AUTH)
     c.app_ref = app
     return c
@@ -84,7 +94,7 @@ def test_today_prefers_unanswered_over_due_retry_and_weak(client, minutes):
     assert next(s for s in opts["statuses"] if s["id"] == "due")["count"] == len(answered)
 
 
-def test_today_finishes_unanswered_before_filling_with_reviews(client):
+def test_today_reduces_count_instead_of_filling_with_reviews(client):
     cat = get_catalog()
     course = cat.courses["ipa-st"]
     db = client.app_ref.state.db
@@ -96,8 +106,7 @@ def test_today_finishes_unanswered_before_filling_with_reviews(client):
     picks = planner.select_mcq(db, cat, course, 8, ["A2"])
     assert [iid for iid, _ in picks[:2]] == [i["id"] for i in items[:2]]
     assert all(reason.startswith("未回答:") for _, reason in picks[:2])
-    assert all(reason.startswith("復習:") for _, reason in picks[2:])
-    assert len(picks) == len({iid for iid, _ in picks}) == 8
+    assert len(picks) == len({iid for iid, _ in picks}) == 2
     assert study.item_states(db, course.id) == before
 
 
@@ -117,12 +126,10 @@ def test_unanswered_pass_visits_every_item_once(client):
         visited.extend(iid for iid, _ in picks)
         mark_answered(db, [cat.item(iid) for iid, _ in picks])
     assert visited == [i["id"] for i in items]
-    reviews = planner.select_mcq(db, cat, course, 25, subjects)
-    assert len(reviews) == len({iid for iid, _ in reviews}) == 25
-    assert all(reason.startswith("復習:") for _, reason in reviews)
+    assert planner.select_mcq(db, cat, course, 25, subjects) == []
 
 
-def test_review_fill_includes_retry_and_stale_without_duplicates(client):
+def test_today_does_not_select_answered_retry_or_stale(client):
     cat = get_catalog()
     course = cat.courses["ipa-st"]
     db = client.app_ref.state.db
@@ -132,9 +139,38 @@ def test_review_fill_includes_retry_and_stale_without_duplicates(client):
         conn.execute("UPDATE item_state SET retry=0 WHERE course='ipa-st'")
         conn.execute("UPDATE item_state SET retry=1 WHERE item_id=?", (items[0]["id"],))
     picks = planner.select_mcq(db, cat, course, 8, ["A2"])
-    assert picks[0] == (items[0]["id"], "復習: 「後で解く」に登録した問題")
-    assert len(picks) == len({iid for iid, _ in picks}) == 8
-    assert all(reason.startswith("復習:") for _, reason in picks)
+    assert picks == []
+
+
+def test_today_requires_real_diagram_and_accepts_elementary_and_old_versions(client):
+    db = client.app_ref.state.db
+    cat = get_catalog()
+    course = cat.courses["ipa-st"]
+    items = cat.subject_items(course, "A2")[:6]
+    with db.tx() as conn:
+        conn.execute("DELETE FROM ai_cache")
+        for i, content, key in [
+            (items[0], {"image": None, "memo": {}}, "infographic:image"),
+            (items[1], {"image": "b" * 24 + ".png"}, "infographic:image"),
+            (items[2], {"image": "../study.db"}, "infographic:image"),
+            (items[3], {"image": "a" * 24 + ".png"}, "infographic:memo"),
+            (items[4], {"image": "a" * 24 + ".png"}, "infographic_elementary:image"),
+            (items[5], {"image": "a" * 24 + ".png"}, "infographic:image"),
+        ]:
+            conn.execute("INSERT INTO ai_cache(item_id,key,version,content,provider,model,created_at) "
+                         "VALUES (?,?,'old',?,'codex','test','2000-01-01')", (i["id"], key, json.dumps(content)))
+    study.set_flag(db, course.id, "A2", items[4]["id"], "retry", True)
+    picks = planner.select_mcq(db, cat, course, 8, ["A2"])
+    assert [iid for iid, _ in picks] == [items[4]["id"], items[5]["id"]]
+    assert all("図解生成済み" in reason for _, reason in picks)
+    sid = client.post("/api/courses/ipa-st/plan/start", json={"minutes": 15}).json()["session_id"]
+    before = study.get_session(db, sid)
+    # 保存済みをあとで消しても、開始済みセッションの問題列は変更しない。
+    with db.tx() as conn:
+        conn.execute("DELETE FROM ai_cache")
+    assert study.get_session(db, sid) == before
+    r = client.post("/api/courses/ipa-st/plan/start", json={"minutes": 15})
+    assert r.status_code == 400 and "図解生成済み" in r.json()["detail"]
 
 
 def test_answer_resume_review_cycle(client):
