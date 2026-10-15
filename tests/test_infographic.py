@@ -136,6 +136,19 @@ def test_image_failure_falls_back_to_memo_and_is_not_cached(tmp_path, monkeypatc
     assert fake.calls == 1 and fake.image_calls == 2
 
 
+def test_saved_image_survives_prompt_version_change(tmp_path, monkeypatch):
+    from app.ai import service
+    fake = FakeCodex()
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**BODY, "thread": "old"})
+    old = _wait(c, "old")[-1]
+    monkeypatch.setattr(service, "PROMPT_VERSION", "future")
+    result = c.post("/api/ai/ask", json={**BODY, "thread": "new", "cache_only": True}).json()
+    assert result["cached"] is True
+    assert _wait(c, "new")[-1]["text"] == old["text"]
+    assert fake.calls == fake.image_calls == 1
+
+
 def test_memo_contradicting_official_answer_is_an_error_and_not_drawn(tmp_path, monkeypatch):
     fake = FakeCodex(memo={**MEMO, "answer": "イ", "options": []})
     c = _app(tmp_path, monkeypatch, fake)

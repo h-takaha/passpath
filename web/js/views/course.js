@@ -53,7 +53,7 @@ async function renderToday(box, cid, minutes) {
     h('div', { class: 'row between' }, h('h2', { style: { margin: 0 } }, '今日の学習'), seg),
     h('p', { class: 'small muted', style: { margin: '6px 0 0' } }, plan.focus),
     plan.blocks.length ? plan.blocks.map((b, i) => planBlock(cid, b, i === 0)) :
-      h('p', { class: 'empty' }, '今日の課題はありません。'),
+      h('p', { class: 'empty' }, '図解生成済みの未回答問題はありません。図解が増えたら出題します。復習は「演習」から選べます。'),
   );
 }
 
@@ -63,11 +63,10 @@ function planBlock(cid, b, first) {
       const r = await api(`/api/courses/${cid}/plan/start`, { method: 'POST', body: { minutes: prefs.get(`minutes.${cid}`, 15) } });
       go(`/c/${cid}/s/${r.session_id}`);
     };
-    const reviews = b.items.filter(i => i.reason.startsWith('復習')).length;
     return h('div', { class: 'plan-block' },
       h('div', { class: 'row between' },
         h('div', null, h('b', null, b.title), h('span', { class: 'muted small' }, ` 約${b.minutes}分`),
-          h('div', { class: 'small muted' }, `未回答 ${b.items.length - reviews}問 ・ 復習 ${reviews}問`)),
+          h('div', { class: 'small muted' }, `図解生成済み・未回答 ${b.items.length}問`)),
         h('button', { class: `btn ${first ? 'primary big' : ''}`, onclick: start }, '始める')),
       h('details', null, h('summary', { class: 'small muted', style: { cursor: 'pointer' } }, '選んだ理由を見る'),
         h('ul', { class: 'plan-items' }, b.items.map(i => h('li', null, h('span', { class: 'why' }, i.label), h('span', null, i.reason))))));
