@@ -3,6 +3,7 @@
 import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, toast } from '../core.js';
 import { setCrumb, go } from '../app.js';
 import { aiChoice, aiPanel } from '../ai.js';
+import { readerMaterial } from '../reader-materials.js';
 
 export async function writtenListView(main, [cid]) {
   main.className = 'narrow';
@@ -17,7 +18,8 @@ export async function writtenListView(main, [cid]) {
     h('div', { class: 'card item-rows' }, data.items.map(i =>
       h('div', { class: 'item-row' },
         h('div', { class: 'grow' }, h('a', { href: `/c/${cid}/written/${encodeURIComponent(i.id)}`, 'data-link': '' }, h('b', null, i.label)),
-          h('div', { class: 'small muted' }, i.intent.replace(/^ITストラテジストには，?/, '').slice(0, 80), '…')),
+          h('div', { class: 'small muted' }, i.intent.replace(/^ITストラテジストには，?/, '').slice(0, 80), '…'),
+          i.has_reader_material ? h('div', { class: 'small' }, '📘 翔泳社解説あり') : null),
         badge(i.status === 'submitted' ? 'ok' : i.status === 'draft' ? 'warn' : 'est', label[i.status])))));
 }
 
@@ -107,6 +109,7 @@ export async function writtenView(main, [cid, itemId]) {
       it.comment ? h('div', { class: 'block-official' }, h('div', { class: 'row' }, OFFICIAL(), h('b', null, '採点講評')),
         h('p', { class: 'small', style: { margin: '6px 0 0' } }, it.comment),
         it.comment_source ? h('a', { class: 'small', href: it.comment_source.url, target: '_blank', rel: 'noopener' }, '採点講評PDF（IPA）') : null) : null,
+      readerMaterial(it.reader_material),
       h('div', { class: 'card' }, h('h3', null, '自己採点（解答例と見比べて）'), it.fields.map(gradeRow),
         h('p', { class: 'small muted', style: { margin: '6px 0 0' } }, '自己採点は復習の時期の判断に使います。')),
       panel,

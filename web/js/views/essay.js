@@ -3,6 +3,7 @@
 import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, fmtSec, mdEl, toast } from '../core.js';
 import { setCrumb, go } from '../app.js';
 import { aiChoice, aiPanel, providerSwitch, renderMsg } from '../ai.js';
+import { readerMaterial } from '../reader-materials.js';
 
 const STAGE_LABELS = { theme: 'テーマ確認', analysis: '設問要求の分析', experience: '経験の選択', outline: '構成', write: '執筆',
   feedback: 'AIフィードバック', revise: '改善' };
@@ -20,6 +21,7 @@ export async function essayListView(main, [cid]) {
     h('div', { class: 'card item-rows' }, data.items.map(i =>
       h('div', { class: 'item-row' },
         h('div', { class: 'grow' }, h('b', null, i.label), ' ', h('span', null, i.title_ocr), h('span', { class: 'faint small' }, '（題名は機械読取）'),
+          i.has_reader_material ? h('div', { class: 'small' }, '📘 翔泳社解説あり') : null,
           i.essays.map(e => h('div', { class: 'small' }, h('a', { href: `/c/${cid}/essay/${e.id}`, 'data-link': '' },
             `${STAGE_LABELS[e.stage] || '完了'}・${e.chars}字`), h('span', { class: 'faint' }, ` ${fmtDateTime(e.updated_at)}`)))),
         h('button', { class: 'btn small', onclick: async () => {
@@ -61,6 +63,7 @@ export async function essayView(main, [cid, eid]) {
     h('p', { class: 'small muted' }, '字数: ', KEYS.filter(k => lim[k]).map(k => `設問${k} ${limText(k)}`).join(' ／ '),
       h('span', { class: 'faint' }, '（過去問の指示。本番の指示を優先）')));
   const work = h('div', { class: 'pane answer' });
+  const reference = readerMaterial(it.reader_material);
   ws.append(problem, work);
   add(main, tabs, ws);
 
@@ -73,6 +76,7 @@ export async function essayView(main, [cid, eid]) {
         h('button', { class: `${k === stage ? 'on' : i < idx ? 'done' : ''}`, onclick: () => { stage = k; save.now(); draw(); } }, `${i + 1}. ${label}`))),
       h('div', { class: 'row between' }, h('h2', { style: { margin: 0 } }, STAGE_LABELS[stage]), status),
       ({ theme, analysis, experience, outline, write, feedback, revise })[stage](),
+      reference,
       nextBtn(idx));
   }
 

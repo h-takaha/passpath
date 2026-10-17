@@ -46,6 +46,7 @@ def list_essays(cid: str, request: Request):
                       if len(t) > 4), "")
         items.append({"id": it["id"], "label": f"{it['exam_label']} 問{it['no']}", "exam": it["exam"], "no": it["no"],
                       "title_ocr": title[:60], "intent": it["intent"][:160],
+                      "has_reader_material": bool(request.app.state.reader_materials.path(it["id"])),
                       "essays": [{"id": e["id"], "stage": e["stage"], "updated_at": e["updated_at"],
                                   "chars": sum(len(v or "") for v in e["body"].values())} for e in es]})
     return {"subject": sub.to_dict(), "items": items, "stages": STAGES}
@@ -80,7 +81,9 @@ def get_essay(eid: int, request: Request):
     versions = [dict(v) for v in db.q("SELECT id, note, created_at, body FROM essay_versions WHERE essay_id=? ORDER BY id", (eid,))]
     for v in versions:
         v["body"] = json.loads(v["body"])
-    return {"essay": e, "item": item_payload(cat, course, item), "versions": versions, "stages": STAGES,
+    payload = item_payload(cat, course, item)
+    payload["reader_material"] = request.app.state.reader_materials.info(e["course"], item["id"])
+    return {"essay": e, "item": payload, "versions": versions, "stages": STAGES,
             "thread": f"{e['course']}:essay:{eid}", "suggest_thread": f"{e['course']}:essay:{eid}:experience"}
 
 
