@@ -19,6 +19,7 @@ content/（git管理, 教材の正本）
   ├ taxonomies/      分野体系（IPA出題範囲の中分類）
   └ sources/         出典台帳 manifest.json と、目視確認・転記の記録 overrides/
 var/（git管理外）    sources/（IPA原本PDF）, study.db, ログ
+                    reader_materials/（読者特典の原本PDF・索引・目視確認記録）
 tools/ingest/        教材取込み（取得・OCR・切り分け・突合・確認シート・分類）
 ```
 
@@ -61,6 +62,17 @@ tools/ingest/        教材取込み（取得・OCR・切り分け・突合・�
 - **AIと公式の区別**: 公式情報には「IPA公式」、AIの出力には「AI生成」（provider・model・生成時刻つき）、
   分野分類には「推定」を付ける。AIの出力を教材ファイルへ書き戻す経路は持たない。
 - **検証に通らない問題は出題しない**（`verified: false` は演習・今日の学習・模試の対象外）。
+
+### 出版社の読者特典
+
+- `tools.ingest.reader_materials` は翔泳社STの問題別PDFをファイル名から既存の問題IDへ対応付け、原本のまま
+  `var/reader_materials/` に保存する。先頭ページの確認シートを目視後、`--record-review` で索引全体のハッシュを記録する。
+- `content/` の公式問題・正答・出典台帳を変更しない。出版社の資料は `provenance: publisher` とし、AIの入力へ自動で渡さない。
+- `ReaderMaterials` は目視確認のハッシュが一致する索引だけを読む。配信前に原本のSHA-256を照合し、欠損・不一致なら表示しない。
+- PDF・ページ画像は認証付きAPIから配信し、`private, no-store` を付ける。保存場所をstaticへ公開しない。
+  B-1は同一コース・問題の最新答案が提出済みの場合だけ配信する。解き直しの新規答案で再び非表示になる。
+- B-2では全段階に閉じた参照欄を置き、開いたときだけページを描画する。段階を変えてもページ位置と開閉を保つ。
+  参照操作は答案・論文の本文・版に影響しない。
 
 ## 学習エンジン
 

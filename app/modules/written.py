@@ -37,7 +37,8 @@ def list_written(cid: str, request: Request):
         d = drafts.get(it["id"])
         out.append({"id": it["id"], "label": f"{it['exam_label']} 問{it['no']}", "exam": it["exam"], "no": it["no"],
                     "intent": it["intent"][:140], "status": ("submitted" if d and d["submitted_at"] else "draft" if d else "new"),
-                    "self_grades": d["self_grades"] if d else {}})
+                    "self_grades": d["self_grades"] if d else {},
+                    "has_reader_material": bool(request.app.state.reader_materials.path(it["id"]))})
     return {"subject": sub.to_dict(), "items": out}
 
 
@@ -51,7 +52,9 @@ def get_written(cid: str, item_id: str, request: Request):
     r = db.one("SELECT * FROM written_answers WHERE course=? AND item_id=? ORDER BY id DESC LIMIT 1", (cid, item_id))
     draft = _row(r) if r else None
     reveal = bool(draft and draft["submitted_at"])
-    return {"item": item_payload(cat, course, item, reveal=reveal), "draft": draft,
+    payload = item_payload(cat, course, item, reveal=reveal)
+    payload["reader_material"] = request.app.state.reader_materials.info(cid, item_id) if reveal else None
+    return {"item": payload, "draft": draft,
             "thread": f"{cid}:{item_id}:written"}
 
 

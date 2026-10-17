@@ -59,6 +59,13 @@ def main() -> int:
            f"{len(cat.manifest) - len(missing)}/{len(cat.manifest)} 取得済み, sha256不一致 {len(mismatch)}"
            + ("（python -m tools.ingest.fetch で取得）" if missing else ""))
 
+    from app.content.reader_materials import ReaderMaterials
+    reader = ReaderMaterials()
+    invalid = [item_id for item_id in reader.documents if item_id not in cat.items or not reader.path(item_id)]
+    report("読者特典PDF", not reader.issues and not invalid,
+           f"確認済み {len(reader.documents)} 件, 欠損・不一致 {len(invalid)} 件"
+           + (f"（{' / '.join(reader.issues)}）" if reader.issues else ""))
+
     from app.db import DB_PATH, Database
     try:
         db = Database()

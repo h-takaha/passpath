@@ -96,6 +96,25 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 取込みは Windows 内蔵OCR（日本語）を使うため Windows 専用。稼働（表示）には不要。
 検証の考え方と結果は `CONTEXT.md`、構成は `DESIGN.md`。
 
+### 翔泳社の読者特典（B-1・B-2）
+
+手元にある2026～2027年版の読者特典PDFを、対応する過去問から開けます。
+一覧の「📘 翔泳社解説あり」が目印です。B-1は答案を提出した後、B-2は各作業段階で
+「翔泳社の解答・解説を見る」を開くと読めます。ページ選択・前後移動と、原本PDFを開く操作に対応します。
+出版社の解答・解説として表示し、IPA公式の解答例・AIの講評と区別します。
+
+```powershell
+.venv\Scripts\python.exe -m tools.ingest.reader_materials '<読者特典PDFを置いたフォルダ>'
+# var/reader-review/mapping-*.png をすべて目視し、年度・午後Ⅰ/Ⅱ・問番号を照合してから有効化
+.venv\Scripts\python.exe -m tools.ingest.reader_materials --record-review var/reader-review/candidate.json
+```
+
+PDFと索引はgit管理外の `var/reader_materials/` に保存します（`STUDY_READER_MATERIALS` で変更可）。
+原本は書き換えず、SHA-256を照合します。確認済みの索引・原本がない資料は画面に出しません。
+追加・変更後はサーバーを起動し直すと読み込みます。取り込み済み資料と異なるPDFの上書きは拒否します。
+稼働環境で利用するには、コードの配布とは別に、確認済みの保管フォルダを稼働環境へ配置する必要があります。
+教材PDF・索引・確認シートをGitや外部サービスへ送る手順はありません。
+
 ## 資格の追加
 
 `DESIGN.md` の「資格を追加する」を参照。コース定義（`content/courses/*.yaml`）と問題プール
@@ -108,6 +127,7 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 | `BASIC_AUTH_USER` / `BASIC_AUTH_PASSWORD` | admin / なし | 未設定なら `/healthz` 以外は 401（fail-closed） |
 | `STUDY_HOST` / `STUDY_PORT` | 0.0.0.0 / 8018 | 待受 |
 | `STUDY_DB` | `var/study.db` | 学習記録（SQLite） |
+| `STUDY_READER_MATERIALS` | `var/reader_materials` | 個人用の読者特典PDF・確認済み索引 |
 | `LOCAL_LLM_DISPATCHER_URL` | `http://127.0.0.1:11435` | ローカルLLM dispatcher |
 | `STUDY_LOCAL_MODEL` | `qwen3.5:9b` | ローカルLLMのモデル（画像入力対応のもの） |
 | `STUDY_LOCAL_MAX_TOKENS` | 3072 | ローカルLLMの出力の上限。まれな繰り返しの暴走で共通の dispatcher をふさがないため |

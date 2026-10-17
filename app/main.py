@@ -12,9 +12,10 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .ai import service as ai_service
-from .api import ai_routes, common
+from .api import ai_routes, common, reader_materials
 from .auth import basic_auth_middleware
 from .content.catalog import Catalog
+from .content.reader_materials import ReaderMaterials
 from .db import Database
 from .extensions import st_experience
 from .modules import essay, mcq, written
@@ -40,6 +41,7 @@ def create_app(db_path: Path | None = None, catalog: Catalog | None = None) -> F
     app = FastAPI(title="Study", docs_url=None, redoc_url=None)
     app.state.db = Database(db_path)
     app.state.catalog = catalog or Catalog()
+    app.state.reader_materials = ReaderMaterials()
     ai_service.recover(app.state.db)
     app.middleware("http")(basic_auth_middleware)
 
@@ -47,7 +49,7 @@ def create_app(db_path: Path | None = None, catalog: Catalog | None = None) -> F
     def healthz():
         return {"ok": True, "courses": len(app.state.catalog.courses), "items": len(app.state.catalog.items)}
 
-    for r in (common.router, mcq.router, written.router, essay.router, ai_routes.router):
+    for r in (common.router, mcq.router, written.router, essay.router, ai_routes.router, reader_materials.router):
         app.include_router(r)
     used = {e for c in app.state.catalog.courses.values() for e in c.extensions}
     for ext in used:
