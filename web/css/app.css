@@ -229,6 +229,11 @@ label.field > span { display: block; font-size: .86rem; color: var(--muted); mar
 .workspace .pane { min-width: 0; }
 .workspace .pane.sticky { position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow: auto; }
 .pages img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 10px; background: #fff; filter: var(--img-filter); }
+/* 回答欄に並べる設問（原本の切り抜き） */
+.setsumon { margin: 14px 0 6px; }
+.setsumon figcaption { display: flex; align-items: center; gap: 6px; font-size: .86rem; color: var(--muted); margin-bottom: 4px; }
+.setsumon img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 6px; background: #fff; filter: var(--img-filter); }
+.setsumon-group { margin-bottom: 18px; }
 .tabs { display: none; }
 .stepper { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; }
 .stepper button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: .86rem; cursor: pointer; }

@@ -1,0 +1,41 @@
+# 午後Ⅰ・午後Ⅱの「設問」の切り抜き範囲（回答欄に並べる原本の設問）の目視確認記録。
+# 方法: python -m tools.ingest.setsumon --sheet <outdir> で全設問の切り抜きの実物を並べ、
+#       ラベルの設問番号と切り抜き先頭の「設問N」が一致し、次の設問の手前まで欠けずに写っていること、
+#       本文やページ番号が混ざっていないことを全件（335個）確認した。
+# 見出しをOCRが読めず断片行から補完した3問（R6 問3・R5 問1・H30 問4 の設問1）も同じシートで確認した。
+# 範囲を作り直して変わった場合は sha256 が一致しなくなり、画面に出なくなる（再確認が必要）。
+reviewed_at: "2026-11-11"
+reviewer: "Claude Code (目視, contact sheet)"
+regions_sha256:
+  2009h21a_st_pm1: d53e2e16f13afbe9
+  2009h21a_st_pm2: 910278a0b10b08c4
+  2010h22a_st_pm1: 392b73e882ab997d
+  2010h22a_st_pm2: 1eca327398db0938
+  2011h23a_st_pm1: f6ae75daac58e524
+  2011h23a_st_pm2: 2f5710a9de3809ed
+  2012h24a_st_pm1: c19c88a0590559ba
+  2012h24a_st_pm2: c0d53f35f76a8d04
+  2013h25a_st_pm1: da691a61da2b6a00
+  2013h25a_st_pm2: 8043bab47be2fc4e
+  2014h26a_st_pm1: 7de4086a1f33809c
+  2014h26a_st_pm2: 749cab16cf570517
+  2015h27a_st_pm1: 743f71f79ef4c834
+  2015h27a_st_pm2: 6076d6a87f11927f
+  2016h28a_st_pm1: 1cf1c8c695c4110e
+  2016h28a_st_pm2: f36c59dee9735584
+  2017h29a_st_pm1: 3a81a18212404321
+  2017h29a_st_pm2: 1da3984427edfcbf
+  2018h30a_st_pm1: 5d09dc2dc099cd9e
+  2018h30a_st_pm2: 9afb58fec788ecd2
+  2019r01a_st_pm1: 6a56d4be1377c465
+  2019r01a_st_pm2: d0d84ddc721d1059
+  2021r03h_st_pm1: 4990e1230c974935
+  2021r03h_st_pm2: 888bc7f0cd52dd98
+  2022r04h_st_pm1: c4726f2d4e579a4a
+  2022r04h_st_pm2: cb906eaecbc9aa64
+  2023r05h_st_pm1: 0876c1166a5ac7c9
+  2023r05h_st_pm2: 2774027735cd551a
+  2024r06h_st_pm1: b70ac321e4df94a6
+  2024r06h_st_pm2: dbf4786c35d56626
+  2025r07h_st_pm1: 5bac4da9305443eb
+  2025r07h_st_pm2: da7fae8e58c6860a

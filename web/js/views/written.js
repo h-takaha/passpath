@@ -1,6 +1,6 @@
 // 記述式（written）: 問題文から根拠を探し、問われたことを短く正確に答える練習。
 // 提出後に公式の解答例（原本）・出題趣旨・採点講評を開示し、AIの講評は推定評価として並べる。
-import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, toast } from '../core.js';
+import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, setsumonFigure, toast } from '../core.js';
 import { setCrumb, go } from '../app.js';
 import { aiChoice, aiPanel } from '../ai.js';
 import { readerMaterial } from '../reader-materials.js';
@@ -59,11 +59,22 @@ export async function writtenView(main, [cid, itemId]) {
     fill(answerPane, 
       h('div', { class: 'row between' }, h('h2', { style: { margin: 0 } }, 'あなたの解答'), status),
       h('p', { class: 'small muted' }, '設問の構成は公式解答例の並びから作っています。字数: ', it.limits_note || '原本の設問を参照', '。'),
-      it.fields.map(f => fieldInput(f, submitted)),
+      setsumonGroups().map(g => h('div', { class: 'setsumon-group' }, setsumonFigure(it, g.key), g.fields.map(f => fieldInput(f, submitted)))),
       submitted ? null : h('div', { class: 'row' },
         h('button', { class: 'btn primary', onclick: () => submit(true) }, '提出してAIに添削してもらう'),
         h('button', { class: 'btn', onclick: () => submit(false) }, '提出して解答例だけ見る')),
       submitted ? reveal() : null);
+  }
+
+  // 設問ごとに、原本の設問（切り抜き）と、その設問の解答欄をまとめる
+  function setsumonGroups() {
+    const groups = [];
+    for (const f of it.fields) {
+      const last = groups[groups.length - 1];
+      if (last && last.key === f.setsumon) last.fields.push(f);
+      else groups.push({ key: f.setsumon, fields: [f] });
+    }
+    return groups;
   }
 
   function fieldInput(f, locked) {

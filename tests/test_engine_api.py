@@ -230,6 +230,23 @@ def test_written_flow(client):
     assert client.get(f"/api/img/{iid}/answer.png").headers["content-type"] == "image/png"
 
 
+def test_setsumon_images_for_answer_fields(client):
+    """記述・論述の回答欄に並べる設問: 設問ごとの原本の切り抜きを返す。"""
+    from urllib.parse import quote
+    iid = "ipa:2025r07h:st:pm1:q1"
+    item = client.get(f"/api/courses/ipa-st/written/{iid}").json()["item"]
+    assert list(item["setsumon_images"]) == ["1", "2", "3"] == list(dict.fromkeys(f["setsumon"] for f in item["fields"]))
+    if not any(get_catalog().sources_dir.glob("*.pdf")):
+        pytest.skip("原本PDFが未取得")
+    assert client.get(item["setsumon_images"]["2"]).headers["content-type"] == "image/png"
+    assert client.get(f"/api/img/{iid}/setsumon/9.png").status_code == 404
+    eid = client.post("/api/courses/ipa-st/essays", json={"item_id": "ipa:2025r07h:st:pm2:q1"}).json()["essay_id"]
+    essay_item = client.get(f"/api/essays/{eid}").json()["item"]
+    assert list(essay_item["setsumon_images"]) == ["ア", "イ", "ウ"]
+    assert essay_item["setsumon_images"]["ア"].endswith(f"/setsumon/{quote('ア')}.png")
+    assert client.get(essay_item["setsumon_images"]["ア"]).headers["content-type"] == "image/png"
+
+
 def test_essay_and_experience_flow(client):
     exp = client.post("/api/ext/st_experience", json={"title": "基幹刷新", "data": {"org_issue": "受注遅延"}}).json()
     eid = client.post("/api/courses/ipa-st/essays", json={"item_id": "ipa:2025r07h:st:pm2:q1"}).json()["essay_id"]

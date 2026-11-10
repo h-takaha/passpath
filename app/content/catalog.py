@@ -142,6 +142,9 @@ class Catalog:
                 })
                 if d["format"] == "essay":
                     item["limits"] = d.get("limits", {})
+                # 設問の切り抜きは、目視確認の記録（範囲ハッシュ）と一致する回のものだけを使う
+                if not d.get("setsumon_review"):
+                    item["setsumon_regions"] = {}
                 fc = (fields.get("items") or {}).get(it["id"])
                 if fc and tax in self.fields:
                     item["field"] = fc["field"]

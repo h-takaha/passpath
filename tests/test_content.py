@@ -84,3 +84,32 @@ def test_course_definition_references_valid_pools():
     assert [s.legacy_name for s in st.subjects] == ["午前Ⅰ", "午前Ⅱ", "午後Ⅰ", "午後Ⅱ"]
     assert cat.citation(st, cat.item("ipa:2025r07h:st:am2:q12")) == "出典：令和7年度 春期 ITストラテジスト試験 午前Ⅱ 問12"
     assert cat.citation(st, cat.item("ipa:2019r01a:koudo:am1:q03")) == "出典：令和元年度 秋期 ITストラテジスト試験 午前Ⅰ 問3"
+
+
+def test_setsumon_regions_cover_every_question_and_are_reviewed():
+    """回答欄に出す設問の切り抜き: 公式の設問の並びと一致し、目視確認の記録が範囲のハッシュに結び付いている。"""
+    from tools.ingest.setsumon import expected_keys, regions_hash
+    review = yaml.safe_load((ROOT / "content/sources/overrides/setsumon_review.yaml").read_text("utf-8"))
+    for pool in ("ipa-st-pm1", "ipa-st-pm2"):
+        for f in pool_files(pool):
+            d = json.loads(f.read_text("utf-8"))
+            assert review["regions_sha256"][f"{d['exam']}_{d['part']}"] == regions_hash(d["items"]), f.name
+            assert d["setsumon_review"], f"{f.name}: 設問の範囲の目視確認記録とハッシュが一致しない"
+            for it in d["items"]:
+                assert list(it["setsumon_regions"]) == expected_keys(it, d["format"]), it["id"]
+                assert not it["setsumon_issues"], it["id"]
+                for regs in it["setsumon_regions"].values():
+                    assert all(r["page"] in it["pages"] and r["rect"][3] - r["rect"][1] > 12 for r in regs), it["id"]
+
+
+def test_unreviewed_setsumon_regions_are_not_served(tmp_path):
+    """確認記録と一致しない回の設問の範囲は、カタログに載せない（画面に出さない）。"""
+    import shutil
+    shutil.copytree(ROOT / "content", tmp_path / "content")
+    f = tmp_path / "content/pools/ipa-st-pm1/2025r07h.json"
+    d = json.loads(f.read_text("utf-8"))
+    d["setsumon_review"] = None
+    f.write_text(json.dumps(d, ensure_ascii=False), "utf-8")
+    cat = Catalog(tmp_path / "content", ROOT / "var" / "sources")
+    assert cat.item("ipa:2025r07h:st:pm1:q1")["setsumon_regions"] == {}
+    assert cat.item("ipa:2024r06h:st:pm1:q1")["setsumon_regions"]
