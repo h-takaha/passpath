@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import date, timedelta
+from urllib.parse import quote
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, Response
@@ -53,6 +54,9 @@ def item_payload(cat: Catalog, course: Course, item: dict, state: dict | None = 
         d["intent"] = item["intent"]
         d["comment"] = item.get("comment", "")
         d["comment_common"] = item.get("comment_common", "")
+        # 回答欄に並べる設問（原本の切り抜き）。キーは設問の番号（B-1: 1, 2, …／B-2: ア, イ, ウ）
+        d["setsumon_images"] = {k: f"/api/img/{item['id']}/setsumon/{quote(k)}.png"
+                                for k in item.get("setsumon_regions") or {}}
         if item["format"] == "written":
             d["fields"] = [{"key": f"{f['setsumon']}{f['sub']}", "setsumon": f["setsumon"], "sub": f["sub"],
                             "limit": f.get("limit"), **({"answer": f["answer"]} if reveal else {})} for f in item["fields"]]
@@ -281,6 +285,18 @@ def item_answer_image(item_id: str, request: Request, dpi: int = 150):
     if not item or item["format"] != "written" or not item.get("answer_regions"):
         raise HTTPException(404)
     png = render_png(cat.doc(item["answer_doc"]), item["answer_regions"], dpi=max(72, min(dpi, 250)))
+    return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=604800"})
+
+
+@router.get("/api/img/{item_id}/setsumon/{key}.png")
+def item_setsumon_image(item_id: str, key: str, request: Request, dpi: int = 150):
+    """設問1つ分の原本の切り抜き（記述・論述の回答欄に並べる）。"""
+    _, cat = ctx(request)
+    item = cat.items.get(item_id)
+    regions = (item or {}).get("setsumon_regions") or {}
+    if key not in regions:
+        raise HTTPException(404)
+    png = render_png(cat.doc(item["question_doc"]), regions[key], dpi=max(72, min(dpi, 250)), trim=True)
     return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=604800"})
 
 

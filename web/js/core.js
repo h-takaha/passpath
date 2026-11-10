@@ -237,4 +237,12 @@ export function sparkline(days) {
 
 export function badge(kind, text) { return h('span', { class: `badge ${kind}` }, text); }
 export const OFFICIAL = () => badge('official', 'IPA公式');
+// 回答欄に並べる設問（原本PDFの切り抜き）。確認済みの範囲が無い問では何も出さない
+export function setsumonFigure(item, key) {
+  const src = item.setsumon_images && item.setsumon_images[key];
+  if (!src) return null;
+  return h('figure', { class: 'setsumon' },
+    h('figcaption', null, OFFICIAL(), h('span', null, `設問${key}（原本）`)),
+    h('img', { src, alt: `設問${key}（原本）`, loading: 'lazy' }));
+}
 export const AI = () => badge('ai', 'AI生成');

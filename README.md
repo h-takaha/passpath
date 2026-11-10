@@ -6,6 +6,7 @@
 最初のコースは **IPA ITストラテジスト試験（ST・2026年度制度）**。
 
 - 科目A-1／A-2（旧午前Ⅰ／Ⅱ）: IPA公式過去問 880問（H21〜R7、全16回分）で演習・復習・模擬試験
+- 科目B-1・B-2の回答欄には、その欄で答える設問を原本の切り抜きで並べる（B-1は設問1・2…ごと、B-2は設問ア・イ・ウごと）
 - 科目B-1（旧午後Ⅰ）: 記述の練習。提出後に公式解答例（原本）・出題趣旨・採点講評を開示、AIは推定評価
 - 科目B-2（旧午後Ⅱ）: 論述の練習。テーマ確認→要求分析→経験選択→構成→執筆→AIフィードバック→改善
 - 実務経験ストック（ST固有）: 論述の材料にする自分の経験を登録し、テーマごとに使える経験をAIが提案
@@ -88,6 +89,9 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 .venv\Scripts\python.exe -m tools.ingest.fetch      # 年度別ページからリンク収集 → PDF取得 → 台帳
 .venv\Scripts\python.exe -m tools.ingest.mcq        # 午前Ⅰ・Ⅱ: OCRで「問N」を特定 → 切り抜き範囲 → 正答と突合
 .venv\Scripts\python.exe -m tools.ingest.pm         # 午後Ⅰ・Ⅱ: 問ごとのページ・解答例・出題趣旨・採点講評
+.venv\Scripts\python.exe -m tools.ingest.setsumon   # 午後Ⅰ・Ⅱ: 回答欄に並べる「設問」の切り抜き範囲（pm の後に実行）
+.venv\Scripts\python.exe -m tools.ingest.setsumon --sheet <outdir>  # 設問の切り抜きの目視確認シート
+.venv\Scripts\python.exe -m tools.ingest.setsumon --record-review   # 目視確認後に設問の範囲ハッシュを記録
 .venv\Scripts\python.exe -m tools.ingest.sheet <exam> <outdir>     # 切り抜きの目視確認シート
 .venv\Scripts\python.exe -m tools.ingest.mcq --record-review [exam] # 目視確認後に範囲ハッシュを記録
 .venv\Scripts\python.exe -m tools.ingest.classify   # 分野（中分類）の推定（ローカルLLM）

@@ -1,6 +1,6 @@
 // 論述式（essay）: AIに書かせるのではなく、自分で合格水準の論文を書けるようになるための工程。
 // テーマ確認 → 設問要求の分析 → 経験の選択 → 構成 → 執筆 → AIフィードバック → 改善
-import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, fmtSec, mdEl, toast } from '../core.js';
+import { h, OFFICIAL, add, api, badge, clear, debounce, fill, fmtDateTime, fmtSec, mdEl, setsumonFigure, toast } from '../core.js';
 import { setCrumb, go } from '../app.js';
 import { aiChoice, aiPanel, providerSwitch, renderMsg } from '../ai.js';
 import { readerMaterial } from '../reader-materials.js';
@@ -105,7 +105,7 @@ export async function essayView(main, [cid, eid]) {
     panels.push(p);
     return h('div', { class: 'stack' },
       h('p', { class: 'small muted' }, '各設問が「何を」「どの観点で」求めているかを、自分の言葉で箇条書きにします。書き落としがあると、どれだけ書いても評価されません。'),
-      KEYS.map(k => area(`設問${k}が求めていること`, e.analysis, k, 4, '例: 背景にある経営上の課題／○○の必要性／経営層への説明 …')),
+      KEYS.map(k => [setsumonFigure(it, k), area(`設問${k}が求めていること`, e.analysis, k, 4, '例: 背景にある経営上の課題／○○の必要性／経営層への説明 …')]),
       h('button', { class: 'btn', onclick: () => feedbackReq('analysis', p) }, 'AIに分析の漏れを確認してもらう'), p);
   }
 
@@ -169,7 +169,7 @@ export async function essayView(main, [cid, eid]) {
     panels.push(p);
     return h('div', { class: 'stack' },
       h('p', { class: 'small muted' }, '段落ごとの見出しと要点を書き、各設問の字数配分を決めます。経営課題 → 自分の判断 → 施策 → 成果 のつながりを意識してください。'),
-      KEYS.map(k => area(`設問${k}の構成（${limText(k)}）`, e.outline, k, 6, '1. 見出し：要点\n2. 見出し：要点')),
+      KEYS.map(k => [setsumonFigure(it, k), area(`設問${k}の構成（${limText(k)}）`, e.outline, k, 6, '1. 見出し：要点\n2. 見出し：要点')]),
       h('button', { class: 'btn', onclick: () => feedbackReq('outline', p) }, 'AIに構成を確認してもらう'), p);
   }
 
@@ -208,7 +208,7 @@ export async function essayView(main, [cid, eid]) {
         };
         ta.addEventListener('input', () => { e.body[k] = ta.value; upd(); updTotal(); touch(); });
         upd();
-        return h('label', { class: 'field' }, h('span', null, `設問${k}`), ta, c);
+        return [setsumonFigure(it, k), h('label', { class: 'field' }, h('span', null, `設問${k}`), ta, c)];
       }),
       h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: async () => {
         await save.now();
