@@ -104,7 +104,8 @@ function subjectCard(cid, s, p, settings) {
     const path = s.module === 'written' ? 'written' : 'essays';
     body = [h('div', { class: 'stats', style: { margin: '8px 0' } },
       stat(`${p.seen}/${p.pool}`, '取り組んだ問題'), stat(p.completed, s.module === 'written' ? '提出済み' : 'フィードバック済み'))];
-    actions = [h('a', { class: 'btn small', href: `/c/${cid}/${path}`, 'data-link': '' }, s.module === 'written' ? '記述の練習' : '論述の練習')];
+    actions = [h('a', { class: 'btn small', href: `/c/${cid}/${path}`, 'data-link': '' }, s.module === 'written' ? '記述の練習' : '論述の練習'),
+      s.module === 'essay' ? h('a', { class: 'btn small', href: `/c/${cid}/essays/answers`, 'data-link': '' }, '模範解答') : null];
   }
   return h('div', { class: 'card' }, head, body, h('div', { class: 'row', style: { marginTop: '10px' } }, actions));
 }

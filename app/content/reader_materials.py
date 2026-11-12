@@ -8,7 +8,12 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
+import pymupdf
+
 from .catalog import ROOT
+
+# 翔泳社B-2の論文例は原稿用紙の版面で、各ページの冒頭に行番号の目盛りが入る
+ANSWER_RULER = re.compile(r"5 10 15 20")
 
 
 def default_root() -> Path:
@@ -26,6 +31,7 @@ class ReaderMaterials:
         self.documents: dict = {}
         self.issues: list[str] = []
         self._checked: dict[str, tuple] = {}
+        self._answer_pages: dict[str, list[int]] = {}
         path = self.root / "index.json"
         if not path.exists():
             return
@@ -68,6 +74,26 @@ class ReaderMaterials:
             return None
         return path
 
+    def answer_pages(self, item_id: str) -> list[int]:
+        """論文例（原稿用紙に書かれた解答例）のページ番号。行番号の目盛り「5 10 15 20」で判定する。
+
+        索引（目視確認済み）は変えず、原本のテキスト層から表示時に求めて原本ハッシュごとに保持する。"""
+        path = self.path(item_id)
+        if path is None:
+            return []
+        sha = self.documents[item_id]["sha256"]
+        if sha not in self._answer_pages:
+            pages = []
+            try:
+                with pymupdf.open(path) as doc:
+                    for i, page in enumerate(doc):
+                        if ANSWER_RULER.search(" ".join(page.get_text().split())[:200]):
+                            pages.append(i + 1)
+            except (RuntimeError, ValueError, OSError):
+                pages = []
+            self._answer_pages[sha] = pages
+        return self._answer_pages[sha]
+
     def info(self, cid: str, item_id: str) -> dict | None:
         if not self.path(item_id):
             return None
@@ -75,4 +101,5 @@ class ReaderMaterials:
         base = f"/api/courses/{quote(cid, safe='')}/reader-materials/{quote(item_id, safe='')}"
         return {"publisher": "翔泳社", "label": "翔泳社・読者特典", "provenance": "publisher",
                 "edition": e["edition"], "pages": e["pages"], "pdf_url": base + "/pdf",
-                "page_url": base + "/pages/", "sha256": e["sha256"]}
+                "page_url": base + "/pages/", "sha256": e["sha256"],
+                "answer_pages": self.answer_pages(item_id) if e.get("part") == "st_pm2" else []}

@@ -8,6 +8,7 @@ import { practiceView } from './views/practice.js';
 import { mockView } from './views/mock.js';
 import { writtenListView, writtenView } from './views/written.js';
 import { essayListView, essayView } from './views/essay.js';
+import { modelAnswersView } from './views/model-answers.js';
 import { historyView } from './views/history.js';
 import { contentView } from './views/content.js';
 import { experienceView } from './ext/st_experience.js';
@@ -29,6 +30,7 @@ const routes = [
   [/^\/c\/([^/]+)\/written\/(.+)$/, () => writtenView],
   [/^\/c\/([^/]+)\/essays$/, () => essayListView],
   [/^\/c\/([^/]+)\/essay\/(\d+)$/, () => essayView],
+  [/^\/c\/([^/]+)\/essays\/answers$/, () => modelAnswersView],
   [/^\/c\/([^/]+)\/history$/, () => historyView],
   [/^\/c\/([^/]+)\/x\/([a-z_]+)$/, (m) => EXTENSIONS[m[2]]?.view],
 ];
