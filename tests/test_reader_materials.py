@@ -131,3 +131,26 @@ def test_missing_and_corrupt_optional_index(tmp_path, monkeypatch):
     root.mkdir()
     (root / "index.json").write_text("broken", "utf-8")
     assert ReaderMaterials(root).issues
+
+
+def test_model_answers_pick_essay_pages(tmp_path, monkeypatch):
+    """B-2の模範解答: 原稿用紙の目盛りのあるページだけを論文例とし、一覧APIで返す。"""
+    source, root, review = (tmp_path / name for name in ("source", "materials", "review"))
+    source.mkdir()
+    with pymupdf.open() as doc:
+        for text in ("Commentary", "Design sheet", "5 10 15 20 25 30 Chapter 1", "5 10 15 20 25 Chapter 2"):
+            doc.new_page().insert_text((40, 60), text)
+        doc.save(source / "ST_R04_pm2_Q2_A_web.pdf")
+    import_folder(source, root, review, get_catalog())
+    record_review(root, review / "candidate.json")
+    assert ReaderMaterials(root).answer_pages(B2) == [3, 4]
+    monkeypatch.setenv("BASIC_AUTH_PASSWORD", "pw")
+    monkeypatch.setenv("STUDY_READER_MATERIALS", str(root))
+    client = TestClient(create_app(tmp_path / "dev.db", get_catalog()))
+    assert client.get("/api/courses/ipa-st/essays/model-answers").status_code == 401
+    data = client.get("/api/courses/ipa-st/essays/model-answers", headers=AUTH).json()
+    assert [i["id"] for i in data["items"]] == [B2]
+    item = data["items"][0]
+    assert item["material"]["answer_pages"] == [3, 4] and item["material"]["provenance"] == "publisher"
+    assert set(item["setsumon_images"]) == {"ア", "イ", "ウ"}
+    assert client.get(item["material"]["page_url"] + "3", headers=AUTH).headers["content-type"] == "image/png"

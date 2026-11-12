@@ -25,7 +25,9 @@ export function readerMaterial(material) {
   fill(body,
     h('p', { class: 'small muted' }, `${material.label}（${material.edition}）。出版社の解答・解説です。`),
     h('a', { class: 'btn small', href: material.pdf_url, target: '_blank', rel: 'noopener' }, '解答・解説PDFを開く'),
-    h('div', { class: 'row' }, prev, counter, next, select), imageBox);
+    h('div', { class: 'row' }, prev, counter, next, select,
+      material.answer_pages && material.answer_pages.length
+        ? h('button', { class: 'btn small', onclick: () => show(material.answer_pages[0]) }, '論文例へ') : null), imageBox);
   return h('details', { class: 'fold reader-material', ontoggle: (ev) => {
     if (ev.currentTarget.open && !loaded) { loaded = true; show(1); }
   } }, h('summary', { style: { scrollMarginTop: '120px' } }, '📘 翔泳社の解答・解説を見る'), body);

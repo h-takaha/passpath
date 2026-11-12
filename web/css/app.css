@@ -378,3 +378,9 @@ pre.code { font-family: var(--mono); font-size: .82rem; background: var(--surfac
 .memo ul { padding-left: 1.2em; display: grid; gap: 4px; }
 .memo ul.memo-options { list-style: none; padding-left: 0; gap: 8px; }
 .memo-options li { border-left: 3px solid var(--border); padding-left: 8px; }
+
+/* B-2 模範解答（翔泳社の論文例）。原本ページは紙面のまま白地で出す */
+.badge.publisher { background: var(--warn-soft); color: var(--warn); }
+.model-answer-bar { position: sticky; top: 53px; z-index: 15; padding: 10px 12px; }
+.model-answer-bar select { flex: 1; min-width: 0; }
+.reader-page { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 6px; }

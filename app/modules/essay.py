@@ -30,6 +30,12 @@ def _row(r) -> dict:
     return d
 
 
+def _title(it: dict) -> str:
+    # 題名（機械読取）: 「問N」だけの行を飛ばし、最初の意味のある行を使う
+    return next((t for t in (re.sub(r"^問\s*\d\s*", "", ln).strip() for ln in it["ocr_text"].splitlines()[:4])
+                 if len(t) > 4), "")[:60]
+
+
 @router.get("/api/courses/{cid}/essays")
 def list_essays(cid: str, request: Request):
     db, cat = ctx(request)
@@ -41,15 +47,32 @@ def list_essays(cid: str, request: Request):
     items = []
     for it in cat.subject_items(course, sub.id):
         es = mine.get(it["id"], [])
-        # 題名（機械読取）: 「問N」だけの行を飛ばし、最初の意味のある行を使う
-        title = next((t for t in (re.sub(r"^問\s*\d\s*", "", ln).strip() for ln in it["ocr_text"].splitlines()[:4])
-                      if len(t) > 4), "")
         items.append({"id": it["id"], "label": f"{it['exam_label']} 問{it['no']}", "exam": it["exam"], "no": it["no"],
-                      "title_ocr": title[:60], "intent": it["intent"][:160],
+                      "title_ocr": _title(it), "intent": it["intent"][:160],
                       "has_reader_material": bool(request.app.state.reader_materials.path(it["id"])),
                       "essays": [{"id": e["id"], "stage": e["stage"], "updated_at": e["updated_at"],
                                   "chars": sum(len(v or "") for v in e["body"].values())} for e in es]})
     return {"subject": sub.to_dict(), "items": items, "stages": STAGES}
+
+
+@router.get("/api/courses/{cid}/essays/model-answers")
+def model_answers(cid: str, request: Request):
+    """翔泳社の論文例（出版社の解答例）を問ごとに通して読むための一覧。IPA公式の解答ではない。"""
+    db, cat = ctx(request)
+    course = get_course(cat, cid)
+    sub = next(s for s in course.subjects if s.module == "essay")
+    store = request.app.state.reader_materials
+    items = []
+    for it in cat.subject_items(course, sub.id):
+        material = store.info(cid, it["id"])
+        if not material:
+            continue
+        p = item_payload(cat, course, it)
+        items.append({"id": it["id"], "label": f"{it['exam_label']} 問{it['no']}", "exam": it["exam"], "no": it["no"],
+                      "title_ocr": _title(it), "setsumon_images": p["setsumon_images"], "limits": p["limits"],
+                      "intent": p["intent"], "material": material})
+    items.sort(key=lambda i: (i["exam"], i["no"]), reverse=True)
+    return {"subject": sub.to_dict(), "items": items}
 
 
 class EssayCreate(BaseModel):

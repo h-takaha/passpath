@@ -18,10 +18,15 @@ export async function essayListView(main, [cid]) {
   add(main, h('h1', null, `${sub.name}（旧${sub.legacy_name}）論述式`),
     h('p', { class: 'small muted' }, `${sub.minutes}分・${sub.questions}問中${sub.answer_count}問。AIは代筆せず、質問と指摘で考えさせるコーチとして働きます。`,
       '自分の経験は「実務経験ストック」に登録しておくと、テーマごとに使える経験を提案できます。'),
+    data.items.some(i => i.has_reader_material) ? h('div', { class: 'card row between' },
+      h('div', null, h('b', null, '📘 模範解答を通して読む'), h('div', { class: 'small muted' },
+        `翔泳社の論文例 ${data.items.filter(i => i.has_reader_material).length}問を、設問と並べて1問ずつ読めます。`)),
+      h('a', { class: 'btn primary', href: `/c/${cid}/essays/answers`, 'data-link': '' }, '模範解答を開く')) : null,
     h('div', { class: 'card item-rows' }, data.items.map(i =>
       h('div', { class: 'item-row' },
         h('div', { class: 'grow' }, h('b', null, i.label), ' ', h('span', null, i.title_ocr), h('span', { class: 'faint small' }, '（題名は機械読取）'),
-          i.has_reader_material ? h('div', { class: 'small' }, '📘 翔泳社解説あり') : null,
+          i.has_reader_material ? h('div', { class: 'small' }, h('span', null, '📘 翔泳社解説あり'), ' ',
+            h('a', { href: `/c/${cid}/essays/answers?item=${encodeURIComponent(i.id)}`, 'data-link': '' }, '模範解答を読む')) : null,
           i.essays.map(e => h('div', { class: 'small' }, h('a', { href: `/c/${cid}/essay/${e.id}`, 'data-link': '' },
             `${STAGE_LABELS[e.stage] || '完了'}・${e.chars}字`), h('span', { class: 'faint' }, ` ${fmtDateTime(e.updated_at)}`)))),
         h('button', { class: 'btn small', onclick: async () => {
