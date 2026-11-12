@@ -153,4 +153,5 @@ def test_model_answers_pick_essay_pages(tmp_path, monkeypatch):
     item = data["items"][0]
     assert item["material"]["answer_pages"] == [3, 4] and item["material"]["provenance"] == "publisher"
     assert set(item["setsumon_images"]) == {"ア", "イ", "ウ"}
+    assert item["intent"] and item["comment"] and item["comment_source"]["url"]  # IPA公式の出題趣旨・採点講評も並べる
     assert client.get(item["material"]["page_url"] + "3", headers=AUTH).headers["content-type"] == "image/png"

@@ -113,3 +113,16 @@ def test_unreviewed_setsumon_regions_are_not_served(tmp_path):
     cat = Catalog(tmp_path / "content", ROOT / "var" / "sources")
     assert cat.item("ipa:2025r07h:st:pm1:q1")["setsumon_regions"] == {}
     assert cat.item("ipa:2024r06h:st:pm1:q1")["setsumon_regions"]
+
+
+def test_pm2_comments_without_headings():
+    """R1以前の採点講評は「問N」の見出し行が無く、「問N（題名）では，…」の段落で区切る。"""
+    from tools.ingest.pm import parse_paragraphs
+    lines = ["平成24 年度 秋期 IT ストラテジスト試験 採点講評", "午後Ⅱ試験", "全問に共通して，重要で", "ある。",
+             "問1（事業戦略について）では，中核であ", "った。", "問2（計画について）", "論述されていた。"]
+    assert parse_paragraphs(lines) == {"common": "全問に共通して，重要である。",
+                                       "1": "問1（事業戦略について）では，中核であった。",
+                                       "2": "問2（計画について）論述されていた。"}
+    from app.content.catalog import get_catalog
+    pm2 = [i for i in get_catalog().items.values() if i["pool"] == "ipa-st-pm2"]
+    assert all(i["comment"] for i in pm2) and all(i["comment_common"] for i in pm2)

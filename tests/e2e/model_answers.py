@@ -14,6 +14,12 @@ OUT = Path("var/model-answers-e2e")
 
 
 def loaded(page, n):
+    # 遅延読み込みなので1枚ずつ表示位置へ送って読み込みを待つ
+    imgs = page.locator("img.reader-page")
+    expect(imgs).to_have_count(n)
+    for k in range(n):
+        imgs.nth(k).scroll_into_view_if_needed()
+        page.wait_for_function("i => i.complete && i.naturalWidth > 0", arg=imgs.nth(k).element_handle())
     page.wait_for_function(
         f"[...document.querySelectorAll('img.reader-page')].length === {n} && "
         "[...document.querySelectorAll('img.reader-page')].every(i => i.complete && i.naturalWidth > 0)")
@@ -40,15 +46,17 @@ def run():
             select = page.get_by_label("問題を選ぶ")
             expect(select.locator("option")).to_have_count(20)
             expect(page.get_by_role("heading", level=2)).to_contain_text("令和4年度 春期 問2")
-            page.evaluate("[...document.querySelectorAll('img.reader-page')].forEach(i => i.scrollIntoView())")
             loaded(page, 4)
             expect(page.locator("figure.setsumon img")).to_have_count(3)
+            review = page.locator("details.ipa-review")
+            assert review.evaluate("e => e.open")
+            expect(review.get_by_text("出題趣旨", exact=True)).to_be_visible()
+            expect(review.get_by_text("採点講評（この問）", exact=True)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "横スクロールが出る"
             page.evaluate("scrollTo(0, 0)")
             page.screenshot(path=str(OUT / f"{mode}-answer.png"))
 
             page.get_by_role("button", name="全ページ", exact=True).click()
-            page.evaluate("[...document.querySelectorAll('img.reader-page')].forEach(i => i.scrollIntoView())")
             loaded(page, 14)
             page.get_by_role("button", name="論文例だけ", exact=True).click()
 

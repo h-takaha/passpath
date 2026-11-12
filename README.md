@@ -95,6 +95,7 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 .venv\Scripts\python.exe -m tools.ingest.sheet <exam> <outdir>     # 切り抜きの目視確認シート
 .venv\Scripts\python.exe -m tools.ingest.mcq --record-review [exam] # 目視確認後に範囲ハッシュを記録
 .venv\Scripts\python.exe -m tools.ingest.classify   # 分野（中分類）の推定（ローカルLLM）
+.venv\Scripts\python.exe -m tools.ingest.pm --comments [exam]  # 採点講評だけをテキスト層から取り直す（OCR不要）
 ```
 
 取込みは Windows 内蔵OCR（日本語）を使うため Windows 専用。稼働（表示）には不要。
@@ -108,7 +109,8 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 出版社の解答・解説として表示し、IPA公式の解答例・AIの講評と区別します。
 
 B-2は「模範解答」画面（ダッシュボードのB-2カード、または論述一覧の「模範解答を開く」）で、
-20問の論文例（原稿用紙の「完成論文サンプル」ページ）を設問ア・イ・ウ（原本）と並べて1問ずつ通読できます。
+20問の論文例（原稿用紙の「完成論文サンプル」ページ）を設問ア・イ・ウ（原本）と、IPA公式の出題趣旨・
+採点講評（この問／全問共通）と並べて1問ずつ通読できます。
 `←` `→` で前後の問、「全ページ」で設計書・解説・採点講評も表示。読了の印と最後に見た問は端末ごとに保存します。
 論文例のページは原稿用紙の行番号の目盛りから判定し、索引は変更しません。
 

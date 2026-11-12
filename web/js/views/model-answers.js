@@ -82,8 +82,12 @@ export async function modelAnswersView(main, [cid]) {
         h('p', { class: 'small muted' }, '字数: ', KEYS.filter(k => lim[k]).map(k => `設問${k} ${limText(lim[k])}`).join(' ／ ')),
         h('details', { class: 'fold', open: true }, h('summary', null, '設問（ア・イ・ウ）'),
           KEYS.map(k => setsumonFigure(it, k))),
-        it.intent ? h('details', { class: 'fold', style: { marginTop: '8px' } },
-          h('summary', null, '出題趣旨'), h('div', { class: 'qhead' }, OFFICIAL()), h('p', { style: { whiteSpace: 'pre-wrap' } }, it.intent)) : null),
+        it.intent || it.comment || it.comment_common ? h('details', { class: 'fold ipa-review', open: true, style: { marginTop: '8px' } },
+          h('summary', null, '出題趣旨・採点講評（IPA公式）'),
+          official('出題趣旨', it.intent),
+          official('採点講評（この問）', it.comment),
+          official('採点講評（全問共通）', it.comment_common),
+          it.comment_source ? h('a', { class: 'small', href: it.comment_source.url, target: '_blank', rel: 'noopener' }, '採点講評PDF（IPA）') : null) : null),
       h('div', { class: 'card stack' },
         h('div', { class: 'row between' },
           h('div', null, badge('publisher', '出版社'), ' ',
@@ -109,6 +113,13 @@ export async function modelAnswersView(main, [cid]) {
   document.addEventListener('keydown', onKey);
   show(idx);
   return () => document.removeEventListener('keydown', onKey);
+}
+
+function official(title, text) {
+  if (!text) return null;
+  return h('div', { class: 'block-official', style: { marginTop: '8px' } },
+    h('div', { class: 'row' }, OFFICIAL(), h('b', null, title)),
+    h('p', { class: 'small', style: { margin: '6px 0 0', whiteSpace: 'pre-wrap' } }, text));
 }
 
 function pageImage(m, p) {

@@ -88,10 +88,37 @@ def _answer_entry(setsumon: str, rest: str) -> dict:
     return {"setsumon": setsumon, "sub": "", "answer": rest}
 
 
+_Q_INLINE = re.compile(r"^問\s*([1-4１-４])\s*[（(]")
+_PART_HEAD = re.compile(r"^午後\s*[ⅠⅡ]\s*試験$")
+
+
+def split_inline(lines: list[str]) -> dict[str, list[str]]:
+    """見出し行の無い採点講評（R1以前）: 「問N（題名）では，…」で始まる段落ごとに区切る。
+
+    題名を含む段落の行はそのまま本文に残す。表題と「午後Ⅱ試験」の後、最初の問までを全問共通とする。"""
+    out: dict[str, list[str]] = {}
+    cur = "preamble"
+    for s in lines:
+        m = _Q_INLINE.match(s)
+        if m and m[1].translate(ZEN) not in out:
+            cur = m[1].translate(ZEN)
+            out[cur] = [s]
+            continue
+        if cur == "preamble" and _PART_HEAD.match(s):
+            cur = "common"
+            out[cur] = []
+            continue
+        out.setdefault(cur, []).append(s)
+    return out
+
+
 def parse_paragraphs(lines: list[str]) -> dict[str, str]:
     """採点講評・午後Ⅱ出題趣旨: 問ごと（と全問共通）の本文。"""
     out = {}
-    for q, body in split_by_question(lines).items():
+    parts = split_by_question(lines)
+    if set(parts) == {"preamble"}:
+        parts = split_inline(lines)
+    for q, body in parts.items():
         if q == "preamble":
             continue
         if body and body[0] == "出題趣旨":
@@ -328,9 +355,33 @@ def ingest_pm2(exam: str, limits: dict[str, dict]) -> dict:
     return data
 
 
+def refresh_comments(targets: list[str]) -> int:
+    """採点講評だけを原本のテキスト層から取り直す。OCR・ページ範囲・切り抜きは触らない。"""
+    changed = 0
+    for exam in targets:
+        for pool, part in (("ipa-st-pm1", "st_pm1"), ("ipa-st-pm2", "st_pm2")):
+            path = POOLS / pool / f"{exam}.json"
+            data = json.loads(path.read_text("utf-8"))
+            if data["comment_doc"]["sha256"] != manifest()[f"{exam}_{part}_cmnt"]["sha256"]:
+                raise ValueError(f"{exam} {part}: 採点講評の原本が台帳と一致しません")
+            comments = parse_paragraphs(doc_text_lines(f"{exam}_{part}_cmnt"))
+            before = json.dumps(data, ensure_ascii=False, sort_keys=True)
+            data["comment_common"] = comments.get("common", "")
+            for it in data["items"]:
+                it["comment"] = comments.get(str(it["no"]), "")
+            if json.dumps(data, ensure_ascii=False, sort_keys=True) != before:
+                write_json(path, data)
+                changed += 1
+                print(f"{exam} {part}: 採点講評を更新")
+    return changed
+
+
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--record-review"]:
         record_review(argv[1:] or exams())
+        return 0
+    if argv[:1] == ["--comments"]:
+        refresh_comments(argv[1:] or exams())
         return 0
 
     from .common import OVERRIDES
