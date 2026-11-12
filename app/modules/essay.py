@@ -70,7 +70,8 @@ def model_answers(cid: str, request: Request):
         p = item_payload(cat, course, it)
         items.append({"id": it["id"], "label": f"{it['exam_label']} 問{it['no']}", "exam": it["exam"], "no": it["no"],
                       "title_ocr": _title(it), "setsumon_images": p["setsumon_images"], "limits": p["limits"],
-                      "intent": p["intent"], "material": material})
+                      "intent": p["intent"], "comment": p["comment"], "comment_common": p["comment_common"],
+                      "comment_source": p["comment_source"], "material": material})
     items.sort(key=lambda i: (i["exam"], i["no"]), reverse=True)
     return {"subject": sub.to_dict(), "items": items}
 

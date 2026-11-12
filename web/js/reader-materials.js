@@ -12,6 +12,8 @@ export function readerMaterial(material) {
   const prev = h('button', { class: 'btn small', onclick: () => show(page - 1) }, '前のページ');
   const next = h('button', { class: 'btn small', onclick: () => show(page + 1) }, '次のページ');
   function show(n) {
+    // 開いた直後の toggle より先にページを選んだ場合も、その選択を1ページ目で上書きしない
+    loaded = true;
     page = Math.max(1, Math.min(material.pages, n));
     counter.textContent = `${page} / ${material.pages}ページ`;
     select.value = String(page);
