@@ -1,0 +1,95 @@
+{
+  "pool": "aws-saa-gen",
+  "exam": "2026g00",
+  "exam_label": "見本",
+  "exam_name": "SAA-C03 生成問題（見本）",
+  "part": "saa",
+  "part_label": "SAA-C03",
+  "format": "mcqx",
+  "provenance": "ai_generated",
+  "taxonomy": "aws-saa-c03",
+  "note": "画面と採点の動作確認用に手で書いた見本。生成ツールの照合・目視確認を経ていないため verified: false（出題しない）。",
+  "items": [
+    {
+      "id": "gen:aws-saa:2026g00:q01",
+      "no": 1,
+      "task": "4.1",
+      "topic": "S3ストレージクラスの選択",
+      "stem": "ある企業は、監査のために保存するログファイルを毎日Amazon S3に書き込んでいる。ログは書き込み後ほとんど参照されず、7年間保持する必要がある。監査で必要になった場合は、取り出しに最大12時間かかってもよい。最もコストの低いストレージクラスはどれか。",
+      "choices": [
+        {"key": "A", "text": "S3 Standard"},
+        {"key": "B", "text": "S3 Standard-Infrequent Access（S3 Standard-IA）"},
+        {"key": "C", "text": "S3 Glacier Instant Retrieval"},
+        {"key": "D", "text": "S3 Glacier Deep Archive"}
+      ],
+      "answer": ["D"],
+      "select": 1,
+      "rationale": [
+        {"key": "A", "correct": false, "claim": "頻繁にアクセスするデータ向けのクラス", "reason": "ほとんど参照しない長期保存には保管料金が高い"},
+        {"key": "B", "correct": false, "claim": "アクセス頻度は低いがすぐに取り出したいデータ向け", "reason": "即時取り出しは不要で、アーカイブ用のクラスより保管料金が高い"},
+        {"key": "C", "correct": false, "claim": "ミリ秒で取り出せるアーカイブ向けのクラス", "reason": "即時取り出しは要件にないため、Deep Archive より保管料金が高い"},
+        {"key": "D", "correct": true, "claim": "最も保管料金が低い長期アーカイブ向けのクラス", "reason": "標準の取り出しは12時間以内で、要件の上限に収まる"}
+      ],
+      "sources": [
+        {"url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html", "note": "ストレージクラスごとの用途と取り出し時間"}
+      ],
+      "generated": {"provider": "claude", "model": "claude-opus-5-5", "at": "2026-11-14T00:00:00+09:00", "method": "hand-written sample"},
+      "verified": false
+    },
+    {
+      "id": "gen:aws-saa:2026g00:q02",
+      "no": 2,
+      "task": "4.4",
+      "topic": "S3へのプライベートな接続",
+      "stem": "プライベートサブネットのEC2インスタンスが、同じリージョンのAmazon S3バケットへ大量のデータを書き込んでいる。現在はNATゲートウェイ経由で通信しており、データ処理料金が高い。インターネットを経由せず、追加の時間料金もかけずに通信するにはどうすべきか。",
+      "choices": [
+        {"key": "A", "text": "S3のゲートウェイ型VPCエンドポイントを作成し、プライベートサブネットのルートテーブルに関連付ける"},
+        {"key": "B", "text": "NATゲートウェイをNATインスタンスに置き換える"},
+        {"key": "C", "text": "インスタンスをパブリックサブネットに移し、Elastic IPアドレスを割り当てる"},
+        {"key": "D", "text": "AWS Site-to-Site VPN を構成してS3へ接続する"}
+      ],
+      "answer": ["A"],
+      "select": 1,
+      "rationale": [
+        {"key": "A", "correct": true, "claim": "ゲートウェイ型エンドポイントはルートテーブルでS3への経路を作る", "reason": "インターネットやNATを経由せず、ゲートウェイ型エンドポイント自体に追加料金はかからない"},
+        {"key": "B", "correct": false, "claim": "NATインスタンスで送信元アドレスを変換する", "reason": "インスタンスの料金と運用負担が残り、インターネット側の経路を使うことも変わらない"},
+        {"key": "C", "correct": false, "claim": "インターネットゲートウェイ経由で直接通信する", "reason": "インターネットを経由し、インスタンスを外部に公開することになる"},
+        {"key": "D", "correct": false, "claim": "オンプレミスとVPCを暗号化トンネルで結ぶ", "reason": "VPC内のインスタンスからS3への経路を作るものではない"}
+      ],
+      "sources": [
+        {"url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html", "note": "S3のゲートウェイエンドポイント（追加料金なし、ルートテーブルで経路を作る）"}
+      ],
+      "generated": {"provider": "claude", "model": "claude-opus-5-5", "at": "2026-11-14T00:00:00+09:00", "method": "hand-written sample"},
+      "verified": false
+    },
+    {
+      "id": "gen:aws-saa:2026g00:q03",
+      "no": 3,
+      "task": "2.2",
+      "topic": "マルチAZによる高可用性",
+      "stem": "Webアプリケーションが、1つのアベイラビリティーゾーン（AZ）にある1台のEC2インスタンスと、1台のAmazon RDS for MySQL DBインスタンスで動いている。1つのAZに障害が起きてもサービスを続けられるようにしたい。どの2つを組み合わせるべきか。（2つ選択）",
+      "choices": [
+        {"key": "A", "text": "EC2インスタンスを複数のAZにまたがるAuto Scalingグループで起動し、Application Load Balancerの背後に置く"},
+        {"key": "B", "text": "EC2インスタンスをより大きなインスタンスタイプに変更する"},
+        {"key": "C", "text": "RDS DBインスタンスをマルチAZ配置に変更する"},
+        {"key": "D", "text": "同じAZにRDSのリードレプリカを作成する"},
+        {"key": "E", "text": "EBSスナップショットを毎日取得する"}
+      ],
+      "answer": ["A", "C"],
+      "select": 2,
+      "rationale": [
+        {"key": "A", "correct": true, "claim": "複数AZにインスタンスを分散し、ロードバランサーが正常なインスタンスへ振り分ける", "reason": "1つのAZが止まっても、他のAZのインスタンスで処理を続けられる"},
+        {"key": "B", "correct": false, "claim": "1台の性能を上げる", "reason": "台数もAZも1つのままで、AZ障害には耐えられない"},
+        {"key": "C", "correct": true, "claim": "別のAZにスタンバイを置き、障害時に自動でフェイルオーバーする", "reason": "DB層もAZ障害に耐えられるようになる"},
+        {"key": "D", "correct": false, "claim": "読み取りを分散するための複製", "reason": "同じAZにあるため、そのAZの障害で一緒に止まる"},
+        {"key": "E", "correct": false, "claim": "ディスクのバックアップ", "reason": "復旧には使えるが、障害中もサービスを続ける仕組みではない"}
+      ],
+      "sources": [
+        {"url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html", "note": "マルチAZ DBインスタンス配置（別AZのスタンバイと自動フェイルオーバー）"},
+        {"url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html", "note": "複数AZへの分散による耐障害性"}
+      ],
+      "generated": {"provider": "claude", "model": "claude-opus-5-5", "at": "2026-11-14T00:00:00+09:00", "method": "hand-written sample"},
+      "verified": false
+    }
+  ]
+}

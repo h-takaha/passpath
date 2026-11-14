@@ -49,7 +49,9 @@ def ask(a: AskIn, request: Request):
         raise HTTPException(400, "unknown provider")
     thread = a.thread or f"{a.course}:{a.item_id}:{a.kind}"
     cache_key, personal, choice = None, True, None
-    if a.quick and a.kind == "mcq" and item and item["format"] == "mcq4":
+    if a.quick and a.kind == "mcq" and item and item["format"] == "mcqx" and a.quick in CODEX_ONLY_QUICKS:
+        raise HTTPException(400, "生成問題（複数選択を含む）は図解の対象外です")
+    if a.quick and a.kind == "mcq" and item and item["format"] in ("mcq4", "mcqx"):
         if a.quick in GENERIC_QUICKS:
             # 学習者に依らない解説: 問題ごとに保存して使い回す
             # 図解は画像で作るので、以前の図（JSONだけ）とは別のキーで保存する

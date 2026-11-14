@@ -166,7 +166,11 @@ def dashboard(db: Database, cat: Catalog, course: Course) -> dict:
     if setting(db, course.id, "a1_exempt", False):
         mcq_subjects = [s for s in mcq_subjects if s != "A1"]
     fields = field_stats(db, cat, course, mcq_subjects)
+    # 分野がAIの推定分類か（IPA）、生成時に割り当てた出題範囲か（生成問題）
+    items = [i for s in mcq_subjects for i in cat.subject_items(course, s, verified_only=False)]
+    estimated = any(i.get("field_provenance", "estimated") != "generated" for i in items)
     return {
+        "fields_estimated": estimated,
         "subjects": subject_progress(db, cat, course),
         "fields": fields,
         "weak_fields": sorted([f for f in fields if f["weak"]], key=lambda f: f["accuracy"])[:6],

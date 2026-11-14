@@ -53,7 +53,8 @@ async function renderToday(box, cid, minutes) {
     h('div', { class: 'row between' }, h('h2', { style: { margin: 0 } }, '今日の学習'), seg),
     h('p', { class: 'small muted', style: { margin: '6px 0 0' } }, plan.focus),
     plan.blocks.length ? plan.blocks.map((b, i) => planBlock(cid, b, i === 0)) :
-      h('p', { class: 'empty' }, '図解生成済みの未回答問題はありません。図解が増えたら出題します。復習は「演習」から選べます。'),
+      h('p', { class: 'empty' }, plan.require_infographic === false ? '未回答の問題はありません。復習は「演習」から選べます。'
+        : '図解生成済みの未回答問題はありません。図解が増えたら出題します。復習は「演習」から選べます。'),
   );
 }
 
@@ -66,7 +67,7 @@ function planBlock(cid, b, first) {
     return h('div', { class: 'plan-block' },
       h('div', { class: 'row between' },
         h('div', null, h('b', null, b.title), h('span', { class: 'muted small' }, ` 約${b.minutes}分`),
-          h('div', { class: 'small muted' }, `図解生成済み・未回答 ${b.items.length}問`)),
+          h('div', { class: 'small muted' }, `${b.require_infographic === false ? '' : '図解生成済み・'}未回答 ${b.items.length}問`)),
         h('button', { class: `btn ${first ? 'primary big' : ''}`, onclick: start }, '始める')),
       h('details', null, h('summary', { class: 'small muted', style: { cursor: 'pointer' } }, '選んだ理由を見る'),
         h('ul', { class: 'plan-items' }, b.items.map(i => h('li', null, h('span', { class: 'why' }, i.label), h('span', null, i.reason))))));
@@ -87,7 +88,7 @@ function planBlock(cid, b, first) {
 function subjectCard(cid, s, p, settings) {
   const exempt = s.exemptable && settings.a1_exempt;
   const head = h('div', { class: 'row between' },
-    h('div', null, h('h3', { style: { margin: 0 } }, `${s.name}`, h('span', { class: 'muted small' }, ` （旧${s.legacy_name}）`)),
+    h('div', null, h('h3', { style: { margin: 0 } }, `${s.name}`, s.legacy_name ? h('span', { class: 'muted small' }, ` （旧${s.legacy_name}）`) : null),
       h('div', { class: 'small muted' }, `${s.format}・${s.minutes}分・${s.answer_count === s.questions ? `${s.questions}問` : `${s.questions}問中${s.answer_count}問`}`)),
     exempt ? badge('est', '免除設定中') : null);
   let body, actions;
@@ -117,7 +118,7 @@ function weaknessCard(cid, d) {
   return h('div', null,
     h('div', { class: 'section-title' }, h('h2', null, '弱点と伸び'), h('a', { class: 'small', href: `/c/${cid}/history`, 'data-link': '' }, '分析と履歴をすべて見る')),
     h('div', { class: 'grid cols-2' },
-      h('div', { class: 'card' }, h('h3', null, '苦手な分野 ', badge('est', '分類は推定')),
+      h('div', { class: 'card' }, h('h3', null, '苦手な分野 ', d.fields_estimated === false ? null : badge('est', '分類は推定')),
         weak.length ? weak.map(f => hbar(f.name, f.accuracy, `${f.ok}/${f.n}`, 'weak'))
           : h('p', { class: 'small muted' }, `まだ判定できません（各分野${d.criteria.min_attempts}回以上解くと、正答率${Math.round(d.criteria.weak_threshold * 100)}%未満を苦手として表示）`),
         weak.length ? h('a', { class: 'btn small', style: { marginTop: '8px' }, href: `/c/${cid}/practice?status=weak`, 'data-link': '' }, '苦手分野を演習') : null),
@@ -143,6 +144,6 @@ function settingsCard(cid, c, settings) {
     } }), `${a1.name}は免除される（今日の学習・弱点分析から外す）`) : null;
   return h('div', { class: 'card stack' }, toggle, a1 ? h('div', { class: 'small muted' }, a1.exemption_note) : null,
     h('div', { class: 'small' }, '公式情報: ', h('a', { href: c.official_url, target: '_blank', rel: 'noopener' }, '試験区分の案内'), ' ・ ',
-      h('a', { href: c.past_questions_url, target: '_blank', rel: 'noopener' }, '過去問題（IPA）'), ' ・ ',
+      h('a', { href: c.past_questions_url, target: '_blank', rel: 'noopener' }, c.past_questions_label || '過去問題（IPA）'), ' ・ ',
       h('a', { href: '/content', 'data-link': '' }, '教材の取込状況と出典')));
 }

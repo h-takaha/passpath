@@ -41,6 +41,7 @@ def item_payload(cat: Catalog, course: Course, item: dict, state: dict | None = 
         "field": item.get("field"), "field_name": item.get("field_name"), "topic": item.get("topic"),
         "field_provenance": item.get("field_provenance"),
         "verified": item["verified"], "issues": item.get("issues", []),
+        "provenance": item.get("provenance", "official"),
         "state": {k: state[k] for k in ("attempts", "wrong", "favorite", "retry", "due_on", "last_correct", "step")
                   if k in state} if state else None,
     }
@@ -49,6 +50,19 @@ def item_payload(cat: Catalog, course: Course, item: dict, state: dict | None = 
         d["image"] = f"/api/img/{item['id']}.png"
         if reveal:
             d["answer"] = item["answer"]
+    elif item["format"] == "mcqx":
+        # 生成問題: 本文テキスト。正答・選択肢ごとの判断・根拠は回答後に出す
+        d["stem"] = item["stem"]
+        d["choices"] = [c["key"] for c in item["choices"]]
+        d["choice_texts"] = {c["key"]: c["text"] for c in item["choices"]}
+        d["select"] = item["select"]
+        d["task"] = item["task"]
+        d["generated"] = item["generated"]
+        d["review"] = item.get("review")
+        if reveal:
+            d["answer"] = item["answer"]
+            d["rationale"] = item.get("rationale", [])
+            d["sources"] = item["sources"]
     else:
         d["pages"] = [f"/api/img/{item['id']}/page/{k}.png" for k in range(len(item["pages"]))]
         d["intent"] = item["intent"]
@@ -155,7 +169,8 @@ def start_plan(cid: str, p: PlanStart, request: Request):
     plan = planner.build_plan(db, cat, course, p.minutes)
     block = next((b for b in plan["blocks"] if b["kind"] == "mcq"), None)
     if not block:
-        raise HTTPException(400, "図解生成済みの未回答問題がありません。復習は「演習」から選べます。")
+        what = "図解生成済みの未回答問題" if course.require_infographic else "未回答の問題"
+        raise HTTPException(400, f"{what}がありません。復習は「演習」から選べます。")
     sid = study.create_session(db, course=cid, mode="today", title=f"今日の学習（{plan['minutes']}分）",
                                items=[i["item_id"] for i in block["items"]],
                                reasons={i["item_id"]: i["reason"] for i in block["items"]},
@@ -249,7 +264,8 @@ def start_practice(cid: str, p: PracticeIn, request: Request):
         random.shuffle(items)
     items = items[: max(1, min(p.count, 100))]
     label = STATUS_LABELS.get(p.status, "")
-    sub = course.subject(p.subject).name if p.subject else "四択"
+    mcq_subs = [s for s in course.subjects if s.module == "mcq"]
+    sub = course.subject(p.subject).name if p.subject else ("四択" if len(mcq_subs) != 1 else mcq_subs[0].name)
     sid = study.create_session(db, course=cid, mode="practice", title=f"{sub}・{label}（{len(items)}問）",
                                items=[i["id"] for i in items], config=p.model_dump())
     return {"session_id": sid}

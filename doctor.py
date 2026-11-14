@@ -39,12 +39,20 @@ def main() -> int:
     load_dotenv()
     from app.content.catalog import Catalog
     cat = Catalog()
+    generated_pools = {p for p, items in cat.pools.items() if items and all(i["provenance"] == "ai_generated" for i in items)}
     for cid, c in cat.courses.items():
         counts = {s.id: len(cat.subject_items(c, s.id)) for s in c.subjects}
-        report(f"コース {cid}", all(counts.values()), json.dumps(counts))
-    unverified = [i for i in cat.items.values() if not i["verified"]]
+        if all(set(s.pools) <= generated_pools for s in c.subjects):
+            # 生成問題だけのコース: 確認済みの問題が無くても起動は妨げない（生成ツールで追加する）
+            report(f"コース {cid}", True, json.dumps(counts) + "（生成問題。確認済みのものだけ出題）")
+        else:
+            report(f"コース {cid}", all(counts.values()), json.dumps(counts))
+    unverified = [i for i in cat.items.values() if not i["verified"] and i["provenance"] != "ai_generated"]
     report("教材の検証", not unverified, f"未確認 {len(unverified)} 件（未確認は出題しない）")
-    classified = sum(1 for i in cat.items.values() if i.get("field"))
+    gen = [i for i in cat.items.values() if i["provenance"] == "ai_generated"]
+    if gen:
+        report("生成問題", True, f"確認済み {sum(i['verified'] for i in gen)}/{len(gen)}（未確認は出題しない）")
+    classified = sum(1 for i in cat.items.values() if i.get("field") and i["format"] == "mcq4")
     mcq = sum(1 for i in cat.items.values() if i["format"] == "mcq4")
     report("分野の推定分類", classified == mcq, f"{classified}/{mcq}（python -m tools.ingest.classify）")
 

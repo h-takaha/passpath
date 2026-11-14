@@ -23,7 +23,8 @@ export async function historyView(main, [cid]) {
           : `取り組み ${s.seen}/${s.pool} ・ 完了 ${s.completed}`)),
         h('p', { class: 'small faint', style: { margin: '6px 0 0' } }, `定着 = ${d.criteria.mastered}`))),
 
-    h('div', { class: 'section-title' }, h('h2', null, '分野別の正答状況'), badge('est', '分類はAIによる推定（IPAは分野を公表していない）')),
+    h('div', { class: 'section-title' }, h('h2', null, '分野別の正答状況'), d.fields_estimated === false ? badge('ai', '分野は生成時に割り当てた出題範囲（試験ガイドのタスク）')
+      : badge('est', '分類はAIによる推定（IPAは分野を公表していない）')),
     h('div', { class: 'card' }, d.fields.length ? [
       h('div', { class: 'hbar small muted' }, h('span', null, '分野'), h('span', null, '正答率（全回答）'), h('span', { class: 'num' }, '正解/回答')),
       d.fields.map(f => hbar(`${f.name}${f.improving ? ' ↑' : ''}`, f.accuracy, `${f.ok}/${f.n}`, f.weak ? 'weak' : f.accuracy >= 0.8 ? 'good' : ''))]
