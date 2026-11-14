@@ -80,6 +80,24 @@ def set_flag(db: Database, course: str, subject: str, item_id: str, flag: str, v
                   (course, item_id, subject, int(value)))
 
 
+def set_reported(db: Database, course: str, subject: str, item_id: str, review_sha: str | None) -> None:
+    """生成問題の通報。review_sha（通報した時点の確認ハッシュ）を保存し、None で取り消す。"""
+    with db.tx() as c:
+        c.execute("INSERT INTO item_state(course, item_id, subject, reported, reported_at) VALUES (?,?,?,?,?) "
+                  "ON CONFLICT(course, item_id) DO UPDATE SET reported=excluded.reported, reported_at=excluded.reported_at",
+                  (course, item_id, subject, review_sha, now_iso() if review_sha else None))
+
+
+def reported_ids(db: Database, cat, course: str) -> set[str]:
+    """通報された時点から中身が変わっていない（確認ハッシュが同じ）生成問題。出題しない。"""
+    out = set()
+    for r in db.q("SELECT item_id, reported FROM item_state WHERE course=? AND reported IS NOT NULL", (course,)):
+        it = cat.items.get(r["item_id"])
+        if it and (it.get("review") or {}).get("sha256") == r["reported"]:
+            out.add(r["item_id"])
+    return out
+
+
 def item_states(db: Database, course: str) -> dict[str, dict]:
     return {r["item_id"]: dict(r) for r in db.q("SELECT * FROM item_state WHERE course=?", (course,))}
 

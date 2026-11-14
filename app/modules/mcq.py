@@ -185,7 +185,7 @@ def start_mock(cid: str, m: MockIn, request: Request):
     sub = course.subject(m.subject)
     if sub.module != "mcq":
         raise HTTPException(400, "模擬試験は四択の科目のみ")
-    pool = cat.subject_items(course, sub.id)
+    pool = planner.servable(db, cat, course, sub.id)
     n, minutes = sub.questions, sub.minutes
     if m.short:
         n, minutes = max(5, n // 3), max(10, minutes // 3)
@@ -220,7 +220,7 @@ def mock_options(cid: str, request: Request):
     for s in course.subjects:
         if s.module != "mcq":
             continue
-        pool = cat.subject_items(course, s.id)
+        pool = planner.servable(db, cat, course, s.id)
         exams = sorted({(i["exam"], i["exam_label"]) for i in pool}, reverse=True)
         full = [{"id": e, "label": l} for e, l in exams if sum(1 for i in pool if i["exam"] == e) >= s.questions]
         out.append({"id": s.id, "name": s.name, "legacy_name": s.legacy_name, "questions": s.questions,

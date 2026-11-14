@@ -5,7 +5,7 @@
 
 最初のコースは **IPA ITストラテジスト試験（ST・2026年度制度）**。
 2つ目の **AWS Certified Solutions Architect – Associate（SAA-C03）** は、本番の問題が非公開のためAI生成問題で学ぶ
-（根拠照合・目視確認済みのものだけ出題。生成ツールは準備中で、いまは出題できる問題がない。`docs/aws-saa.md`）。
+（根拠ページとの照合と、別のAIによる点検を経たものだけ出題。問題は `tools.generate.saa` で作る。`docs/aws-saa.md`）。
 
 - 科目A-1／A-2（旧午前Ⅰ／Ⅱ）: IPA公式過去問 880問（H21〜R7、全16回分）で演習・復習・模擬試験
 - 科目B-1・B-2の回答欄には、その欄で答える設問を原本の切り抜きで並べる（B-1は設問1・2…ごと、B-2は設問ア・イ・ウごと）
@@ -127,6 +127,19 @@ PDFと索引はgit管理外の `var/reader_materials/` に保存します（`STU
 追加・変更後はサーバーを起動し直すと読み込みます。取り込み済み資料と異なるPDFの上書きは拒否します。
 稼働環境で利用するには、コードの配布とは別に、確認済みの保管フォルダを稼働環境へ配置する必要があります。
 教材PDF・索引・確認シートをGitや外部サービスへ送る手順はありません。
+
+### AWS SAA-C03 の生成問題
+
+```powershell
+.venv\Scripts\python.exe -m tools.generate.saa generate --batch 2026g01 --count 10   # Codex で生成し、根拠ページと照合（ChatGPTの利用枠）
+.venv\Scripts\python.exe -m tools.generate.saa sheet --batch 2026g01                 # 確認シート var/gen/2026g01/sheet.html（点検するAIが読む）
+.venv\Scripts\python.exe -m tools.generate.saa record-review --batch 2026g01 --accept c01,c03 --reviewer claude-opus-5-5  # 点検で通した候補だけを教材へ
+.venv\Scripts\python.exe -m tools.generate.saa reported --db var\study.db         # 学習者が「おかしい」と通報した問題
+```
+
+候補・照合の記録・取得したページ本文は `var/gen/`（git管理外）に置きます。教材へ書くのは `record-review` だけです。
+解いていて違和感がある問題は、回答後の「この問題はおかしい」を押してください。理由が分からなくても構いません。
+その問題は出題から外れ、点検をやり直すまで出ません。
 
 ## 資格の追加
 

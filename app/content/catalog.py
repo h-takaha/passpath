@@ -14,6 +14,8 @@ from pathlib import Path
 import pymupdf
 import yaml
 
+from .generated import review_hash
+
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "content"
 SOURCES = ROOT / "var" / "sources"
@@ -222,6 +224,10 @@ class Catalog:
             raise ValueError(f"{path}: {iid} の正答が選択肢・選ぶ数（select）と合わない")
         if item["verified"] and not item.get("review", {}).get("sha256"):
             raise ValueError(f"{path}: {iid} は確認の記録（review.sha256）が無いのに verified")
+        if item["verified"] and item["review"]["sha256"] != review_hash(item):
+            # 確認した後に中身が変わった: 出題せず、確認し直すまで隔離する
+            item["verified"] = False
+            item["issues"] = list(item.get("issues", [])) + ["確認後に内容が変わったため未確認（確認し直す）"]
 
     # --- 問題の取得 -----------------------------------------------------------------
     def item(self, item_id: str) -> dict:

@@ -19,7 +19,11 @@ POOL = "content/pools/aws-saa-gen/2026g00.json"
 
 
 def _copy(tmp_path, edit=None) -> Path:
+    """教材の一時コピー。生成プールは見本（2026g00）だけにして、記録済みの生成問題に左右されないようにする。"""
     shutil.copytree(ROOT / "content", tmp_path / "content")
+    for f in (tmp_path / "content/pools/aws-saa-gen").glob("*.json"):
+        if f.name != "2026g00.json":
+            f.unlink()
     f = tmp_path / POOL
     d = json.loads(f.read_text("utf-8"))
     if edit:
@@ -29,9 +33,21 @@ def _copy(tmp_path, edit=None) -> Path:
 
 
 def _verify_all(d):
+    from app.content.generated import review_hash
     for it in d["items"]:
         it["verified"] = True
-        it["review"] = {"sha256": "0" * 64, "at": "2026-11-14T00:00:00+09:00", "checks": ["test"]}
+        it["review"] = {"sha256": review_hash(it), "at": "2026-11-14T00:00:00+09:00", "checks": ["test"]}
+
+
+def test_changed_after_review_is_not_served(tmp_path):
+    """確認した後に中身が変わった生成問題は未確認として扱い、出題しない。"""
+    def edit(d):
+        _verify_all(d)
+        d["items"][0]["stem"] += "（変更）"
+    cat = Catalog(_copy(tmp_path, edit), ROOT / "var" / "sources")
+    items = {i["id"]: i for i in cat.pools["aws-saa-gen"]}
+    assert not items["gen:aws-saa:2026g00:q01"]["verified"] and items["gen:aws-saa:2026g00:q01"]["issues"]
+    assert items["gen:aws-saa:2026g00:q02"]["verified"]
 
 
 @pytest.fixture()
@@ -43,7 +59,8 @@ def client(tmp_path, monkeypatch):
     return c
 
 
-def test_generated_pool_in_repo_is_well_formed_and_not_served():
+def test_generated_pool_in_repo_is_well_formed():
+    from app.content.generated import review_hash
     cat = Catalog()
     items = cat.pools["aws-saa-gen"]
     assert items and all(i["provenance"] == "ai_generated" and i["format"] == "mcqx" for i in items)
@@ -52,8 +69,16 @@ def test_generated_pool_in_repo_is_well_formed_and_not_served():
         assert i["field_provenance"] == "generated" and i["field"] == i["task"]
         assert {r["key"] for r in i["rationale"]} == {c["key"] for c in i["choices"]}
         assert {r["key"] for r in i["rationale"] if r["correct"]} == set(i["answer"].split(","))
-        assert not i["verified"]  # 手書きの見本は照合・目視確認を経ていない
-    assert cat.subject_items(cat.courses["aws-saa"], "SAA") == []
+        if i["exam"] == "2026g00":
+            assert not i["verified"]  # 手書きの見本は照合・点検を経ていない
+            continue
+        # 記録された生成問題: 照合済み（引用が本文に実在）、生成とは別のAIが点検、ハッシュが中身と一致
+        assert i["verified"], i["id"]
+        assert i["review"]["checks"] == ["grounding", "ai-review"] and i["review"]["sha256"] == review_hash(i)
+        assert i["review"]["reviewer"].split(" ")[0] != i["generated"]["model"].split(" ")[0]
+        assert i["grounding"]["verdict"] == "supported" and all(e["found"] for e in i["grounding"]["evidence"])
+    served = cat.subject_items(cat.courses["aws-saa"], "SAA")
+    assert served and all(i["exam"] != "2026g00" for i in served)
     # 公式のプールに生成問題は無い
     assert all(i["provenance"] == "official" for p, its in cat.pools.items() if p != "aws-saa-gen" for i in its)
 
@@ -136,3 +161,27 @@ def test_ai_context_for_generated_item(client):
     r = client.post("/api/ai/ask", json={"course": "aws-saa", "item_id": "gen:aws-saa:2026g00:q03", "kind": "mcq",
                                          "quick": "infographic"})
     assert r.status_code == 400
+
+
+def test_report_removes_item_until_content_changes(client):
+    iid = "gen:aws-saa:2026g00:q01"
+    assert client.post(f"/api/courses/aws-saa/items/{iid}/report", json={"value": True}).json()["reported"] is True
+    shown = client.get(f"/api/courses/aws-saa/items/{iid}").json()
+    assert shown["reported"] is True
+    plan = client.get("/api/courses/aws-saa/plan?minutes=15").json()
+    assert iid not in [i["item_id"] for b in plan["blocks"] for i in b["items"]]
+    assert client.get("/api/courses/aws-saa/mock/options").json()["subjects"][0]["available"] == 2
+    # 点検をやり直して中身が変わった（ハッシュが変わった）ら、通報は自動で外れる
+    client.cat.items[iid]["review"] = {"sha256": "1" * 64}
+    from app.engine import study
+    assert iid not in study.reported_ids(client.app.state.db, client.cat, "aws-saa")
+    client.cat.items[iid]["review"]["sha256"] = client.app.state.db.one(
+        "SELECT reported FROM item_state WHERE item_id=?", (iid,))["reported"]
+    # 取り消し
+    assert client.post(f"/api/courses/aws-saa/items/{iid}/report", json={"value": False}).json()["reported"] is False
+    assert iid not in study.reported_ids(client.app.state.db, client.cat, "aws-saa")
+
+
+def test_official_items_cannot_be_reported(client):
+    iid = next(i for i in client.cat.items if i.startswith("ipa:"))
+    assert client.post(f"/api/courses/ipa-st/items/{iid}/report", json={"value": True}).status_code == 400

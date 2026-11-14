@@ -1,0 +1,289 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g01",
+ "exam_label": "生成01",
+ "exam_name": "SAA-C03 生成問題（2026g01）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g01:q01",
+   "no": 1,
+   "task": "1.1",
+   "topic": "IAM Identity Centerの最小権限割り当て",
+   "stem": "ある企業は AWS Organizations で複数のメンバーアカウントを管理しています。従業員は外部 ID プロバイダーで認証し、ユーザーとグループは IAM Identity Center にプロビジョニングされています。開発チームには開発アカウントで必要な読み取り操作だけを許可し、本番運用チームには本番アカウントで必要な運用操作だけを許可します。従業員ごとの IAM ユーザーや長期アクセスキーを作らず、グループ単位でアクセスを管理するには、どの設計が最適ですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "各メンバーアカウントに従業員ごとの IAM ユーザーを作成し、プログラムアクセス用の長期アクセスキーを配布する。"
+    },
+    {
+     "key": "B",
+     "text": "チームごとのグループに必要な操作だけを許可する permission set を用意し、IAM Identity Center で該当グループを対象アカウントに割り当てる。"
+    },
+    {
+     "key": "C",
+     "text": "各アカウントの IAM ロールに、必要な操作を記載した permissions boundary だけを設定し、それによってロールに操作権限を付与する。"
+    },
+    {
+     "key": "D",
+     "text": "チームごとに必要な操作を許可する SCP を作成し、対象アカウントに適用して、SCP から従業員へ操作権限を付与する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "各アカウントに IAM ユーザーを作成し、長期アクセスキーを従業員に配布する。",
+     "reason": "この案は従業員ごとの IAM ユーザーと長期アクセスキーを使うため、問題文の要件に反します。AWS の IAM ベストプラクティスも、人間のユーザーには ID プロバイダーとのフェデレーションによる一時認証情報の利用を推奨しています。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "IAM Identity Center のグループと permission set を使い、必要なアカウントにグループを割り当てる。",
+     "reason": "permission set に必要な操作だけを定義し、対象グループを対象アカウントに割り当てることで、グループ単位のアクセスを管理できます。IAM Identity Center は割り当てに基づく IAM ロールをアカウントに作成し、permission set に指定したポリシーをそのロールに付与します。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "permissions boundary だけで IAM ロールに操作権限を付与する。",
+     "reason": "permissions boundary は IAM エンティティに付与できる権限の上限を定めますが、それ自体で権限を付与しません。ロールに実際の権限を付与する要件を満たせません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "SCP に許可する操作を記載し、それを従業員への権限付与に使う。",
+     "reason": "SCP は組織内の IAM ユーザーやロールが利用できる権限の上限を定めますが、権限を付与しません。必要な操作を許可する IAM ポリシーなどを別途割り当てる必要があります。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html",
+     "note": "ユーザーまたはグループを permission set とともに AWS アカウントへ割り当てる。割り当て時、permission set のポリシーを付けた IAM Identity Center 管理の IAM ロールが対象アカウントに作成される。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+     "note": "人間のユーザーには、ID プロバイダーとのフェデレーションを使い、一時認証情報で AWS にアクセスさせることを推奨している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+     "note": "SCP は組織内の IAM ユーザーやロールに対する最大権限を指定し、権限自体は付与しない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T12:28:40+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T12:29:08+09:00",
+    "verdict": "supported",
+    "summary": "正答 B は、グループと permission set を使って対象アカウントへのアクセスを割り当てる本文の手順に裏付けられています。A、C、D の誤りの説明も本文の推奨事項と権限境界・SCP の説明に合っており、提示された選択肢では B が要件を満たす唯一の設計です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html",
+      "final_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html",
+      "sha256": "9cc6bf417c6523150a0268b227ac26e82efb0a7e9ab2f321d53506ad95e71b67",
+      "retrieved_at": "2026-11-14T03:28:40+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "sha256": "e9d05ee02537a2df204eff00d1128d5fcbdb4561753ca184984945b41d29abdf",
+      "retrieved_at": "2026-11-14T03:28:40+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "final_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "sha256": "71f141894e7c492a7edb9d87b938cc4474d11768f61bb868efde79f3a39f8868",
+      "retrieved_at": "2026-11-14T03:28:40+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html",
+      "quote": "To simplify administration of access permissions, we recommended that you assign access directly to groups rather than to individual users. With groups you can grant or deny permissions to groups of users rather than having to apply those permissions to each individual.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html",
+      "quote": "For Step 2: Select permission sets, on the Assign permission sets to \"AWS-account-name\" page, do the following: Select one or more permission sets.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/assignusers.html",
+      "quote": "When you set up account access for the administrative user, IAM Identity Center creates a corresponding IAM role. This role, which is controlled by IAM Identity Center, is created in the relevant AWS account, and the policies specified in the permission set are attached to the role.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "quote": "Require your human users to use temporary credentials when accessing AWS. You can use an identity provider for your human users to provide federated access to AWS accounts by assuming roles, which provide temporary credentials.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "quote": "A permissions boundary is an advanced feature for using a managed policy to set the maximum permissions that an identity-based policy can grant to an IAM role. A permissions boundary does not grant permissions on its own.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "quote": "SCPs do not grant permissions to the IAM users and IAM roles in your organization. No permissions are granted by an SCP.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "cc59ed1e831bd7419beb1a53b1379ee6b34182c47e3343930c33c6db58c70b26",
+    "at": "2026-11-14T17:45:23+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g01:q02",
+   "no": 2,
+   "task": "2.1",
+   "topic": "SNSとSQSによる独立したファンアウト",
+   "stem": "ある通販会社では、注文のたびに請求処理チームと分析チームの両方が同じ注文イベントを処理します。各チームは独立して処理を進め、片方が一時的に処理できない場合も、そのチーム用のイベントをキューに保持して後から処理できる必要があります。注文イベントの送信元は一度だけ発行すればよく、各チームの処理には Lambda を使います。要件を満たす構成はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "API Gateway から1つの Lambda 関数を同期的に呼び出し、その関数が請求処理と分析処理の両方を実行してから応答する。"
+    },
+    {
+     "key": "B",
+     "text": "注文イベントを Amazon SNS トピックに発行し、請求処理用と分析処理用のそれぞれの Amazon SQS キューをトピックに購読させる。各キューに Lambda のイベントソースマッピングを設定する。"
+    },
+    {
+     "key": "C",
+     "text": "注文イベントを Amazon SNS トピックに発行し、請求処理用と分析処理用の Lambda 関数をトピックに直接購読させる。"
+    },
+    {
+     "key": "D",
+     "text": "注文イベントを Amazon SNS トピックに発行し、1つの Amazon SQS キューをトピックに購読させる。そのキューに請求処理用と分析処理用の Lambda イベントソースマッピングを設定する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "1つの Lambda 関数が請求処理と分析処理を実行し、完了後に応答する。",
+     "reason": "選択肢の構成では2つの処理が1つの関数にまとめられ、処理完了も応答の前提となる。チームごとに処理を独立させ、それぞれの未処理イベントを個別のキューに保持する要件を満たさない。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "SNS がイベントを2つの SQS キューに配信し、各キューを Lambda が処理する。",
+     "reason": "SNS トピックに複数の SQS キューを購読させると、各キューに同じ通知が届く。SQS は送信側と受信側を疎結合にし、受信側がすぐに処理できない場合もメッセージをキューに保持できる。各チームが自分のキューから独立して処理できる。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "SNS トピックから2つの Lambda 関数を直接呼び出す。",
+     "reason": "SNS から各 Lambda 関数へ通知を配信できるため、両関数への通知は可能。しかし、選択肢には各チーム用の SQS キューがなく、処理できない間のイベントをキューに保持して後から処理する要件を満たさない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "2つの Lambda 関数が1つの SQS キューをイベントソースとして使う。",
+     "reason": "SQS キューは購読先ごとにメッセージを複製するファンアウト構成ではない。2つのチームが同じイベントをそれぞれ独立して処理するには、SNS から各チーム用の別々のキューへ配信する必要がある。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+     "note": "SNS と SQS の組み合わせでは、SNS トピックに購読した各 SQS キューへ通知を送り、メッセージをキューに保持して後から処理できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+     "note": "SQS は分散ソフトウェアのコンポーネントを疎結合にし、複数のコンシューマーがキューからメッセージを受信できる。処理中のメッセージはロックされる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+     "note": "Lambda のイベントソースマッピングは SQS キューをポーリングし、メッセージを含むイベントを Lambda 関数に渡す。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T12:30:29+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T12:31:03+09:00",
+    "verdict": "supported",
+    "summary": "本文は、SNSトピックから複数の購読先へ配信できること、SQSが送受信側を疎結合にし、メッセージを後で処理するため保持することを裏付けています。各チームに独立したキューを用意するBが要件を満たし、A・C・Dは各チーム用の別々のキューを備えていないため、作問者の正答は本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+      "final_url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+      "sha256": "86db9f747b9cd0cde6da56cea5eff3b011922da6a7a06b36abc0b0bb4e33b470",
+      "retrieved_at": "2026-11-14T03:30:30+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "final_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "sha256": "44c173402fc9f89604bc51b9e5f95de46a2e0ecb010eb7921fc8415767f8222e",
+      "retrieved_at": "2026-11-14T03:23:56+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+      "final_url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+      "sha256": "5f3e7f1a5fc8e6d0d8ffb3817365e7ab5713a9f6b63346e3c3271e1955e816e0",
+      "retrieved_at": "2026-11-14T03:23:57+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+      "quote": "Amazon SQS is a message queue service that distributed applications use to exchange messages through a polling model. It decouples sending and receiving components—without requiring each component to be available at the same time.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+      "quote": "When you use Amazon SNS and Amazon SQS together, messages reach applications that need instant notification of an event. The messages also persist in an Amazon SQS queue for other applications to process later.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "quote": "Amazon SNS allows publishers to send messages to multiple subscribers through topics, which serve as communication channels. Subscribers receive published messages using a supported endpoint type, such as Amazon Data Firehose, Amazon SQS, Lambda, HTTP, email, mobile push notifications, and mobile text messages (SMS).",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "cd0d6d6e0839ed8f813adff4c517af8e4d086fb69dd0fb507d5824702d944f59",
+    "at": "2026-11-14T17:45:23+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}

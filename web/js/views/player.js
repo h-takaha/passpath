@@ -187,10 +187,10 @@ export async function playerView(main, [cid, sid]) {
     add(root, h('div', { class: `result ${ok ? 'ok' : 'ng'}` },
       h('span', { class: 'big' }, ok ? '正解' : '不正解'),
       h('span', null, '正答 ', h('b', null, it.answer), ' ', SOURCE_BADGE(it), ' ',
-        h('span', { class: 'small muted' }, x ? 'AI生成。AWS公式ドキュメントと照合済み' : 'IPA公表の解答例による')),
+        h('span', { class: 'small muted' }, x ? 'AI生成。AWS公式ドキュメントと照合し、別のAIが点検' : 'IPA公表の解答例による')),
       h('span', { class: 'spacer' }),
       flagBtn(it, 'favorite', '★ お気に入り'), flagBtn(it, 'retry', '↻ 後で解く')));
-    if (x) add(root, rationaleView(it));
+    if (x) add(root, rationaleView(it), reportBox(it));
     if (!ok) {
       const causes = h('div', { class: 'row', style: { marginTop: '8px' } }, h('span', { class: 'small muted' }, '間違えた原因は？'),
         CAUSES.map(([k, label]) => h('button', { class: `btn small ${resp.cause === k ? 'on' : ''}`, onclick: async (e) => {
@@ -203,7 +203,7 @@ export async function playerView(main, [cid, sid]) {
       add(root, h('p', { class: 'small muted', style: { marginTop: '6px' } }, '自信がなかったので、2日後にもう一度出題します。'));
     }
     panel = aiPanel({ course: cid, itemId: it.id, kind: 'mcq', explain: true, quicks: quicksFor(it),
-      intro: x ? 'この問題と正答はAIが作り、AWS公式ドキュメントとの照合と目視確認を経たものです。本番の問題ではありません。解説もAIによるものです。'
+      intro: x ? 'この問題と正答はAIが作り、AWS公式ドキュメントとの照合と、別のAIによる点検を経たものです。人は確認していません。本番の問題ではありません。解説もAIによるものです。'
         : 'IPAは午前問題の解説を公表していません。解説はAIによるもので、正答はIPA公式の解答例です。' });
     add(root, panel, h('label', { class: 'small muted row', style: { marginTop: '6px' } },
       h('input', { type: 'checkbox', checked: prefs.get('ai.autoExplain', true), onchange: e => prefs.set('ai.autoExplain', e.target.checked) }),
@@ -222,6 +222,28 @@ export async function playerView(main, [cid, sid]) {
           h('td', null, h('div', null, r.claim), h('div', { class: 'small muted' }, `${r.correct ? '○' : '×'} ${r.reason}`)))))),
       h('div', { class: 'small', style: { marginTop: '6px' } }, '根拠（AWS公式ドキュメント）: ',
         (it.sources || []).map((src, k) => [k ? ' / ' : '', h('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.note || src.url)])));
+  }
+
+  // 生成問題の「この問題はおかしい」。理由は求めない。押すと、この中身のままの間は出題されない
+  function reportBox(it) {
+    const note = h('span', { class: 'small muted' });
+    const btn = h('button', { class: `btn small ${it.reported ? 'on' : ''}` });
+    const paint = () => {
+      btn.textContent = it.reported ? '⚑ 通報済み（取り消す）' : '⚑ この問題はおかしい';
+      btn.classList.toggle('on', !!it.reported);
+      note.textContent = it.reported ? '出題から外しました。点検をやり直すまで出ません。'
+        : '問題文・選択肢・正答に違和感があれば押してください。理由が分からなくても構いません。';
+    };
+    btn.onclick = async () => {
+      try {
+        const r = await api(`/api/courses/${cid}/items/${encodeURIComponent(it.id)}/report`, { method: 'POST', body: { value: !it.reported } });
+        it.reported = r.reported;
+        paint();
+        toast(it.reported ? '通報しました。この問題は出題から外れます' : '通報を取り消しました');
+      } catch (e) { toast(e.message); }
+    };
+    paint();
+    return h('div', { class: 'row report', style: { marginTop: '8px' } }, btn, note);
   }
 
   function flagBtn(it, flag, label) {
@@ -323,7 +345,8 @@ export async function playerView(main, [cid, sid]) {
       isX(i) ? h('ol', { class: 'choice-list' }, i.choices.map(ch => h('li', null, h('b', null, ch), ' ', i.choice_texts[ch]))) : null,
       h('div', { class: `result ${i.response && i.response.choice === i.answer ? 'ok' : 'ng'}` },
         h('span', null, 'あなた: ', h('b', null, i.response ? i.response.choice : '未回答'), ' ／ 正答: ', h('b', null, i.answer), ' '), SOURCE_BADGE(i)),
-      isX(i) && i.rationale ? rationaleView(i) : null);
+      isX(i) && i.rationale ? rationaleView(i) : null,
+      isX(i) ? reportBox(i) : null);
     panel = aiPanel({ course: cid, itemId: i.id, kind: 'mcq', explain: true, quicks: quicksFor(i) });
     add(root, panel);
   }

@@ -237,8 +237,8 @@ export function sparkline(days) {
 
 export function badge(kind, text) { return h('span', { class: `badge ${kind}` }, text); }
 export const OFFICIAL = () => badge('official', 'IPA公式');
-// 生成プールの問題（AI生成・根拠照合と目視確認済み）。公式とは別の印にする
-export const GENERATED = () => badge('ai', 'AI生成・確認済み');
+// 生成プールの問題（AI生成。根拠ページとの照合と、生成とは別のAIの点検を経たもの）。公式とは別の印にする
+export const GENERATED = () => badge('ai', 'AI生成・AI確認済み');
 export const SOURCE_BADGE = (it) => (it && it.provenance === 'ai_generated' ? GENERATED() : OFFICIAL());
 // 科目名（旧称があれば併記）
 export const subjectLabel = (name, legacy, prefix = '旧') => (legacy ? `${name}（${prefix}${legacy}）` : name);

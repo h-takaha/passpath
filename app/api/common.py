@@ -44,6 +44,8 @@ def item_payload(cat: Catalog, course: Course, item: dict, state: dict | None = 
         "provenance": item.get("provenance", "official"),
         "state": {k: state[k] for k in ("attempts", "wrong", "favorite", "retry", "due_on", "last_correct", "step")
                   if k in state} if state else None,
+        # 生成問題の通報（通報した時点の中身のままなら出題から外れている）
+        "reported": bool(state and state.get("reported") and state["reported"] == (item.get("review") or {}).get("sha256")),
     }
     if item["format"] == "mcq4":
         d["choices"] = ["ア", "イ", "ウ", "エ"]
@@ -189,7 +191,7 @@ STATUS_LABELS = {
 def filter_items(db, cat: Catalog, course: Course, subject: str | None, status: str, exam: str | None,
                  field: str | None) -> list[dict]:
     subjects = [subject] if subject else planner.mcq_subjects(db, course)
-    items = [i for s in subjects for i in cat.subject_items(course, s)]
+    items = [i for s in subjects for i in planner.servable(db, cat, course, s)]
     if exam:
         items = [i for i in items if i["exam"] == exam]
     if field:
@@ -352,6 +354,25 @@ def flag_item(cid: str, item_id: str, f: FlagIn, request: Request):
     sub = course.subject_for_pool(item["pool"])
     study.set_flag(db, cid, sub.id, item_id, f.flag, f.value)
     return {"ok": True}
+
+
+class ReportIn(BaseModel):
+    value: bool
+
+
+@router.post("/api/courses/{cid}/items/{item_id}/report")
+def report_item(cid: str, item_id: str, r: ReportIn, request: Request):
+    """生成問題の「この問題はおかしい」。今の確認ハッシュの間は出題しない（理由は求めない）。"""
+    db, cat = ctx(request)
+    course = get_course(cat, cid)
+    item = cat.items.get(item_id)
+    if not item:
+        raise HTTPException(404)
+    if item.get("provenance") != "ai_generated":
+        raise HTTPException(400, "通報できるのはAI生成の問題だけです")
+    sub = course.subject_for_pool(item["pool"])
+    study.set_reported(db, cid, sub.id, item_id, (item.get("review") or {}).get("sha256") if r.value else None)
+    return {"ok": True, "reported": r.value}
 
 
 # --- 履歴・全体 ----------------------------------------------------------------------------
