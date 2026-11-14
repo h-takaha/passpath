@@ -1,0 +1,1072 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g02",
+ "exam_label": "生成02",
+ "exam_name": "SAA-C03 生成問題（2026g02）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g02:q01",
+   "no": 1,
+   "task": "4.2",
+   "topic": "Compute Savings Plansの適用範囲",
+   "stem": "ある企業は、継続的に発生するコンピューティング利用について割引料金を利用したい。現在は Amazon EC2 を使っているが、将来はインスタンスファミリーと AWS リージョンを変更し、一部の処理を AWS Lambda に移行する計画がある。変更後も、購入したプランの割引を対象のコンピューティング利用に自動適用したい。どの購入オプションが要件を満たすか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "現在のインスタンスファミリーとリージョンを指定して EC2 Instance Savings Plans を購入する。"
+    },
+    {
+     "key": "B",
+     "text": "Compute Savings Plans を購入する。"
+    },
+    {
+     "key": "C",
+     "text": "現在の EC2 利用を Spot Instances に移行し、Lambda の利用も Spot 料金で実行する。"
+    },
+    {
+     "key": "D",
+     "text": "現在のインスタンスファミリーとリージョンに対する Convertible Reserved Instances を購入する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "指定したインスタンスファミリーとリージョンの EC2 利用に EC2 Instance Savings Plans を適用する。",
+     "reason": "EC2 Instance Savings Plans は購入時に選択したインスタンスファミリーとリージョンに紐づく。ファミリーやリージョンの変更後、および Lambda への移行後の利用には、要件どおり割引を自動適用できない。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "Compute Savings Plans を購入する。",
+     "reason": "Compute Savings Plans はインスタンスファミリーやリージョンに関係なく EC2 利用に適用され、AWS Lambda の利用にも適用される。示された移行後も割引を継続できる。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "EC2 と Lambda の両方を Spot Instances で実行する。",
+     "reason": "Spot Instances は EC2 の購入オプションであり、Lambda 利用に適用するものではない。また、Spot の利用に Savings Plans は適用されない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Convertible Reserved Instances を購入する。",
+     "reason": "Convertible Reserved Instances は EC2 の特定の利用に対する予約オプションであり、Lambda 利用には適用されない。AWS の比較表でも、Lambda に自動適用されるのは Compute Savings Plans とされている。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+     "note": "Compute Savings Plans はインスタンスファミリーやサイズ、リージョンにかかわらず EC2 使用量に適用され、Fargate と Lambda にも適用される。EC2 Instance Savings Plans は選択したインスタンスファミリーとリージョンに対するコミットメント。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+     "note": "比較表では Lambda に自動適用されるプランが Compute Savings Plans とされている。また Savings Plans は Spot 使用量には適用されない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T22:21:22+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T22:22:07+09:00",
+    "verdict": "supported",
+    "summary": "本文は Compute Savings Plans が EC2 のファミリーやリージョンをまたぐ利用と Lambda に適用されると述べており、正答 B を裏付ける。EC2 Instance Savings Plans は指定ファミリーとリージョンに限定され、Spot 利用には Savings Plans が適用されず、Convertible RIs も Lambda に自動適用されないため、本文の範囲では B が唯一の適合選択肢である。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "final_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "sha256": "148cc384fd1c05f2b21d1778317c6364eb4e45131c459a51264efb85bbebe2d2",
+      "retrieved_at": "2026-11-14T13:21:22+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+      "final_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+      "sha256": "20634f37e00f43929712b91b56a684f75d4a4f4bbd43a01d9ef63e1d6b52d8fc",
+      "retrieved_at": "2026-11-14T13:19:31+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "quote": "These plans automatically apply to your EC2 instance usage, regardless of instance family (for example, m5, c5, etc.), instance size (for example, c5.large, c5.xlarge, etc.), Region (for example, us-east-1, us-east-2, etc.), operating system (for example, Windows, Linux, etc.), or tenancy (for example, Dedicated, default, Dedicated Host). They also apply to your Fargate and Lambda usage.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "quote": "EC2 Instance Savings Plans provide savings up to 72% off On-Demand, in exchange for a commitment to a specific instance family in a chosen AWS Region (for example, m5 in Virginia).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+      "quote": "Automatically applies to Lambda",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+      "quote": "Savings Plans doesn't apply to spot usage or usage covered by RIs.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "d34367e7b8a4d1288de77d469ecd2fab28fd1e465515595be4641a0752829d2c",
+    "at": "2026-11-14T22:46:03+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g02:q02",
+   "no": 2,
+   "task": "1.1",
+   "topic": "SCPによる操作制限",
+   "stem": "ある会社は AWS Organizations で複数のワークロード用メンバーアカウントを管理しています。各アカウントの管理者には、通常の運用に必要な広い管理権限を維持しながら、どのメンバーアカウントの管理者も CloudTrail のログ記録を停止したり、trail を削除したりできないようにする必要があります。この要件を満たす設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "ワークロード用 OU に、cloudtrail:StopLogging と cloudtrail:DeleteTrail を明示的に拒否する SCP を適用する。"
+    },
+    {
+     "key": "B",
+     "text": "現在の管理者ロールに、cloudtrail:StopLogging と cloudtrail:DeleteTrail を拒否する IAM アイデンティティポリシーを付ける。"
+    },
+    {
+     "key": "C",
+     "text": "現在の管理者ロールに、cloudtrail:StopLogging と cloudtrail:DeleteTrail を許可しないアクセス許可の境界を設定する。"
+    },
+    {
+     "key": "D",
+     "text": "Organizations の管理アカウントに、cloudtrail:StopLogging と cloudtrail:DeleteTrail を拒否する SCP を適用する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "OU に適用した SCP で、メンバーアカウント内の CloudTrail 停止と trail 削除を拒否する。",
+     "reason": "SCP はメンバーアカウント内の IAM ユーザーとロールの最大権限を制限し、アカウントの管理者に AdministratorAccess が付いていても拒否された操作を実行できなくします。ほかの管理操作を許可したまま、指定した操作だけを拒否できます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "現在の管理者ロールに付けた IAM ポリシーで対象操作を拒否する。",
+     "reason": "この設定は対象ロールに限られ、ほかのユーザーやロールには同じ制限を適用しません。アカウント内の管理者全体に及ぶ制御にはなりません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "現在の管理者ロールにアクセス許可の境界を設定する。",
+     "reason": "アクセス許可の境界は、それを設定した IAM ユーザーまたはロールに対して、そのアイデンティティポリシーが許可できる最大権限を制限する機能です。対象ロール以外のプリンシパルには適用されません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Organizations の管理アカウントに SCP を適用する。",
+     "reason": "SCP は Organizations の管理アカウント内のユーザーやロールには影響しません。制限したいワークロード用メンバーアカウントに適用する必要があります。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+     "note": "SCP はメンバーアカウントの IAM ユーザー、ロール、およびルートユーザーの権限を制限し、AdministratorAccess があっても SCP でブロックされた操作は実行できません。SCP は管理アカウントには影響しません。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+     "note": "アクセス許可の境界は IAM ユーザーまたはロールに設定し、そのエンティティに付与できる最大権限を制限します。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html",
+     "note": "CloudTrail の操作を IAM ポリシーで許可または拒否する例があり、StopLogging などのサービスアクションをポリシーで指定できます。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T22:23:33+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T22:24:14+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答 A は、SCP がメンバーアカウント内のユーザーとロールを制限し、明示的な拒否が AdministratorAccess にも優先するという本文の説明に合います。B と C は対象のロールに付けるポリシーまたは境界であり、D は管理アカウントへの適用なので要件を満たすとは本文から裏付けられず、A が一意の答えです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "final_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "sha256": "71f141894e7c492a7edb9d87b938cc4474d11768f61bb868efde79f3a39f8868",
+      "retrieved_at": "2026-11-14T03:28:40+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "sha256": "cdd4faaeed5b430a865249ec5ee72b6ff5ffed6ba16de18fae744a8384f6d5cd",
+      "retrieved_at": "2026-11-14T13:23:33+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html",
+      "final_url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_id-based-policy-examples.html",
+      "sha256": "25d39589ab543e7df37f8fa978a6d2c62cf9b19554612a2e64b857add0aa83f7",
+      "retrieved_at": "2026-11-14T13:23:34+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "quote": "An SCP restricts permissions for IAM users and roles in member accounts,\nincluding the member account's root user. Any account has only those permissions\npermitted by every parent above it.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "quote": "If a permission is blocked at\nany level above the account, either implicitly (by not being included in an\nAllow policy statement) or explicitly (by being included in a\nDeny policy statement), a user or role in the affected account\ncan't use that permission, even if the account administrator attaches the\nAdministratorAccess IAM policy with */* permissions to the\nuser.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "quote": "SCPs don't affect users or roles in the management account. They affect only the\nmember accounts in your organization.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "quote": "AWS supports permissions boundaries for IAM\nentities (users or roles). A permissions boundary is an advanced feature for using a managed\npolicy to set the maximum permissions that an identity-based policy can grant to an IAM\nentity.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "5cf774892816aa9d91ee217612257e963d50c7c5a3a9872af38c7762766b8515",
+    "at": "2026-11-14T22:46:03+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g02:q03",
+   "no": 3,
+   "task": "2.1",
+   "topic": "SQSとLambdaの失敗メッセージ処理",
+   "stem": "ある会社は、急増する注文処理を Amazon SQS キューに蓄積し、AWS Lambda でバッチ処理しています。バッチ内の一部の注文で一時的なエラーが起きることがあり、処理済みの注文の再処理を減らしながら、繰り返し失敗する注文を調査用に分離したいと考えています。高い処理量を維持できる設計にするには、どの2つの設定を行うべきですか。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "イベントソースマッピングで `ReportBatchItemFailures` を有効にし、Lambda 関数が失敗したメッセージの識別子を返す。"
+    },
+    {
+     "key": "B",
+     "text": "ソースキューにデッドレターキューを指定する redrive policy を設定し、再受信回数の上限を定める。"
+    },
+    {
+     "key": "C",
+     "text": "キューの可視性タイムアウトを Lambda 関数のタイムアウトと同じ長さに設定する。"
+    },
+    {
+     "key": "D",
+     "text": "Lambda 関数が失敗を返したときは、処理済みメッセージも含めてバッチ全体を再試行するように設定する。"
+    },
+    {
+     "key": "E",
+     "text": "Lambda 関数のタイムアウトを延長し、失敗したメッセージをキューから自動的に除去する。"
+    }
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "`ReportBatchItemFailures` を有効にすると、関数は失敗したメッセージを報告できる。",
+     "reason": "この設定により、Lambda は失敗したメッセージだけを再び処理対象にできるため、同じバッチ内の処理済みメッセージの不要な再処理を減らせる。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "redrive policy で再受信回数の上限を定め、失敗したメッセージをデッドレターキューに移せる。",
+     "reason": "何度も処理に失敗するメッセージをソースキューから分離し、調査できるようになる。AWS は Lambda と SQS の構成で、再受信回数の上限を少なくとも5にすることを推奨している。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "可視性タイムアウトを Lambda 関数のタイムアウトと同じ長さにする。",
+     "reason": "AWS は、Lambda の再試行時間を確保するため、ソースキューの可視性タイムアウトを関数タイムアウトの少なくとも6倍に設定するよう案内している。同じ長さではその推奨を満たさない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "バッチ内の一部が失敗した場合、バッチ全体を再試行する。",
+     "reason": "既定ではバッチ内の全メッセージが再び可視になるため、処理済みのメッセージも再処理される。要件に合うのは、失敗したメッセージだけを再試行する部分バッチ応答である。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "関数タイムアウトの延長によって、失敗したメッセージがキューから自動的に除去される。",
+     "reason": "タイムアウトの延長は、失敗したメッセージを分離したり削除したりする設定ではない。失敗メッセージの分離にはデッドレターキューを、再処理の抑制には部分バッチ応答を設定する。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+     "note": "既定ではバッチ内の全メッセージが再表示される。`ReportBatchItemFailures` を使うと失敗メッセージだけを再試行できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+     "note": "可視性タイムアウトは関数タイムアウトの少なくとも6倍に設定し、複数回失敗するメッセージにはデッドレターキューを構成する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T22:25:27+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T22:26:18+09:00",
+    "verdict": "supported",
+    "summary": "正答A・Bは、部分バッチ応答による失敗メッセージだけの再試行と、再受信回数上限によるデッドレターキューへの分離で、本文に裏付けられています。C・D・Eの「誤」という判断も本文と食い違わず、要件を満たす選択肢はA・Bに定まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "final_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "sha256": "5c4e55dc6612d8ef164b29e8fa1bf158faf48bf4a7d89b8fd508013143f69c2a",
+      "retrieved_at": "2026-11-14T13:25:27+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "final_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "sha256": "78a1ee75ec157cf926265316dbc2aa1bde89a23de4ab7d50b685eb4a2e98d209",
+      "retrieved_at": "2026-11-14T13:25:28+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "quote": "To avoid reprocessing successfully processed messages in a failed batch, you can configure your event source mapping to make only the failed messages visible again. This is called a partial batch response.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html",
+      "quote": "When ReportBatchItemFailures is activated, Lambda doesn't scale down message polling when function invocations fail.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "quote": "To allow your function time to process each batch of records, set the source queue's visibility timeout to at least six times the configuration timeout on your function.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "quote": "In addition, if your function fails to process a message multiple times, Amazon SQS can send it to a dead-letter queue. We recommend setting the maxReceiveCount on your source queue's redrive policy to at least 5.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "6d42e4de8a2dd84073e5dfd4f159a4fd820a0c4c394b079b0cc394c52d0ea20a",
+    "at": "2026-11-14T22:46:03+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g02:q04",
+   "no": 4,
+   "task": "4.1",
+   "topic": "S3ライフサイクルによる保管コスト削減",
+   "stem": "ある企業は、バージョニングを有効にした Amazon S3 バケットにアプリケーションログを保存しています。現行バージョンのログは1年間保持する必要があり、上書き前のバージョンは少なくとも90日間、復元できる状態で保持します。また、失敗したアップロードの未完了パーツが残り、保管コストが増えています。要件を満たしながらストレージコストを削減するために設定するライフサイクルアクションはどれですか。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "現行バージョンのオブジェクトを作成から90日後に期限切れにする。"
+    },
+    {
+     "key": "B",
+     "text": "非現行バージョンのオブジェクトを非現行になってから90日後に期限切れにする。"
+    },
+    {
+     "key": "C",
+     "text": "開始から7日を過ぎた未完了のマルチパートアップロードを中止する。"
+    },
+    {
+     "key": "D",
+     "text": "非現行バージョンのオブジェクトを非現行になってから1日後に期限切れにする。"
+    },
+    {
+     "key": "E",
+     "text": "期限切れのオブジェクト削除マーカーを削除するルールだけを設定し、非現行バージョンは期限切れにしない。"
+    }
+   ],
+   "answer": [
+    "B",
+    "C"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "現行バージョンのオブジェクトを作成から90日後に期限切れにする。",
+     "reason": "現行ログも1年間保持する要件に反して、90日後に削除対象になります。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "非現行バージョンを非現行になってから90日後に期限切れにする。",
+     "reason": "非現行バージョンを90日間保持してから削除できるため、復元要件を満たしつつ古いバージョンの保管コストを削減できます。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "開始から7日を過ぎた未完了のマルチパートアップロードを中止する。",
+     "reason": "中止されたアップロードのパーツは削除されるため、完了しなかったアップロードの保管コストを削減できます。このアクションは完了済みオブジェクトを削除しません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "非現行バージョンを非現行になってから1日後に期限切れにする。",
+     "reason": "上書き前のバージョンを少なくとも90日間保持する要件を満たせません。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "期限切れの削除マーカーだけを削除し、非現行バージョンは期限切れにしない。",
+     "reason": "削除マーカーの削除だけでは、保持されている非現行オブジェクトバージョンの削除にはならず、その保管コストを削減できません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html",
+     "note": "Expirationは現行オブジェクトに作用し、バージョニング有効時は非現行バージョンを保持する。NoncurrentVersionExpirationは非現行バージョンを完全に削除する。削除マーカーの削除は非現行オブジェクトバージョンの削除とは異なる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html",
+     "note": "AbortIncompleteMultipartUploadは指定日数を過ぎた未完了アップロードを中止し、関連パーツを削除する。完了済みオブジェクトには作用しない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T22:27:28+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T22:28:11+09:00",
+    "verdict": "supported",
+    "summary": "本文は、現行バージョンのExpirationが削除マーカーを追加して現行バージョンを非現行にし、非現行バージョンのExpirationはそれを完全削除すると説明しています。また、7日を過ぎた未完了マルチパートアップロードはパーツを削除し、完了済みオブジェクトには影響しません。したがって正答はBとCで一意です。Aの「削除対象」は完全削除の意味なら不正確ですが、90日で現行ログを利用可能な状態から外すため要件に反するという判断は妥当です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html",
+      "sha256": "8a365874e2635913bb49437be1ca4b1c8fe72abff482540dd217605f9f992620",
+      "retrieved_at": "2026-11-14T13:27:29+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html",
+      "sha256": "fa7718ebac71e0bc42880e03fd60f32ceec6e2591912117cf18c92a8849c6f69",
+      "retrieved_at": "2026-11-14T13:27:29+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html",
+      "quote": "For versioning-enabled or versioning-suspended buckets, the following applies:\nThe Expiration action applies only to the current version (it has no impact on noncurrent object versions).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html",
+      "quote": "If the current object version is not a delete marker, Amazon S3 adds a delete marker with a unique version ID. This makes the current version noncurrent, and the delete marker the current version.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html",
+      "quote": "NoncurrentVersionExpiration action element – Use this action to direct Amazon S3 to permanently delete noncurrent versions of objects.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html",
+      "quote": "Amazon S3 then stops the multipart upload and deletes the parts associated with the multipart upload. This rule applies to both existing multipart uploads and those that you create later.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html",
+      "quote": "The abort action has no effect on completed multipart uploads.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "e8b483ccedb102b436da1e534694faf138483bf56d38ec8d387f7bb80d800209",
+    "at": "2026-11-14T22:46:03+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g02:q07",
+   "no": 7,
+   "task": "2.1",
+   "topic": "SQS FIFOで顧客別に順序処理",
+   "stem": "あるEC企業では、Amazon API Gatewayで受け付けた注文をAmazon SQS FIFO queueに登録し、後続のLambda関数で処理しています。同じ顧客の注文は受付順に処理し、異なる顧客の注文は並行して処理できるようにする必要があります。各注文メッセージのMessageGroupIdをどのように設定すべきですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "顧客IDをMessageGroupIdに設定する。"
+    },
+    {
+     "key": "B",
+     "text": "すべての注文で同じ固定値をMessageGroupIdに設定する。"
+    },
+    {
+     "key": "C",
+     "text": "注文IDをMessageGroupIdに設定する。"
+    },
+    {
+     "key": "D",
+     "text": "注文の種類をMessageGroupIdに設定する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "同じ顧客の注文には同じMessageGroupIdを割り当て、顧客ごとに異なるグループを作る。",
+     "reason": "Amazon SQS FIFO queueは同じメッセージグループ内の順序を保ち、異なるグループのメッセージは並行処理できます。Lambdaも異なるグループを並行して処理できるため、顧客IDを使う設定が要件に合います。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "すべての顧客の注文を単一のメッセージグループにまとめる。",
+     "reason": "単一グループでは全注文が同じ順序処理の列に入るため、異なる顧客の注文を並行処理する要件を満たしません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "注文ごとに異なるMessageGroupIdを割り当てる。",
+     "reason": "同じ顧客の注文も別々のグループになるため、その顧客の注文を同一グループ内の順序で処理する要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "注文の種類ごとにMessageGroupIdを割り当てる。",
+     "reason": "同じ顧客が異なる種類の注文を出すと、それらの注文は別グループになります。同じ顧客の注文を一つの順序処理グループにまとめる要件を満たしません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html",
+     "note": "FIFO queueは同じMessageGroupId内のメッセージを順序付けし、異なるメッセージグループ間では並行処理できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/fifo-queue-lambda-behavior.html",
+     "note": "Lambdaは同一メッセージグループを同時に複数処理せず、異なるメッセージグループは並行して処理できる。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T22:35:38+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T22:36:15+09:00",
+    "verdict": "supported",
+    "summary": "本文は、同じMessageGroupId内で順序が保たれ、異なるMessageGroupId間では並行処理できると説明しています。この性質を顧客単位に適用する選択肢Aが要件を満たし、作問者の各選択肢の判断も本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html",
+      "final_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html",
+      "sha256": "3a243187e853ef90530faf981fe72a2e0d3dcee60f65d7c7d4ceb3dc7cf0826e",
+      "retrieved_at": "2026-11-14T13:33:42+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/fifo-queue-lambda-behavior.html",
+      "final_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/fifo-queue-lambda-behavior.html",
+      "sha256": "6a705a91d390baf0bf34d7f7e38ab656e80e92737835d3ff3c96172ec52eece1",
+      "retrieved_at": "2026-11-14T13:35:38+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html",
+      "quote": "Within a message group ID, all messages are sent and received in strict order. Messages with different message group IDs may arrive or be processed out of order relative to one another.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/fifo-queue-lambda-behavior.html",
+      "quote": "Lambda can concurrently process messages from different message group IDs using multiple instances.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "e321b98ff09ba0e2f145e130319515a1e4754865662def221aea578f61cb46cc",
+    "at": "2026-11-14T22:46:03+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g02:q08",
+   "no": 8,
+   "task": "2.2",
+   "topic": "ARCによるリージョン間切り替え",
+   "stem": "ある企業は、顧客向けの注文システムを AWS の2つのリージョンで運用しています。プライマリリージョンは通常稼働し、セカンダリリージョンには短時間で処理を引き継げる待機系があり、データは継続的に複製されています。目標は RTO 5分以内、RPO 1分以内です。アプリケーションの一時的な異常だけで待機系へ切り替わることを避けるため、運用担当者がリージョン障害を確認してから切り替える必要があります。要件に最も合う方法はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "プライマリリージョン内の複数の Availability Zone にアプリケーションを配置し、Application Load Balancer で振り分ける。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon Application Recovery Controller (ARC) の routing control を Amazon Route 53 のヘルスチェックと DNS レコードに関連付け、障害確認後に運用担当者が routing control の状態を変更して待機系へ切り替える。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon Route 53 のフェイルオーバールーティングを設定し、プライマリのヘルスチェックが異常になったら自動的にセカンダリへ切り替える。"
+    },
+    {
+     "key": "D",
+     "text": "プライマリリージョンのバックアップを別リージョンに保存し、障害発生後にアプリケーション環境を復元してから DNS レコードを変更する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "単一リージョン内の複数の Availability Zone にアプリケーションを配置し、ロードバランサーで振り分ける。",
+     "reason": "この構成はリージョン内の可用性を高めますが、プライマリリージョン全体の障害時に別リージョンへ切り替える要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "ARC の routing control を Route 53 のヘルスチェックと DNS レコードに関連付け、運用担当者が状態を切り替える。",
+     "reason": "ARC の routing control は、複数リージョンのアプリケーションレプリカ間でトラフィックを切り替える仕組みです。Route 53 の DNS を通じて切り替えられ、運用担当者が障害を確認した後に状態を変更できます。継続的なデータ複製と待機系を組み合わせることで、指定された RTO と RPO を満たす設計にできます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Route 53 のフェイルオーバールーティングで、プライマリのヘルスチェック異常を契機にセカンダリへ自動切り替えする。",
+     "reason": "この方法ではヘルスチェックの状態に応じて Route 53 が切り替えます。運用担当者がリージョン障害を確認してから切り替えるという要件に合いません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "別リージョンのバックアップから環境を復元し、その後に DNS レコードを変更する。",
+     "reason": "バックアップからの復元と環境構築が障害発生後に必要です。待機系へすぐに切り替える設計ではないため、RTO 5分以内の要件に適しません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html",
+     "note": "ARC routing control は別々のリージョンで稼働するアプリケーションレプリカ間のトラフィック切り替えに使え、Route 53 DNS レコードを介して切り替える。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+     "note": "フェイルオーバールーティングは、リソースのヘルス状態に応じてプライマリまたは別のリソースへトラフィックをルーティングする。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+     "note": "AWS の DR 戦略にはバックアップと復元、Pilot Light、Warm Standby、Multi-Site Active/Active があり、復旧時間や準備済みのリソースが異なる。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T22:37:26+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T22:38:10+09:00",
+    "verdict": "supported",
+    "summary": "本文は、ARC routing control と Route 53 のヘルスチェックを使った手動のリージョン間切替を明記しており、Bを裏付けています。自動ヘルスチェック切替は手動確認の要件に合わず、バックアップ復元はRTO超過の可能性があります。ただし、RTO 5分・RPO 1分の達成を本文だけから保証することはできません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html",
+      "final_url": "https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html",
+      "sha256": "de9ad134b98d1dfc1836b701d58d7dc731740c17568a3e60f8b4336326049210",
+      "retrieved_at": "2026-11-14T13:37:27+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+      "final_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+      "sha256": "8c5e6e9f78bfda91e04c5f44d5182d1a171fc461bc45b36818c3beac0dbeead6",
+      "retrieved_at": "2026-11-14T13:37:27+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "final_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "sha256": "bd0df86590242e37ee8c963485a5ab6dbc37e35cdf2b5d8751cd6336087bf38c",
+      "retrieved_at": "2026-11-14T13:37:27+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html",
+      "quote": "To fail over traffic to application replicas in multiple AWS Regions, you can use routing controls in Amazon Application Recovery Controller (ARC) that are integrated with a specific kind of health check in Amazon Route 53. Routing controls are simple on-off switches that enable you to switch your client traffic from one Regional replica to another.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "quote": "With ARC, you can create Route 53 health checks that do not actually check health, but instead act as on/off switches that you have full control over. Using the AWS CLI or AWS SDK, you can script failover using this highly available, data plane API.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "quote": "Manually initiated failover is therefore often used. In this case, you should still automate the steps for failover, so that the manual initiation is like the push of a button.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "038c90b6fcafbc186509afca048120aafaf8c37e4f7bc89cb6461ae6718136c1",
+    "at": "2026-11-14T22:46:03+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g02:q09",
+   "no": 9,
+   "task": "3.2",
+   "topic": "ECSタスクとEC2容量の自動スケーリング",
+   "stem": "ある会社は、CPU負荷の高いコンテナアプリケーションを Amazon ECS の EC2 起動タイプで実行しています。アクセス量は時間帯によって大きく変動します。既存の Amazon ECS 環境を維持したまま、需要に応じてサービスのタスク数とクラスターの EC2 容量をそれぞれ自動で増減させ、低利用時のコストを抑えたいと考えています。要件を満たす設定はどれですか。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon ECS Service Auto Scaling で、サービスの平均 CPU 使用率を指標とするターゲット追跡スケーリングポリシーを設定する。"
+    },
+    {
+     "key": "B",
+     "text": "EC2 Auto Scaling グループに CPU 使用率のターゲット追跡スケーリングポリシーを設定し、ECS サービスのタスク数は固定する。"
+    },
+    {
+     "key": "C",
+     "text": "EC2 Auto Scaling グループを使う Amazon ECS キャパシティープロバイダーを設定し、マネージドスケーリングを有効にする。"
+    },
+    {
+     "key": "D",
+     "text": "アプリケーションを AWS Lambda 関数に移行し、コンテナイメージを関数のデプロイパッケージとして使用する。"
+    },
+    {
+     "key": "E",
+     "text": "より大きな EC2 インスタンスタイプに変更し、ECS サービスと Auto Scaling グループの希望容量を固定する。"
+    }
+   ],
+   "answer": [
+    "A",
+    "C"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "ECS サービスの平均 CPU 使用率を指標にターゲット追跡し、サービスのタスク数を増減させる。",
+     "reason": "Amazon ECS Service Auto Scaling はターゲット追跡で平均 CPU 使用率などを指標にでき、需要が高いときにタスクを増やし、低いときに減らせます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "EC2 Auto Scaling グループの容量だけを調整し、ECS サービスのタスク数は固定する。",
+     "reason": "この設定で増減するのは EC2 インスタンス数です。ECS サービスのタスク数を需要に応じて増減させる設定がないため、両方を自動調整する要件を満たしません。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "EC2 Auto Scaling グループを ECS キャパシティープロバイダーに関連付け、マネージドスケーリングを有効にする。",
+     "reason": "キャパシティープロバイダーのマネージドスケーリングでは、Amazon ECS が Auto Scaling グループのスケールインとスケールアウトを管理し、クラスターの EC2 容量を調整できます。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "アプリケーションを AWS Lambda 関数に移行し、コンテナイメージをデプロイパッケージにする。",
+     "reason": "AWS Lambda はコンテナイメージを関数のデプロイパッケージとして使えますが、この案は既存の ECS 環境を維持する要件に合いません。また、ECS サービスのタスク数と ECS クラスターの EC2 容量を調整する設定ではありません。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "大きなインスタンスタイプに変更し、サービスのタスク数と Auto Scaling グループの希望容量を固定する。",
+     "reason": "タスク数と EC2 容量を固定するため、需要の変化に応じて両方を増減できず、低利用時に容量を減らしてコストを抑える要件も満たしません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html",
+     "note": "ECS Service Auto Scaling はサービスの desired task count を自動調整できる。ターゲット追跡では平均 CPU 使用率などを指標としてタスク数を増減し、低利用時のコストを削減できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/asg-capacity-providers.html",
+     "note": "EC2 をクラスター容量に使う場合は Auto Scaling グループでインスタンスを管理できる。キャパシティープロバイダーのマネージドスケーリングを有効にすると、Amazon ECS がグループのスケールインとスケールアウトを管理する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html",
+     "note": "AWS Lambda の関数コードにはコンテナイメージを使用できる。コンテナイメージは Lambda 関数のデプロイ形式であり、この記述は ECS サービスや ECS クラスターのスケーリング設定を説明するものではない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T22:41:08+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T22:41:50+09:00",
+    "verdict": "supported",
+    "summary": "本文は、ECS Service Auto Scaling のターゲット追跡で CPU 平均使用率を指標にタスク数を増減できることと、キャパシティープロバイダーのマネージドスケーリングで ECS が EC2 Auto Scaling グループをスケールすることを裏付けています。したがって A と C が要件を満たし、他の選択肢はタスク数の固定、ECS 環境からの移行、または容量の固定により要件を満たしません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html",
+      "sha256": "e12b8d34096aeb4772872fa050d6afdfb8e2bed044ad804094e039068b7a6df0",
+      "retrieved_at": "2026-11-14T13:39:11+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/asg-capacity-providers.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/asg-capacity-providers.html",
+      "sha256": "22f272e1486c58c1ed3eaedf98bd4ade5588ed8638a2965cf3654c078e4db7cb",
+      "retrieved_at": "2026-11-14T13:39:12+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html",
+      "final_url": "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html",
+      "sha256": "bd040c3f81e677d362b0d9bea3d4d8cf522bf86f10b39a01bba9e32864f33507",
+      "retrieved_at": "2026-11-14T13:41:08+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html",
+      "quote": "Amazon ECS publishes CloudWatch metrics with your service’s average CPU and memory usage. For more information, see Amazon ECS service utilization metrics. You can use these and other CloudWatch metrics to scale out your service (add more tasks) to deal with high demand at peak times, and to scale in your service (run fewer tasks) to reduce costs during periods of low utilization.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/asg-capacity-providers.html",
+      "quote": "You can use the managed scaling feature to have Amazon ECS manage the scale-in and scale-out actions of the Auto Scaling group, or you can manage the scaling actions yourself.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html",
+      "quote": "You have several Application Auto Scaling options for Amazon ECS tasks. Target tracking is the easiest mode to use. With it, all you need to do is set a target value for a metric, such as CPU average utilization.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "4369593525dc58385ac9f23c96af7023f4c8c3153ab52f11b82cf11a10d2d59e",
+    "at": "2026-11-14T22:46:03+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g02:q10",
+   "no": 10,
+   "task": "1.3",
+   "topic": "S3の暗号化キーとアクセス制御",
+   "stem": "ある医療会社は、Amazon S3に保存する患者データをサーバー側で暗号化する必要があります。暗号化には1層の暗号化を使い、特定のアプリケーションロールだけにキーの使用を許可するキーポリシーを自社で設定し、キーの使用状況をAWS CloudTrailで監査したいと考えています。要件を満たす設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon S3のデフォルト暗号化でSSE-S3を使用する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon S3のデフォルト暗号化でSSE-KMSを使用し、AWS managed key（aws/s3）を指定する。"
+    },
+    {
+     "key": "C",
+     "text": "アップロード時にSSE-Cを指定し、会社が用意した暗号化キーをAmazon S3に渡す。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon S3のデフォルト暗号化でSSE-KMSを使用し、AWS KMSのcustomer managed keyを指定してキーポリシーを設定する。"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Amazon S3が管理するキーを使って、オブジェクトをサーバー側で暗号化する。",
+     "reason": "SSE-S3ではAWS KMSのキーを使わないため、KMSのキーポリシーでアプリケーションロールのキー使用を制御する要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "AWS managed keyを使ったSSE-KMSで暗号化する。",
+     "reason": "AWS managed keyのキーポリシーはAWSサービスが管理し、利用者は変更できません。自社でキーポリシーを設定する要件を満たしません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "会社が用意したキーをAmazon S3に渡すSSE-Cで暗号化する。",
+     "reason": "SSE-CはAWS KMSのキーを使わないため、KMSのキーポリシーでアプリケーションロールのキー使用を制御する要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": true,
+     "claim": "customer managed keyを使ったSSE-KMSで暗号化し、自社でキーポリシーを設定する。",
+     "reason": "Amazon S3はSSE-KMSをサポートし、customer managed keyでは利用者がキーポリシーを設定できます。KMSキーの使用状況はAWS CloudTrailで監査できます。SSE-KMSは指定された1層のサーバー側暗号化です。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+     "note": "Amazon S3のサーバー側暗号化方式としてSSE-S3、SSE-KMS、SSE-Cを説明。SSE-KMSではキーの制御ポリシーを設定でき、キーをCloudTrailで追跡できると説明。DSSE-KMSは2層暗号化と説明。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+     "note": "customer managed keyは利用者がキーポリシーを設定し、AWS CloudTrailログで使用状況を監査できる。AWS managed keyのキーポリシーは変更できないと説明。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html",
+     "note": "Amazon S3のSSE-KMSでcustomer managed keyを指定する方法と、KMSキーを使う場合は対称暗号化KMSキーを選ぶ必要があることを説明。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-14T22:44:51+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-14T22:45:35+09:00",
+    "verdict": "supported",
+    "summary": "本文は、S3のデフォルト暗号化にSSE-KMSを設定でき、customer managed keyのキーポリシーを利用者が管理して使用状況をCloudTrailで監査できると示しています。AWS managed keyはキーポリシーを変更できず、SSE-S3とSSE-Cも要件にあるKMSキーの制御手段として示されていないため、作問者の正答Dが本文から支持されます。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+      "sha256": "f31d4eaf93e48f749a5e1dbfc15d67b783ad8a08e410dbd721152fff7c45224e",
+      "retrieved_at": "2026-11-14T13:44:51+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+      "final_url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+      "sha256": "5448cc8c08d5c5aa603fe35e1c3f0f4b2cede4dd7967aa8b6016411169083656",
+      "retrieved_at": "2026-11-14T13:44:52+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html",
+      "sha256": "1a1f9712846db13d0d87c8d08f30172f8b1070439abdf38fc68d7686503424d0",
+      "retrieved_at": "2026-11-14T13:44:52+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-kms-encryption.html",
+      "quote": "If you want to set a different default encryption configuration in the destination bucket, you can use SSE-KMS or DSSE-KMS.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+      "quote": "You have full control over these KMS keys, including establishing and maintaining their key policies, IAM policies, and grants, enabling and disabling them, rotating their cryptographic material, adding tags, creating aliases that refer to the KMS keys, and scheduling the KMS keys for deletion.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+      "quote": "You can use your customer managed key in cryptographic operations and audit usage in AWS CloudTrail logs.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+      "quote": "However, you cannot change any properties of AWS managed keys, rotate them, change their key policies, or schedule them for deletion.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "0bdf026f1a75d5e19fbe5baec02035295fe681e7367f530b897dc6b3b0f031c0",
+    "at": "2026-11-14T22:46:03+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}
