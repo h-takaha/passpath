@@ -1,13 +1,17 @@
 // 問題演習プレイヤー（今日の学習・演習・復習・模擬試験）。
 // 流れ: 読む → 回答する（自信度つき）→ 判定と理解（公式正答・誤答原因・AI家庭教師）→ 次へ。
 // 1問ごとにサーバーへ保存するので、閉じても次回は同じ問題から再開できる。
-import { h, OFFICIAL, add, api, badge, clear, fill, fmtSec, prefs, toast } from '../core.js';
+import { h, SOURCE_BADGE, add, api, badge, clear, fill, fmtSec, prefs, subjectLabel, toast } from '../core.js';
 import { setCrumb, go } from '../app.js';
 import { aiPanel, QUICKS_MCQ } from '../ai.js';
 
 const CAUSES = [['knowledge', '知識不足'], ['confusion', '用語の混同'], ['misread', '読み違い'], ['elimination', '消去法ミス'], ['careless', 'うっかり']];
 const CONF = [[1, '自信なし'], [2, 'まあまあ'], [3, '自信あり']];
 const KEYMAP = { '1': 'ア', '2': 'イ', '3': 'ウ', '4': 'エ', a: 'ア', b: 'イ', c: 'ウ', d: 'エ' };
+// 生成問題（mcqx）: 本文テキスト・選択肢数可変・複数選択。回答は "B,D" のような文字列で、正答と完全一致で正解
+const isX = (it) => it.format === 'mcqx';
+const keysOf = (v) => (v ? String(v).split(',') : []);
+const quicksFor = (it) => (isX(it) ? QUICKS_MCQ.filter(([q]) => !q.startsWith('infographic')) : QUICKS_MCQ);
 
 export async function playerView(main, [cid, sid]) {
   main.className = 'narrow';
@@ -21,7 +25,7 @@ export async function playerView(main, [cid, sid]) {
     const firstOpen = s.items.findIndex(i => !i.response);
     if (firstOpen >= 0 && s.items[idx]?.response) idx = firstOpen;
   }
-  let confidence = 2, shownAt = Date.now(), panel = null;
+  let confidence = 2, shownAt = Date.now(), panel = null, sel = new Set();
   let elapsed = s.elapsed_sec || 0, tick = null, lastSync = Date.now();
   const root = h('div', { class: 'player' });
   add(main, root);
@@ -39,36 +43,49 @@ export async function playerView(main, [cid, sid]) {
     confidence = 2;
     const resp = it.response;
     const answered = !mock && resp && resp.correct !== undefined;
+    const x = isX(it), multi = x && it.select > 1;
+    sel = new Set(multi && resp ? keysOf(resp.choice) : []);
+    const fieldNote = it.field_provenance === 'generated' ? '生成時に割り当てた出題範囲' : 'AIによる推定分類';
 
     // 見出し
-    add(root, 
+    add(root,
       h('div', { class: 'row between' },
         h('div', { class: 'small muted' }, `${idx + 1} / ${s.items.length}`),
         mock ? h('div', { class: 'timer', id: 'timer' }) : null),
       dots(),
       h('div', { class: 'qhead' },
-        OFFICIAL(),
+        SOURCE_BADGE(it),
         h('span', null, it.citation),
-        h('span', { class: 'chip' }, `${it.subject_name}（旧${it.legacy_name}）`),
-        it.topic && !mock ? h('span', { class: 'chip', title: `分野: ${it.field_name}（AIによる推定分類）` }, it.topic) : null,
+        h('span', { class: 'chip' }, subjectLabel(it.subject_name, it.legacy_name)),
+        it.topic && !mock ? h('span', { class: 'chip', title: `分野: ${it.field_name}（${fieldNote}）` }, it.topic) : null,
         it.reason && !mock ? h('span', { class: 'reason' }, it.reason) : null),
       questionBody(it),
     );
 
     // 回答
+    const ans = keysOf(it.answer), mine = keysOf(resp && resp.choice);
     const choiceBtns = it.choices.map((ch, k) => {
-      let cls = 'choice';
+      let cls = x ? 'choice textual' : 'choice';
       if (answered) {
-        if (ch === it.answer) cls += ' correct';
-        else if (ch === resp.choice) cls += ' wrong';
-      } else if (resp && resp.choice === ch) cls += ' picked';
-      return h('button', { class: cls, disabled: answered, onclick: () => answer(ch), 'aria-label': `選択肢${ch}`, title: `キー: ${k + 1}` }, ch);
+        if (ans.includes(ch)) cls += ' correct';
+        else if (mine.includes(ch)) cls += ' wrong';
+      } else if (multi ? sel.has(ch) : mine.includes(ch)) cls += ' picked';
+      const label = x ? [h('b', null, ch), ' ', it.choice_texts[ch]] : ch;
+      const onclick = multi ? (e) => toggle(ch, e.currentTarget) : () => answer(ch);
+      return h('button', { class: cls, disabled: answered, onclick, 'aria-label': `選択肢${ch}`, 'aria-pressed': multi ? String(sel.has(ch)) : null, title: `キー: ${k + 1}` }, label);
     });
-    add(root, h('div', { class: 'choices' }, choiceBtns));
+    if (multi) add(root, h('p', { class: 'select-note' }, `${it.select}つ選んでください（全部合って正解）`));
+    add(root, h('div', { class: x ? 'choices textual' : 'choices' }, choiceBtns));
+    if (multi && !answered) {
+      add(root, h('div', { class: 'row', style: { marginTop: '8px' } },
+        h('button', { class: 'btn primary', id: 'submit-multi', disabled: sel.size !== it.select, onclick: () => submitMulti() },
+          `回答する（${sel.size}/${it.select}）`)));
+    }
     if (!answered) {
       add(root, h('div', { class: 'conf' }, '自信度:', h('div', { class: 'seg' }, CONF.map(([v, label]) =>
         h('button', { class: v === confidence ? 'on' : '', 'data-conf': v, onclick: (e) => setConf(v, e.currentTarget.parentElement) }, label))),
-      h('span', { class: 'hide-sm faint' }, h('span', { class: 'kbd' }, '1-4'), ' 回答 ', h('span', { class: 'kbd' }, 'Z X C'), ' 自信度 ',
+      h('span', { class: 'hide-sm faint' }, h('span', { class: 'kbd' }, `1-${it.choices.length}`), multi ? ' 選択 ' : ' 回答 ',
+        multi ? [h('span', { class: 'kbd' }, 'Enter'), ' 回答 '] : null, h('span', { class: 'kbd' }, 'Z X C'), ' 自信度 ',
         h('span', { class: 'kbd' }, '←→'), ' 移動')));
     }
     if (answered) drawResult(it, resp);
@@ -84,7 +101,28 @@ export async function playerView(main, [cid, sid]) {
     if (mock) updateTimer();
   }
 
+  function toggle(ch, btn) {
+    const it = current();
+    if (sel.has(ch)) sel.delete(ch);
+    else if (sel.size < it.select) sel.add(ch);
+    else return toast(`${it.select}つまで選べます。外してから選び直してください`);
+    if (btn) { btn.classList.toggle('picked', sel.has(ch)); btn.setAttribute('aria-pressed', String(sel.has(ch))); }
+    else root.querySelectorAll('.choice').forEach((b, k) => b.classList.toggle('picked', sel.has(it.choices[k])));
+    const sb = root.querySelector('#submit-multi');
+    if (sb) { sb.disabled = sel.size !== it.select; sb.textContent = `回答する（${sel.size}/${it.select}）`; }
+  }
+
+  function submitMulti() {
+    const it = current();
+    if (sel.size !== it.select) return toast(`${it.select}つ選んでください`);
+    answer([...sel].sort().join(','));
+  }
+
   function questionBody(it) {
+    if (isX(it)) {
+      // 生成問題は本文テキスト（原本は無い）
+      return h('div', { class: 'qtext' }, it.stem);
+    }
     const view = prefs.get('qview', 'image');
     const img = h('img', { class: 'qimg', src: it.image, alt: `${it.citation}（原本）`, loading: 'eager' });
     const body = h('div');
@@ -121,9 +159,16 @@ export async function playerView(main, [cid, sid]) {
         return draw();
       }
       it.response = { choice, confidence, correct: r.correct, attempt_id: r.attempt_id };
+      if (isX(it)) {
+        // 選択肢ごとの判断と根拠は回答後にだけ届く
+        Object.assign(it, await api(`/api/courses/${cid}/items/${encodeURIComponent(it.id)}?reveal=true`), { response: it.response });
+      }
       it.answer = r.answer;
       draw();
-      if (panel) {
+      if (panel && isX(it)) {
+        // 生成問題は図解の対象外。解説だけ（保存済みは即座に出る）
+        await panel.ask({ quick: 'explain', cache_only: !(!r.correct && prefs.get('ai.autoExplain', true)) });
+      } else if (panel) {
         // 保存済みの解説はAIを呼ばずに出る。間違えたときは、無ければ作る（以後はそれを再利用する）
         // 「なぜ間違えた？」は自動では頼まない（利用者の希望。必要なときにボタンで頼む）
         const makeExplain = !r.correct && prefs.get('ai.autoExplain', true);
@@ -138,11 +183,14 @@ export async function playerView(main, [cid, sid]) {
 
   function drawResult(it, resp) {
     const ok = resp.correct;
+    const x = isX(it);
     add(root, h('div', { class: `result ${ok ? 'ok' : 'ng'}` },
       h('span', { class: 'big' }, ok ? '正解' : '不正解'),
-      h('span', null, '正答 ', h('b', null, it.answer), ' ', OFFICIAL(), ' ', h('span', { class: 'small muted' }, 'IPA公表の解答例による')),
+      h('span', null, '正答 ', h('b', null, it.answer), ' ', SOURCE_BADGE(it), ' ',
+        h('span', { class: 'small muted' }, x ? 'AI生成。AWS公式ドキュメントと照合済み' : 'IPA公表の解答例による')),
       h('span', { class: 'spacer' }),
       flagBtn(it, 'favorite', '★ お気に入り'), flagBtn(it, 'retry', '↻ 後で解く')));
+    if (x) add(root, rationaleView(it));
     if (!ok) {
       const causes = h('div', { class: 'row', style: { marginTop: '8px' } }, h('span', { class: 'small muted' }, '間違えた原因は？'),
         CAUSES.map(([k, label]) => h('button', { class: `btn small ${resp.cause === k ? 'on' : ''}`, onclick: async (e) => {
@@ -154,14 +202,26 @@ export async function playerView(main, [cid, sid]) {
     } else if (resp.confidence === 1) {
       add(root, h('p', { class: 'small muted', style: { marginTop: '6px' } }, '自信がなかったので、2日後にもう一度出題します。'));
     }
-    panel = aiPanel({ course: cid, itemId: it.id, kind: 'mcq', explain: true, quicks: QUICKS_MCQ,
-      intro: 'IPAは午前問題の解説を公表していません。解説はAIによるもので、正答はIPA公式の解答例です。' });
+    panel = aiPanel({ course: cid, itemId: it.id, kind: 'mcq', explain: true, quicks: quicksFor(it),
+      intro: x ? 'この問題と正答はAIが作り、AWS公式ドキュメントとの照合と目視確認を経たものです。本番の問題ではありません。解説もAIによるものです。'
+        : 'IPAは午前問題の解説を公表していません。解説はAIによるもので、正答はIPA公式の解答例です。' });
     add(root, panel, h('label', { class: 'small muted row', style: { marginTop: '6px' } },
       h('input', { type: 'checkbox', checked: prefs.get('ai.autoExplain', true), onchange: e => prefs.set('ai.autoExplain', e.target.checked) }),
       '間違えたら自動でAI解説を始める'),
-    h('label', { class: 'small muted row', style: { marginTop: '2px' } },
+    x ? null : h('label', { class: 'small muted row', style: { marginTop: '2px' } },
       h('input', { type: 'checkbox', checked: prefs.get('ai.autoInfographic', false), onchange: e => prefs.set('ai.autoInfographic', e.target.checked) }),
       '間違えたら図解も作る（Codex の画像生成で2〜10分・ChatGPTの利用枠を使う。作った図解は保存して次から再利用）'));
+  }
+
+  // 生成問題の選択肢ごとの判断（主張と理由を分けて持つ）と、正答の根拠
+  function rationaleView(it) {
+    const ans = keysOf(it.answer);
+    return h('div', { class: 'card rationale', style: { marginTop: '10px' } },
+      h('table', { class: 'list' }, h('tbody', null, (it.rationale || []).map(r =>
+        h('tr', null, h('td', null, h('b', { class: ans.includes(r.key) ? 'ok-text' : '' }, r.key)),
+          h('td', null, h('div', null, r.claim), h('div', { class: 'small muted' }, `${r.correct ? '○' : '×'} ${r.reason}`)))))),
+      h('div', { class: 'small', style: { marginTop: '6px' } }, '根拠（AWS公式ドキュメント）: ',
+        (it.sources || []).map((src, k) => [k ? ' / ' : '', h('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.note || src.url)])));
   }
 
   function flagBtn(it, flag, label) {
@@ -221,14 +281,17 @@ export async function playerView(main, [cid, sid]) {
     const r = s.result || {};
     const followup = (s.config && s.config.followup) || [];
     if (mock) {
-      const passed = r.score >= r.pass_score;
+      // 基準点が無い試験（AWSのスケールスコアなど）は合否の目安を出さない
+      const hasPass = r.pass_score !== null && r.pass_score !== undefined;
+      const passed = hasPass && r.score >= r.pass_score;
+      const generated = s.items.some(i => i.field_provenance === 'generated');
       add(root, h('div', { class: 'card stack' },
         h('h1', null, '模擬試験の結果'),
-        h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', null, `${r.score}点`), h('span', null, `基準点 ${r.pass_score}点`)),
+        h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', null, `${r.score}点`), h('span', null, hasPass ? `基準点 ${r.pass_score}点` : '正答率（100点換算）')),
           h('div', { class: 'stat' }, h('b', null, `${r.correct}/${r.total}`), h('span', null, '正解数')),
           h('div', { class: 'stat' }, h('b', null, fmtSec(r.elapsed_sec || 0)), h('span', null, '所要時間'))),
-        h('p', null, passed ? badge('ok', '基準点以上') : badge('ng', '基準点未満'), ' ', h('span', { class: 'small muted' }, r.note)),
-        r.by_field && Object.keys(r.by_field).length ? h('div', null, h('h3', null, '分野別（分類は推定）'),
+        h('p', null, hasPass ? [passed ? badge('ok', '基準点以上') : badge('ng', '基準点未満'), ' '] : null, h('span', { class: 'small muted' }, r.note)),
+        r.by_field && Object.keys(r.by_field).length ? h('div', null, h('h3', null, generated ? '分野別' : '分野別（分類は推定）'),
           Object.entries(r.by_field).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([f, [ok, n]]) =>
             h('div', { class: 'hbar' }, h('span', null, f), h('div', { class: 'track' }, h('div', { class: `fill ${ok / n < 0.6 ? 'weak' : 'good'}`, style: { width: `${ok / n * 100}%` } })), h('span', { class: 'num small muted' }, `${ok}/${n}`)))) : null));
     } else {
@@ -255,19 +318,35 @@ export async function playerView(main, [cid, sid]) {
     // 終了後の見直し: 公式正答とAI解説だけを表示する
     if (panel) panel.dispose();
     fill(root, h('button', { class: 'btn small', onclick: () => draw() }, '← 結果に戻る'),
-      h('div', { class: 'qhead', style: { marginTop: '8px' } }, OFFICIAL(), h('span', null, i.citation)),
+      h('div', { class: 'qhead', style: { marginTop: '8px' } }, SOURCE_BADGE(i), h('span', null, i.citation)),
       questionBody(i),
+      isX(i) ? h('ol', { class: 'choice-list' }, i.choices.map(ch => h('li', null, h('b', null, ch), ' ', i.choice_texts[ch]))) : null,
       h('div', { class: `result ${i.response && i.response.choice === i.answer ? 'ok' : 'ng'}` },
-        h('span', null, 'あなた: ', h('b', null, i.response ? i.response.choice : '未回答'), ' ／ 正答: ', h('b', null, i.answer), ' '), OFFICIAL()));
-    panel = aiPanel({ course: cid, itemId: i.id, kind: 'mcq', explain: true, quicks: QUICKS_MCQ });
+        h('span', null, 'あなた: ', h('b', null, i.response ? i.response.choice : '未回答'), ' ／ 正答: ', h('b', null, i.answer), ' '), SOURCE_BADGE(i)),
+      isX(i) && i.rationale ? rationaleView(i) : null);
+    panel = aiPanel({ course: cid, itemId: i.id, kind: 'mcq', explain: true, quicks: quicksFor(i) });
     add(root, panel);
   }
 
   function onKey(e) {
     if (e.target.closest('textarea, input') || s.finished_at) return;
     const k = e.key.toLowerCase();
-    if (KEYMAP[k]) { e.preventDefault(); answer(KEYMAP[k]); }
-    else if (k === 'z' || k === 'x' || k === 'c') {
+    const it = current();
+    if (isX(it)) {
+      // 生成問題: 数字キーで選択肢（複数選択は切替）、複数選択は Enter で回答。a〜d は自信度の c と衝突するので使わない
+      const answered = !mock && it.response && it.response.correct !== undefined;
+      const n = Number(k);
+      if (!answered && n >= 1 && n <= it.choices.length) {
+        e.preventDefault();
+        return it.select > 1 ? toggle(it.choices[n - 1]) : answer(it.choices[n - 1]);
+      }
+      if (!answered && k === 'enter' && it.select > 1 && sel.size === it.select
+          && keysOf(it.response && it.response.choice).join(',') !== [...sel].sort().join(',')) {
+        e.preventDefault();
+        return submitMulti();
+      }
+    } else if (KEYMAP[k]) { e.preventDefault(); return answer(KEYMAP[k]); }
+    if (k === 'z' || k === 'x' || k === 'c') {
       setConf({ z: 1, x: 2, c: 3 }[k], root.querySelector('.conf .seg'));
     } else if (k === 'arrowright' || (k === 'enter' && current().response)) { e.preventDefault(); if (idx < s.items.length - 1) move(1); else if (!mock) finish(); }
     else if (k === 'arrowleft') move(-1);

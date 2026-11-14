@@ -167,6 +167,15 @@ main.narrow { max-width: 1200px; }
 .choice.correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
 .choice.wrong { border-color: var(--ng); background: var(--ng-soft); color: var(--ng); }
 .choice:disabled { cursor: default; }
+/* 生成問題（本文テキスト・選択肢の文つき・複数選択） */
+.qtext { white-space: pre-wrap; font-size: 1rem; line-height: 1.8; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.choices.textual { grid-template-columns: 1fr; }
+.choice.textual { min-height: 0; padding: 10px 12px; font-size: .98rem; font-weight: 400; line-height: 1.6; text-align: left; color: inherit; }
+.choice.textual b { display: inline-block; min-width: 1.4em; }
+.select-note { margin: 12px 0 0; font-size: .9rem; font-weight: 700; }
+.choice-list { margin: 8px 0 0; padding-left: 0; list-style: none; line-height: 1.7; }
+.rationale td:first-child { width: 2em; vertical-align: top; }
+.ok-text { color: var(--ok); }
 .conf { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .88rem; color: var(--muted); flex-wrap: wrap; }
 .result { margin-top: 12px; padding: 12px 14px; border-radius: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .result.ok { background: var(--ok-soft); }

@@ -1,5 +1,5 @@
 // 演習の出題条件を選ぶ画面（科目・状態・年度・分野・問数）。条件ごとの該当数をその場で表示する。
-import { h, add, api, clear, fill } from '../core.js';
+import { h, add, api, clear, fill, subjectLabel } from '../core.js';
 import { setCrumb, go } from '../app.js';
 
 export async function practiceView(main, [cid]) {
@@ -16,14 +16,14 @@ export async function practiceView(main, [cid]) {
     const opt = await api(`/api/courses/${cid}/practice/options?${qs}`);
     const cur = opt.statuses.find(s => s.id === st.status);
     fill(box, 
-      group('科目', [['', 'すべて'], ...opt.subjects.map(s => [s.id, `${s.name}（${s.legacy_name}）`])], 'subject'),
+      group('科目', [['', 'すべて'], ...opt.subjects.map(s => [s.id, subjectLabel(s.name, s.legacy_name, '')])], 'subject'),
       h('div', null, h('div', { class: 'small muted' }, '出題する問題'),
         h('div', { class: 'row', style: { marginTop: '4px' } }, opt.statuses.map(s =>
           h('button', { class: `btn small ${st.status === s.id ? 'on' : ''}`, disabled: !s.count && s.id !== st.status,
             onclick: () => { st.status = s.id; draw(); } }, `${s.label} ${s.count}`)))),
       h('div', { class: 'grid cols-2' },
         h('label', { class: 'field' }, h('span', null, '年度'), select(opt.exams.map(e => [e.id, e.label]), 'exam', 'すべての年度')),
-        h('label', { class: 'field' }, h('span', null, '分野（推定分類）'), select(opt.fields.map(f => [f.id, f.name]), 'field', 'すべての分野'))),
+        h('label', { class: 'field' }, h('span', null, course.dashboard.fields_estimated === false ? '分野（タスク）' : '分野（推定分類）'), select(opt.fields.map(f => [f.id, f.name]), 'field', 'すべての分野'))),
       h('div', { class: 'row' }, h('span', { class: 'small muted' }, '問数'),
         h('div', { class: 'seg' }, [5, 10, 20, 30].map(n => h('button', { class: st.count === n ? 'on' : '', onclick: () => { st.count = n; draw(); } }, `${n}`))),
         h('span', { class: 'small muted', style: { marginLeft: '12px' } }, '順番'),

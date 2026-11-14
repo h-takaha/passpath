@@ -55,6 +55,8 @@ def _mcq_context(cat: Catalog, course: Course, item: dict, db: Database, persona
     hist = db.q("SELECT correct, choice FROM attempts WHERE course=? AND item_id=? ORDER BY id", (course.id, item["id"]))
     if not personal:
         last, hist = None, []
+    if item["format"] == "mcqx":
+        return _mcqx_context(cat, course, item, last, hist, choice), []
     lines = [
         f"【問題】{cat.citation(course, item)}（公式問題。画像添付）",
         f"【公式の正答】{item['answer']}（IPA公表の解答例による）",
@@ -74,6 +76,32 @@ def _mcq_context(cat: Catalog, course: Course, item: dict, db: Database, persona
         lines.append("【この問題の回答履歴】" + " → ".join(f"{h['choice']}{'○' if h['correct'] else '×'}" for h in hist))
     img = render_png(cat.doc(item["question_doc"]), item["regions"], dpi=150)
     return "\n".join(lines), [img]
+
+
+def _mcqx_context(cat: Catalog, course: Course, item: dict, last, hist, choice: str | None) -> str:
+    """生成問題（本文テキスト）の文脈。公式の正答ではなく、根拠と照合・確認済みのAI生成の正答として渡す。"""
+    multi = item["select"] > 1
+    lines = [
+        f"【問題】{cat.citation(course, item)}（AI生成の練習問題。本番の問題ではない）",
+        f"【出題範囲】{item.get('field_group', '')} / タスク{item['task']} {item.get('field_name', '')}",
+        f"【形式】{'複数選択（' + str(item['select']) + 'つ選ぶ。全部合って正解）' if multi else '単一選択'}",
+        "【問題文】\n" + item["stem"],
+        "【選択肢】\n" + "\n".join(f"{c['key']}. {c['text']}" for c in item["choices"]),
+        f"【正答（AI生成・確認済み）】{item['answer']}",
+        "【正答の根拠（AWS公式ドキュメント）】\n" + "\n".join(f"- {s['url']}（{s.get('note', '')}）" for s in item["sources"]),
+        "この正答は生成時に根拠と照合したもの。根拠と食い違う、またはAWSの現在の仕様と違う可能性に気付いたら、"
+        "解説の冒頭で「要確認」として指摘すること。",
+    ]
+    if choice:
+        lines.append(f"【学習者の回答】{choice}（不正解）")
+    elif last:
+        conf = {1: "自信なし", 2: "まあまあ", 3: "自信あり"}.get(last["confidence"], "不明")
+        lines.append(f"【学習者の直近の回答】{last['choice']}（{'正解' if last['correct'] else '不正解'}、自信度: {conf}）")
+        if last["cause"]:
+            lines.append(f"【学習者が自己申告した誤答原因】{CAUSES.get(last['cause'], last['cause'])}")
+    if len(hist) > 1:
+        lines.append("【この問題の回答履歴】" + " → ".join(f"{h['choice']}{'○' if h['correct'] else '×'}" for h in hist))
+    return "\n".join(lines)
 
 
 MCQ_EXPLAIN = """この問題を解説してください。次の見出しで構成してください。

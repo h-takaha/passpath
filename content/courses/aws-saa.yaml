@@ -1,0 +1,28 @@
+# コース定義: AWS Certified Solutions Architect - Associate（SAA-C03）
+# 出典: AWS 試験概要ページ（130分・65問・単一選択または複数選択）と SAA-C03 試験ガイド（採点対象50問＋対象外15問、
+# 合格 720/1000、分野と配点）。2026-11-14 確認。
+# 本番の問題は非公開（受験規約で機密）のため、問題はすべて生成プール（AI生成・確認済み）。設計は docs/aws-saa.md。
+id: aws-saa
+order: 10  # トップではIPAのコースの後に並べる
+name: AWS Certified Solutions Architect - Associate
+short_name: SAA
+provider: AWS
+citation_exam_name: SAA-C03
+edition: SAA-C03
+edition_note: SAA-C03 の試験ガイドに基づく。問題はAI生成で、本番の問題ではない。
+official_url: https://aws.amazon.com/certification/certified-solutions-architect-associate/
+past_questions_url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html
+past_questions_label: 試験ガイド（AWS）
+taxonomy: aws-saa-c03
+plan:
+  require_infographic: false  # 生成問題は図解（四肢択一前提）の対象外
+subjects:
+  - id: SAA
+    name: SAA-C03
+    module: mcq
+    pools: [aws-saa-gen]
+    format: 単一選択・複数選択
+    minutes: 130
+    questions: 65
+    answer_count: 65
+    pass: {note: スケールスコア 720/1000（100〜1,000）。正答率からの換算はしない}

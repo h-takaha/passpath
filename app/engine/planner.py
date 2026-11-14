@@ -27,8 +27,15 @@ BUDGETS = {
 }
 
 
+def has_b(course: Course) -> bool:
+    """記述・論述（B群）の科目があるか。択一だけのコースは常に択一中心にする。"""
+    return any(s.module in ("written", "essay") for s in course.subjects)
+
+
 def phase(course: Course, on: date) -> str:
-    """A群の実施期間が終わるまでは 'A'、その後は 'B'。"""
+    """A群の実施期間が終わるまでは 'A'、その後は 'B'。記述・論述の無いコースは常に 'A'。"""
+    if not has_b(course):
+        return "A"
     a = next((w for w in course.exam_windows if w["group"] == "A"), None)
     if a and on <= date.fromisoformat(a["end"]):
         return "A"
@@ -55,10 +62,11 @@ def select_mcq(db: Database, cat: Catalog, course: Course, n: int, subjects: lis
             chosen.append((item_id, reason))
             taken.add(item_id)
 
-    # 図解（通常／小学生向け）の画像が保存され、まだ回答していない問題だけ。
-    ready = ready_item_ids(db)
+    # まだ回答していない問題だけ。IPAのコースは図解（通常／小学生向け）の画像が保存された問題に限る。
+    need_image = course.require_infographic
+    ready = ready_item_ids(db) if need_image else set()
     answered = {r["item_id"] for r in db.q("SELECT DISTINCT item_id FROM attempts WHERE course=?", (course.id,))}
-    unseen = [i for i in pool if i["id"] in ready and i["id"] not in answered
+    unseen = [i for i in pool if (i["id"] in ready or not need_image) and i["id"] not in answered
               and not (states.get(i["id"]) or {}).get("attempts")]
     def new_key(i):
         return (-int(i["exam"][:4]), i["pool"], i["no"])
@@ -71,7 +79,8 @@ def select_mcq(db: Database, cat: Catalog, course: Course, n: int, subjects: lis
             for _ in range(weights.get(s, 1)):
                 if per_subject[s] and len(chosen) < n:
                     i = per_subject[s].pop(0)
-                    take(i["id"], f"未回答: 図解生成済み・{i['exam_label']} {i['part_label']}")
+                    take(i["id"], f"未回答: 図解生成済み・{i['exam_label']} {i['part_label']}" if need_image
+                         else f"未回答: {i.get('field_name') or i['part_label']}")
     return chosen
 
 
@@ -133,7 +142,8 @@ def build_plan(db: Database, cat: Catalog, course: Course, minutes: int, on: dat
     picks = select_mcq(db, cat, course, n_mcq, subjects, on) if n_mcq else []
     if picks:
         blocks.append({"kind": "mcq", "minutes": round(len(picks) * MCQ_MINUTES),
-                       "title": f"四択 {len(picks)}問（{'・'.join(course.subject(s).name for s in subjects)}）",
+                       "title": f"{'四択' if has_b(course) else '問題'} {len(picks)}問（{'・'.join(course.subject(s).name for s in subjects)}）",
+                       "require_infographic": course.require_infographic,
                        "items": [{"item_id": i, "reason": r} for i, r in picks]})
     if b_size:
         t = _b_task(db, cat, course, b_size)
@@ -141,11 +151,15 @@ def build_plan(db: Database, cat: Catalog, course: Course, minutes: int, on: dat
             blocks.append(t)
     a = next((w for w in course.exam_windows if w["group"] == "A"), None)
     b = next((w for w in course.exam_windows if w["group"] == "B"), None)
-    focus = ("科目A群の試験期間までは四択を中心にします" if ph == "A"
-             else "科目B群に向けて記述・論述を中心にします")
-    focus += "。四択は図解生成済み・未回答の問題から出題します。復習は「演習」で選べます。"
+    if not has_b(course):
+        focus = "未回答の問題から出題します。復習は「演習」で選べます。"
+    else:
+        focus = ("科目A群の試験期間までは四択を中心にします" if ph == "A"
+                 else "科目B群に向けて記述・論述を中心にします")
+        focus += ("。四択は図解生成済み・未回答の問題から出題します。" if course.require_infographic
+                  else "。四択は未回答の問題から出題します。") + "復習は「演習」で選べます。"
     return {
-        "minutes": minutes, "phase": ph, "focus": focus, "blocks": blocks,
+        "minutes": minutes, "phase": ph, "focus": focus, "blocks": blocks, "require_infographic": course.require_infographic,
         "windows": {"A": a, "B": b},
         "days_to": {g: (date.fromisoformat(w["start"]) - on).days for g, w in (("A", a), ("B", b)) if w},
     }

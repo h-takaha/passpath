@@ -1,6 +1,7 @@
 # AWS Certified Solutions Architect – Associate（SAA-C03）コース設計
 
-状態: **設計のみ・未実装**（2026-11-14）。生成問題の扱いの共通ルールは `DESIGN.md`「生成プール」。
+状態（2026-11-14）: コース定義・分野体系・`mcqx` 形式（採点・画面・今日の学習・模試・AI解説）は実装済み。
+問題は手書きの見本3問（未確認なので出題しない）だけで、**生成ツールは未実装**。生成問題の扱いの共通ルールは `DESIGN.md`「生成プール」。
 
 ## 前提（公式に確認したこと）
 
@@ -14,8 +15,9 @@
 - 出題範囲のサービス一覧（16カテゴリ・約118サービス、「網羅的でなく変わり得る」と明記）と範囲外の一覧がある。
 - 試験ガイドの更新は、試験への反映の約1か月前に公開される（Revisions ページ）。
 
+- 試験時間は130分（AWS 試験概要ページ https://aws.amazon.com/certification/certified-solutions-architect-associate/ 。試験ガイドには記載が無い）。
+
 確認できていないこと:
-- **試験時間**: 試験ガイドのページに記載が無い。コース定義に入れる前に、AWSの試験ページで確認する。
 - Revisions ページの版と日付（読み取りでは v1.0 / v1.1 が 2026年の日付だったが、試験開始の2022年と合わず、未検証）。
 - 日本語版のタスク名の訳（英語版で確認した）。
 
@@ -24,14 +26,14 @@
 
 ## 構成（既存の層にどう載せるか）
 
-| 層 | AWS版 | 既存から変えるもの |
+| 層 | AWS版 | 既存から変えたもの |
 |---|---|---|
-| コース定義 | `content/courses/aws-saa.yaml`。`edition: SAA-C03`、科目は1つ（module `mcqx`）、65問・合格720/1000 | `pass` に scaled score を表せる形が要るか確認 |
-| 分野体系 | `content/taxonomies/aws-saa-c03.yaml`。groups=4分野、fields=14タスク | 無し（形式は `ipa-ccsf.yaml` と同じ）。出典は「AWS公式」、各問への付与は生成時に決まるので「推定」ではない |
-| 問題プール | `content/pools/aws-saa-gen/`。`provenance: ai_generated`、`format: mcqx` | 新形式。原本PDFの範囲ではなく本文テキストを持つ |
-| 学習モジュール | `mcqx`（選択肢数可変・正解集合） | **新規**。四択の `mcq` は変えない |
-| 共通エンジン | SRS・今日の学習・弱点分析はそのまま | 今日の学習の「図解生成済みだけ」の条件をコースごとに外せるか確認 |
-| 取込みツール | `tools/generate/`（候補生成・根拠照合・確認シート・`--record-review`） | **新規** |
+| コース定義 | `content/courses/aws-saa.yaml`。科目1つ（module `mcq`）、65問・130分。`pass` は note だけ（基準点なし） | `plan.require_infographic`（既定 true）、`order`（トップの並び）、`past_questions_label` を追加 |
+| 分野体系 | `content/taxonomies/aws-saa-c03.yaml`。groups=4分野（`weight`=配点%）、fields=14タスク | 無し（形式は `ipa-ccsf.yaml` と同じ） |
+| 問題プール | `content/pools/aws-saa-gen/`。`provenance: ai_generated`、`format: mcqx` | カタログが生成問題の必須項目を検査し、分野を問題の `task` から付ける（`field_provenance: generated`） |
+| 学習モジュール | 既存の `mcq` に形式 `mcqx` を追加（選択肢数可変・正解集合） | 別モジュールにすると `module == "mcq"` の分岐（10か所以上）を二重化するため、形式で分ける。`mcq4` の経路は不変 |
+| 共通エンジン | SRS・弱点分析はそのまま。今日の学習は図解必須を外し、記述・論述の無いコースは常に択一中心 | `planner.has_b` |
+| 取込みツール | `tools/generate/`（候補生成・根拠照合・確認シート・`--record-review`） | **未実装** |
 
 ### 分野体系（`aws-saa-c03.yaml` の中身）
 
@@ -44,17 +46,19 @@
 
 ## 問題の形（`mcqx`）
 
+見本は `content/pools/aws-saa-gen/2026g00.json`。ファイルには `provenance: ai_generated` と `taxonomy` を書く。
+
 ```json
 {
-  "id": "gen:aws-saa:t1.2:0001",
+  "id": "gen:aws-saa:2026g01:q01",
   "format": "mcqx",
   "task": "1.2",
   "stem": "問題文（日本語）",
   "choices": [{"key": "A", "text": "..."}, "...（4〜6個）"],
   "answer": ["B", "D"],
   "select": 2,
-  "rationale": [{"key": "A", "correct": false, "reason": "..."}, "..."],
-  "sources": [{"url": "https://docs.aws.amazon.com/...", "quote_hint": "根拠の該当箇所の要約"}],
+  "rationale": [{"key": "A", "correct": false, "claim": "選択肢の主張", "reason": "正誤の理由"}, "..."],
+  "sources": [{"url": "https://docs.aws.amazon.com/...", "note": "根拠の該当箇所の要約"}],
   "generated": {"provider": "codex", "model": "...", "at": "2026-11-14T..."},
   "review": {"sha256": "...", "at": "...", "checks": ["grounding", "visual"]},
   "verified": true
@@ -62,6 +66,10 @@
 ```
 
 - 複数選択は `select`（選ぶ数）を問題文にも明示する。採点は「正解集合と完全一致」だけを正解とする（本番に部分点は無い）。
+- 回答は正規化した文字列（並べ替えて `"A,C"`）で `attempts.choice` に保存する。DBの形は変えない。
+- 画面: 数字キー `1`〜`6` で選択（複数選択は切替、`Enter` で回答）。`a`〜`d` は自信度の `C` と衝突するので使わない。
+- 図解は対象外（図解のメモの検証が四肢択一・単一正答を前提にしているため）。AI解説は画像なしで本文と根拠URLを渡す。
+- 模試は基準点を出さず、正答率だけを示す。確認済みの問題が問数に満たないときは、ある分だけで時間も比例して短くする。
 - `rationale` は主張と理由を分ける（図解のメモで、誤った選択肢の主張と正しい事実が混ざった失敗の再発防止）。
 - 根拠は AWS公式ドキュメント（docs.aws.amazon.com、aws.amazon.com のFAQ・ホワイトペーパー）に限る。
 
@@ -78,10 +86,9 @@
 
 費用: 生成と照合で1問あたりCodexを2回以上呼ぶ（ChatGPTの利用枠）。初回は数十問で品質を確かめてから増やす。
 
-## 実装の順番（案）
+## 残り
 
-1. 分野体系とコース定義（試験時間を確認してから）
-2. `mcqx` モジュール（画面・採点・APIとテスト）。手書きの見本問題数問で動作確認
-3. 生成ツール（生成 → 照合 → 確認シート → `--record-review`）。最初は10問
-4. 画面の出どころ表示（「AI生成・確認済み」と根拠URL）と通報
-5. 模試（65問・配点比の配分・スケールスコアではなく正答率で表示し、推定合否は出さない）
+1. 生成ツール（出題計画 → 生成 → 根拠の照合 → 確認シート → `--record-review`）。最初は10問。
+   根拠ページはツール自身が取得して本文をプロンプトに入れ、`var/gen/pages/` に sha256 付きで残す（照合を再現可能にする）。
+2. 演習中の「この問題はおかしい」通報（出題から外し、確認し直す候補に戻す）。
+3. 模試の出題配分を分野の配点（`weight`）どおりにする。

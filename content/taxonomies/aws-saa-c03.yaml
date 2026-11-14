@@ -1,0 +1,37 @@
+# AWS Certified Solutions Architect - Associate（SAA-C03）の出題分野（Content Domain）とタスク。
+# 出典: AWS「SAA-C03 試験ガイド」Content Domains（https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html 、2026-11-14 確認）。
+# 分野・タスクの名前は英語版の訳（日本語版の訳語とは未照合）。weight は採点対象の配点比率（%）。
+# 生成問題は生成時にタスクを割り当てる（推定ではない）。
+id: aws-saa-c03
+name: SAA-C03 出題分野（タスク）
+groups:
+  - id: d1
+    name: 分野1 セキュアなアーキテクチャの設計
+    weight: 30
+    fields:
+      - {id: "1.1", name: AWSリソースへのセキュアなアクセスの設計, desc: "IAM, マルチアカウント, フェデレーション, SCP, 最小権限"}
+      - {id: "1.2", name: セキュアなワークロードとアプリケーションの設計, desc: "VPCのセキュリティ, セキュリティグループ, NACL, WAF, Shield, 外部接続"}
+      - {id: "1.3", name: 適切なデータセキュリティ管理の決定, desc: "暗号化, KMS, ACM, バックアップ, 保持, アクセス制御"}
+  - id: d2
+    name: 分野2 弾力性に優れたアーキテクチャの設計
+    weight: 26
+    fields:
+      - {id: "2.1", name: スケーラブルで疎結合なアーキテクチャの設計, desc: "SQS, SNS, EventBridge, Lambda, コンテナ, API Gateway, 疎結合"}
+      - {id: "2.2", name: 高可用性・耐障害性に優れたアーキテクチャの設計, desc: "マルチAZ, マルチリージョン, DR戦略, RTO/RPO, Route 53"}
+  - id: d3
+    name: 分野3 高性能なアーキテクチャの設計
+    weight: 24
+    fields:
+      - {id: "3.1", name: 高性能・スケーラブルなストレージの決定, desc: "S3, EBS, EFS, FSx, ストレージの種類と性能"}
+      - {id: "3.2", name: 高性能で伸縮性のあるコンピューティングの設計, desc: "EC2, Auto Scaling, Lambda, コンテナ, インスタンスの選択"}
+      - {id: "3.3", name: 高性能なデータベースの決定, desc: "RDS, Aurora, DynamoDB, キャッシュ, リードレプリカ"}
+      - {id: "3.4", name: 高性能・スケーラブルなネットワークの決定, desc: "CloudFront, Global Accelerator, ロードバランサー, VPC設計"}
+      - {id: "3.5", name: 高性能なデータ取込み・変換の決定, desc: "Kinesis, Glue, Athena, データレイク, 転送サービス"}
+  - id: d4
+    name: 分野4 コストを最適化したアーキテクチャの設計
+    weight: 20
+    fields:
+      - {id: "4.1", name: コスト最適化したストレージの設計, desc: "S3のストレージクラス, ライフサイクル, EBSの種類"}
+      - {id: "4.2", name: コスト最適化したコンピューティングの設計, desc: "購入オプション, スポット, Savings Plans, 適正サイズ"}
+      - {id: "4.3", name: コスト最適化したデータベースの設計, desc: "DBの種類と容量, サーバーレス, バックアップの保持"}
+      - {id: "4.4", name: コスト最適化したネットワークの設計, desc: "データ転送料金, NATゲートウェイ, VPCエンドポイント"}

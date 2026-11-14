@@ -32,7 +32,7 @@ function courseCard(c) {
         h('div', { class: 'muted small' }, c.provider, exam ? ` ・ 科目${exam[0]}群まで${exam[1]}日` : ''))),
     h('div', null,
       h('div', { class: 'row between small muted' },
-        h('span', null, `四択 定着 ${p.mastered} ／ 着手 ${p.seen} ／ 全 ${p.pool}問`),
+        h('span', null, `${p.subjects.some(x => x.module !== 'mcq') ? '四択' : '問題'} 定着 ${p.mastered} ／ 着手 ${p.seen} ／ 全 ${p.pool}問`),
         p.due ? h('span', { class: 'badge warn' }, `要復習 ${p.due}`) : null),
       h('div', { class: 'bar', style: { marginTop: '4px' } },
         h('span', { class: 'm', style: { width: `${masteredPct}%` } }), h('span', { class: 's', style: { width: `${seenPct}%` } }))),
