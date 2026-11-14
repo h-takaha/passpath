@@ -29,9 +29,21 @@ def _copy(tmp_path, edit=None) -> Path:
 
 
 def _verify_all(d):
+    from app.content.generated import review_hash
     for it in d["items"]:
         it["verified"] = True
-        it["review"] = {"sha256": "0" * 64, "at": "2026-11-14T00:00:00+09:00", "checks": ["test"]}
+        it["review"] = {"sha256": review_hash(it), "at": "2026-11-14T00:00:00+09:00", "checks": ["test"]}
+
+
+def test_changed_after_review_is_not_served(tmp_path):
+    """確認した後に中身が変わった生成問題は未確認として扱い、出題しない。"""
+    def edit(d):
+        _verify_all(d)
+        d["items"][0]["stem"] += "（変更）"
+    cat = Catalog(_copy(tmp_path, edit), ROOT / "var" / "sources")
+    items = {i["id"]: i for i in cat.pools["aws-saa-gen"]}
+    assert not items["gen:aws-saa:2026g00:q01"]["verified"] and items["gen:aws-saa:2026g00:q01"]["issues"]
+    assert items["gen:aws-saa:2026g00:q02"]["verified"]
 
 
 @pytest.fixture()
