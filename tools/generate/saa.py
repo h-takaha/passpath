@@ -2,12 +2,15 @@
 
   python -m tools.generate.saa generate --batch 2026g01 --count 10   # 候補を作って照合（Codex・ChatGPTの利用枠）
   python -m tools.generate.saa status --batch 2026g01                 # 候補の状態
-  python -m tools.generate.saa sheet --batch 2026g01                  # 確認シート（HTML）を作る
-  python -m tools.generate.saa record-review --batch 2026g01 --accept c01,c03   # 目視で通した候補だけを教材へ
+  python -m tools.generate.saa sheet --batch 2026g01                  # 確認シート（HTML）を作る（点検するAIが読む）
+  python -m tools.generate.saa record-review --batch 2026g01 --accept c01,c03 --reviewer claude-opus-5-5
+                                                                      # 点検で通した候補だけを教材へ
+  python -m tools.generate.saa reported --db var/study.db              # 学習者が通報した問題（DBは読み取り専用）
 
 候補・照合の記録・確認シートは var/gen/<batch>/（git管理外）に置き、content/ には書かない。
 content/pools/aws-saa-gen/<batch>.json へ書くのは record-review だけで、利用者が --accept で名指しした、
-照合に通った候補に限る。設計は docs/aws-saa.md、ルールは DESIGN.md「生成プール」。
+照合に通った候補に限る。点検は生成・照合（Codex）とは別のAIが行い、点検者を review.reviewer に残す
+（学習者は正誤を判断できないため人の目視確認は求めない）。設計は docs/aws-saa.md、ルールは DESIGN.md「生成プール」。
 """
 from __future__ import annotations
 
@@ -275,10 +278,10 @@ def cmd_sheet(a) -> int:
     e = html.escape
     parts = [f"<!doctype html><meta charset=utf-8><title>確認シート {e(a.batch)}</title><style>{SHEET_CSS}</style>",
              f"<h1>生成問題の確認シート（{e(a.batch)}）</h1>",
-             "<p class=check>見ること: 問題として成り立つか（正答が一つに決まる・選ぶ数が書いてある・場面と要件が明確）、"
-             "日本語とサービス名の表記、根拠の引用が正答を本当に支えているか。通す候補のIDを "
-             f"<code>python -m tools.generate.saa record-review --batch {e(a.batch)} --accept c01,c02</code> で記録する。"
-             "照合に通らなかった候補（赤）は記録できない。</p>"]
+             "<p class=check>点検するAI（生成・照合とは別のもの）が見ること: 問題として成り立つか（正答が一つに決まる・"
+             "選ぶ数が書いてある・場面と要件が明確）、日本語とサービス名の表記、根拠の引用が正答を本当に支えているか。通す候補のIDを "
+             f"<code>python -m tools.generate.saa record-review --batch {e(a.batch)} --accept c01,c02 --reviewer &lt;点検したAI&gt;</code>"
+             " で記録する。照合に通らなかった候補（赤）は記録できない。</p>"]
     for c in data["candidates"]:
         it, g = c.get("item"), c.get("grounding") or {}
         ok = c["status"] == "grounded"
@@ -316,7 +319,7 @@ def cmd_sheet(a) -> int:
 
 
 # --- 記録 --------------------------------------------------------------------------------
-def to_pool_item(batch: str, c: dict) -> dict:
+def to_pool_item(batch: str, c: dict, reviewer: str) -> dict:
     it, g = c["item"], c["grounding"]
     no = int(c["id"][1:])
     item = {"id": f"gen:aws-saa:{batch}:q{no:02d}", "no": no, **it,
@@ -324,7 +327,8 @@ def to_pool_item(batch: str, c: dict) -> dict:
             "grounding": {k: g[k] for k in ("model", "prompt_version", "at", "verdict", "summary", "pages")}
                          | {"evidence": [x for x in g["evidence"] if x["found"]]},
             "verified": True}
-    item["review"] = {"sha256": review_hash(item), "at": now(), "checks": ["grounding", "visual"]}
+    # 点検したのは人でなくAI（生成・照合とは別のモデル）。誰が何を確かめたかをそのまま残す
+    item["review"] = {"sha256": review_hash(item), "at": now(), "checks": ["grounding", "ai-review"], "reviewer": reviewer}
     return item
 
 
@@ -335,20 +339,44 @@ def cmd_record(a) -> int:
     bad = [x for x in accept if x not in by_id or by_id[x]["status"] != "grounded"]
     if bad:
         raise SystemExit(f"照合に通った候補だけを記録できます: {', '.join(bad)}")
+    gen_models = {(by_id[x].get("generated") or {}).get("model", "").split(" ")[0] for x in accept}
+    if not a.reviewer.strip() or a.reviewer.split(" ")[0] in gen_models:
+        raise SystemExit("--reviewer には、生成・照合に使ったものとは別のAIを指定してください")
     path = POOL_DIR / f"{a.batch}.json"
     pool = json.loads(path.read_text("utf-8")) if path.exists() else {
         "pool": "aws-saa-gen", "exam": a.batch, "exam_label": f"生成{a.batch[-2:]}", "exam_name": f"SAA-C03 生成問題（{a.batch}）",
         "part": "saa", "part_label": "SAA-C03", "format": "mcqx", "provenance": GENERATED, "taxonomy": TAXONOMY,
-        "note": "tools.generate.saa で生成し、根拠ページとの照合と目視確認を経て record-review で記録した問題。", "items": []}
+        "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+        "items": []}
     items = {i["id"]: i for i in pool["items"]}
     for cid in accept:
-        it = to_pool_item(a.batch, by_id[cid])
+        it = to_pool_item(a.batch, by_id[cid], a.reviewer)
         items[it["id"]] = it
     pool["items"] = sorted(items.values(), key=lambda i: i["no"])
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(pool, ensure_ascii=False, indent=1) + "\n", "utf-8")
     Catalog()  # 書いた結果が教材の検査に通ることを確かめる（通らなければ例外）
     print(f"{path} に {len(accept)} 問を記録（計 {len(pool['items'])} 問）")
+    return 0
+
+
+def cmd_reported(a) -> int:
+    """学習者が「この問題はおかしい」と通報した生成問題。DBは読み取り専用で開く。"""
+    import sqlite3
+    cat = Catalog()
+    with sqlite3.connect(Path(a.db).resolve().as_uri() + "?mode=ro", uri=True) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute("SELECT course, item_id, reported, reported_at FROM item_state WHERE reported IS NOT NULL "
+                            "ORDER BY reported_at").fetchall()
+    n = 0
+    for r in rows:
+        it = cat.items.get(r["item_id"])
+        current = (it or {}).get("review", {}).get("sha256")
+        if not it or current != r["reported"]:
+            continue  # 通報後に作り直された（ハッシュが変わった）ものは対象外
+        n += 1
+        print(f"{r['reported_at']} {r['item_id']} タスク{it['task']} {it.get('topic', '')}")
+    print(f"通報中 {n} 問")
     return 0
 
 
@@ -367,10 +395,13 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_parser(name).add_argument("--batch", required=True)
     r = sub.add_parser("record-review")
     r.add_argument("--batch", required=True)
-    r.add_argument("--accept", required=True, help="目視で通した候補ID（カンマ区切り）")
+    r.add_argument("--accept", required=True, help="点検で通した候補ID（カンマ区切り）")
+    r.add_argument("--reviewer", required=True, help="点検したAI（生成・照合とは別のもの。例 claude-opus-5-5）")
+    sub.add_parser("reported").add_argument("--db", default=str(ROOT / "var" / "study.db"))
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
-    return {"generate": cmd_generate, "status": cmd_status, "sheet": cmd_sheet, "record-review": cmd_record}[a.cmd](a)
+    return {"generate": cmd_generate, "status": cmd_status, "sheet": cmd_sheet, "record-review": cmd_record,
+            "reported": cmd_reported}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -161,6 +161,12 @@ MIGRATIONS: list[tuple[str, str]] = [
     ALTER TABLE ai_messages ADD COLUMN cache_key TEXT;
     ALTER TABLE ai_messages ADD COLUMN cached INTEGER NOT NULL DEFAULT 0;
     """),
+    ("004_item_reported", """
+    -- 生成問題の「この問題はおかしい」。通報した時点の確認ハッシュを持ち、同じハッシュの間は出題しない
+    -- （点検をやり直して中身が変われば、ハッシュが変わり通報は自動で外れる）。
+    ALTER TABLE item_state ADD COLUMN reported TEXT;
+    ALTER TABLE item_state ADD COLUMN reported_at TEXT;
+    """),
 ]
 
 _lock = threading.Lock()

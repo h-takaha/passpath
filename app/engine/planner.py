@@ -15,7 +15,7 @@ from ..ai.saved_images import ready_item_ids
 from ..content.catalog import Catalog, Course
 from ..db import Database
 from .srs import today
-from .study import item_states, setting
+from .study import item_states, reported_ids, setting
 
 MCQ_MINUTES = 2.0  # 1問あたり（解く＋解説を読む）
 BUDGETS = {
@@ -49,11 +49,17 @@ def mcq_subjects(db: Database, course: Course) -> list[str]:
     return subs
 
 
+def servable(db: Database, cat: Catalog, course: Course, sid: str) -> list[dict]:
+    """出題してよい問題: 確認済み（verified）で、通報されていないもの。"""
+    reported = reported_ids(db, cat, course.id)
+    return [i for i in cat.subject_items(course, sid) if i["id"] not in reported]
+
+
 def select_mcq(db: Database, cat: Catalog, course: Course, n: int, subjects: list[str], on: date | None = None) -> list[tuple[str, str]]:
     """(item_id, 理由) を n 件返す。"""
     on = on or today()
     states = item_states(db, course.id)
-    pool = [i for s in subjects for i in cat.subject_items(course, s)]
+    pool = [i for s in subjects for i in servable(db, cat, course, s)]
     chosen: list[tuple[str, str]] = []
     taken: set[str] = set()
 
@@ -70,7 +76,7 @@ def select_mcq(db: Database, cat: Catalog, course: Course, n: int, subjects: lis
               and not (states.get(i["id"]) or {}).get("attempts")]
     def new_key(i):
         return (-int(i["exam"][:4]), i["pool"], i["no"])
-    subject_ids = {s: {i["id"] for i in cat.subject_items(course, s)} for s in subjects}
+    subject_ids = {s: {i["id"] for i in servable(db, cat, course, s)} for s in subjects}
     per_subject = {s: sorted([i for i in unseen if i["id"] not in taken and i["id"] in subject_ids[s]], key=new_key)
                    for s in subjects}
     weights = {"A2": 2, "A1": 1}  # 区分固有のA-2を、高度共通のA-1より多めに

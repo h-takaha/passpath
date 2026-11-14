@@ -31,6 +31,9 @@ def ground_reply(verdict="supported", quote="There is no additional charge for u
 @pytest.fixture()
 def env(tmp_path, monkeypatch):
     shutil.copytree(ROOT / "content", tmp_path / "content")
+    for f in (tmp_path / "content/pools/aws-saa-gen").glob("*.json"):
+        if f.name != "2026g00.json":
+            f.unlink()  # 記録済みの生成問題に左右されないよう、見本だけにする
     monkeypatch.setattr(saa, "CONTENT", tmp_path / "content")
     monkeypatch.setattr(saa, "POOL_DIR", tmp_path / "content/pools/aws-saa-gen")
     monkeypatch.setattr(saa, "GEN", tmp_path / "gen")
@@ -88,13 +91,16 @@ def test_generate_ground_sheet_record(env, capsys):
     assert "✓ 本文に実在" in sheet and "✗ 本文に無い" in sheet
     # 照合に落ちた候補は記録できない
     with pytest.raises(SystemExit):
-        run(["record-review", "--batch", "2026g01", "--accept", "c01,c02"])
+        run(["record-review", "--batch", "2026g01", "--accept", "c01,c02", "--reviewer", "claude-test"])
     assert not (tmp / "content/pools/aws-saa-gen/2026g01.json").exists()
-    assert run(["record-review", "--batch", "2026g01", "--accept", "c01"]) == 0
+    with pytest.raises(SystemExit):  # 生成と同じAIは点検者にできない
+        run(["record-review", "--batch", "2026g01", "--accept", "c01", "--reviewer", "fake"])
+    assert run(["record-review", "--batch", "2026g01", "--accept", "c01", "--reviewer", "claude-test"]) == 0
     cat = Catalog(tmp / "content", ROOT / "var" / "sources")
     it = cat.items["gen:aws-saa:2026g01:q01"]
     assert it["verified"] and it["provenance"] == "ai_generated" and it["answer"] == "A"
     assert it["grounding"]["evidence"] and all(e["found"] for e in it["grounding"]["evidence"])
+    assert it["review"]["reviewer"] == "claude-test" and it["review"]["checks"] == ["grounding", "ai-review"]
     assert cat.subject_items(cat.courses["aws-saa"], "SAA") == [it]
 
 
