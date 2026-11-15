@@ -1,0 +1,930 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g06",
+ "exam_label": "生成06",
+ "exam_name": "SAA-C03 生成問題（2026g06）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g06:q03",
+   "no": 3,
+   "task": "4.3",
+   "topic": "変動負荷のリレーショナルDB",
+   "stem": "ある会社は、PostgreSQL互換のリレーショナルデータベースを使う受注管理システムを運用しています。データ量は安定しておりストレージ容量は十分ですが、処理要求の増減が大きく、ピークも事前に予測できません。必要なときにコンピューティング容量を自動調整し、使われない固定容量への支出を抑えたいと考えています。要件に最も合う構成はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon Aurora PostgreSQL-Compatible Edition のプロビジョンド DB インスタンスを選び、予想される負荷に合わせて DB インスタンスクラスを手動で変更する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon Aurora PostgreSQL-Compatible Edition の Aurora Serverless v2 DB インスタンスを選び、ワークロードに合わせてコンピューティング容量が変動するよう ACU の最小値と最大値を設定する。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon DynamoDB のオンデマンドキャパシティモードを選び、読み書きの要求量に応じた料金にする。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon RDS for PostgreSQL の DB インスタンスを選び、ストレージの自動スケーリングを有効にして、処理要求の増減に対応する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "プロビジョンドの DB インスタンスクラスを選び、負荷に合わせて手動で変更する。",
+     "reason": "Aurora のプロビジョンド構成では、事前に DB インスタンスクラスを選び、負荷が変わった場合はインスタンスクラスを手動で変更します。需要を予測しにくい状況でコンピューティング容量を自動調整する要件には合いません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "Aurora Serverless v2 で ACU の範囲を設定し、コンピューティング容量をワークロードに応じて変動させる。",
+     "reason": "Aurora Serverless は指定した最小値と最大値の範囲内で容量を自動調整します。Aurora Serverless の容量はコンピューティング容量であり、実際に使用中の容量に応じて課金されます。PostgreSQL互換のリレーショナルデータベースで、変動する処理要求に応じて容量を調整する要件に合います。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "DynamoDB のオンデマンドキャパシティモードを使う。",
+     "reason": "この構成はリレーショナルDBではなく、PostgreSQL互換エンジンを必要とする要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "RDS for PostgreSQL のストレージ自動スケーリングで処理要求の増減に対応する。",
+     "reason": "RDS のストレージ自動スケーリングは、空きストレージが少なくなったときにストレージ容量を増やす機能です。データ量とストレージ容量が安定しているこの状況で必要な、処理要求に応じたコンピューティング容量の調整には対応しません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+     "note": "Aurora のプロビジョンド構成では DB インスタンスクラスを選び、負荷変化に応じて手動で変更する。Aurora Serverless は設定範囲内で容量を自動調整し、ストレージ容量とコンピューティング容量を別々に扱う。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+     "note": "Amazon DynamoDB は NoSQL のキー値およびドキュメントデータベースとして説明されている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html",
+     "note": "RDS のストレージ自動スケーリングは、空きデータベース領域が不足した場合にストレージを増やす機能として説明されている。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T08:09:11+09:00",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "at": "2026-11-16T08:09:43+09:00",
+    "verdict": "supported",
+    "summary": "正答 B は、Aurora Serverless が最小値と最大値の範囲でコンピューティング容量を自動調整するという本文の説明に裏付けられています。A は手動変更、C は NoSQL、D はストレージ容量の自動増加についての記述であり、作問者の選択肢ごとの判断は本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+      "sha256": "1e5cc519facef05ebf35bec7854a2390137ef1cdff88cb0428dcf154b6cf9346",
+      "retrieved_at": "2026-11-15T21:51:44+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+      "final_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+      "sha256": "c06b11d0350602600c54749e04c782ae2a395d70e2298c57194e026b118a4e9c",
+      "retrieved_at": "2026-11-15T08:24:23+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html",
+      "sha256": "5edf9ee86a96fa2db95f71c74033b8b0ea532cfd91cc73c098d73d0e8c471d81",
+      "retrieved_at": "2026-11-15T21:51:44+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+      "quote": "You specify the minimum and maximum capacity range. Aurora scales each Aurora serverless writer or reader in the cluster within that capacity range.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html",
+      "quote": "When we refer to Aurora serverless capacity and scaling, it's always compute capacity that's increasing or decreasing.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html",
+      "quote": "With storage autoscaling enabled, when Amazon RDS detects that you are running out of free database space it automatically scales up your storage.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "ed6dea239b95cb88a8ad30385472448ab4026aa368a39ec2866e9856f7863558",
+    "at": "2026-11-16T08:26:12+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g06:q04",
+   "no": 4,
+   "task": "2.1",
+   "topic": "HTTP APIとREST APIの選択",
+   "stem": "ある企業は、AWS Lambda をバックエンドとする公開 HTTP API を構築します。API キーによる利用者識別や使用量プラン、リクエスト検証、AWS WAF 連携は要件に含まれません。必要な API 機能を満たしながら、API Gateway にかかるコストとレイテンシーをできるだけ抑えるには、どの設計が最適ですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon API Gateway REST API を作成し、API キーと使用量プランを設定して AWS Lambda に統合する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon API Gateway HTTP API を作成し、AWS Lambda に統合する。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon API Gateway REST API を作成し、API キーや使用量プランを設定せずに AWS Lambda に統合する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon API Gateway HTTP API を作成し、API キーと使用量プランを設定して AWS Lambda に統合する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "REST API に API キーと使用量プランを設定する。",
+     "reason": "REST API はこれらの機能をサポートしますが、要件には含まれていません。必要な機能を満たすために余分な管理機能を選ぶことになり、コストとレイテンシーを抑えるという要件に最適ではありません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "HTTP API を AWS Lambda に統合する。",
+     "reason": "HTTP API は Lambda 関数に統合でき、REST API より低コスト・低レイテンシーです。API キーや使用量プランが不要な要件に合致します。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "REST API を API キーや使用量プランなしで AWS Lambda に統合する。",
+     "reason": "この構成でも Lambda への統合はできますが、HTTP API と比べて REST API を選ぶ理由となる追加機能が要件にありません。コストとレイテンシーを優先する条件では HTTP API が適切です。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "HTTP API に API キーと使用量プランを設定する。",
+     "reason": "HTTP API は API キーと使用量プランをサポートしていません。また、これらの機能は今回の要件にも不要です。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+     "note": "HTTP API は REST API より低価格で、API キーとクライアント単位の使用量制限には対応しない。REST API はそれらをサポートする。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-overview-developer-experience.html",
+     "note": "HTTP API は REST API より低レイテンシー・低コストで、AWS Lambda 関数へのリクエストをサポートする。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T08:10:42+09:00",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "at": "2026-11-16T08:11:14+09:00",
+    "verdict": "supported",
+    "summary": "本文は HTTP API が Lambda と統合でき、REST API より低コスト・低レイテンシーであることを示しており、B を裏付けます。REST API は API キーなどをサポートし、HTTP API は API キーやクライアント単位の使用量制限をサポートしないため、提示された選択肢の中で要件に合うのは B だけです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+      "final_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+      "sha256": "aa8879cdc75dd4f5dfce4d86d21cd337b3ee7b4f5c278a232954c6ab1c5155a7",
+      "retrieved_at": "2026-11-15T23:10:42+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-overview-developer-experience.html",
+      "final_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-overview-developer-experience.html",
+      "sha256": "9011ad4e4606bb39d9598debe127733878c09fdbcbd75ab8e737d8e016ff8050",
+      "retrieved_at": "2026-11-15T23:10:43+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+      "quote": "REST APIs support more features than HTTP APIs, while HTTP APIs are designed with minimal features so that they can be offered at a lower price. Choose REST APIs if you need features such as API keys, per-client throttling, request validation, AWS WAF integration, or private API endpoints.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-overview-developer-experience.html",
+      "quote": "HTTP APIs enable you to create RESTful APIs with lower latency and lower cost than REST APIs. You can use HTTP APIs to send requests to AWS Lambda functions or to any publicly routable HTTP endpoint.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "6ed8524114e87e23cc7dc7d47437de6015577d84b530370ef4c8f8a372f62bf4",
+    "at": "2026-11-16T08:26:12+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g06:q06",
+   "no": 6,
+   "task": "3.5",
+   "topic": "オンプレミスからの高速転送",
+   "stem": "メディア企業が、オンプレミスのNFSおよびSMBファイルサーバーにある大容量データを、既存のネットワーク接続を使ってAmazon S3のデータレイクへ移行します。転送したデータについて、転送完了時に転送元と転送先のチェックサムを比較したいと考えています。要件に最も合う方法はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "AWS DataSyncタスクを作成し、オンプレミスのNFSおよびSMBファイルサーバーからAmazon S3へ、DataSyncエージェントを使わずに転送する。"
+    },
+    {
+     "key": "B",
+     "text": "オンプレミス環境にAWS DataSyncエージェントを配置し、NFSおよびSMBのロケーションからAmazon S3へのタスクを作成して、転送したデータの追加検証を有効にする。"
+    },
+    {
+     "key": "C",
+     "text": "オンプレミス環境にAWS DataSyncエージェントを配置し、NFSおよびSMBのロケーションからAmazon S3へのタスクを作成して、転送後の検証を無効にする。"
+    },
+    {
+     "key": "D",
+     "text": "オンプレミス環境にAWS DataSyncエージェントを配置し、Enhanced modeのタスクでNFSおよびSMBからAmazon S3へ転送して、転送後の検証にPOINT_IN_TIME_CONSISTENTを指定する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "DataSyncエージェントを使わずに、オンプレミスのNFSまたはSMBからAmazon S3へ転送する。",
+     "reason": "AWS DataSyncの対応転送一覧では、NFSまたはSMBからAmazon S3への転送にはエージェントが必要です。この構成では要件を満たせません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "DataSyncエージェントを使い、NFSおよびSMBからAmazon S3へ転送し、転送したデータを転送完了時に追加検証する。",
+     "reason": "AWS DataSyncはNFSおよびSMBからAmazon S3への転送に対応し、この転送にはエージェントが必要です。転送したデータの追加検証では、転送元と転送先のチェックサムを転送完了時に比較できます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "DataSyncタスクの転送後検証を無効にする。",
+     "reason": "VerifyModeをNONEにすると、DataSyncは転送中の整合性チェックのみを行い、転送完了時の追加検証は行いません。転送完了時にチェックサムを比較する要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Enhanced modeでPOINT_IN_TIME_CONSISTENTによる転送後検証を行う。",
+     "reason": "POINT_IN_TIME_CONSISTENTによる全データ検証はEnhanced modeのタスクではサポートされていません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/datasync/latest/userguide/working-with-locations.html",
+     "note": "対応転送の一覧で、NFSおよびSMBからAmazon S3への転送にエージェントが必要と説明している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html",
+     "note": "転送したデータの追加検証は転送完了時に転送元と転送先のチェックサムを比較する。NONEは転送後の追加検証を行わず、POINT_IN_TIME_CONSISTENTはEnhanced modeでサポートされない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T08:19:04+09:00",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "at": "2026-11-16T08:19:33+09:00",
+    "verdict": "supported",
+    "summary": "本文はNFSおよびSMBからAmazon S3への転送にはエージェントが必要とし、転送したデータの追加検証では転送完了時にチェックサムを比較すると説明しています。NONEでは転送後の追加検証がなく、POINT_IN_TIME_CONSISTENTはEnhanced modeでサポートされないため、Bだけが要件を満たします。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/datasync/latest/userguide/working-with-locations.html",
+      "final_url": "https://docs.aws.amazon.com/datasync/latest/userguide/working-with-locations.html",
+      "sha256": "988a26253d829dc0fa0c59ef02d82296c719a3dee2cd567f1d1b601bfdd6e43d",
+      "retrieved_at": "2026-11-15T23:17:42+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html",
+      "final_url": "https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html",
+      "sha256": "4816e1b3c1f79c804c56c5d9dc83005e22fea08fc1e076c4aa42e134fcebf6f8",
+      "retrieved_at": "2026-11-15T23:17:42+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/datasync/latest/userguide/working-with-locations.html",
+      "quote": "NFS SMB HDFS Object Storage Amazon S3 Amazon EFS Amazon FSx Yes",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html",
+      "quote": "DataSync calculates the checksum of transferred data (including metadata) at the source location. At the end of your transfer, DataSync compares this checksum to the checksum calculated on that same data at the destination.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/datasync/latest/userguide/configure-data-verification-options.html",
+      "quote": "Note\nNot supported when your task uses Enhanced mode.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "cc5259c766aae4ea56a6a584c2058298113dbb54af9c00164fc9f09d2427ff2b",
+    "at": "2026-11-16T08:26:12+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g06:q07",
+   "no": 7,
+   "task": "1.2",
+   "topic": "プライベートサブネットのIPv4外向き通信",
+   "stem": "ある会社は、Amazon VPC内のプライベートサブネットでEC2インスタンスを実行しています。インスタンスにはプライベートIPv4アドレスだけを割り当て、インターネットから開始される接続は許可せず、インスタンスからインターネットへのIPv4通信を可能にする必要があります。最も適切な設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "プライベートサブネットのルートテーブルで、IPv4のデフォルトルートをインターネットゲートウェイに向ける。"
+    },
+    {
+     "key": "B",
+     "text": "パブリックサブネットにパブリックNATゲートウェイを作成し、そのサブネットからインターネットゲートウェイへのルートを設定する。プライベートサブネットのルートテーブルでは、IPv4のデフォルトルートをNATゲートウェイに向ける。"
+    },
+    {
+     "key": "C",
+     "text": "プライベートサブネットのルートテーブルで、IPv4のデフォルトルートをプライベートNATゲートウェイに向ける。"
+    },
+    {
+     "key": "D",
+     "text": "プライベートサブネットのルートテーブルで、IPv6のデフォルトルートをエグレス専用インターネットゲートウェイに向ける。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "インターネットゲートウェイへのルートを使って、プライベートIPv4アドレスだけを持つインスタンスからインターネットへ直接通信させる。",
+     "reason": "インターネットゲートウェイ経由でインターネットに接続するEC2インスタンスにはパブリックIPアドレスが必要です。要件ではパブリックIPv4アドレスを割り当てないため、この構成では要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "パブリックサブネットのパブリックNATゲートウェイを経由し、プライベートサブネットからのIPv4デフォルトルートをそこへ向ける。",
+     "reason": "パブリックNATゲートウェイは、プライベートサブネットのインスタンスからインターネットへの通信を可能にし、インターネット側からインスタンスへの未要求の接続を許可しません。NATゲートウェイからインターネットゲートウェイへの経路も設定するため、要件を満たします。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "プライベートNATゲートウェイを使って、プライベートサブネットからインターネットへIPv4通信させる。",
+     "reason": "プライベートNATゲートウェイは、別のVPCやオンプレミスネットワークへの通信に使うものです。インターネットへ接続する要件には、パブリックNATゲートウェイが適しています。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "エグレス専用インターネットゲートウェイを使って、プライベートサブネットから外向き通信させる。",
+     "reason": "エグレス専用インターネットゲートウェイが扱うのはIPv6通信のみです。IPv4通信を要件とするこの構成には使えません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+     "note": "パブリックNATゲートウェイは、プライベートサブネットのインスタンスからインターネットへの接続を可能にし、インターネットからの未要求の接続は許可しない。プライベートNATゲートウェイはVPC間やオンプレミスネットワーク向け。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+     "note": "インターネットゲートウェイ経由でインターネットへ接続するEC2インスタンスには、パブリックIPv4またはIPv6アドレスが必要。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html",
+     "note": "エグレス専用インターネットゲートウェイはIPv6専用で、IPv4の外向き通信にはNATゲートウェイを使う。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T08:20:22+09:00",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "at": "2026-11-16T08:20:52+09:00",
+    "verdict": "supported",
+    "summary": "本文は、パブリックIPアドレスのないインスタンスにはNATデバイスを使えるとし、パブリックNATゲートウェイがプライベートサブネットからのインターネット接続を可能にすると説明しています。プライベートNATゲートウェイ経由のインターネット通信は破棄され、エグレス専用インターネットゲートウェイはIPv6専用なので、Bだけが要件を満たします。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "sha256": "be0c5c2de22fad57d52987feafa98d869d426e69d375781a0a7ee617339015b0",
+      "retrieved_at": "2026-11-15T08:24:26+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+      "sha256": "a8daa7dcf2f98405db2c7b7f1aafc70d85f555bbe274c7eec76cfe47e97a2dc2",
+      "retrieved_at": "2026-11-15T23:20:23+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html",
+      "sha256": "b0fe61ba7c4887fe6108cc972153e8674939de64f0a498256bd017d344e9c3cb",
+      "retrieved_at": "2026-11-15T23:20:23+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+      "quote": "For example, your EC2 instances must have a public IPv4 or IPv6 address, and the security groups for your instances must allow specific traffic to and from the internet. Alternatively, to provide your instances with internet access without assigning them a public IP address, use a NAT device instead.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "quote": "Instances in private subnets can connect to the internet through a public NAT gateway, but the instances can't receive unsolicited inbound connections from the internet. You create a public NAT gateway in a public subnet and must associate an Elastic IP address with the NAT gateway at creation.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "quote": "You can attach an internet gateway to a VPC with a private NAT gateway, but if you route traffic from the private NAT gateway to the internet gateway, the internet gateway drops the traffic.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html",
+      "quote": "An egress-only internet gateway is for use with IPv6 traffic only. To enable outbound-only internet communication over IPv4, use a NAT gateway instead.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "15e2586b5c08135be98e24c1b508de1cec9525e5bc511cff7595e4c04a5a07c2",
+    "at": "2026-11-16T08:26:12+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g06:q08",
+   "no": 8,
+   "task": "2.1",
+   "topic": "AWS Transfer FamilyでのSFTP連携",
+   "stem": "ある企業は、取引先とのファイル交換にSFTPを使用しています。取引先は既存のSFTPクライアントを使い続け、ファイルを送信したり受信したりできる必要があります。企業は転送サーバーの運用を避け、ファイルをAmazon S3に保存したいと考えています。要件に最も合う設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon EC2上にLinuxインスタンスを起動し、OpenSSHのSFTPサーバーとAmazon S3へのファイル同期処理を構成する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon S3をストレージに指定したAWS Transfer FamilyのSFTP対応サーバーを作成し、取引先にそのエンドポイントを利用してもらう。"
+    },
+    {
+     "key": "C",
+     "text": "AWS Transfer FamilyのSFTP connectorを作成し、そのconnectorから取引先のSFTPサーバーへ接続してAmazon S3との間でファイルを転送する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon API GatewayのHTTP APIとAWS Lambdaを構成し、取引先にHTTPS経由でファイルを送受信してもらう。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Amazon EC2上でSFTPサーバーを運用し、ファイルをAmazon S3と同期する。",
+     "reason": "取引先のSFTPクライアントは利用できますが、企業側でEC2上の転送サーバーを構築・運用する必要があり、サーバー運用を避ける要件に合いません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "AWS Transfer FamilyのSFTP対応サーバーをAmazon S3ストレージに接続する。",
+     "reason": "AWS Transfer FamilyはSFTPによるファイル転送をマネージドで提供し、Amazon S3との間でファイルを送受信できます。既存のSFTPクライアントを使い続けながら、転送サーバーの運用を避けられます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "AWS Transfer FamilyのSFTP connectorから取引先のSFTPサーバーへ接続し、Amazon S3との間でファイルを転送する。",
+     "reason": "SFTP connectorはリモートのSFTPサーバーへ接続する機能です。この構成では取引先側のサーバーへ接続するため、企業側が取引先に提供するSFTPエンドポイントにはなりません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Amazon API GatewayのHTTP APIとAWS Lambdaを使い、HTTPSでファイルを受け渡す。",
+     "reason": "HTTP APIはHTTPリクエストをLambdaなどへルーティングする仕組みです。取引先に既存のSFTPクライアントを使い続けてもらう要件を満たしません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+     "note": "AWS Transfer Familyはマネージドのファイル転送を提供し、SFTPでAmazon S3やAmazon EFSとの間でファイルを転送する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/transfer/latest/userguide/sftp-connectors-tutorial.html",
+     "note": "SFTP connectorはAmazon S3とリモートSFTPサーバーの間でファイルを送受信するための機能である。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html",
+     "note": "API Gateway HTTP APIsはHTTP APIリクエストをLambda関数またはHTTPエンドポイントへ送信する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T08:22:01+09:00",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "at": "2026-11-16T08:22:41+09:00",
+    "verdict": "supported",
+    "summary": "Bは、既存のSFTPクライアントを維持しながらS3とのファイル転送をマネージドで提供し、サーバーインフラの運用を不要にする本文の説明に合います。CはリモートSFTPサーバーへ接続するconnector、DはHTTP APIであり、要件を満たす選択肢はBに一意に決まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+      "final_url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+      "sha256": "1cb3bd4ce505eb77c9f05ecc872168b66a9108bdc40f55fd4f0db7a895ec0558",
+      "retrieved_at": "2026-11-15T23:22:01+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/sftp-connectors-tutorial.html",
+      "final_url": "https://docs.aws.amazon.com/transfer/latest/userguide/sftp-connectors-tutorial.html",
+      "sha256": "ecafd822755e8066b529aa1f7c227119edf5c148c5a75bf891411e2282600034",
+      "retrieved_at": "2026-11-15T23:22:01+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html",
+      "final_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html",
+      "sha256": "819ab7ddca7b38c12cd8628eb553f95ffb77747a4fe826a0a6d8ee650a5c1ee3",
+      "retrieved_at": "2026-11-15T23:22:01+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+      "quote": "AWS Transfer Family offers fully managed support for the transfer of files over SFTP, AS2, FTPS, FTP, and web browser-based transfers directly into and out of AWS storage services. You can seamlessly migrate, automate, and monitor your file transfer workflows by maintaining existing client-side configurations for authentication, access, and firewalls—so nothing changes for your customers, partners, and internal teams, or their applications.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+      "quote": "With Transfer Family, you get access to a file transfer protocol-enabled server in AWS (or a managed file transfer web interface), without the need to run any server infrastructure.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/sftp-connectors-tutorial.html",
+      "quote": "The purpose of a connector is to establish a relationship between your AWS storage and a partner's SFTP server. You can send files from Amazon S3 to an external, partner-owned destination.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api.html",
+      "quote": "You can use HTTP APIs to send requests to AWS Lambda functions or to any routable HTTP endpoint.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "dbae967042c958ad43e682e51567af14ece1b25af8e0bc2bcc2fcbf7ef14818a",
+    "at": "2026-11-16T08:26:12+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g06:q09",
+   "no": 9,
+   "task": "2.2",
+   "topic": "バックアップからのリージョン復旧",
+   "stem": "ある企業は、AWS上の社内業務アプリケーションをAmazon EC2インスタンスで運用しています。リージョン障害に備えて別リージョンで復旧できるようにしたいと考えています。最大24時間分のデータ損失と、復旧に12時間程度かかることは許容できます。平常時に維持するDR環境と運用コストを最小限にすることを優先し、障害発生後に復旧用のインフラを展開する方針です。最も要件に合う設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "AWS Backupのバックアッププランで定期バックアップを取得し、復旧用リージョンへコピーする。障害時には復旧用インフラを展開して、コピー済みのバックアップからリソースを復元する。"
+    },
+    {
+     "key": "B",
+     "text": "復旧用リージョンに縮小構成のEC2インスタンスを常時稼働させ、データを継続的に複製して、障害時にその環境を拡張する。"
+    },
+    {
+     "key": "C",
+     "text": "AWS Elastic Disaster Recoveryを利用してサーバーを継続的にレプリケートし、障害時に復旧インスタンスを起動する。"
+    },
+    {
+     "key": "D",
+     "text": "Route 53のヘルスチェックとフェイルオーバールーティングを設定し、プライマリリージョンの障害時に復旧用リージョンへ接続先を切り替える。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "AWS Backupで定期バックアップを別リージョンへコピーし、障害後に復旧用インフラとリソースを復元する。",
+     "reason": "AWS Backupはバックアップの別リージョンへの定期コピーに対応しています。復旧まで数時間を許容でき、平常時のDR環境を最小化したい要件に合うバックアップ・復元方式です。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "縮小構成のサーバーとデータ複製環境を復旧用リージョンで常時稼働させる。",
+     "reason": "障害時に復旧を速められますが、復旧用のコンピューティング環境を平常時から維持するため、DR環境を最小化する要件に合いません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "AWS Elastic Disaster Recoveryで継続レプリケーションを行い、障害時に復旧インスタンスを起動する。",
+     "reason": "AWS Elastic Disaster RecoveryのRTOは通常数分単位で、継続的なブロックレベルのレプリケーションを利用します。12時間程度の復旧を許容し、平常時のDR環境を最小化する要件に対して過剰です。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Route 53で障害を検知し、接続先を復旧用リージョンへ切り替える。",
+     "reason": "DNSの接続先を切り替えるだけでは、復旧用リージョンにアプリケーション環境やデータは作成・復元されません。バックアップからリソースを復旧する要件を満たしません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+     "note": "AWS Backupは、バックアップを複数リージョンへオンデマンドまたはスケジュールに基づいてコピーできる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+     "note": "バックアップ・復元は低コスト・低複雑性のDR戦略であり、リージョン障害時には復旧リージョンでインフラを再展開し、データを復元する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html",
+     "note": "AWS Elastic Disaster Recoveryは継続的なブロックレベルのレプリケーションを提供し、RTOは通常数分単位。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T08:23:37+09:00",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "at": "2026-11-16T08:24:19+09:00",
+    "verdict": "supported",
+    "summary": "本文は、AWS Backupの別リージョンコピーと、リージョン障害時のバックアップ・復元方式を裏付けています。また、DRSの継続レプリケーションと分単位のRTO、Route 53による復旧先へのトラフィック切り替えも説明されており、各選択肢の判断は本文と食い違いません。要件に最も合う選択肢はAと判断でき、正答は一意です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+      "final_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+      "sha256": "748c943c58957138c26cdb4597de6d312f2e848ed6d6baebb8d1901af4aa7d32",
+      "retrieved_at": "2026-11-15T23:23:38+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "final_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "sha256": "bd0df86590242e37ee8c963485a5ab6dbc37e35cdf2b5d8751cd6336087bf38c",
+      "retrieved_at": "2026-11-14T13:37:27+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html",
+      "final_url": "https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html",
+      "sha256": "5e1d149ad27a9ad2c3733101f88e35a3e3d00da081c04280636782763599bc30",
+      "retrieved_at": "2026-11-15T23:23:38+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "quote": "Backup and restore is a suitable approach for mitigating against data loss or corruption. This approach can also be used to mitigate against a regional disaster by replicating data to other AWS Regions, or to mitigate lack of redundancy for workloads deployed to a single Availability Zone.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+      "quote": "Using AWS Backup, you can copy backups to multiple AWS Regions on demand or automatically as part of a scheduled backup plan.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "quote": "AWS Elastic Disaster Recovery (DRS) continuously replicates server-hosted applications and server- hosted databases from any source into AWS using block-level replication of the underlying server.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html",
+      "quote": "The Recovery Time Objective (RTO) of Elastic Disaster Recovery is typically measured in minutes.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "1e9248abbb04d476503a1e00cce63aa5e21e6bf845d97aa687b481ed4bb50957",
+    "at": "2026-11-16T08:26:12+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g06:q10",
+   "no": 10,
+   "task": "1.3",
+   "topic": "ALBのTLSとHTTPSリダイレクト",
+   "stem": "ある会社は、インターネット向けの Application Load Balancer (ALB) でWebアプリケーションを公開しています。利用者がHTTPでアクセスした場合も安全な接続へ誘導し、ブラウザーとALB間の通信をTLSで暗号化する必要があります。この要件を満たす設定を2つ選んでください。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "ALBにHTTPSリスナーを作成し、AWS Certificate Manager (ACM) の証明書を設定する。"
+    },
+    {
+     "key": "B",
+     "text": "ALBのHTTPリスナーに、同じホスト名、パス、クエリを維持してHTTPSへリダイレクトするルールを設定する。"
+    },
+    {
+     "key": "C",
+     "text": "ALBのHTTPリスナーはそのままにし、ターゲットグループのプロトコルをHTTPSに変更する。"
+    },
+    {
+     "key": "D",
+     "text": "ALBにHTTPリスナーだけを作成し、そのリスナーからHTTPSへリダイレクトする。"
+    },
+    {
+     "key": "E",
+     "text": "ALBのHTTPリスナーはそのままにし、ターゲットグループにACM証明書を設定する。"
+    }
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "ALBのHTTPSリスナーにACM証明書を設定する。",
+     "reason": "HTTPSリスナーはクライアントとのフロントエンド接続を終端し、ACMから証明書を選択できます。これによりブラウザーとALB間の通信をTLSで暗号化できます。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "HTTPリスナーからHTTPSへリダイレクトする。",
+     "reason": "ALBのリダイレクトアクションではHTTPからHTTPSへ転送でき、ホスト名、パス、クエリを引き継げます。HTTPSリスナーと組み合わせることで、HTTPでのアクセスを暗号化された接続へ誘導できます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "ターゲットグループのプロトコルをHTTPSにすれば、ブラウザーとALB間も暗号化される。",
+     "reason": "ターゲットグループのHTTPSはALBとターゲット間の接続を暗号化します。クライアントからALBへの接続はHTTPリスナーのままなので、この区間の暗号化要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "HTTPSリスナーがなくても、HTTPリスナーからHTTPSへリダイレクトすれば要件を満たす。",
+     "reason": "リダイレクト先のHTTPS接続を受け付けるHTTPSリスナーがありません。HTTPからHTTPSへ誘導する設定だけでは、ブラウザーとALB間のTLS接続を確立できません。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "ACM証明書をターゲットグループに設定すれば、ブラウザーとALB間が暗号化される。",
+     "reason": "ALBのHTTPSリスナーに設定する証明書は、クライアントとの接続を保護します。ターゲットグループのHTTPSはALBとターゲット間の通信に使われ、ブラウザーからALBへのHTTP接続は暗号化しません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+     "note": "HTTPSリスナーにはサーバー証明書が必要で、ALBがフロントエンド接続を終端する。ACMの証明書を選択できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html",
+     "note": "ALBのリダイレクトアクションはHTTPからHTTPSへ転送でき、変更しないホスト名、パス、クエリは元の値を引き継ぐ。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html",
+     "note": "HTTPSターゲットグループではALBがターゲットへのTLS接続を確立する。これはクライアントからALBへの接続区間とは異なる。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T08:25:19+09:00",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.1",
+    "at": "2026-11-16T08:25:55+09:00",
+    "verdict": "supported",
+    "summary": "本文はHTTPSリスナーでクライアント接続を終端し、証明書を使うこと、およびHTTPからHTTPSへホスト名・パス・クエリを維持してリダイレクトできることを裏付けています。ターゲットグループのHTTPSはロードバランサーとターゲット間の接続に関する説明なので、作問者の正答A、Bが支持され、ほかの選択肢の判断も本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+      "final_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+      "sha256": "560a3dfc98be3ac1bf1aaacb80b330e0b7967c4a546c7df3e1db2daf2250d416",
+      "retrieved_at": "2026-11-15T23:25:19+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html",
+      "final_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html",
+      "sha256": "154c4fd3f7b79c5ba88c74c4774e86a7e3c393aa805528d3124162267c922fe7",
+      "retrieved_at": "2026-11-15T23:25:19+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html",
+      "final_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html",
+      "sha256": "a1ea16389d7678b6b58bb82714b97c546c1164016b1b8f88f1d11ed9cd4cb6e1",
+      "retrieved_at": "2026-11-15T23:25:20+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+      "quote": "The load balancer uses a server certificate to terminate the front-end connection and then decrypt requests from clients before sending them to the targets.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html",
+      "quote": "You can redirect HTTP to HTTP, HTTP to HTTPS, and HTTPS to HTTPS. You cannot redirect HTTPS to HTTP.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html",
+      "quote": "The following action redirects an HTTP request to an HTTPS request on port 443, with the same host name, path, and query string as the HTTP request.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html",
+      "quote": "The load balancer establishes TLS connections with the targets using certificates that you install on the targets.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "d0cd0b516468630c1044ab855cf646c151334f89ed601346b4f73e8aa4d7ba16",
+    "at": "2026-11-16T08:26:12+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}
