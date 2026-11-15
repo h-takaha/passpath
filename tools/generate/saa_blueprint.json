@@ -305,7 +305,9 @@
    ],
    "select": 2,
    "guide": "Determining network segmentation strategies (for example, using public subnets and private subnets)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g05:q06"
+   ]
   },
   {
    "id": "1.2-04",
@@ -1085,7 +1087,9 @@
    ],
    "select": 2,
    "guide": "Implementing designs to mitigate single points of failure",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g05:q05"
+   ]
   },
   {
    "id": "2.2-02",
@@ -1407,7 +1411,9 @@
    ],
    "select": 1,
    "guide": "Determining storage services and configurations that meet performance demands",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g05:q07"
+   ]
   },
   {
    "id": "3.1-03",
@@ -1878,7 +1884,9 @@
    ],
    "select": 1,
    "guide": "Streaming data services with appropriate use cases (for example, Amazon Kinesis)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g05:q02"
+   ]
   },
   {
    "id": "3.5-02",
@@ -2229,7 +2237,9 @@
    ],
    "select": 1,
    "guide": "Database capacity planning (for example, capacity units)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g05:q03"
+   ]
   },
   {
    "id": "4.3-02",
@@ -2338,7 +2348,9 @@
    ],
    "select": 1,
    "guide": "Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g05:q04"
+   ]
   },
   {
    "id": "4.4-02",
@@ -2365,7 +2377,9 @@
    ],
    "select": 1,
    "guide": "Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g05:q08"
+   ]
   },
   {
    "id": "4.4-04",

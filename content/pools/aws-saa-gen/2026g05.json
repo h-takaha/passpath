@@ -1,0 +1,926 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g05",
+ "exam_label": "生成05",
+ "exam_name": "SAA-C03 生成問題（2026g05）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g05:q02",
+   "no": 2,
+   "task": "3.5",
+   "topic": "独立した消費者の読取性能と再処理",
+   "stem": "ある企業は、注文イベントを不正検知システムと分析システムで処理しています。各システムは同じ全イベントを独立して読み取り、毎秒1.4 MBを処理します。Amazon Kinesis Data Streams の Provisioned mode で1シャードのストリームを使い、処理ロジックの更新時には3日前のイベントから再処理できる必要があります。要件を満たす構成はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon SQS 標準キューを1つ作成し、メッセージ保持期間を7日に設定して、両システムからポーリングする。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon Kinesis Data Streams の1シャードのストリームを作成し、保持期間を7日に設定する。不正検知システムと分析システムをそれぞれ拡張ファンアウト消費者として登録する。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon Kinesis Data Streams の1シャードのストリームを作成し、保持期間を7日に設定する。両システムが標準の共有スループットで読み取る。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon Kinesis Data Streams の1シャードのストリームを作成し、両システムを拡張ファンアウト消費者として登録する。保持期間はデフォルトのままにする。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "1つのAmazon SQS標準キューから2つのシステムがポーリングし、メッセージを7日間保持する。",
+     "reason": "メッセージを受信すると、可視性タイムアウト中は他の消費者から見えなくなります。そのため、同じキューから両システムが全イベントを独立して読む要件に合いません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "7日間保持する1シャードのストリームに、2つのシステムをそれぞれ拡張ファンアウト消費者として登録する。",
+     "reason": "拡張ファンアウトでは各消費者がシャードごとに最大2 MB/秒の専用読取スループットを得るため、各システムの1.4 MB/秒の要件を満たします。保持期間を7日に設定すれば、3日前のイベントも再処理できます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "2つのシステムが1シャードのストリームを標準の共有スループットで読み取る。",
+     "reason": "標準の共有スループットはシャードあたり合計2 MB/秒で、複数の消費者がこの容量を共有します。両システムに必要な合計2.8 MB/秒を満たせません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "2つのシステムを拡張ファンアウト消費者として登録し、保持期間はデフォルトのままにする。",
+     "reason": "デフォルトの保持期間は24時間です。3日前のイベントは保持期間を過ぎており、再処理できません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+     "note": "拡張ファンアウトでは消費者ごとにシャードあたり最大2 MB/秒の専用読取スループットが提供される。標準の共有スループットはシャードあたり合計2 MB/秒で消費者間で共有される。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html",
+     "note": "Kinesis Data Streamsの保持期間はデフォルト24時間で、最大365日まで延長できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+     "note": "Amazon SQSの可視性タイムアウト中は受信済みメッセージが他の消費者から見えず、メッセージ保持期間は最大14日まで設定できる。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T06:34:05+09:00",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "at": "2026-11-16T06:34:35+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Bは、各システムにシャードあたり最大2 MB/秒の専用読取スループットを割り当てられ、7日間の保持で3日前のイベントを再処理できるため、本文に裏付けられています。A、C、Dの各判断も、それぞれSQSの可視性タイムアウト、共有スループットの上限、Kinesisのデフォルト保持期間について本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+      "final_url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+      "sha256": "a9276aad168a4c1953b402d67685facf14d8b886ae2766e2d9b197797988495b",
+      "retrieved_at": "2026-11-15T21:32:28+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html",
+      "final_url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html",
+      "sha256": "82aab00013820ed8abab8855c78a7c6d186c25e325b8b55f7c46543add76aca4",
+      "retrieved_at": "2026-11-15T21:32:28+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+      "final_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+      "sha256": "21f9fd272ee3e56542922c5537a2964e7f62a06ce240b3cc35b4f98c158a1d1d",
+      "retrieved_at": "2026-11-15T21:34:05+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+      "quote": "Each consumer registered to use enhanced fan-out receives its own read throughput per shard, up to 2 MB/sec, independently of other consumers.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html",
+      "quote": "A Kinesis data stream stores records from 24 hours by default, up to 8760 hours (365 days).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+      "quote": "The length of time that a message received from a queue (by one consumer) won't be visible to the other message consumers.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "7d9fbb23dddaab3b204a55392e25264a14d0a1022267a8ccd06e12bacdfef930",
+    "at": "2026-11-16T06:52:19+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g05:q03",
+   "no": 3,
+   "task": "4.3",
+   "topic": "予測困難な負荷の容量課金",
+   "stem": "ある企業は、利用者が投稿したイベント情報をキーで参照する DynamoDB テーブルを運用しています。アクセスは時期によって急増しますが、急増する時期やリクエスト数は予測できず、利用がほとんどない期間も繰り返し発生します。容量の見積もりや調整にかかる運用負荷を抑え、読み書きスループットの料金を実際の利用量に合わせるには、どの設定が最も適切ですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon DynamoDB のプロビジョニングされたキャパシティモードを選び、平均的なリクエスト数に合わせて読み書きキャパシティを固定する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon DynamoDB のオンデマンドキャパシティモードを選ぶ。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon DynamoDB のプロビジョニングされたキャパシティモードを選び、オートスケーリングで読み書きキャパシティを調整する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon DynamoDB のプロビジョニングされたキャパシティモードを選び、予想される最大リクエスト数に合わせて読み書きキャパシティを固定する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "平均的なリクエスト数に基づいてプロビジョニングされた読み書きキャパシティを固定する。",
+     "reason": "プロビジョニングモードでは、実際の使用量ではなく設定した読み書きキャパシティに基づいて課金されます。急増時に平均値を超えると、必要なスループットを満たせない可能性があります。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "オンデマンドキャパシティモードを使う。",
+     "reason": "オンデマンドモードはリクエストごとの従量課金で、必要な読み書きスループットを指定せずに使えます。アクセス量を予測しにくく、低稼働の期間もある要件に合います。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "プロビジョニングされたキャパシティをオートスケーリングで増減する。",
+     "reason": "オートスケーリングは負荷に応じてキャパシティを調整できますが、プロビジョニングモードの料金は実際に消費した量ではなく、プロビジョニングした読み書きキャパシティに基づきます。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "予想される最大リクエスト数に合わせてプロビジョニングされたキャパシティを固定する。",
+     "reason": "ピークに備えられますが、プロビジョニングした読み書きキャパシティに基づいて課金されるため、利用が少ない期間にも大きな容量の料金が発生します。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+     "note": "オンデマンドモードはリクエストごとの従量課金で、容量を指定せずに利用できる。プロビジョニングモードは設定したキャパシティに基づいて課金される。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html",
+     "note": "プロビジョニングモードでは使用量ではなく設定した読み書きキャパシティに基づいて課金される。オートスケーリングは負荷に応じてキャパシティを増減する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T06:35:28+09:00",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "at": "2026-11-16T06:36:03+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Bは、リクエストごとの従量課金で実際に使った分だけ支払うという本文の説明に裏付けられています。A、C、Dの判断理由も本文と食い違わず、Cのオートスケーリングは未使用容量を減らせますが、プロビジョニングモードの課金はプロビジョニング済み容量に基づくため、実利用量に応じた料金という要件にはBが最も合います。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+      "final_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+      "sha256": "f032fb05cac76fbc66f01c1761237a8b425788265dc5ff834a4bdccc823a9710",
+      "retrieved_at": "2026-11-15T21:35:29+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html",
+      "final_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html",
+      "sha256": "8c4907118555515c730918a5a08a3978d8d4616e4ba56623f30cdbc8ae3f958e",
+      "retrieved_at": "2026-11-15T21:35:29+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+      "quote": "DynamoDB on-demand offers pay-per-request pricing for read and write requests so that you only pay for what you use. For on-demand mode tables, you don't need to specify how much read and write throughput you expect your application to perform.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+      "quote": "You'll be charged based on the hourly read and write capacity you have provisioned, not how much of that provisioned capacity you actually consumed.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html",
+      "quote": "When the workload decreases, DynamoDB auto scaling can decrease the throughput so that you don't pay for unused provisioned capacity.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "48a2eab1cb2f62582d206ae0757b405b5889eb6825ffe20103ef43a856b4aff1",
+    "at": "2026-11-16T06:52:19+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g05:q04",
+   "no": 4,
+   "task": "4.4",
+   "topic": "CRR対象をタグで限定",
+   "stem": "ある企業は、Amazon S3 のデータを別の AWS リージョンのバケットに複製しています。送信元バケットには複数の種類のデータがあり、そのうち `replicate=true` のオブジェクトだけを複製する必要があります。リージョン間のデータ転送を抑えながら、この要件を満たす設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "送信元バケット全体を対象とする S3 Cross-Region Replication（CRR）ルールを設定する。"
+    },
+    {
+     "key": "B",
+     "text": "`replicate=true` タグを持つオブジェクトに対象を絞った CRR ルールを設定する。"
+    },
+    {
+     "key": "C",
+     "text": "送信元バケット全体を CRR で複製し、複製先で `replicate=true` タグのないオブジェクトを削除する。"
+    },
+    {
+     "key": "D",
+     "text": "`replicate=true` タグを持つオブジェクトを選ぶ S3 Lifecycle ルールを設定する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "CRR ルールで送信元バケット内のすべてのオブジェクトを対象にする。",
+     "reason": "バケット全体を対象にすると、要件で指定されたタグのないオブジェクトも複製され、必要なデータだけに限定できません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "CRR ルールのフィルターに `replicate=true` タグを指定する。",
+     "reason": "Amazon S3 のレプリケーションルールはオブジェクトタグで対象を絞り込めます。この設定なら指定タグを持つオブジェクトだけが複製対象になり、不要なオブジェクトのリージョン間転送を避けられます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "いったん全オブジェクトを複製し、複製先でタグのないオブジェクトを削除する。",
+     "reason": "複製先で削除しても、複製対象を絞ったことにはなりません。タグのないオブジェクトもリージョン間で転送されます。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "S3 Lifecycle ルールでタグに一致するオブジェクトを選択する。",
+     "reason": "S3 Lifecycle はオブジェクトの有効期限やストレージクラス移行などを管理する機能であり、別リージョンのバケットへの複製を設定するものではありません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html",
+     "note": "レプリケーションルールのフィルターでは、オブジェクトキーのプレフィックスやオブジェクトタグを指定して対象を限定できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html",
+     "note": "CRR は異なるリージョンの S3 バケット間でオブジェクトを複製する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-how-setup.html",
+     "note": "ライブレプリケーションでは、複製対象をバケット全体またはプレフィックスやタグで選択できる。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T06:36:53+09:00",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "at": "2026-11-16T06:37:28+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Bは、タグをレプリケーションルールのフィルターに指定して対象を絞るという本文の説明に合っています。全体複製やLifecycleルールではこのタグによる複製対象の限定を実現できず、本文に示された範囲ではBが唯一の正答です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html",
+      "sha256": "41bcaaab3206aab4896d04df44a0bff8e5309e175a590ea04e71d923507374c1",
+      "retrieved_at": "2026-11-15T21:36:53+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html",
+      "sha256": "3340fb9768a83de10d27be9fef87478b3d5b478a7cc21b506e82cfc17fd71220",
+      "retrieved_at": "2026-11-15T21:36:54+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-how-setup.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-how-setup.html",
+      "sha256": "7dbefdbc0368488ccf6e7e3a6e14b6937511fdb6db42db44889e47ed088b56dc",
+      "retrieved_at": "2026-11-15T21:36:54+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html",
+      "quote": "To choose a subset of objects that the rule applies to, add an optional filter. You can filter by object key prefix, object tags, or a combination of both.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html",
+      "quote": "If you specify a rule with an empty <Filter> element, your rule applies to all objects in your bucket.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html",
+      "quote": "Amazon S3 Cross-Region Replication (CRR) is used to copy objects across S3 buckets in different AWS Regions. You might choose the Region for your destination bucket based on either your business needs or cost considerations.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-how-setup.html",
+      "quote": "The objects that you want to replicate – You can replicate all objects in the source bucket or a subset of objects. You identify a subset by providing a key name prefix, one or more object tags, or both in the configuration.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "40d9e8f0b471dbcfbcadf8fc5b303a11428d6286ab22de8bb09c3f8628673efe",
+    "at": "2026-11-16T06:52:19+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g05:q05",
+   "no": 5,
+   "task": "2.2",
+   "topic": "複数AZのWeb層冗長化",
+   "stem": "ある企業は、Amazon EC2 上でWebアプリケーションを運用している。単一のAvailability Zoneに障害が発生してもWeb要求を処理し続け、障害時にはWeb層のインスタンス容量を自動的に補えるようにしたい。運用負荷を抑えるため、要件に合う設計を2つ選択する。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Application Load Balancerを2つ以上のAvailability Zoneのサブネットで有効にし、各AZに正常なターゲットを配置する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon EC2 Auto Scalingグループを複数のAvailability Zoneにまたがるように設定し、そのグループをApplication Load Balancerのターゲットグループに関連付ける。"
+    },
+    {
+     "key": "C",
+     "text": "Application Load Balancerは1つのAvailability Zoneだけで有効にし、Amazon EC2 Auto Scalingグループを複数のAvailability Zoneにまたがるように設定する。"
+    },
+    {
+     "key": "D",
+     "text": "Application Load Balancerは複数のAvailability Zoneで有効にするが、Amazon EC2 Auto Scalingグループは1つのAvailability Zoneだけに配置する。"
+    },
+    {
+     "key": "E",
+     "text": "複数のAvailability ZoneにEC2インスタンスを手動で起動してターゲットに登録し、Auto Scalingによるインスタンス管理は行わない。"
+    }
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Application Load Balancerを複数のAvailability Zoneで有効にし、各AZに正常なターゲットを配置する。",
+     "reason": "Application Load Balancerは少なくとも2つのAvailability Zoneで有効にする必要があり、1つのAZが利用できない場合は別のAZの正常なターゲットへルーティングできます。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "Amazon EC2 Auto Scalingグループを複数のAvailability Zoneにまたがらせ、Application Load Balancerのターゲットグループに関連付ける。",
+     "reason": "複数AZにまたがるAuto Scalingグループは、1つのAZが利用できなくなると影響を受けていないAZでインスタンスを起動し、ロードバランサーは正常なインスタンスへトラフィックを振り向けます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Application Load Balancerを1つのAvailability Zoneだけで有効にし、Auto Scalingグループは複数AZにまたがらせる。",
+     "reason": "Application Load Balancerは少なくとも2つのAvailability Zoneで有効にする必要があります。ロードバランサーを1つのAZだけに配置する構成では、単一AZ障害時の継続的なルーティング要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Application Load Balancerは複数AZで有効にするが、Auto Scalingグループは1つのAZだけに配置する。",
+     "reason": "ロードバランサーが複数AZにあっても、インスタンスを1つのAZだけに配置したAuto Scalingグループは別のAZにインスタンスを起動できません。単一AZ障害時にWeb層の容量を確保できません。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "複数AZに手動で起動したEC2インスタンスをターゲットに登録し、Auto Scalingを使わない。",
+     "reason": "複数AZにインスタンスを置けば障害時にも処理を続けられる可能性はありますが、手動管理では障害時にインスタンス容量を自動的に補う要件を満たしません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+     "note": "Application Load Balancerは2つ以上のAZで有効にする必要があり、1つのAZが利用できない場合は別のAZの正常なターゲットへルーティングできます。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-add-az-console.html",
+     "note": "Auto Scalingグループを複数AZにまたがらせ、ロードバランサーを関連付ける構成を推奨しています。1つのAZが利用できない場合、影響を受けていないAZで新しいインスタンスを起動します。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html",
+     "note": "複数AZにまたがるAuto Scalingグループの利用と、ロードバランサーによる正常なインスタンスへの振り向け、異常なインスタンスの置き換えについて説明しています。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T06:38:23+09:00",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "at": "2026-11-16T06:39:01+09:00",
+    "verdict": "supported",
+    "summary": "正答A,Bは、ALBの複数AZ有効化と、複数AZにまたがるAuto Scalingグループの障害時の起動・ロードバランサー連携によって裏付けられます。CはALBのAZ要件に反し、DとEは本文にある障害時の自動補充構成を満たさないため、本文上で正答はA,Bに定まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+      "final_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+      "sha256": "ea641d8b866921a581b20b1de73e9bc991a8864ca137f7950215a2517c532907",
+      "retrieved_at": "2026-11-15T08:24:18+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-add-az-console.html",
+      "final_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-add-az-console.html",
+      "sha256": "10cc1819176bb3092428f1bb193e190fb3c8885cf7d668069a7b436e941a65a9",
+      "retrieved_at": "2026-11-15T12:16:52+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html",
+      "final_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html",
+      "sha256": "b8b3dad27c6ac51987494442d8066913b957d725200cab7d74f8fef13a166195",
+      "retrieved_at": "2026-11-15T21:38:24+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+      "quote": "With an Application Load Balancer however, it is a requirement that you enable at least two or more Availability Zones. This configuration helps ensure that the load balancer can continue to route traffic.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html",
+      "quote": "If one Availability Zone becomes unavailable or has no healthy targets, the load balancer can route traffic to the healthy targets in another Availability Zone.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html",
+      "quote": "When an Availability Zone becomes unhealthy, Amazon EC2 Auto Scaling does the following:\nLaunches new instances in different Availability Zones enabled for your Auto Scaling group.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html",
+      "quote": "Automatically registers and deregisters instances with the load balancers associated with your Auto Scaling group.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "721723d1a43e5aa65904d67c4a1a46a8f6bf98468318ab538e94d7e93269e365",
+    "at": "2026-11-16T06:52:19+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g05:q06",
+   "no": 6,
+   "task": "1.2",
+   "topic": "Web・アプリ・DBの段階的な分離",
+   "stem": "ある企業が、インターネット利用者向けの3層Webシステムを構築しています。要件は、Web層だけをパブリックサブネットに配置し、アプリケーション層とデータベース層はそれぞれプライベートサブネットに配置することです。また、Web層ではインターネットからのHTTPSを受け付け、アプリケーション層とデータベース層では直前の層から必要な通信だけを受け付けます。この要件を満たす設定を2つ選んでください。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "アプリケーション層をパブリックサブネットに配置し、セキュリティグループでインターネットからの受信を拒否する。"
+    },
+    {
+     "key": "B",
+     "text": "Web層をパブリックサブネットに配置し、アプリケーション層とデータベース層をそれぞれプライベートサブネットに配置する。"
+    },
+    {
+     "key": "C",
+     "text": "3つの層をすべて、インターネットゲートウェイへのルートがないプライベートサブネットに配置し、各インスタンスにパブリックIPアドレスを割り当ててインターネットからHTTPSを受け付ける。"
+    },
+    {
+     "key": "D",
+     "text": "Web層のセキュリティグループではインターネットからのHTTPSを許可し、アプリケーション層とデータベース層のセキュリティグループでは、それぞれ直前の層のセキュリティグループから必要な通信だけを許可する。"
+    },
+    {
+     "key": "E",
+     "text": "3つの層をすべて同じサブネットに配置し、ネットワークACLだけで層間の通信を制限する。"
+    }
+   ],
+   "answer": [
+    "B",
+    "D"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "アプリケーション層をパブリックサブネットに配置する。",
+     "reason": "要件ではアプリケーション層をプライベートサブネットに配置します。セキュリティグループで受信を制限しても、指定されたサブネット配置の要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "Web層をパブリックサブネットに、アプリケーション層とデータベース層をそれぞれプライベートサブネットに配置する。",
+     "reason": "Web層だけをパブリックサブネットに置き、後続の層をプライベートサブネットに分けるという要件に合致します。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "インターネットゲートウェイへのルートがないプライベートサブネットに全層を配置し、パブリックIPアドレスでインターネットからのHTTPSを受け付ける。",
+     "reason": "プライベートサブネットにはインターネットゲートウェイへの直接ルートがありません。パブリックIPアドレスを割り当てても、Web層がインターネットからHTTPSを受け付ける要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": true,
+     "claim": "Web層ではインターネットからのHTTPSを許可し、後続の層では直前の層のセキュリティグループを通信元として必要な通信だけを許可する。",
+     "reason": "セキュリティグループのルールで別のセキュリティグループを通信元として指定できるため、層ごとに許可する通信元を限定できます。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "全層を同じサブネットに置き、ネットワークACLだけで層間通信を制限する。",
+     "reason": "ネットワークACLはサブネットへの出入りの通信を評価し、サブネット内でルーティングされる通信は評価しません。同一サブネット内の層間通信をネットワークACLだけで制限する要件を満たせません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+     "note": "パブリックサブネットはインターネットゲートウェイへの直接ルートを持ち、プライベートサブネットはその直接ルートを持たない。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+     "note": "セキュリティグループのルールでは別のセキュリティグループを通信元として指定できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+     "note": "ネットワークACLのルールはサブネットへの出入りで評価され、サブネット内でルーティングされる通信は評価されない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T06:41:59+09:00",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "at": "2026-11-16T06:42:44+09:00",
+    "verdict": "supported",
+    "summary": "Bは問題文のサブネット配置要件に合い、Dは本文にあるセキュリティグループの通信元指定とルール例で裏付けられます。AとCは配置要件に合わず、Eの理由もネットワークACLの評価範囲についての本文と一致するため、正答はBとDに定まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+      "sha256": "b4ed4c5c0cd51f2781fcba9644b5b94266b9e27f23708503ed74478542e2929a",
+      "retrieved_at": "2026-11-15T21:41:59+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+      "sha256": "5e8febb12cf725e317b871eb620db918b17fa0841efbadbdf769b449d294e14d",
+      "retrieved_at": "2026-11-15T06:53:13+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+      "sha256": "b6ca5298d6e8be03a193757e8e9d52255fc5613ed70abac0758019e8f8abbbca",
+      "retrieved_at": "2026-11-15T06:52:50+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+      "quote": "Public subnet – The subnet has a direct route to an internet gateway. Resources in a public subnet can access the public internet.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+      "quote": "Private subnet – The subnet does not have a direct route to an internet gateway. Resources in a private subnet require a NAT device to access the public internet.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+      "quote": "Source or destination: The source (inbound rules) or destination (outbound rules) for the traffic to allow. Specify one of the following: A single IPv4 address.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+      "quote": "We evaluate the network ACL rules when traffic enters and leaves the subnet, not as it is routed within a subnet.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "2fe4066e40e8fc3bb656e54194495abcf5509abc1e4d2f7e6e48c052110c25b6",
+    "at": "2026-11-16T06:52:19+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g05:q07",
+   "no": 7,
+   "task": "3.1",
+   "topic": "需要予測に基づくEFSスループット",
+   "stem": "ある企業は、複数のAmazon EC2インスタンスから共有するファイルシステムとしてAmazon EFSを利用しています。アプリケーションのスループット要件は事前に予測でき、平均スループットは12 MiB/s、ピーク時は200 MiB/sです。平均スループットはピーク時の6%に相当します。必要なスループットをファイルシステムのストレージ容量に依存させずに確保するには、どの設定が最も適切ですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon EFS Bursting throughputを選び、Standardストレージの容量に応じたスループットを利用する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon EFS Elastic throughputを選び、スループットのプロビジョニングを不要にする。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon EFS Provisioned throughputを選び、必要なスループットを設定する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon EFS Elastic throughputを選び、平均スループットがピーク時の5%以下になるようにアプリケーションを調整する。"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Bursting throughputはStandardストレージ容量に応じてスループットが変わる。",
+     "reason": "要件は必要なスループットをストレージ容量に依存させずに確保することです。Bursting throughputはストレージ容量に応じてスループットが変わるため、この要件に合いません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "Elastic throughputはスループットを自動的に拡大・縮小し、事前のスループット設定を不要にする。",
+     "reason": "Elastic throughputは、需要が予測しにくい場合や平均スループットがピークの5%以下の場合に適しています。このワークロードは事前に予測でき、平均がピークの6%なので、Provisioned throughputの選択条件に合致します。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "Provisioned throughputでは、ファイルシステムの容量やバーストクレジット残高とは独立してスループットを指定できる。",
+     "reason": "必要なスループットを予測でき、平均がピークの5%以上です。Provisioned throughputを選び、要件に応じたスループットを設定するのが適切です。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "平均スループットがピークの5%以下であれば、Elastic throughputが適している。",
+     "reason": "このシナリオの平均スループットはピークの6%です。5%以下という条件に当てはまらず、さらに平均を下げるためのアプリケーション変更は要件ではありません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+     "note": "スループットモードの選択指針として、Elasticは予測困難なワークロードまたは平均がピークの5%以下の場合、Provisionedは要件を把握している場合または平均がピークの5%以上の場合に適すると説明。Provisionedはファイルシステム容量やバーストクレジット残高とは独立してスループットを指定でき、Burstingはストレージ容量に応じてスループットが変わると説明。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T06:43:34+09:00",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "at": "2026-11-16T06:44:05+09:00",
+    "verdict": "supported",
+    "summary": "本文の選択基準では、要件を予測でき、平均対ピーク比が5%以上のワークロードにはProvisioned throughputが適しています。6%はこの基準を満たし、Provisioned throughputはファイルシステムのサイズとは独立してスループットを指定できます。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "final_url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "sha256": "d78c74f404931e3d1a330fdaf2fde313ee172ee37a24da20bf756aa90e95b9ec",
+      "retrieved_at": "2026-11-14T03:33:42+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "quote": "Provisioned throughput – Use Provisioned throughput if you know your workload's performance requirements, or when your application drives throughput at an average-to-peak ratio of 5% or more.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "quote": "With Provisioned throughput, you specify a level of throughput that the file system can drive independent of the file system's size or burst credit balance.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "quote": "Bursting throughput – Use Bursting throughput when you want throughput that scales with the amount of storage in your file system.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "700a824f57f4f3e1568a2d863b045fcf08cdb372a699ac8d0246f7da5b9bf127",
+    "at": "2026-11-16T06:52:19+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g05:q08",
+   "no": 8,
+   "task": "4.4",
+   "topic": "S3接続のネットワーク費用削減",
+   "stem": "ある会社では、プライベートサブネットの Amazon EC2 インスタンスから、同じ AWS リージョンの Amazon S3 バケットに保存したビルド成果物をダウンロードします。アクセスは同じ VPC 内のインスタンスからのみで、オンプレミスネットワークや別リージョンの VPC からのアクセスは必要ありません。S3 への接続を確保し、追加のネットワーク料金を最小限にする構成はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon S3 の interface VPC endpoint を作成し、EC2 インスタンスからその endpoint 経由でアクセスする。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon S3 の gateway VPC endpoint を作成し、EC2 インスタンスが使うルートテーブルに関連付ける。"
+    },
+    {
+     "key": "C",
+     "text": "NAT gateway を作成し、プライベートサブネットのデフォルトルートを NAT gateway に向ける。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon DynamoDB の gateway VPC endpoint を作成し、EC2 インスタンスが使うルートテーブルに関連付ける。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Amazon S3 の interface VPC endpoint 経由で S3 に接続する。",
+     "reason": "S3 への接続はできますが、interface endpoint は課金対象です。同じ VPC 内から同じリージョンの S3 に接続する要件では、追加料金のない gateway endpoint の方が追加のネットワーク料金を抑えられます。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "Amazon S3 の gateway VPC endpoint をルートテーブルに関連付けて S3 に接続する。",
+     "reason": "S3 の gateway endpoint を使うと、VPC から S3 に NAT device やインターネットゲートウェイを経由せず接続でき、endpoint の追加料金もかかりません。ルートテーブルに関連付けると、S3 宛てのルートが追加されます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "NAT gateway 経由でプライベートサブネットから S3 に接続する。",
+     "reason": "NAT gateway 経由でも接続できますが、NAT gateway の利用可能時間と処理データ量に応じて料金が発生します。S3 の gateway endpoint は追加料金なしで利用できるため、この要件では追加のネットワーク料金を最小限にできません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Amazon DynamoDB の gateway VPC endpoint を使って S3 に接続する。",
+     "reason": "gateway endpoint は Amazon S3 または Amazon DynamoDB への接続に利用できますが、この選択肢は DynamoDB 用です。S3 への通信をその endpoint に向ける構成にはなりません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+     "note": "Amazon S3 の gateway endpoint は VPC から S3 へ NAT device やインターネットゲートウェイなしで接続でき、追加料金はかからない。interface endpoint は追加料金がかかる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+     "note": "Gateway endpoint は Amazon S3 と DynamoDB をサポートし、関連付けたルートテーブルにサービス宛てのルートを追加する。追加料金はかからない。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+     "note": "NAT gateway は利用可能な時間ごと、および処理したデータ量ごとに課金される。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T06:46:28+09:00",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-15.1",
+    "at": "2026-11-16T06:46:57+09:00",
+    "verdict": "supported",
+    "summary": "本文は、同じリージョンの S3 に VPC から接続する gateway endpoint が追加料金なしで使え、ルートテーブルにサービス宛てのルートを追加すると説明しています。interface endpoint と NAT gateway には料金がかかり、DynamoDB 用 endpoint のルートは S3 宛てには適用されないため、正答は B だけです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+      "sha256": "6dedba6318f4f7ce1f4bb5581f98b451d999067f6a4ed5a5e3b027c0012f75b0",
+      "retrieved_at": "2026-11-14T03:18:58+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+      "sha256": "42f8281d6384d1a4874296ce9f7b29421ed431cbe2078e161e3e61eb569b93db",
+      "retrieved_at": "2026-11-15T08:24:27+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+      "sha256": "63eea54cc726d1304db448ff10b7b30108db575c9c9dea11e0a2a781da1b3302",
+      "retrieved_at": "2026-11-15T21:45:04+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+      "quote": "For those scenarios, you must use an interface endpoint, which is available for an additional cost.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+      "quote": "When you provision a NAT gateway, you are charged for each hour that your NAT gateway is available and each gigabyte of data that it processes.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "aa2676d090cb8367e280b26b244d7785a9d735ed4450da4ab12bd0113cffc011",
+    "at": "2026-11-16T06:52:19+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}
