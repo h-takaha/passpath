@@ -1,0 +1,845 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g03",
+ "exam_label": "生成03",
+ "exam_name": "SAA-C03 生成問題（2026g03）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g03:q01",
+   "no": 1,
+   "task": "1.2",
+   "topic": "WAFでSQLインジェクションを遮断",
+   "stem": "ある会社は、世界中の利用者向けのWebアプリケーションをApplication Load Balancer経由で公開しています。通常のHTTPSアクセスを維持しながら、受信したWebリクエストの内容を検査し、悪意のあるSQLコードを含むリクエストがアプリケーションに届く前にブロックする必要があります。要件に最も合う設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Application Load Balancerのセキュリティグループで、インターネットからのTCPポート443への受信を許可する。"
+    },
+    {
+     "key": "B",
+     "text": "Application Load Balancerのサブネットに関連付けたネットワークACLで、TCPポート443への受信を拒否する。"
+    },
+    {
+     "key": "C",
+     "text": "Application Load BalancerにAWS WAFのWeb ACLを関連付け、SQLインジェクション攻撃ルールでリクエストを検査して、該当するリクエストをブロックする。"
+    },
+    {
+     "key": "D",
+     "text": "VPC Flow LogsでApplication Load Balancer宛てのIPトラフィックを記録し、記録された内容を使ってSQLインジェクションを含むリクエストをブロックする。"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "セキュリティグループでインターネットからのTCPポート443への受信を許可する。",
+     "reason": "セキュリティグループのルールはリソースへの通信を制御しますが、この設定はHTTPS通信を許可するだけで、Webリクエスト内のSQLコードを検査してブロックする要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "ネットワークACLでTCPポート443への受信を拒否する。",
+     "reason": "この設定では悪意のあるリクエストだけでなく、要件で維持する必要がある通常のHTTPSアクセスも拒否します。ネットワークACLはサブネット単位で通信を許可または拒否する仕組みです。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "AWS WAFのWeb ACLとSQLインジェクション攻撃ルールで、Application Load Balancer宛ての該当リクエストをブロックする。",
+     "reason": "AWS WAFはApplication Load Balancerを保護対象にでき、Webリクエスト中の悪意のあるSQLコードを検出する条件を設定して、該当するリクエストをブロックできます。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "VPC Flow Logsで記録したトラフィック情報を使って、SQLインジェクションを含むリクエストをブロックする。",
+     "reason": "VPC Flow Logsはネットワークインターフェイスとの間のIPトラフィック情報を記録して出力する機能です。リクエスト内容を検査して、そのリクエストをブロックする機能ではありません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html",
+     "note": "AWS WAFのWeb ACLはApplication Load Balancerを保護でき、HTTP(S)リクエスト内の悪意のあるSQLコードを条件にしてリクエストをブロックできる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html",
+     "note": "セキュリティグループはリソース単位、ネットワークACLはサブネット単位で通信を制御する。VPC Flow Logsはネットワークインターフェイスとの間のIPトラフィック情報を記録し、CloudWatch LogsまたはAmazon S3に出力する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+     "note": "ネットワークACLのルールは受信・送信トラフィックを許可または拒否する。ネットワークACLはステートレスで、サブネット単位で適用される。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:10:04+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:10:44+09:00",
+    "verdict": "supported",
+    "summary": "本文は、AWS WAFがApplication Load Balancerを保護対象にでき、悪意のあるSQLコードを検出条件としてリクエストをブロックできることを示しています。セキュリティグループとネットワークACLは通信制御、VPC Flow LogsはIPトラフィックの記録機能として説明されているため、作問者の正答と選択肢ごとの判断は本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html",
+      "final_url": "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html",
+      "sha256": "6f7a14d63a6c993a323b0f278d662ef59472fb8b471d7eec356ff69b17426d91",
+      "retrieved_at": "2026-11-15T12:10:04+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html",
+      "sha256": "dcc1d9a3b245c7b8367f48690c7167bc5f7e062a1f6959509b7c148cc484571c",
+      "retrieved_at": "2026-11-15T12:10:04+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+      "sha256": "b6ca5298d6e8be03a193757e8e9d52255fc5613ed70abac0758019e8f8abbbca",
+      "retrieved_at": "2026-11-15T06:52:50+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html",
+      "quote": "A protection pack (web ACL) gives you fine-grained control over all of the HTTP(S) web requests that your protected resource responds to. You can protect Amazon CloudFront, Amazon API Gateway, Application Load Balancer, AWS AppSync, Amazon Cognito, AWS App Runner, AWS Amplify, Amazon CloudWatch, Amazon Bedrock AgentCore Gateway, and AWS Verified Access resources.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html",
+      "quote": "Detection of malicious SQL code or scripting",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html",
+      "quote": "You provide your matching criteria and the action to take on matches in AWS WAF rule statements.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html",
+      "quote": "Security groups allow specific inbound and outbound traffic at the resource level (such as an EC2 instance).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html",
+      "quote": "Flow logs capture information about the IP traffic going to and from network interfaces in your VPC.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+      "quote": "A network access control list (ACL) allows or denies specific inbound or outbound traffic at the subnet level.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "570d62a59382f7b614df76e0c659177a7c8f92018b6a322516a7f536489ce92f",
+    "at": "2026-11-15T21:40:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g03:q02",
+   "no": 2,
+   "task": "3.3",
+   "topic": "RDSの読み取り分散と結果キャッシュ",
+   "stem": "あるEC企業は、Javaアプリケーションから Amazon RDS for PostgreSQL に接続する商品カタログシステムを運用している。同じ商品検索が繰り返され、プライマリ DB の読み取り負荷が高まっている。商品検索結果は最大5分古くてもよい。別途増加している分析用クエリは読み取り専用で、データの新しさに厳しい要件はない。プライマリ DB のインスタンスクラスは変更しない方針である。要件に合う設計を2つ選びなさい。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon RDS のリードレプリカを作成し、分析用の読み取り専用クエリをレプリカへ送る。"
+    },
+    {
+     "key": "B",
+     "text": "ElastiCache のクエリ結果キャッシュを利用し、商品検索結果を300秒間キャッシュする。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon RDS の Multi-AZ DB インスタンス配置を有効にし、スタンバイ DB インスタンスへ分析用クエリを送る。"
+    },
+    {
+     "key": "D",
+     "text": "ElastiCache のクエリ結果キャッシュを利用し、商品検索結果を600秒間キャッシュする。"
+    },
+    {
+     "key": "E",
+     "text": "プライマリ DB のインスタンスクラスを大きくし、すべての読み取りクエリを引き続きプライマリへ送る。"
+    }
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Amazon RDS のリードレプリカを読み取り専用クエリの送信先として利用する。",
+     "reason": "RDS のリードレプリカは読み取り専用接続を受け付け、読み取り負荷の高いワークロードや業務レポートのクエリをプライマリから分散できる。分析用クエリはデータの新しさに厳しい要件がないため、非同期レプリケーションの構成に合う。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "ElastiCache のクエリ結果キャッシュに商品検索結果を300秒間保存する。",
+     "reason": "繰り返し実行される読み取りクエリの結果を300秒間キャッシュすれば、検索結果の古さを最大5分に抑えつつ、キャッシュヒット時にデータベースへのクエリを省略できる。AWS Advanced JDBC Wrapper の Remote Query Cache Plugin は PostgreSQL のクエリ結果を ElastiCache にキャッシュできる。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Multi-AZ DB インスタンス配置のスタンバイ DB インスタンスへ読み取りクエリを送る。",
+     "reason": "Multi-AZ DB インスタンス配置のスタンバイは高可用性とフェイルオーバーのためのもので、読み取りトラフィックを処理できない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "ElastiCache のクエリ結果キャッシュに商品検索結果を600秒間保存する。",
+     "reason": "TTLを600秒にすると、キャッシュされた検索結果が最大10分間古くなる可能性があり、許容される最大5分を超える。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "プライマリ DB のインスタンスクラスを大きくし、すべての読み取りをプライマリへ送る。",
+     "reason": "プライマリ DB のインスタンスクラスを変更しないという方針に反する。また、読み取りを分散またはキャッシュしてプライマリの負荷を抑える設計ではない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+     "note": "リードレプリカは読み取り専用コピーで、読み取り負荷の高いワークロードや業務レポートのクエリを送信できる。プライマリの更新は非同期に複製される。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+     "note": "繰り返される同一クエリのキャッシュは読み取り中心の用途に有効。PostgreSQL向け Remote Query Cache Plugin はクエリ結果を ElastiCache に保存し、TTL を秒数で指定できる。300秒の例が示されている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+     "note": "Multi-AZ DB インスタンス配置のスタンバイは読み取りトラフィックを処理できない。読み取り専用トラフィックにはリードレプリカなどを使用する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:13:31+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:14:06+09:00",
+    "verdict": "supported",
+    "summary": "正答A・Bは、リードレプリカによる読み取り負荷の分散と、Java／PostgreSQLのクエリ結果をElastiCacheに300秒キャッシュする説明で裏付けられています。CとDの誤りも本文と整合し、Eは設問にあるインスタンスクラス変更禁止の方針に反するため、該当する選択肢はA・Bに決まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "sha256": "c3195ebda37dd981ed09fa992eaaccf44ed92641e4f1b92d0fb6ef0452dcce14",
+      "retrieved_at": "2026-11-15T08:24:20+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "sha256": "d91fea9594c0425e566ccf70a7ab5c06982cf22dd238425d3d5b1616c36e3cc8",
+      "retrieved_at": "2026-11-15T12:11:54+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+      "sha256": "aa06ecd6e2cc7ef5c9ccb2d94bc9b9a7eba311020d97e21c79cdfa2f58df76de",
+      "retrieved_at": "2026-11-15T12:11:54+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "quote": "A read replica is a read-only copy of a DB instance. You can reduce the load on your primary DB instance by routing queries from your applications to the read replica.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "quote": "The Remote Query Cache Plugin makes it easy for Java applications that query PostgreSQL, MySQL, or MariaDB databases to automatically cache query results in ElastiCache.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "quote": "You can apply query hints directly to query strings in your application code with a comment prefix:\n/* CACHE_PARAM(ttl=300s) */ SELECT * FROM my_table WHERE id = 42\nwhere ttl is the time-to-live in seconds.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+      "quote": "The high availability option isn't a scaling solution for read-only scenarios. You can't use a standby replica to serve read traffic.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "2940e55320edff96dbb6145e07b94173dffaf845fc50d83a74b35e27a096592f",
+    "at": "2026-11-15T21:40:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g03:q06",
+   "no": 6,
+   "task": "4.2",
+   "topic": "EC2の適正サイズと購入オプション",
+   "stem": "ある会社は、1つのAWSリージョンでEC2インスタンスを運用しています。本番Webアプリケーションには中断できない安定した基礎需要があり、インスタンスファミリーは固定ですが、必要なインスタンスサイズは変わる可能性があります。別のバッチ処理はステートレスで、チェックポイントから再実行できます。利用状況の分析では、本番環境の一部インスタンスが十分に活用されていないことも分かりました。可用性を保ちながら、継続的なコンピューティング費用を最も効率よく削減するには、どの方法が最適ですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "現在のインスタンス構成を維持し、本番環境とバッチ処理の両方をOn-Demand Instancesで運用する。"
+    },
+    {
+     "key": "B",
+     "text": "現在のインスタンス構成を基に、実際の利用状況を分析する前に本番環境の全容量分のEC2 Instance Savings Plansを購入し、バッチ処理もOn-Demand Instancesで運用する。"
+    },
+    {
+     "key": "C",
+     "text": "利用状況と性能データに基づいて本番環境のインスタンスを適正サイズに変更し、その後、安定して使う分にEC2 Instance Savings Plansを適用する。中断に対応できるバッチ処理にはSpot Instancesを使う。"
+    },
+    {
+     "key": "D",
+     "text": "本番環境をSpot Instancesで運用し、バッチ処理をOn-Demand Instancesで運用する。"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "本番環境とバッチ処理の両方をOn-Demand Instancesで運用し、現在のインスタンス構成を維持する。",
+     "reason": "On-Demand Instancesは要件を満たす構成ですが、利用状況に基づく適正サイズの見直しや、安定した利用に対する割引料金を活用していません。費用を最も効率よく削減する方法ではありません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "利用状況を分析する前に、現在の本番環境の全容量分のEC2 Instance Savings Plansを購入する。",
+     "reason": "未活用のインスタンスを適正サイズに変更する前に現在の容量を基準にコミットすると、必要以上の利用量を前提にする可能性があります。まず性能データと利用状況を確認して適正サイズにし、その後の安定した利用量を基準にする必要があります。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "本番環境を利用状況に基づいて適正サイズにし、安定した利用にはEC2 Instance Savings Plansを使い、中断可能なバッチ処理にはSpot Instancesを使う。",
+     "reason": "未活用リソースの適正サイズ化で過剰な容量を減らせます。EC2 Instance Savings Plansは指定したリージョンとインスタンスファミリー内でサイズが変わっても割引を適用でき、Spot Instancesは中断に対応できるワークロードに適しています。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "本番環境をSpot Instancesで運用し、中断に対応できるバッチ処理をOn-Demand Instancesで運用する。",
+     "reason": "Spot Instancesは中断される可能性があり、中断に耐えられない本番Webアプリケーションには適しません。また、中断から復旧できるバッチ処理にSpot Instancesを使うほうが、要件に沿った購入オプションです。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/whitepapers/latest/cost-optimization-right-sizing/tips-for-right-sizing-your-workloads.html",
+     "note": "性能データを分析してEC2インスタンスの適正サイズを判断し、未活用インスタンスを特定する方法を説明している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+     "note": "EC2 Instance Savings Plansは指定したインスタンスファミリーとリージョン内で、インスタンスサイズにかかわらず適用される。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html",
+     "note": "Spot Instancesはステートレスで耐障害性があり、柔軟なワークロードに適する。一方、中断に耐えられないワークロードには適さない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:25:39+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:26:17+09:00",
+    "verdict": "supported",
+    "summary": "正答Cは、利用状況に基づく適正サイズ化、安定需要へのEC2 Instance Savings Plans、中断に対応できる処理へのSpot Instancesという各要素が本文で裏付けられています。Bの購入順序は本文にそのままの指示はありませんが、適正サイズ化の分析方法と購入後にコミットメントを変更できない記述に整合し、選択肢の判断に本文との矛盾はありません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/cost-optimization-right-sizing/tips-for-right-sizing-your-workloads.html",
+      "final_url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html",
+      "sha256": "47a39e63e4581ed22adad76b591202219acb80f7644883fad79e87ea778cde3b",
+      "retrieved_at": "2026-11-15T12:25:39+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "final_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "sha256": "148cc384fd1c05f2b21d1778317c6364eb4e45131c459a51264efb85bbebe2d2",
+      "retrieved_at": "2026-11-14T13:21:22+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html",
+      "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html",
+      "sha256": "d8b29c059b9a4305a9f9cbd5889b5e073c71a24a6b43a93fc35f583ae384d219",
+      "retrieved_at": "2026-11-14T13:19:31+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/cost-optimization-right-sizing/tips-for-right-sizing-your-workloads.html",
+      "quote": "The recommendations are refreshed daily. These recommendations are generated by analyzing the specifications and utilization metrics of the current instance over a period of the last 14 days.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "quote": "EC2 Instance Savings Plans provide savings up to 72% off On-Demand, in exchange for a commitment to a specific instance family in a chosen AWS Region (for example, m5 in Virginia).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "quote": "With an EC2 Instance Savings Plan, you can change your instance size within the instance type (for example, from c5.xlarge to c5.2xlarge) or the operating system (for example, from Windows to Linux), or move from Dedicated tenancy to Default and continue to receive the discounted rate provided by your EC2 Instance Savings Plan.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html",
+      "quote": "Spot Instances are recommended for stateless, fault-tolerant, flexible applications.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html",
+      "quote": "The only difference between On-Demand Instances and Spot Instances is that Spot Instances can be interrupted by Amazon EC2, with two minutes of notice, if Amazon EC2 needs to reclaim the capacity.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "b987d6acfa2a353fd5db4f91b884372ed5c2367497c7dfac7af23fd4b31a6c46",
+    "at": "2026-11-15T21:40:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g03:q07",
+   "no": 7,
+   "task": "1.1",
+   "topic": "EC2からのクロスアカウントアクセス",
+   "stem": "ある会社は、アプリケーションをAWSアカウントAのAmazon EC2インスタンスで実行し、アカウントBのAmazon DynamoDBテーブルからデータを読み取ります。長期的なアクセスキーをインスタンスに保存せず、アカウントB側でアクセス権限を管理し、アプリケーションには対象テーブルの読み取りに必要な最小限の権限だけを付与する必要があります。要件に最も合う方法はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "アカウントAでEC2用のIAMロールをインスタンスプロファイルに設定し、そのロールにアカウントBのIAMロールを引き受ける権限を付与する。アカウントBでは、アカウントAのEC2用ロールを信頼するIAMロールを作成し、そのロールに対象テーブルの読み取り権限を付与する。"
+    },
+    {
+     "key": "B",
+     "text": "アカウントBでIAMユーザーを作成し、対象テーブルの読み取り権限を付与する。発行したアクセスキーをアカウントAのEC2インスタンス上に保存し、アプリケーションから使用する。"
+    },
+    {
+     "key": "C",
+     "text": "アカウントBで対象テーブルの読み取り権限を持つIAMロールを作成し、そのロールをアカウントAのEC2インスタンスのインスタンスプロファイルに直接設定する。"
+    },
+    {
+     "key": "D",
+     "text": "アカウントBで対象テーブルの読み取り権限を持つIAMロールを作成し、アカウントAのEC2用ロールを信頼する設定にする。アカウントA側のEC2用ロールには追加の権限を設定せず、アプリケーションからそのアカウントBのロールを引き受ける。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "アカウントAのEC2用ロールから、アカウントBのロールを引き受けて対象テーブルにアクセスする。",
+     "reason": "EC2用ロールを信頼するアカウントBのロールを作成し、そこに対象テーブルの読み取り権限を付与することで、アカウントB側で権限を管理できる。アカウントA側のロールには対象ロールを引き受ける権限を付与する。アプリケーションはロールを使って一時的な認証情報を取得でき、長期アクセスキーを保存せずに済む。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "IAMユーザーの長期アクセスキーをEC2インスタンスに保存して使用する。",
+     "reason": "要件は長期アクセスキーを保存しないこと。AWSは、EC2などのワークロードにIAMロールによる一時的な認証情報を使用する方法を推奨している。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "アカウントBのIAMロールをアカウントAのEC2インスタンスに直接設定する。",
+     "reason": "アカウントBのロールをアカウントAのインスタンスプロファイルに直接設定する構成ではなく、アカウントAのEC2用ロールからアカウントBのロールを引き受ける形でクロスアカウントアクセスを構成する。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "アカウントBのロールに信頼設定を作るが、アカウントAのEC2用ロールには引き受け権限を付与しない。",
+     "reason": "信頼設定だけでは、アカウントAのEC2用ロールからアカウントBのロールを引き受けるための権限が不足する。アカウントA側のロールにも、対象ロールを引き受ける権限が必要である。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+     "note": "EC2上のアプリケーションから別アカウントのロールを引き受ける構成と、EC2用ロールに必要な権限を説明している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
+     "note": "クロスアカウントIAMロールは、別アカウントのIAMプリンシパルが引き受けることを許可する信頼ポリシーを持ち、対象ロールに権限を付与する方式と説明している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+     "note": "AWS上のワークロードでは、IAMロールを使った一時的な認証情報を使用し、長期認証情報の配布を避ける方法を推奨している。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:27:22+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:27:59+09:00",
+    "verdict": "supported",
+    "summary": "本文は、EC2用ロールに別アカウントのロールを引き受ける権限を付与し、相手側ロールで信頼関係とアクセス権限を設定する手順を示しています。また、ワークロードにはIAMロールの一時認証情報を使い、必要な権限だけを付与する原則も記載されています。したがってAが裏付けられ、他の選択肢に対する作問者の判断も本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+      "sha256": "4b2fc24ce6ac22a4089441c5c99c579529dbeef935c8087ca237ad8d9f06069b",
+      "retrieved_at": "2026-11-15T06:52:49+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html",
+      "sha256": "65f48d00457f12d878c06ba1fb203d8265b00bafed1c4089cf99236b878a7853",
+      "retrieved_at": "2026-11-15T12:27:23+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "sha256": "e9d05ee02537a2df204eff00d1128d5fcbdb4561753ca184984945b41d29abdf",
+      "retrieved_at": "2026-11-14T03:28:40+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+      "quote": "The abcd Amazon EC2 instance profile role must have the following permissions policy to allow the application to access the amzn-s3-demo-bucket1 Amazon S3 bucket:",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+      "quote": "The efgh role must trust the abcd instance profile role to assume it.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "quote": "When you're building on an AWS compute service, such as Amazon EC2 or Lambda, AWS delivers the temporary credentials of an IAM role to that compute resource.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "f2327c0b93571a1b7c6aedc6b4d9daa0c507b5cc1224c8bee1b7825ca8ccbc87",
+    "at": "2026-11-15T21:40:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g03:q08",
+   "no": 8,
+   "task": "1.1",
+   "topic": "OIDC連携と最小権限",
+   "stem": "ある会社は、オンプレミスのKubernetes上で動くアプリケーションから、AWSアカウント内のAmazon S3バケットにアクセスさせます。アプリケーション基盤はOIDCトークンを発行できます。長期的なAWS認証情報をアプリケーションに配布せず、指定したOIDC発行者とアプリケーションだけが一時認証情報を取得できるようにし、S3へのアクセスも必要なオブジェクトに限定したいと考えています。最も適切な設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "IAMにOIDCアイデンティティプロバイダーを登録し、そのプロバイダーとアプリケーションを信頼ポリシーの条件で制限したIAMロールを作成する。ロールの権限ポリシーでは必要なS3アクションとオブジェクトだけを許可し、アプリケーションはOIDCトークンでAWS STSのAssumeRoleWithWebIdentityを呼び出す。"
+    },
+    {
+     "key": "B",
+     "text": "アプリケーション専用のIAMユーザーを作成し、アクセスキーをアプリケーションに設定する。IAMユーザーの権限ポリシーで必要なS3オブジェクトだけを許可する。"
+    },
+    {
+     "key": "C",
+     "text": "IAMユーザーのアクセスキーをアプリケーションに設定し、その認証情報でAWS STSのGetSessionTokenを呼び出してから、返された一時認証情報でS3にアクセスする。"
+    },
+    {
+     "key": "D",
+     "text": "IAMにSAMLアイデンティティプロバイダーを登録し、アプリケーションのOIDCトークンをSAMLアサーションとしてAWS STSのAssumeRoleWithSAMLに渡す。ロールの権限ポリシーでS3アクセスを限定する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "OIDC連携ロールの信頼ポリシーでプロバイダーとアプリケーションを制限し、AssumeRoleWithWebIdentityで認証情報を取得する。",
+     "reason": "AWSの手順では、OIDCプロバイダーをIAMに登録し、ロールの信頼ポリシーで誰がロールを引き受けられるか、権限ポリシーで許可するアクションとリソースを定めます。AssumeRoleWithWebIdentityはOIDC互換プロバイダーのJWTと引き換えに一時認証情報を返し、呼び出しにAWS認証情報を必要としません。したがって、指定したOIDC主体に絞り、長期認証情報を配布せずに必要なS3アクセスを許可できます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "IAMユーザーの長期アクセスキーを使い、権限ポリシーでS3オブジェクトを限定する。",
+     "reason": "権限ポリシーによるアクセス範囲の制限はできますが、IAMユーザーのアクセスキーは長期認証情報です。アプリケーションに長期認証情報を配布しない要件に合いません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "IAMユーザーのアクセスキーでGetSessionTokenを呼び出し、一時認証情報を取得する。",
+     "reason": "GetSessionTokenは既存のIAMユーザーのAWS認証情報で認証してから呼び出す手順です。アプリケーションにIAMユーザーの長期アクセスキーを設定する必要があり、長期認証情報を配布しない要件に合いません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "OIDCトークンをSAMLアサーションとしてAssumeRoleWithSAMLに渡す。",
+     "reason": "AssumeRoleWithSAMLはSAML 2.0を使って認証情報を渡す方式で、OIDCトークンをSAMLアサーションとして扱う方法ではありません。アプリケーションが利用できるOIDCトークンを使う要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+     "note": "OIDCプロバイダー向けロールでは、信頼ポリシーがロールを引き受ける主体を指定し、権限ポリシーが許可・拒否するAWSアクションとリソースを指定する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+     "note": "OIDCのJWTでAssumeRoleWithWebIdentityを呼び出すと一時認証情報を取得でき、この呼び出しにAWS認証情報は不要。GetSessionTokenは既存のIAMユーザー認証情報で呼び出す。SAML連携はSAMLアサーションとAssumeRoleWithSAMLを使う。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_identity-management.html",
+     "note": "IAMユーザーのアクセスキーは長期認証情報であり、IAMロールは一時認証情報を付与する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:31:01+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:31:35+09:00",
+    "verdict": "supported",
+    "summary": "本文は、OIDCのJWTを使うAssumeRoleWithWebIdentityがAWS認証情報なしで一時認証情報を返し、ロールの信頼ポリシーと権限ポリシーで主体・アクセス先を制限できると説明しています。BとCにはIAMユーザーの長期認証情報が必要で、DはSAML 2.0向けの方式なので、作問者の正答Aが要件を満たす唯一の選択肢です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "sha256": "1c9a84c09d96180ba3cf2b062b2fc9c1d1dbe031f716c95658dd52022082f1c4",
+      "retrieved_at": "2026-11-15T12:29:04+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+      "sha256": "97a0f069b00af63f1470ff2f8013779077a528050a5808170410ae07947c85f7",
+      "retrieved_at": "2026-11-15T12:31:02+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_identity-management.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_identity-management.html",
+      "sha256": "d59d60240c92a063f9a6df22ce5c1c857f36e79d61c304f4b5d01f2890d6ad7d",
+      "retrieved_at": "2026-11-15T12:31:02+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "quote": "The other is the permissions policy that specifies the AWS actions and resources that the mobile app is allowed or denied access to.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+      "quote": "The AssumeRoleWithWebIdentity API operation returns a set of temporary AWS security credentials in exchange for a JSON Web Token (JWT).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+      "quote": "AssumeRoleWithWebIdentity requests are not signed with, and do not require AWS credentials.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+      "quote": "Authenticate with the AWS security credentials of your specific IAM user.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+      "quote": "The users must also use SAML 2.0 (Security Assertion Markup Language) to pass authentication and authorization information to AWS.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "0e0e785b730705138c10fffdd176c9b1dbccfeaac612b13e18161db615ef60bf",
+    "at": "2026-11-15T21:40:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g03:q10",
+   "no": 10,
+   "task": "1.3",
+   "topic": "バックアップ保持と削除防止",
+   "stem": "ある金融会社は、Amazon RDS DBインスタンスのバックアップを7年相当の期間保持する必要があります。バックアップの保持期間が終わる前に、管理者を含むユーザーが復旧ポイントを削除したり保持設定を変更したりできないようにし、AWS Backupでバックアップを管理します。最も要件に合う設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon RDSの自動バックアップの保持期間を最大値に設定し、バックアップを保持する。"
+    },
+    {
+     "key": "B",
+     "text": "AWS Backupでバックアッププランを作成し、AWS Backup Vault Lockをガバナンスモードに設定する。"
+    },
+    {
+     "key": "C",
+     "text": "AWS Backupでバックアッププランを作成し、保持期間の最小値を指定せずにAWS Backup Vault Lockをコンプライアンスモードに設定する。"
+    },
+    {
+     "key": "D",
+     "text": "AWS Backupでバックアッププランを作成し、AWS Backup Vault Lockをコンプライアンスモードに設定して、保持期間の最小値を7年相当にする。"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Amazon RDSの自動バックアップの保持期間を最大値に設定する。",
+     "reason": "Amazon RDSの自動バックアップの保持期間は最大35日であり、7年相当の保持要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "AWS Backup Vault Lockをガバナンスモードに設定する。",
+     "reason": "ガバナンスモードでは、適切なIAM権限を持つユーザーがロックを管理または削除できます。管理者を含むユーザーによる早期削除や設定変更を防ぐ要件を満たしません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "コンプライアンスモードにするが、保持期間の最小値は指定しない。",
+     "reason": "コンプライアンスモードはロック後の削除や変更を防ぎますが、最小保持期間を設定しないと7年相当より短いライフサイクルでバックアップを作成できます。"
+    },
+    {
+     "key": "D",
+     "correct": true,
+     "claim": "コンプライアンスモードと7年相当の最小保持期間を設定する。",
+     "reason": "AWS Backup Vault Lockのコンプライアンスモードは、ロック後に復旧ポイントの削除やライフサイクル変更を拒否します。最小保持期間を設定すると、それより短い保持期間のバックアップジョブは失敗するため、要件に合います。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+     "note": "コンプライアンスモードはロック後に変更・削除できず、復旧ポイントの削除やライフサイクル変更を拒否する。最小保持期間を設定すると、それより短いジョブは失敗する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+     "note": "Amazon RDS DBインスタンスの自動バックアップ保持期間は最大35日。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/working-with-supported-services.html",
+     "note": "AWS BackupはAmazon RDSのデータベースエンジンとAuroraクラスターをサポートする。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:35:23+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:35:54+09:00",
+    "verdict": "supported",
+    "summary": "正答Dは、コンプライアンスモードと約2,557日の最小保持期間により、7年相当の保持要件に合います。本文はAの35日上限、Bのガバナンスモードの変更可能性、Cで最小保持期間が強制されない点も裏付けており、選択肢ごとの判断と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+      "final_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+      "sha256": "a5da24ccf9a1c684d8b19961630ca0768d31544933291f58a5bd11a583603562",
+      "retrieved_at": "2026-11-14T13:42:52+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+      "sha256": "a9fa02283041a7384da1b5ade4506449d04ea6fafcecf7dc586a15f528320f97",
+      "retrieved_at": "2026-11-15T12:35:24+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/working-with-supported-services.html",
+      "final_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/working-with-supported-services.html",
+      "sha256": "2808d32bd2b27a391b09ce19eaf723a73f7783fd59098a052b05cb50b14021fd",
+      "retrieved_at": "2026-11-15T12:35:24+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html",
+      "quote": "You can set the backup retention period of a DB instance to between 0 and 35 days.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+      "quote": "Vaults locked in governance mode can have the lock removed by users with sufficient IAM permissions.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+      "quote": "If not specified, AWS Backup Vault Lock will not enforce a minimum retention period.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "09bb517a19bbd26d54f829dd8b76dbc3864aea253eb882a25e1f42b9b98b930f",
+    "at": "2026-11-15T21:40:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}
