@@ -1,0 +1,1291 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g04",
+ "exam_label": "生成04",
+ "exam_name": "SAA-C03 生成問題（2026g04）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g04:q01",
+   "no": 1,
+   "task": "4.1",
+   "topic": "EBSボリュームの性能とコスト",
+   "stem": "ある会社は、EC2インスタンスで2種類のデータボリュームを運用しています。1つ目は500 GiBのgp2ボリュームで、小さなランダムI/Oを行う業務アプリケーションに使っており、必要な性能は最大1,000 IOPS、125 MiB/sです。2つ目は12 TiBのボリュームで、アクセス頻度の低いデータを大きな連続I/Oで読み取ります。両方の要件を満たしながら、ストレージコストを最も抑える設計はどれですか。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "1つ目のボリュームを同じ容量のgp3に変更し、追加のIOPSやスループットをプロビジョニングしない。"
+    },
+    {
+     "key": "B",
+     "text": "2つ目のボリュームにsc1を使用する。"
+    },
+    {
+     "key": "C",
+     "text": "1つ目のボリュームは必要な性能を確保するため、gp2のまま容量を増やす。"
+    },
+    {
+     "key": "D",
+     "text": "2つ目のボリュームにst1を使用する。"
+    },
+    {
+     "key": "E",
+     "text": "1つ目のボリュームをgp3に変更し、要件を上回るIOPSとスループットを追加でプロビジョニングする。"
+    }
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "gp2を同じ容量のgp3に変更し、追加性能をプロビジョニングしない。",
+     "reason": "gp3はベースラインとして3,000 IOPSと125 MiB/sを追加料金なしで提供し、gp2よりGiB当たりの価格が低い。要件の1,000 IOPSと125 MiB/sを満たし、gp2の容量を増やさずにコストを抑えられる。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "アクセス頻度の低い連続I/Oデータにsc1を使用する。",
+     "reason": "sc1は大きな連続I/Oを行う、アクセス頻度の低いデータ向けで、低コストのブロックストレージを提供する。提示された2つ目のボリュームの用途に合う。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "gp2を維持し、容量を増やして性能を確保する。",
+     "reason": "gp2は容量に応じて性能が増えるが、このボリュームの要件はgp3の追加料金なしのベースライン性能で満たせる。gp2のまま容量を増やす設計は、不要な容量コストが発生する。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "アクセス頻度の低い連続I/Oデータにst1を使用する。",
+     "reason": "st1は低コストのHDDだが、頻繁にアクセスされるスループット重視の用途向けである。アクセス頻度の低いデータには、より低コストの選択肢としてsc1が適している。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "gp3に変更したうえで、要件を上回るIOPSとスループットを追加する。",
+     "reason": "gp3ではベースラインを超えるIOPSやスループットのプロビジョニングに追加料金がかかる。提示された要件は追加性能なしで満たせるため、追加プロビジョニングはコストを抑える設計にならない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+     "note": "gp3はgp2よりGiB当たりの価格が低く、ベースラインとして3,000 IOPSと125 MiB/sを提供する。ベースラインを超える性能は追加料金でプロビジョニングする。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+     "note": "sc1は低頻度アクセスの大きな連続I/O向けで、低コストのブロックストレージ。st1は頻繁にアクセスされるスループット重視の用途向け。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:48:51+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:49:39+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答A・Bと各選択肢の正誤判断は、根拠本文に沿っています。なおCの結論は妥当ですが、500 GiBのgp2は本文の計算上すでに1,500 IOPSを提供するため、容量を増やす必要がないことも明記すると判断根拠が正確です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+      "final_url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+      "sha256": "da34dfc4aa52507fa803983d40170c7485d65a78ba8b8a4454c6bf00efca6e4a",
+      "retrieved_at": "2026-11-14T03:25:04+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+      "final_url": "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+      "sha256": "a709c5165c2289f9716b01a92f95a0e6ccea3ea86ddc6f5899e3d6171cc31680",
+      "retrieved_at": "2026-11-15T12:32:40+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+      "quote": "gp3 volumes offer a 20 percent lower price per GiB than General Purpose SSD (gp2) volumes.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+      "quote": "gp3 volumes deliver a consistent baseline IOPS performance of 3,000 IOPS, which is included with the price of storage. You can provision additional IOPS (up to a maximum of 80,000) for an additional cost at a ratio of 500 IOPS per GiB of volume size.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+      "quote": "Cold HDD (sc1) volumes provide low-cost magnetic storage that defines performance in terms of throughput rather than IOPS. With a lower throughput limit than st1, sc1 is a good fit for large, sequential cold-data workloads.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+      "quote": "If you are optimizing for cost, your data is relatively infrequently accessed, and you don’t need more than 250 MiB/s of scanning performance, then use sc1.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+      "quote": "Volumes larger than 33.33 GiB are provisioned with 3 IOPS per GiB of volume size up to the maximum of 16,000 IOPS, which is reached at 5,334 GiB (3 X 5,334).",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "cad2b92eb2123396a1b150c457b13533753cc594aeaba0c36bc3b640eb298471",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q02",
+   "no": 2,
+   "task": "3.3",
+   "topic": "DynamoDBの読み取りキャッシュ",
+   "stem": "あるゲーム会社は、Amazon DynamoDBに保存したプレイヤープロフィールをキーで取得するサービスを運用しています。同じ項目が繰り返し読み取られ、結果整合性で問題ありません。読み取り応答をマイクロ秒単位にし、キャッシュのロジックをアプリケーション側で個別に実装したり管理したりする複雑さを最小限にするには、どの設計が最も適切ですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "DynamoDB Accelerator (DAX) クラスターを作成し、アプリケーションからDAXクライアントを使用して読み取る。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon DynamoDB テーブルのプロビジョニング済み読み込みキャパシティーユニットを増やす。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon ElastiCache for Valkeyを追加し、アプリケーションにキャッシュの検索、取得時の補充、更新時の処理を実装する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon DynamoDBの読み取りを強い整合性で実行するように設定する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "DAXをDynamoDBの読み取り経路に追加する。",
+     "reason": "DAXは結果整合性の読み取りを単桁ミリ秒からマイクロ秒に短縮する、DynamoDB互換のマネージドキャッシュです。AWSの説明では、既存アプリケーションで使うための機能変更は最小限で、運用とアプリケーションの複雑さを抑えられます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "DynamoDBの読み込みキャパシティーを増やす。",
+     "reason": "読み込みキャパシティーの増加は読み取りスループットを高める手段ですが、キャッシュを追加するものではありません。設問のマイクロ秒単位の応答時間という要件には合いません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "ElastiCache for Valkeyを使い、選択肢に記したキャッシュ処理をアプリケーションに実装する。",
+     "reason": "この方式では、選択肢に記したキャッシュ処理をアプリケーション側で実装・管理する必要があり、キャッシュロジックの運用複雑さを最小限にする要件に合いません。AWSにはDynamoDB呼び出しを包むread-through shimの参照設計もありますが、それは別の選択肢です。この要件では、DynamoDB互換のマネージドキャッシュであるDAXが最も適しています。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "DynamoDBの読み取りに強い整合性を指定する。",
+     "reason": "強い整合性は読み取り結果の鮮度に関する設定で、マイクロ秒単位の応答時間を実現するキャッシュではありません。DAXを使用する場合も、強い整合性の読み取りはDynamoDBに転送され、結果はキャッシュされません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+     "note": "DAXは結果整合性の読み取りを単桁ミリ秒からマイクロ秒へ短縮し、DynamoDB互換APIを持つマネージドサービスとしてアプリケーションと運用の複雑さを抑える。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
+     "note": "DAXは強い整合性の読み取りをDynamoDBに転送し、返された結果をキャッシュしない。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-elasticache-integration/wrapper-design.html",
+     "note": "ElastiCacheを使うread-through方式では、DynamoDBクライアントを包むshimにキャッシュロジックを含められる。shimは呼び出し側に同じインターフェイスを提示する設計。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:52:15+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:52:58+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Aは、結果整合性の読み取りをマイクロ秒に短縮し、運用とアプリケーションの複雑さを減らすという本文の説明に合致します。選択肢Cの判断は、選択肢にあるアプリケーション側で処理を実装する方式についての評価として本文と食い違いませんが、本文には別の設計としてラッパー内にキャッシュロジックを含める方式もあります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+      "final_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+      "sha256": "6a389d55a3bf2feb792b28de0dd692cbde58e68ca4b4f2ae7c72a1234a010ec5",
+      "retrieved_at": "2026-11-15T08:24:22+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
+      "final_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
+      "sha256": "b7bea1c03cb9ca25fb9e00a22c8c017934bb0cdc3ba63359eff388f02264c1cc",
+      "retrieved_at": "2026-11-15T12:50:46+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-elasticache-integration/wrapper-design.html",
+      "final_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-elasticache-integration/wrapper-design.html",
+      "sha256": "f6810091bb24046e3da78d48b26c95ab1d2308e946511a27eece6f7ad294677e",
+      "retrieved_at": "2026-11-15T12:52:15+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+      "quote": "As an in-memory cache, DAX reduces the response times of eventually consistent read workloads by an order of magnitude from single-digit milliseconds to microseconds. DAX reduces operational and application complexity by providing a managed service that is API-compatible with DynamoDB.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+      "quote": "If read activity increases, you can increase your tables' provisioned read throughput (at an additional cost). Or, you can offload the activity from your application to a DAX cluster, and reduce the number of read capacity units that you need to purchase otherwise.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
+      "quote": "DAX passes strongly consistent read requests to DynamoDB. When it receives a response from DynamoDB, DAX returns the results to the client, but it does not cache the results.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "76b377290971dee7a1467daa3bf69f3808412a362110f0e8a16ba2a1bca32020",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q03",
+   "no": 3,
+   "task": "2.2",
+   "topic": "マルチリージョンDRとDNS切替",
+   "stem": "ある企業は、リージョン全体の障害に備えて、アプリケーションを別のAWSリージョンでも復旧できるようにします。要件は、RPOを秒単位、RTOを分単位とし、障害時には復旧先がすぐに縮小容量でリクエストを処理できることです。平常時に両リージョンで利用者トラフィックを処理する必要はなく、要件を満たす範囲でコストと運用の複雑さを抑えます。最も適切な設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "別リージョンにバックアップを保存し、障害発生後にインフラストラクチャとアプリケーションを再作成して、バックアップからデータを復元する。"
+    },
+    {
+     "key": "B",
+     "text": "別リージョンにデータを複製し、コアインフラストラクチャを用意するが、アプリケーションサーバーは停止した状態にする。障害発生後にサーバーを起動してアプリケーションを展開する。"
+    },
+    {
+     "key": "C",
+     "text": "別リージョンに縮小容量ながら稼働中の環境を用意し、データを複製する。Amazon Route 53 のフェイルオーバールーティングでプライマリとセカンダリを設定し、プライマリの障害時に復旧先へ切り替える。"
+    },
+    {
+     "key": "D",
+     "text": "複数リージョンで本番環境を同時に稼働させ、平常時から各リージョンで利用者トラフィックを処理する。Amazon Route 53 で利用者を稼働中のリージョンへルーティングする。"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "バックアップを別リージョンに保管し、障害後にインフラストラクチャとアプリケーションを再作成してデータを復元する構成である。",
+     "reason": "バックアップと復元では、障害後に環境の再作成とデータ復元が必要になる。AWSの指針ではRPOは通常時間単位、RTOは24時間以内の戦略として説明されており、秒単位のRPOと分単位のRTOを求める要件に合わない。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "データとコアインフラストラクチャを別リージョンに用意する一方、アプリケーションサーバーは停止しておき、障害後に起動する構成である。",
+     "reason": "これはPilot lightに相当する。障害発生後にサーバーの起動など追加の作業が必要であり、AWSの指針ではRPOは分単位、RTOは数十分単位とされるため、秒単位のRPOと分単位のRTOの要件に合わない。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "別リージョンに縮小容量で稼働する環境を保ち、Amazon Route 53 のフェイルオーバールーティングでプライマリから復旧先へ切り替える構成である。",
+     "reason": "Warm standbyでは縮小容量ながら完全に機能する環境を別リージョンで常時稼働させ、データを複製しておく。AWSの指針が示すRPOは秒単位、RTOは分単位であり、障害時は容量を拡張して対応できる。Route 53 のフェイルオーバールーティングは、プライマリが不健康と判断されたときに健全なセカンダリへDNSクエリをルーティングできる。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "複数リージョンで本番環境を同時に稼働させ、平常時から各リージョンで利用者トラフィックを処理する構成である。",
+     "reason": "これはマルチリージョンのマルチサイト active/active に相当し、複数リージョンでトラフィックを処理するため、平常時は復旧先で利用者トラフィックを処理しないという要件に合わない。AWSの指針では、active/activeは運用上最も複雑なDR戦略とされており、要件を超える構成となる。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_planning_for_recovery_disaster_recovery.html",
+     "note": "複数リージョンのDR戦略について、RPO/RTOの目安、Warm standbyの常時稼働する縮小環境、Pilot lightで必要となる追加作業、active/activeの特性と運用複雑さを説明している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+     "note": "Route 53のフェイルオーバールーティングでは、プライマリが健全な間はプライマリを返し、不健康な場合は健全なセカンダリを返すことを説明している。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T21:54:43+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T21:55:22+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Cは、秒単位のRPO・分単位のRTOと、復旧先が縮小容量で稼働する要件に合致します。AとBは本文に示されたRPOを満たさず、Dは平常時から複数リージョンでトラフィックを処理するため要件に合いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_planning_for_recovery_disaster_recovery.html",
+      "final_url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_planning_for_recovery_disaster_recovery.html",
+      "sha256": "3e4dfe9d2879607c688327cc17f6609a6e80e8c68a3797890b3881c5f7c16507",
+      "retrieved_at": "2026-11-15T12:54:44+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+      "final_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+      "sha256": "ef9d9314d16ba25bbb5c9e033336b0ba575fabd4dea81057c1d0a951b85f2a26",
+      "retrieved_at": "2026-11-15T12:15:14+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_planning_for_recovery_disaster_recovery.html",
+      "quote": "Warm standby (RPO in seconds, RTO in minutes): Maintain a scaled-down but fully functional version of your workload always running in the recovery Region.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_planning_for_recovery_disaster_recovery.html",
+      "quote": "Pilot light (RPO in minutes, RTO in tens of minutes): Provision a copy of your core workload infrastructure in the recovery Region.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_planning_for_recovery_disaster_recovery.html",
+      "quote": "Multi-site active/active is the most operationally complex of the DR strategies, and should only be selected when business requirements necessitate it.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+      "quote": "When the primary resource is unhealthy, Route 53 responds to DNS queries using the secondary record.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "6067a2e54f43f71b37e46c39644aad6e23f655fe323828d6b9c2277ce2820f23",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q05",
+   "no": 5,
+   "task": "2.1",
+   "topic": "SNSとSQSによるイベントファンアウト",
+   "stem": "ある小売会社の注文システムでは、注文確定イベントを在庫管理サービスと配送計画サービスの両方で処理します。各サービスはすべての注文イベントを受け取り、互いに独立した速度で処理できる必要があります。一方のサービスが停止している間も、そのサービス向けのイベントをキューに保持し、復旧後にコンシューマーが取得できる設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "注文イベントをAmazon SNSトピックに発行し、在庫管理サービスと配送計画サービスそれぞれのAmazon SQSキューをトピックにサブスクライブする。各サービスは自分のキューをポーリングする。"
+    },
+    {
+     "key": "B",
+     "text": "注文イベントを1つのAmazon SQSキューに送信し、在庫管理サービスと配送計画サービスの両方がそのキューをポーリングする。"
+    },
+    {
+     "key": "C",
+     "text": "注文イベントをAmazon SNSトピックに発行し、在庫管理サービスと配送計画サービスのLambda関数をそれぞれサブスクライバーにする。"
+    },
+    {
+     "key": "D",
+     "text": "注文イベントをAmazon SQSキューに送信し、在庫管理サービスが処理したメッセージを配送計画サービスへ転送する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "SNSトピックから各サービス専用のSQSキューへイベントを配信し、各サービスが自分のキューから取得する。",
+     "reason": "SNSトピックに複数のSQSキューをサブスクライブすると、各キューにイベントが送信されます。SQSはコンシューマーがポーリングするキューで、メッセージを保持するため、各サービスが独立して処理できます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "2つのサービスが1つのSQSキューを共有してイベントを取得する。",
+     "reason": "共有キューでは、メッセージは受信したコンシューマーに一時的に見えなくなり、削除されるとキューからなくなります。そのため、各サービスがすべてのイベントをそれぞれ受け取る要件を満たしません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "SNSから各サービスのLambda関数へイベントを直接配信する。",
+     "reason": "SNSからLambdaへの直接配信はプッシュ型です。各サービスが自分のペースでイベントをポーリングし、専用のキューに蓄積されたイベントを復旧後に処理するという要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "在庫管理サービスが処理した後、配送計画サービスへイベントを転送する。",
+     "reason": "配送計画サービスへのイベント到達が在庫管理サービスの処理に依存します。サービスごとに独立してイベントを受け取り、処理する要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+     "note": "SNSトピックに複数のSQSキューをサブスクライブでき、発行したメッセージが各キューに送信される。SNSはプッシュ型、SQSはポーリング型で、SQSにメッセージを保持して後から処理できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+     "note": "SQSのメッセージライフサイクルと、処理中のメッセージが可視性タイムアウト中は他のコンシューマーに返されず、削除後にキューから除かれることを説明している。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T22:01:52+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T22:02:26+09:00",
+    "verdict": "supported",
+    "summary": "本文はSNSからサブスクライブ済みの各SQSキューへメッセージを送り、SQSがポーリング型で保持する仕組みを説明しており、Aを裏付けます。共有キューでは処理中のメッセージが他の受信要求に返らず、SNSからLambdaへの直接配信にはオフライン時の保持を示す専用キューがありません。本文の記述に照らすと、作問者の判断と正答は食い違わず、Aが要件を満たす選択肢です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+      "final_url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+      "sha256": "86db9f747b9cd0cde6da56cea5eff3b011922da6a7a06b36abc0b0bb4e33b470",
+      "retrieved_at": "2026-11-14T03:30:30+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "final_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "sha256": "44c173402fc9f89604bc51b9e5f95de46a2e0ecb010eb7921fc8415767f8222e",
+      "retrieved_at": "2026-11-14T03:23:56+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+      "quote": "Amazon SQS is a message queue service that distributed applications use to exchange messages through a polling model. It decouples sending and receiving components—without requiring each component to be available at the same time.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "quote": "While message A is being processed, it remains in the queue and isn't returned to subsequent receive requests for the duration of the visibility timeout. The consumer (Component 2) deletes message A from the queue to prevent the message from being received and processed again when the visibility timeout expires.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "quote": "To prevent message loss when subscribers are offline, integrating Amazon SNS with Amazon SQS queue messages ensures consistent delivery.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "cf8cd97a1f3816b15ab1e146b0115529549bddada81cad6258854824d504b8a3",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q06",
+   "no": 6,
+   "task": "1.1",
+   "topic": "IAM権限境界",
+   "stem": "ある企業では、開発チームに各自のIAMロールを作成させ、担当アプリケーションに必要な権限をロールへ付与させています。チームが誤って広いIAMポリシーを付与しても、ロールが持てる権限の上限をセキュリティチームが定めた範囲内に保つ必要があります。セキュリティチームが設定する上限ポリシーをロールに適用し、チームが別途付与するポリシーで実際の権限を決める設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "セキュリティチームが管理するIAM権限境界を各ロールに設定し、開発チームはその範囲内で許可するアイデンティティベースのポリシーをロールに付与する。"
+    },
+    {
+     "key": "B",
+     "text": "セキュリティチームが管理するIAMポリシーを各ロールにアイデンティティベースのポリシーとして付与し、それだけでロールの権限上限を設定する。"
+    },
+    {
+     "key": "C",
+     "text": "IAMロールには開発チームが編集できるアイデンティティベースのポリシーだけを付与し、チームが必要に応じて権限を追加する。"
+    },
+    {
+     "key": "D",
+     "text": "ロールの権限上限を設定せず、各ロールセッションを作成する際にセッションポリシーを指定する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "権限境界でロールの権限上限を定め、別のアイデンティティベースのポリシーでロールに許可する権限を付与する。",
+     "reason": "権限境界はアイデンティティベースのポリシーがIAMエンティティに付与できる権限の最大範囲を定めます。実効権限は両方のポリシーで許可された範囲になります。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "アイデンティティベースのポリシーだけで、ロールが持てる権限の上限を設定する。",
+     "reason": "アイデンティティベースのポリシーは権限を付与しますが、それ自体は上限を定める権限境界ではありません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "開発チームが編集できるアイデンティティベースのポリシーだけでロールの権限を管理する。",
+     "reason": "アイデンティティベースのポリシーだけでは、チームが付与できる権限の最大範囲を制限できません。要件を満たすには、別途権限境界で上限を設定する必要があります。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "各ロールセッションの作成時にセッションポリシーで権限を制限する。",
+     "reason": "セッションポリシーはそのセッションの権限を制限する仕組みであり、ロールに設定する権限上限を定める権限境界の代わりにはなりません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+     "note": "権限境界はIAMエンティティにアイデンティティベースのポリシーが付与できる最大権限を定め、実効権限は両ポリシーの共通範囲になる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+     "note": "アイデンティティベースのポリシーは権限を付与する。権限境界は最大権限を定め、セッションポリシーはセッションに付与される権限を制限する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T22:03:25+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T22:03:52+09:00",
+    "verdict": "supported",
+    "summary": "正答Aは、ロールの権限境界で最大範囲を定め、アイデンティティベースのポリシーで実際に許可する権限を付与するという本文の説明に合致します。BとCは権限境界なしで最大範囲を定められるとする点が本文と合わず、Dのセッションポリシーは作成したセッションの権限を制限する仕組みです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "sha256": "cdd4faaeed5b430a865249ec5ee72b6ff5ffed6ba16de18fae744a8384f6d5cd",
+      "retrieved_at": "2026-11-14T13:23:33+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+      "sha256": "110cc868246ce6268fc6c967f0fa38dd7bba09e577fde9b99ea83e00212379b4",
+      "retrieved_at": "2026-11-14T03:22:34+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "quote": "A permissions boundary is an advanced feature for using a managed policy to set the maximum permissions that an identity-based policy can grant to an IAM entity. An entity's permissions boundary allows it to perform only the actions that are allowed by both its identity-based policies and its permissions boundaries.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+      "quote": "Permissions boundaries – Use a managed policy as the permissions boundary for an IAM entity (user or role). That policy defines the maximum permissions that the identity-based policies can grant to an entity, but does not grant permissions.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+      "quote": "Session policies limit permissions for a created session, but do not grant permissions.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "bbaec34085829955878b91e2eeb9e5976459b3dd578c0ffc9228b5bc4e6cb88d",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q08",
+   "no": 8,
+   "task": "1.2",
+   "topic": "ALB経由の通信制御",
+   "stem": "ある会社は、インターネットからHTTPSで利用するWebアプリケーションをAWS上で運用しています。アプリケーションはApplication Load Balancer（ALB）で受け付け、バックエンドのAmazon EC2インスタンスにTCP 8080で転送します。EC2インスタンスはプライベートサブネットに配置し、アプリケーションへの受信通信はALBからだけ許可して、インターネットからインスタンスへ直接接続できないようにする必要があります。要件を満たす設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "ALBのセキュリティグループではインターネットからの受信TCP 443と、EC2インスタンスへの送信TCP 8080を許可する。EC2インスタンスのセキュリティグループでは、受信TCP 8080の送信元をALBのセキュリティグループにする。"
+    },
+    {
+     "key": "B",
+     "text": "ALBのセキュリティグループではインターネットからの受信TCP 443と、EC2インスタンスへの送信TCP 8080を許可する。EC2インスタンスのセキュリティグループでは、受信TCP 8080の送信元をVPCのCIDRブロックにする。"
+    },
+    {
+     "key": "C",
+     "text": "ALBのセキュリティグループではインターネットからの受信TCP 443と、EC2インスタンスへの送信TCP 8080を許可する。EC2インスタンスのセキュリティグループでは、受信TCP 8080の送信元を0.0.0.0/0にする。"
+    },
+    {
+     "key": "D",
+     "text": "ALBのセキュリティグループではインターネットからの受信TCP 443を許可し、送信はTCP 443だけを許可する。EC2インスタンスのセキュリティグループでは、受信TCP 8080の送信元をALBのセキュリティグループにする。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "ALBへのHTTPS通信を許可し、ALBからEC2へのTCP 8080を許可したうえで、EC2の受信元をALBのセキュリティグループに限定する。",
+     "reason": "ALBはインターネットからのHTTPSを受け付け、EC2はALBのセキュリティグループに属するリソースからのアプリケーション通信だけを受け付けるため、要件を満たす。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "EC2の受信TCP 8080をVPCのCIDRブロックから許可する。",
+     "reason": "VPC内のALB以外のリソースからもTCP 8080で到達できる設定となり、受信元をALBだけに限定できない。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "EC2の受信TCP 8080を0.0.0.0/0から許可する。",
+     "reason": "任意のIPv4アドレスからEC2へのTCP 8080を許可するため、ALBを経由しないインターネットからの接続を防げない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "ALBからの送信をTCP 443だけに許可する。",
+     "reason": "ALBからEC2への転送に使うTCP 8080が許可されないため、ALBがバックエンドへアプリケーション通信を転送できない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+     "note": "セキュリティグループは別のセキュリティグループをルールの送信元に指定できる。AWSの例では、ロードバランサーのセキュリティグループからWebサーバーへの通信だけを許可する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html",
+     "note": "ALBのセキュリティグループでは、リスナーポートの受信と、インスタンスのリスナーポートおよびヘルスチェックポートへの送信を許可する設定例が示されている。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T22:07:40+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T22:08:30+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Aは、ターゲットの受信元をALBのセキュリティグループに限定する本文の推奨に沿っています。BとCはその限定を満たさず、DはターゲットのリスナーポートへのALB送信を許可していません。本文はサブネットの経路を説明していないため、Cでインターネットから実際に到達できるかまでは判断できませんが、選択肢の誤りという判断は妥当です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+      "sha256": "5e8febb12cf725e317b871eb620db918b17fa0841efbadbdf769b449d294e14d",
+      "retrieved_at": "2026-11-15T06:53:13+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html",
+      "final_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html",
+      "sha256": "6e04499401ce25f2bd5c43da11e9d9a807e423dc1cc11482fb76fa3c9b274ef6",
+      "retrieved_at": "2026-11-15T13:07:41+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html",
+      "quote": "To ensure your targets receive traffic exclusively from the load balancer,\nrestrict the security groups associated with your targets to accept traffic\nsolely from the load balancer. This can be achieved by setting the load\nbalancer's security group as the source in the ingress rule of the target's\nsecurity group.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html",
+      "quote": "The security group for your Application Load Balancer controls the traffic that is allowed to reach and\nleave the load balancer. You must ensure that your load balancer can communicate with\nregistered targets on both the listener port and the health check port.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html",
+      "quote": "instance security group\ninstance listener\nAllow outbound traffic to instances on the instance listener\nport",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "df478e9aa0bc392d566898d7ffbe1a30e7b9d0d3e71a81ac74f0935dece96ad4",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q09",
+   "no": 9,
+   "task": "3.1",
+   "topic": "EFSの共有性能と伸縮スループット",
+   "stem": "ある企業は、複数の Linux Amazon EC2 インスタンスから同じファイル群へ同時にアクセスする分析システムを構築しています。ファイル操作のレイテンシーを低く保ちたい一方、スループット需要は予測しにくく、平均使用量はピーク時の約4%です。スループット容量の事前設定を避ける場合、最も要件に合う構成はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon EFS の Regional ファイルシステムで General Purpose パフォーマンスモードと Elastic スループットを使用する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon EFS の Regional ファイルシステムで Max I/O パフォーマンスモードと Provisioned スループットを使用する。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon EFS の Regional ファイルシステムで General Purpose パフォーマンスモードと Bursting スループットを使用し、ファイルシステムの容量を増やしてスループットを確保する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon EFS の Regional ファイルシステムで General Purpose パフォーマンスモードと Provisioned スループットを使用し、ピーク時のスループットを事前に設定する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "General Purpose パフォーマンスモードと Elastic スループットを組み合わせる。",
+     "reason": "General Purpose は低い操作レイテンシーを提供します。Elastic スループットは、予測しにくい需要や平均使用量がピークの5%以下のワークロード向けで、需要に応じてスループットを自動調整するため、事前の容量設定も不要です。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "Max I/O パフォーマンスモードと Provisioned スループットを組み合わせる。",
+     "reason": "Max I/O は General Purpose より操作レイテンシーが高く、低レイテンシーの要件に合いません。また、Provisioned スループットでは容量を設定する必要があります。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Bursting スループットを使い、ファイルシステムの容量でスループットを確保する。",
+     "reason": "Bursting スループットはファイルシステムの容量に応じてスループットが増加します。容量と独立した予測困難なピークに対応し、容量設定を避けたい要件には Elastic スループットが適しています。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Provisioned スループットをピーク値に設定する。",
+     "reason": "ピーク値を事前に設定するため、スループット容量の事前設定を避ける要件を満たしません。予測困難で平均使用量がピークの約4%のワークロードには Elastic スループットが適しています。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+     "note": "General Purpose は低い操作レイテンシーを提供し、Max I/O はより高いレイテンシーです。Elastic は予測困難なワークロードや平均対ピーク比が5%以下の場合に適し、スループットを自動調整します。Provisioned は性能要件が分かっている場合、Bursting はファイルシステム容量に応じたスループットを求める場合に適しています。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T22:09:30+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T22:10:03+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Aは、General Purpose の低い操作レイテンシーと、平均使用量がピークの約4%で予測しにくい需要に適する Elastic の説明で裏付けられます。B〜Dの判断も本文の各スループットモードとパフォーマンスモードの説明に沿っており、提示された要件上の正答はAに一意に定まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "final_url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "sha256": "d78c74f404931e3d1a330fdaf2fde313ee172ee37a24da20bf756aa90e95b9ec",
+      "retrieved_at": "2026-11-14T03:33:42+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "quote": "Max I/O performance mode has higher per-operation latencies than General Purpose performance mode. For faster performance, we recommend always using General Purpose performance mode.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "quote": "Elastic throughput is the best throughput mode for spiky or unpredictable workloads with performance requirements that are difficult to forecast, or for applications that drive throughput at 5% or less of the peak throughput on average (the average-to-peak ratio). Because throughput performance for file systems with Elastic throughput scales automatically, you don't need to specify or provision the throughput capacity to meet your application needs.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+      "quote": "Bursting throughput is recommended for workloads that require throughput that scales with the amount of storage in your file system.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "132b751c3aaae55d02b3f4e7234cee346b7563fa217bdda87f61ca8f9fe8a0c0",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q10",
+   "no": 10,
+   "task": "1.1",
+   "topic": "複数アカウントの人員アクセス管理",
+   "stem": "ある会社は AWS Organizations で 12 個の AWS アカウントを管理し、社員の認証には既存の SAML 2.0 対応 IdP を使用しています。各アカウントで個別にアクセス設定を行わず、社員グループに共通の最小権限セットを割り当て、社員が一つのポータルから各アカウントへアクセスできるようにしたいと考えています。最も適した設計はどれですか？",
+   "choices": [
+    {
+     "key": "A",
+     "text": "各 AWS アカウントに社員ごとの IAM ユーザーを作成し、各ユーザーに必要な権限を設定する。"
+    },
+    {
+     "key": "B",
+     "text": "AWS Organizations と統合した IAM Identity Center の組織インスタンスに既存の IdP を接続し、権限セットを作成して社員グループに複数アカウントへのアクセスを割り当てる。"
+    },
+    {
+     "key": "C",
+     "text": "社員グループに必要な操作を許可する SCP を作成し、対象の組織単位に適用する。"
+    },
+    {
+     "key": "D",
+     "text": "各 AWS アカウントに IAM ロールと SAML プロバイダーを個別に設定し、IdP からアカウントごとの SAML アプリケーションを通じてアクセスさせる。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "各アカウントに社員ごとの IAM ユーザーを作成して権限を管理する。",
+     "reason": "IAM ユーザーをアカウントごとに作成する構成では、既存 IdP を使った社員の連携と、アカウントごとの個別設定を避ける要件を満たしません。AWS は人間のユーザーに対し、IAM ユーザーの個別作成ではなく IdP とのフェデレーションを推奨しています。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "IAM Identity Center で既存 IdP と連携し、権限セットをグループに割り当てて複数アカウントへのアクセスを管理する。",
+     "reason": "IAM Identity Center の組織インスタンスは Organizations と統合され、複数アカウントの権限を一元管理できます。権限セットは複数アカウントに割り当てられ、社員は AWS access portal から割り当て済みアカウントへアクセスできます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "SCP で社員グループに必要な操作を許可する。",
+     "reason": "SCP は利用可能な権限の上限を定めるガードレールであり、それ自体ではユーザーやロールに権限を付与しません。社員グループへのアクセス許可を設定する方法にはなりません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "各アカウントに SAML フェデレーションを個別設定し、アカウント別の SAML アプリケーションからアクセスさせる。",
+     "reason": "IAM による直接 SAML フェデレーションはアカウントごとの設定が必要です。アカウント単位の個別設定を避け、一つのポータルでアクセスを管理する要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html",
+     "note": "Organizations と統合した IAM Identity Center は複数アカウントの権限を個別設定なしに一元管理でき、権限セットを複数アカウントへ割り当てられる。直接 IAM フェデレーションはアカウント単位で、アカウント別の SAML アプリケーションを使う。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+     "note": "人間のユーザーには個別 IAM ユーザーの代わりに IdP とのフェデレーションを推奨し、複数アカウントの人員アクセス管理には IAM Identity Center を推奨している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+     "note": "SCP は組織内プリンシパルに利用可能な権限の上限を設定するもので、権限自体を付与しない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T22:13:08+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T22:13:43+09:00",
+    "verdict": "supported",
+    "summary": "正答 B は、組織インスタンスと権限セットによる複数アカウントの一元管理、外部 IdP との連携、AWS access portal の利用という本文の記述で裏付けられます。A と C の判断も本文の推奨事項および SCP の説明に合い、D はアカウント単位の設定とアカウント固有の SAML アプリケーションを要するため、提示された要件に合う選択肢は B です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html",
+      "final_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html",
+      "sha256": "94464a5be0ef590732c9da295b2ec70a07c67a1f0f73551a18c5d59dead26e15",
+      "retrieved_at": "2026-11-14T03:22:34+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+      "sha256": "85db4c15b1e0f3b77533dba0822762392a450f1d313f31c06b2e491207a1cf13",
+      "retrieved_at": "2026-11-15T13:13:08+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "final_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "sha256": "71f141894e7c492a7edb9d87b938cc4474d11768f61bb868efde79f3a39f8868",
+      "retrieved_at": "2026-11-14T03:28:40+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html",
+      "quote": "Organization instances of IAM Identity Center are integrated with AWS Organizations. This enables you to centrally manage permissions across multiple AWS accounts without configuring access individually to each account.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html",
+      "quote": "Uniform baseline workforce access such as read-only and admin. Centralized role creation and provisioning.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html",
+      "quote": "You can create a single permission set and assign it to multiple AWS accounts within your organization.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html",
+      "quote": "The AWS access portal provides IAM Identity Center users with single sign-on access to all their assigned AWS accounts and applications through a web portal.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html",
+      "quote": "As a best practice, we recommend that you require human users to use federation with an identity provider to access AWS resources instead of creating individual IAM users in your AWS account.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "quote": "SCPs do not grant permissions to the IAM users and IAM roles in your organization. No permissions are granted by an SCP.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "49f7234cc566bb069bfb43b593db75677986e47e871891e64433449ea98ce31b",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q11",
+   "no": 11,
+   "task": "3.2",
+   "topic": "EC2 Auto Scalingの追従と起動遅延",
+   "stem": "ある会社は、Amazon EC2 Auto Scaling を使って Web アプリケーションを運用しています。リクエストはインスタンス間に均等に分散され、負荷の増加に伴って Auto Scaling グループの平均 CPU 使用率も上昇します。通常の負荷は時間帯によらず変動し、予測できない急増もあります。インスタンスは起動後、アプリケーションの初期化に約8分かかります。負荷変化に応じて容量を調整し、初期化による追加容量の利用開始の遅れを抑えてください。運用負荷とアイドル状態のコンピューティングコストも抑えるため、最も適した設定を2つ選んでください。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "平均 CPU 使用率を目標値にするターゲット追跡スケーリングポリシーを設定する。"
+    },
+    {
+     "key": "B",
+     "text": "初期化済みインスタンスを保持するウォームプールを設定する。"
+    },
+    {
+     "key": "C",
+     "text": "ロードバランサーが受信したリクエストの総数をメトリクスにするターゲット追跡スケーリングポリシーを設定する。"
+    },
+    {
+     "key": "D",
+     "text": "ステップスケーリングポリシーを使い、CloudWatch アラームとスケーリング調整値を手動で設定する。"
+    },
+    {
+     "key": "E",
+     "text": "予測できない急増に備え、Auto Scaling グループの希望する容量を常にピーク時の値にする。"
+    }
+   ],
+   "answer": [
+    "A",
+    "B"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "ターゲット追跡スケーリングポリシーは、平均 CPU 使用率などのメトリクスを指定した目標値に保つように容量を自動調整する。",
+     "reason": "平均 CPU 使用率は負荷に伴って上昇する条件であり、ターゲット追跡は負荷に応じてスケールアウトし、負荷が下がればスケールインする。ポリシーが CloudWatch アラームを作成・管理するため、手動でアラームを管理する運用負荷も抑えられる。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "ウォームプールは、Auto Scaling グループの横に事前初期化済みインスタンスのプールを保持できる。",
+     "reason": "アプリケーションの初期化に約8分かかる条件では、ウォームプールのインスタンスをスケールアウト時に利用することで、初期化を待つ遅延を減らせる。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "ロードバランサーが受信したリクエストの総数をターゲット追跡のメトリクスにする。",
+     "reason": "ロードバランサーが受信するリクエスト総数は Auto Scaling グループのインスタンス利用率に応じて変化するメトリクスではなく、ターゲット追跡には適さない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "ステップスケーリングでは、CloudWatch アラームと、アラーム違反の程度に応じた調整値を設定する。",
+     "reason": "ステップスケーリングでも容量を調整できるが、この案ではアラームと調整値を手動で設定・管理する必要がある。アラームを自動管理し、運用負荷を抑える要件にはターゲット追跡の方が適している。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "希望する容量をピーク時の値に保てば、急増時に新しいインスタンスの起動を待たずに対応できる。",
+     "reason": "ピーク時の容量を常時維持すると、負荷が低い時間帯にも不要なインスタンスが稼働し、アイドル状態のコンピューティングコストを抑える要件に合わない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+     "note": "ターゲット追跡は平均 CPU 使用率などの目標メトリクスに応じて容量を自動調整し、関連する CloudWatch アラームを作成・管理する。ロードバランサーが受信するリクエスト総数はターゲット追跡に適さないメトリクスとして挙げられている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html",
+     "note": "ウォームプールは事前初期化済みインスタンスを保持し、起動時間が長いアプリケーションのスケールアウト時の遅延を減らすために使える。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html",
+     "note": "ステップスケーリングは CloudWatch アラームに基づいて容量を段階的に変更し、利用者がアラームとステップ調整値を設定・管理する。AWS は平均 CPU 使用率などでのスケーリングにターゲット追跡を推奨している。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T22:16:22+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T22:17:00+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答A・Bは、本文のターゲット追跡によるCPU利用率に応じた容量調整と、ウォームプールによるスケールアウト時の初期化済みインスタンス利用で裏付けられます。Cは本文で不適切とされ、Dはアラームの作成・管理が必要で、Eは過剰なアイドルリソースを避ける説明に反するため、要件を満たす選択肢はA・Bです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+      "final_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+      "sha256": "99b995952ae15eaa89c2576b52227723dd07b47ddfa132501e4f2ecfae413785",
+      "retrieved_at": "2026-11-15T13:14:53+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html",
+      "final_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html",
+      "sha256": "d4906be60020d42bef8084c550ebc97ba0a085bd3e57e61a149e4482192b32a5",
+      "retrieved_at": "2026-11-15T13:14:53+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html",
+      "final_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html",
+      "sha256": "b8395b82f68a2a6b73485c0dda6135a11dbf1cc56a3583c6fde80d8659b7275e",
+      "retrieved_at": "2026-11-15T13:16:23+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+      "quote": "Then, your Auto Scaling group will scale out, or increase capacity, when CPU exceeds 50 percent to handle increased load. It will scale in, or decrease capacity, when CPU drops below 50 percent to optimize costs during periods of low utilization.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
+      "quote": "The number of requests received by the load balancer doesn't change based on the utilization of the Auto Scaling group.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html",
+      "quote": "A warm pool is a pool of pre-initialized EC2 instances that sits alongside an Auto Scaling group. Whenever your application needs to scale out, the Auto Scaling group can draw on the warm pool to meet its new desired capacity.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html",
+      "quote": "With step scaling and simple scaling, you create and manage the CloudWatch alarms that invoke the scaling process.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "ddc3487c47a9ffd22eafd82095c0bb60d7986b44db9d85c1cc44e5a6e1a498d6",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g04:q12",
+   "no": 12,
+   "task": "1.3",
+   "topic": "既存RDSのKMS暗号化",
+   "stem": "ある企業は、稼働中の暗号化されていない Amazon RDS DB インスタンスに保存されたデータを、AWS KMS のカスタマーマネージドキーで保護する必要があります。アプリケーションの接続先を切り替える作業は許容されます。要件を満たす方法はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "DB インスタンスの変更でストレージ暗号化を有効にし、カスタマーマネージドキーを指定する。"
+    },
+    {
+     "key": "B",
+     "text": "DB インスタンスのスナップショットを作成し、カスタマーマネージドキーを指定して暗号化コピーを作成する。そのコピーから新しい DB インスタンスを復元し、アプリケーションの接続先を切り替える。"
+    },
+    {
+     "key": "C",
+     "text": "暗号化されたスナップショットのコピーを作成し、既存の DB インスタンスを引き続きアプリケーションの接続先として使用する。"
+    },
+    {
+     "key": "D",
+     "text": "既存の暗号化されていないスナップショットを新しい DB インスタンスに復元し、復元時にカスタマーマネージドキーを指定して暗号化する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "既存の DB インスタンスを変更してストレージ暗号化を有効にする。",
+     "reason": "Amazon RDS の DB インスタンスは作成時にのみ暗号化を有効にできます。既存の暗号化されていないインスタンスには、この方法で暗号化を追加できません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "スナップショットの暗号化コピーから新しい DB インスタンスを復元し、接続先を切り替える。",
+     "reason": "暗号化されていないスナップショットのコピーを KMS キーで暗号化し、その暗号化コピーから DB インスタンスを復元できます。復元したインスタンスを接続先にすれば、DB の保存データを指定したキーで保護できます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "暗号化されたスナップショットのコピーを作成し、既存の DB インスタンスを使い続ける。",
+     "reason": "暗号化コピーで保護されるのはスナップショットです。既存の DB インスタンス自体は暗号化されないため、稼働中の DB の保存データを暗号化する要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "暗号化されていないスナップショットを復元するときに、復元先の暗号化を指定する。",
+     "reason": "暗号化されていないスナップショットを暗号化された DB インスタンスに復元することはできません。先にスナップショットの暗号化コピーを作成する必要があります。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+     "note": "DBインスタンスの暗号化は作成時にのみ有効化できる。暗号化されていないスナップショットのコピーを暗号化し、そのコピーからDBインスタンスを復元することで既存DBに暗号化を追加できる。暗号化されていないスナップショットは暗号化DBへ復元できない。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html",
+     "note": "暗号化されていないDBスナップショットをコピーするときに暗号化を有効にし、コピーに使用するKMSキーを指定できる。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-15T22:17:56+09:00",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-14.2",
+    "at": "2026-11-15T22:18:26+09:00",
+    "verdict": "supported",
+    "summary": "本文は、既存 DB インスタンスを直接暗号化できず、非暗号化スナップショットの暗号化コピーから新しい暗号化 DB インスタンスを復元できると説明しています。したがって B が要件を満たし、A・C・D の判断も本文の記述と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+      "sha256": "3ac261222712ce172ff0726c31de54a8251c30d2b06596b40d4871ff757c339a",
+      "retrieved_at": "2026-11-15T13:17:57+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html",
+      "sha256": "d7a40f18d1550353cc3dc57392c156123d8f708590f8cb9983b1d8b0ff877ec8",
+      "retrieved_at": "2026-11-15T13:17:57+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+      "quote": "You can only encrypt an Amazon RDS DB instance when you create it, not after the DB instance is created. However, because you can encrypt a copy of an unencrypted snapshot, you can effectively add encryption to an unencrypted DB instance.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html",
+      "quote": "You can also encrypt a copy of an unencrypted snapshot. This way, you can quickly add encryption to a previously unencrypted DB instance. To do this, you create a snapshot of your DB instance when you are ready to encrypt it. You then create a copy of that snapshot and specify a KMS key to encrypt that snapshot copy.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+      "quote": "You can't restore an unencrypted backup or snapshot to an encrypted DB instance.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "443f1d607f197a76030345a46794c2ef0b2b454315edd68f6174fa7a2be7bd80",
+    "at": "2026-11-15T22:18:48+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}
