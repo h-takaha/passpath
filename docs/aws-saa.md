@@ -80,11 +80,20 @@
 .venv\Scripts\python.exe -m tools.generate.saa status --batch 2026g01
 .venv\Scripts\python.exe -m tools.generate.saa sheet --batch 2026g01                 # var/gen/2026g01/sheet.html
 .venv\Scripts\python.exe -m tools.generate.saa record-review --batch 2026g01 --accept c01,c03
+.venv\Scripts\python.exe -m tools.generate.saa blueprint                            # 設計表の埋まり具合と重複
 ```
 
-1. **出題計画**（`plan_tasks`）: 分野の配点（`weight`）に比例して問数を割り振り、分野の中ではタスクを順に回す。
-   順番は batch 名で決まるので、再実行しても同じ計画になる。複数選択は既定で約25%（`--multi-ratio`）。
-2. **生成**: Codex（ChatGPT経路、既定の深さ high）で1問ずつ。タスク名・内容と、プールで既に出た論点（重複を避ける）を渡す。
+0. **設計表**（`tools/generate/saa_blueprint.json`）: 目標は195問（本番3回分）。論点を先に195個決めてあり、
+   問題どうしの重複を防ぐ。分野の配点どおりに 58/51/47/39 問（30/26/24/20%）、タスクごとの内訳は
+   1.1:20, 1.2:20, 1.3:18, 2.1:26, 2.2:25, 3.1〜3.3:各10, 3.4:9, 3.5:8, 4.1:10, 4.2:10, 4.3:9, 4.4:10。
+   各論点は「どの条件なら、どれを選ぶか」の決め手（`point`）と、元になった試験ガイドの項目（`guide`、英語の逐語。ツールが本文と照合）を持つ。
+   Codex が試験ガイドの4分野のページから下書きし、タスクをまたいで決め手が同じ論点（例: SNS→SQS のファンアウトが2.1と3.2の両方、
+   CloudFront が3か所）を Claude が差し替えた（2026-11-15、47個）。それまでに記録した26問は25個の論点に対応付けた。
+   2026g01 q02 と 2026g04 q05 はどちらも SNS→SQS のファンアウトで、既出の論点を渡すだけでは重複を防げなかった例（両方とも残してある）。
+1. **出題計画**（`plan_blueprint`）: 設計表のうち問題の無い論点から、埋まった割合の最も低いタスクを順に選ぶ。計画は最初の実行で
+   `var/gen/<batch>/candidates.json` に保存し、再実行は同じ論点の続きから作る。設計表が無いときは `plan_tasks`（配点に比例してタスクを回す）。
+   選ぶ数は論点ごとに決めてある（設計表では約2割が複数選択）。
+2. **生成**: Codex（ChatGPT経路、既定の深さ high）で1問ずつ。タスク名・内容、設計表の論点と決め手、プールで既に出た論点を渡す。
    形の検査（選択肢数・正答と選ぶ数・選択肢ごとの判断と正答の一致・根拠URLがAWS公式か）に落ちた候補は除く。
 3. **根拠の照合**: ツール自身が根拠ページを取得し（`tools/generate/pages.py`。docs.aws.amazon.com / aws.amazon.com の https だけ、
    本文を `var/gen/pages/` に sha256 付きで保存）、本文を渡して生成とは別の呼出しで判定させる。通す条件は、
@@ -101,7 +110,7 @@
    クロスサイトスクリプティングを遮断」に対し正答が AWS WAF の Common Rule Set だった。SQLインジェクションは別の
    ルールグループ（SQLi rule set）の担当で、根拠ページが SQLi に触れていなかったため照合を通っていた。
 5. **記録**: `record-review --accept c01,c02 --reviewer claude-opus-5-5` で、名指しした照合済みの候補だけを
-   `content/pools/aws-saa-gen/<batch>.json` へ書く。点検者を `review.reviewer` に残す。
+   `content/pools/aws-saa-gen/<batch>.json` へ書く。設計表の論点の `items` に問題の id を足す。点検で採らなかった候補の論点は空いたままで、後のバッチで作り直す。点検者を `review.reviewer` に残す。
    確認ハッシュ（`app/content/generated.py` の `review_hash`）は、学習者に見せる中身（タスク・問題文・選択肢・正答・
    選ぶ数・判断・根拠）から作る。記録後に中身が変わるとカタログが未確認として扱い、出題しない。
 6. **運用中の通報**: 解いた後の「この問題はおかしい」で、その確認ハッシュの問題を出題から外す。

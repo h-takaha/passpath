@@ -37,6 +37,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(saa, "CONTENT", tmp_path / "content")
     monkeypatch.setattr(saa, "POOL_DIR", tmp_path / "content/pools/aws-saa-gen")
     monkeypatch.setattr(saa, "GEN", tmp_path / "gen")
+    monkeypatch.setattr(saa, "BLUEPRINT", tmp_path / "blueprint.json")  # 既定は設計表なし（タスク順の計画）
     monkeypatch.setattr(pages, "fetch", lambda url, **_: {"url": url, "final_url": url, "sha256": "x" * 64,
                                                           "retrieved_at": "2026-11-14T00:00:00+00:00", "text": PAGE})
     # record-review の最後の検査は一時コピーの教材で行う
@@ -109,6 +110,53 @@ def test_quote_matching_ignores_whitespace_and_quotes():
     assert pages.quote_in('There is no additional charge for using "gateway" endpoints.', text)
     assert not pages.quote_in("short", text)
     assert not pages.allowed("http://docs.aws.amazon.com/x") and not pages.allowed("https://evil.example/x")
+
+
+def test_blueprint_covers_195_distinct_topics_and_maps_every_item():
+    """設計表: 195問を分野の配点どおりに割り振り、記録済みの確認済み問題はどれも1つの論点に対応付ける。"""
+    bp = json.loads(saa.BLUEPRINT.read_text("utf-8"))
+    slots = bp["slots"]
+    assert len(slots) == 195 and len({s["id"] for s in slots}) == 195
+    assert len({s["topic"] for s in slots}) == 195
+    by_domain = {}
+    for s in slots:
+        by_domain[s["task"][0]] = by_domain.get(s["task"][0], 0) + 1
+        assert s["select"] in (1, 2) and s["topic"] and s["point"] and s["guide"]
+    assert by_domain == {"1": 58, "2": 51, "3": 47, "4": 39}  # 30/26/24/20%
+    mapped = [i for s in slots for i in s.get("items", [])]
+    assert len(mapped) == len(set(mapped))
+    cat = Catalog()
+    gen = {i for i, it in cat.items.items() if i.startswith("gen:aws-saa:") and it.get("verified")}
+    assert set(mapped) == gen
+    for s in slots:
+        for i in s.get("items", []):
+            assert cat.items[i]["task"] == s["task"], (s["id"], i)
+
+
+def test_generate_follows_blueprint_and_record_fills_it(env):
+    tmp, replies = env
+    tax = yaml.safe_load((ROOT / "content/taxonomies/aws-saa-c03.yaml").read_text("utf-8"))
+    slots = [{"id": f"{t}-{k:02d}", "task": t, "topic": f"論点{t}-{k}", "point": "条件→決め手", "services": ["Amazon S3"],
+              "select": 1, "guide": "x", "items": []}
+             for g in tax["groups"] for f in g["fields"] for t in [f["id"]] for k in (1, 2)]
+    slots[0]["items"] = ["gen:aws-saa:2026g00:q99"]  # 1.1-01 は埋まっている
+    saa.save_blueprint({"slots": slots})
+    plan = saa.plan_blueprint(saa.load_blueprint(), tax, 3)
+    assert [p["blueprint"] for p in plan] == ["1.2-01", "1.3-01", "2.1-01"]  # 埋まった割合の低いタスクから
+    seen = []
+
+    def capture(self, system, messages, images=None, codex=None):
+        seen.append(messages[0]["content"])
+        return Result(json.dumps(replies.pop(0), ensure_ascii=False), "codex", "fake high")
+    saa.CodexProvider.generate = capture
+    replies += [ITEM, ground_reply()]
+    assert run(["generate", "--batch", "2026g05", "--count", "1", "--revisions", "0"]) == 0
+    assert "論点1.2-1" in seen[0] and "設計表 1.2-01" in seen[0]
+    assert run(["record-review", "--batch", "2026g05", "--accept", "c01", "--reviewer", "claude-test"]) == 0
+    bp = saa.load_blueprint()
+    assert next(s for s in bp["slots"] if s["id"] == "1.2-01")["items"] == ["gen:aws-saa:2026g05:q01"]
+    # 計画は保存済みなので、設計表が埋まっても再実行で別の論点に変わらない
+    assert saa.load("2026g05")["plan"][0]["blueprint"] == "1.2-01"
 
 
 def test_rejected_candidate_is_revised_with_feedback(env):

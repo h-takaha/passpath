@@ -1,0 +1,2458 @@
+{
+ "taxonomy": "aws-saa-c03",
+ "total": 195,
+ "note": "SAA-C03 の生成問題195問（本番3回分）の論点の設計表。論点は試験ガイド（guide に項目を逐語で記録）から Codex が下書きし、タスクをまたいで決め手が同じもの（重複）を Claude が差し替えた（2026-11-15）。generate は items が空の論点から作り、record-review が記録した問題の id を items に足す。1つの論点に2問以上あるのは重複の印。",
+ "guide_source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/",
+ "slots": [
+  {
+   "id": "1.1-01",
+   "task": "1.1",
+   "topic": "ルートユーザーのMFA",
+   "point": "ルートユーザーの認証情報を保護する必要がある → ルートユーザーでMFAを有効にする",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])",
+   "items": []
+  },
+  {
+   "id": "1.1-02",
+   "task": "1.1",
+   "topic": "ルートユーザーのアクセスキー",
+   "point": "ルートユーザーが日常のAPI操作に使われている → ルートアクセスキーを削除し、管理作業は別の管理者アイデンティティで行う",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])",
+   "items": []
+  },
+  {
+   "id": "1.1-03",
+   "task": "1.1",
+   "topic": "IAMグループで権限を共通化",
+   "point": "複数のIAMユーザーに同じ職務権限を付与する → グループにポリシーを付け、ユーザーを所属させる",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "Designing a flexible authorization model that includes IAM users, groups, roles, and policies",
+   "items": []
+  },
+  {
+   "id": "1.1-04",
+   "task": "1.1",
+   "topic": "クロスアカウントの直接共有",
+   "point": "共有先サービスがリソースポリシーをサポートし、利用者が元の権限も保つ必要がある → リソース側と呼び出し元側の両方で許可する",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 2,
+   "guide": "Determining the appropriate use of resource policies for AWS services",
+   "items": []
+  },
+  {
+   "id": "1.1-05",
+   "task": "1.1",
+   "topic": "EC2の一時認証情報",
+   "point": "EC2上のアプリが同一アカウントのAWSサービスを利用する → インスタンスプロファイルのIAMロールを使う",
+   "services": [
+    "Amazon EC2",
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "Designing a role-based access control strategy (for example, AWS STS, role switching, cross-account access)",
+   "items": []
+  },
+  {
+   "id": "1.1-06",
+   "task": "1.1",
+   "topic": "EC2から別アカウントのDynamoDBへ",
+   "point": "EC2のアプリが別アカウントのDynamoDBを最小権限で読む → EC2ロールから対象アカウントのIAMロールを引き受ける",
+   "services": [
+    "Amazon EC2",
+    "Amazon DynamoDB",
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "Designing a role-based access control strategy (for example, AWS STS, role switching, cross-account access)",
+   "items": [
+    "gen:aws-saa:2026g03:q07"
+   ]
+  },
+  {
+   "id": "1.1-07",
+   "task": "1.1",
+   "topic": "外部OIDCワークロード連携",
+   "point": "AWS外のアプリがOIDCトークンを発行でき、長期キーを配布できない → 発行者と対象アプリを信頼条件で限定したIAMロールを使う",
+   "services": [
+    "AWS Identity and Access Management (IAM)",
+    "AWS Security Token Service (AWS STS)"
+   ],
+   "select": 1,
+   "guide": "AWS federated access and identity services (for example, IAM, AWS IAM Identity Center)",
+   "items": [
+    "gen:aws-saa:2026g03:q08"
+   ]
+  },
+  {
+   "id": "1.1-08",
+   "task": "1.1",
+   "topic": "SAMLディレクトリ連携",
+   "point": "既存ディレクトリで認証し、IAM Identity Centerを介さずAWSロールを利用させる → SAMLプロバイダー、ロールの信頼設定、ロール権限を構成する",
+   "services": [
+    "AWS Identity and Access Management (IAM)",
+    "AWS Security Token Service (AWS STS)"
+   ],
+   "select": 2,
+   "guide": "Determining when to federate a directory service with IAM roles",
+   "items": []
+  },
+  {
+   "id": "1.1-09",
+   "task": "1.1",
+   "topic": "Identity Centerの権限セット",
+   "point": "外部IdPのグループごとに開発・本番の必要権限を割り当てる → 最小権限の権限セットを作り、対象アカウントにグループを割り当てる",
+   "services": [
+    "AWS IAM Identity Center"
+   ],
+   "select": 1,
+   "guide": "Designing a flexible authorization model that includes IAM users, groups, roles, and policies",
+   "items": [
+    "gen:aws-saa:2026g01:q01"
+   ]
+  },
+  {
+   "id": "1.1-10",
+   "task": "1.1",
+   "topic": "複数アカウントの社員アクセス",
+   "point": "複数アカウントへの社員アクセスを一元化し、共通ポータルを用意する → Organizations統合のIAM Identity Centerを外部IdPに接続する",
+   "services": [
+    "AWS Organizations",
+    "AWS IAM Identity Center"
+   ],
+   "select": 1,
+   "guide": "Access controls and management across multiple accounts",
+   "items": [
+    "gen:aws-saa:2026g04:q10"
+   ]
+  },
+  {
+   "id": "1.1-11",
+   "task": "1.1",
+   "topic": "SCPで禁止操作を一律制限",
+   "point": "メンバーアカウント管理者の権限を保ちつつ全員に特定操作を禁止する → OUに明示的拒否のSCPを適用する",
+   "services": [
+    "AWS Organizations"
+   ],
+   "select": 1,
+   "guide": "Designing a security strategy for multiple AWS accounts (for example, AWS Control Tower, service control policies [SCPs])",
+   "items": [
+    "gen:aws-saa:2026g02:q02"
+   ]
+  },
+  {
+   "id": "1.1-12",
+   "task": "1.1",
+   "topic": "権限境界で上限を設定",
+   "point": "開発者がIAMロールに権限を追加できるが上限を超えさせたくない → 管理者の権限境界を設定し、許可ポリシーと上限の共通範囲に制限する",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "Designing a flexible authorization model that includes IAM users, groups, roles, and policies",
+   "items": [
+    "gen:aws-saa:2026g04:q06"
+   ]
+  },
+  {
+   "id": "1.1-13",
+   "task": "1.1",
+   "topic": "外部業者の混乱した代理問題",
+   "point": "第三者が自社アカウントのロールを引き受ける → 一意な外部IDを信頼ポリシーに要求し、第三者にはSTSの引受け権限を付与する",
+   "services": [
+    "AWS Identity and Access Management (IAM)",
+    "AWS Security Token Service (AWS STS)"
+   ],
+   "select": 2,
+   "guide": "Designing a role-based access control strategy (for example, AWS STS, role switching, cross-account access)",
+   "items": []
+  },
+  {
+   "id": "1.1-14",
+   "task": "1.1",
+   "topic": "IAMロールのセッション期限",
+   "point": "一時認証情報の有効期間を業務上必要な時間に制限する → IAMロールの最大セッション時間と利用時のセッション時間を設定する",
+   "services": [
+    "AWS Identity and Access Management (IAM)",
+    "AWS Security Token Service (AWS STS)"
+   ],
+   "select": 1,
+   "guide": "Designing a role-based access control strategy (for example, AWS STS, role switching, cross-account access)",
+   "items": []
+  },
+  {
+   "id": "1.1-15",
+   "task": "1.1",
+   "topic": "タグに基づくABAC",
+   "point": "利用者とリソースの属性タグでアクセスを拡張可能に管理する → IAMポリシーでプリンシパルタグとリソースタグを条件比較する",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 2,
+   "guide": "Designing a flexible authorization model that includes IAM users, groups, roles, and policies",
+   "items": []
+  },
+  {
+   "id": "1.1-16",
+   "task": "1.1",
+   "topic": "Control Towerでアカウント統制",
+   "point": "複数アカウントを標準化して作成し、OU単位で予防的統制を適用する → AWS Control TowerのAccount Factoryとコントロールを使う",
+   "services": [
+    "AWS Control Tower",
+    "AWS Organizations"
+   ],
+   "select": 1,
+   "guide": "Designing a security strategy for multiple AWS accounts (for example, AWS Control Tower, service control policies [SCPs])",
+   "items": []
+  },
+  {
+   "id": "1.1-17",
+   "task": "1.1",
+   "topic": "リージョン単位の操作制限",
+   "point": "許可されたAWSリージョン以外での操作を防ぐ → IAMポリシー条件のaws:RequestedRegionで対象リージョンを制限する",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "AWS global infrastructure (for example, Availability Zones, AWS Regions)",
+   "items": []
+  },
+  {
+   "id": "1.1-18",
+   "task": "1.1",
+   "topic": "共有責任モデルの適用",
+   "point": "AWS上のアクセス制御設定や認証情報の管理責任を判断する → クラウド内のデータとアクセス設定は利用者が管理する",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "The AWS shared responsibility model",
+   "items": []
+  },
+  {
+   "id": "1.1-19",
+   "task": "1.1",
+   "topic": "IAMユーザーへのMFA要求",
+   "point": "IAMユーザーにコンソールや重要操作への追加認証を要求する → MFAデバイスを登録させ、IAMポリシー条件でMFAなしの操作を拒否する",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 2,
+   "guide": "Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])",
+   "items": []
+  },
+  {
+   "id": "1.1-20",
+   "task": "1.1",
+   "topic": "IAM Access Analyzerで外部共有を検出",
+   "point": "リソースポリシーによる意図しない外部アカウント共有を見つける → IAM Access Analyzerで外部アクセス可能なリソースを分析する",
+   "services": [
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 1,
+   "guide": "Determining the appropriate use of resource policies for AWS services",
+   "items": []
+  },
+  {
+   "id": "1.2-01",
+   "task": "1.2",
+   "topic": "WAFでSQLインジェクションを遮断",
+   "point": "公開WebアプリへのSQLインジェクションを検査・遮断する → AWS WAFのSQLインジェクションルールを適用する。",
+   "services": [
+    "AWS WAF",
+    "Application Load Balancer"
+   ],
+   "select": 1,
+   "guide": "Threat vectors external to AWS (for example, DDoS, SQL injection)",
+   "items": [
+    "gen:aws-saa:2026g03:q01"
+   ]
+  },
+  {
+   "id": "1.2-02",
+   "task": "1.2",
+   "topic": "ALBからEC2への通信を制限",
+   "point": "HTTPSをALBで受け、EC2へ指定ポートで転送する → ALBとEC2のセキュリティグループを送受信元・ポートごとに制限する。",
+   "services": [
+    "Application Load Balancer",
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Control ports, protocols, and network traffic on AWS",
+   "items": [
+    "gen:aws-saa:2026g04:q08"
+   ]
+  },
+  {
+   "id": "1.2-03",
+   "task": "1.2",
+   "topic": "Web・アプリ・DBを分離",
+   "point": "外部公開Webと内部アプリ、DBを段階的に隔離する → Web層だけをパブリックサブネットに置き、アプリ層とDB層をプライベートサブネットに分ける。",
+   "services": [
+    "Amazon VPC"
+   ],
+   "select": 2,
+   "guide": "Determining network segmentation strategies (for example, using public subnets and private subnets)",
+   "items": []
+  },
+  {
+   "id": "1.2-04",
+   "task": "1.2",
+   "topic": "プライベートサブネットから外向き通信",
+   "point": "プライベートIPv4インスタンスにインターネットへの発信だけを許可する → パブリックサブネットのNATゲートウェイへルートする。",
+   "services": [
+    "Amazon VPC",
+    "NAT gateway"
+   ],
+   "select": 1,
+   "guide": "Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)",
+   "items": []
+  },
+  {
+   "id": "1.2-05",
+   "task": "1.2",
+   "topic": "S3へのアクセスをVPC経由に限定",
+   "point": "特定のVPCエンドポイント経由以外のS3アクセスを拒否 → バケットポリシーで aws:SourceVpce を条件にする",
+   "services": [
+    "Amazon S3",
+    "Amazon VPC"
+   ],
+   "select": 1,
+   "guide": "Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)",
+   "items": []
+  },
+  {
+   "id": "1.2-06",
+   "task": "1.2",
+   "topic": "AWSサービス向けインターフェイスエンドポイント",
+   "point": "S3・DynamoDB以外の対応AWSサービスへVPCからプライベート接続する → AWS PrivateLinkのインターフェイスエンドポイントを作成する。",
+   "services": [
+    "Amazon VPC",
+    "AWS PrivateLink"
+   ],
+   "select": 1,
+   "guide": "AWS service endpoints",
+   "items": []
+  },
+  {
+   "id": "1.2-07",
+   "task": "1.2",
+   "topic": "DDoS攻撃への保護レベル",
+   "point": "AWSリソースへのDDoS対策を強化し、Shield Response Teamなどの追加機能も求める → AWS Shield Advancedを有効にする。",
+   "services": [
+    "AWS Shield Advanced"
+   ],
+   "select": 1,
+   "guide": "Security services with appropriate use cases (for example, Amazon Cognito, Amazon GuardDuty, Amazon Macie)",
+   "items": []
+  },
+  {
+   "id": "1.2-08",
+   "task": "1.2",
+   "topic": "アプリ利用者の認証",
+   "point": "Web・モバイルアプリに利用者登録やサインイン機能を追加する → Amazon Cognito user poolで利用者を管理し認証する。",
+   "services": [
+    "Amazon Cognito"
+   ],
+   "select": 1,
+   "guide": "Secure application access",
+   "items": []
+  },
+  {
+   "id": "1.2-09",
+   "task": "1.2",
+   "topic": "脅威検出の継続監視",
+   "point": "AWSアカウントやワークロードの不審なアクティビティを継続的に検出する → Amazon GuardDutyを有効にする。",
+   "services": [
+    "Amazon GuardDuty"
+   ],
+   "select": 1,
+   "guide": "Security services with appropriate use cases (for example, Amazon Cognito, Amazon GuardDuty, Amazon Macie)",
+   "items": []
+  },
+  {
+   "id": "1.2-10",
+   "task": "1.2",
+   "topic": "S3内の機密データ検出",
+   "point": "S3に保存された機密データを発見・分類したい → Amazon Macieでバケットを分析する。",
+   "services": [
+    "Amazon Macie",
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Security services with appropriate use cases (for example, Amazon Cognito, Amazon GuardDuty, Amazon Macie)",
+   "items": []
+  },
+  {
+   "id": "1.2-11",
+   "task": "1.2",
+   "topic": "秘密情報の保管と自動ローテーション",
+   "point": "DB認証情報などの秘密情報を保管し、対応サービスの認証情報を定期更新する → AWS Secrets Managerのローテーションを設定する。",
+   "services": [
+    "AWS Secrets Manager"
+   ],
+   "select": 1,
+   "guide": "Application configuration and credentials security",
+   "items": []
+  },
+  {
+   "id": "1.2-12",
+   "task": "1.2",
+   "topic": "階層化したアプリ設定の管理",
+   "point": "秘密情報の自動ローテーションを要せず、階層化した設定値を一元管理する → AWS Systems Manager Parameter Storeを使う。",
+   "services": [
+    "AWS Systems Manager Parameter Store"
+   ],
+   "select": 1,
+   "guide": "Application configuration and credentials security",
+   "items": []
+  },
+  {
+   "id": "1.2-13",
+   "task": "1.2",
+   "topic": "利用者に一時認証情報を払い出す",
+   "point": "認証済みのアプリ利用者にS3へ直接アクセスさせる → Amazon Cognito identity pool で一時認証情報を渡す",
+   "services": [
+    "Amazon Cognito"
+   ],
+   "select": 1,
+   "guide": "Integrating AWS services to secure applications (for example, AWS Shield, AWS WAF, IAM Identity Center, AWS Secrets Manager)",
+   "items": []
+  },
+  {
+   "id": "1.2-14",
+   "task": "1.2",
+   "topic": "VPC内の通信をファイアウォール検査",
+   "point": "VPCを通過する通信を集中してステートフルに検査・制御する → AWS Network Firewallを配置し、ルートテーブルで通信を通過させる。",
+   "services": [
+    "Amazon VPC",
+    "AWS Network Firewall"
+   ],
+   "select": 1,
+   "guide": "Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)",
+   "items": []
+  },
+  {
+   "id": "1.2-15",
+   "task": "1.2",
+   "topic": "サブネット単位の拒否ルール",
+   "point": "サブネット全体で特定IPやポートの通信を明示的に拒否する → ネットワークACLに拒否ルールを設定し、戻り通信も許可する。",
+   "services": [
+    "Amazon VPC"
+   ],
+   "select": 2,
+   "guide": "Control ports, protocols, and network traffic on AWS",
+   "items": []
+  },
+  {
+   "id": "1.2-16",
+   "task": "1.2",
+   "topic": "拠点間の暗号化接続",
+   "point": "オンプレミス拠点とVPC間に、インターネット経由の暗号化接続を迅速に構築する → AWS Site-to-Site VPNを使う。",
+   "services": [
+    "AWS Site-to-Site VPN",
+    "Amazon VPC"
+   ],
+   "select": 1,
+   "guide": "Securing external network connections to and from the AWS Cloud (for example, VPN, AWS Direct Connect)",
+   "items": []
+  },
+  {
+   "id": "1.2-17",
+   "task": "1.2",
+   "topic": "Direct Connect通信の暗号化",
+   "point": "AWS Direct Connectの専用接続を使いつつ、拠点とVPC間の通信も暗号化する → Direct Connect上にAWS Site-to-Site VPNを重ねる。",
+   "services": [
+    "AWS Direct Connect",
+    "AWS Site-to-Site VPN"
+   ],
+   "select": 2,
+   "guide": "Securing external network connections to and from the AWS Cloud (for example, VPN, AWS Direct Connect)",
+   "items": []
+  },
+  {
+   "id": "1.2-18",
+   "task": "1.2",
+   "topic": "HTTPフラッドとブルートフォースの抑制",
+   "point": "同じIPからの大量リクエストを自動で抑える → AWS WAF のレートベースルール",
+   "services": [
+    "AWS WAF"
+   ],
+   "select": 1,
+   "guide": "Integrating AWS services to secure applications (for example, AWS Shield, AWS WAF, IAM Identity Center, AWS Secrets Manager)",
+   "items": []
+  },
+  {
+   "id": "1.2-19",
+   "task": "1.2",
+   "topic": "SSHを開かないインスタンス管理",
+   "point": "運用者が踏み台や受信SSHポートなしでEC2へ接続する → AWS Systems Manager Session Managerを使い、IAMで操作を制御する。",
+   "services": [
+    "Amazon EC2",
+    "AWS Systems Manager",
+    "AWS Identity and Access Management"
+   ],
+   "select": 2,
+   "guide": "Secure application access",
+   "items": []
+  },
+  {
+   "id": "1.2-20",
+   "task": "1.2",
+   "topic": "EC2とコンテナイメージの脆弱性検出",
+   "point": "EC2やECRイメージの既知の脆弱性を継続的に見つける → Amazon Inspector",
+   "services": [
+    "Amazon Inspector"
+   ],
+   "select": 1,
+   "guide": "Integrating AWS services to secure applications (for example, AWS Shield, AWS WAF, IAM Identity Center, AWS Secrets Manager)",
+   "items": []
+  },
+  {
+   "id": "1.3-01",
+   "task": "1.3",
+   "topic": "S3のKMS鍵と利用権限",
+   "point": "S3の保存データをSSE-KMSで暗号化し、利用ロールを限定して監査する → customer managed keyとキーポリシーを使う。",
+   "services": [
+    "Amazon S3",
+    "AWS Key Management Service (AWS KMS)",
+    "AWS CloudTrail"
+   ],
+   "select": 1,
+   "guide": "Implementing access policies for encryption keys",
+   "items": [
+    "gen:aws-saa:2026g02:q10"
+   ]
+  },
+  {
+   "id": "1.3-02",
+   "task": "1.3",
+   "topic": "バックアップの改ざん防止",
+   "point": "AWS Backupの復旧ポイントを保持期限まで管理者も削除・変更できないようにする → Vault Lockのコンプライアンスモードを使う。",
+   "services": [
+    "AWS Backup"
+   ],
+   "select": 1,
+   "guide": "Data retention and classification",
+   "items": [
+    "gen:aws-saa:2026g03:q10"
+   ]
+  },
+  {
+   "id": "1.3-03",
+   "task": "1.3",
+   "topic": "既存RDSデータの暗号化",
+   "point": "暗号化されていない稼働中RDSをカスタマーマネージドキーで保護し、接続先変更が可能 → 暗号化したスナップショットコピーから復元する。",
+   "services": [
+    "Amazon RDS",
+    "AWS Key Management Service (AWS KMS)"
+   ],
+   "select": 1,
+   "guide": "Encrypting data at rest (for example, AWS KMS)",
+   "items": [
+    "gen:aws-saa:2026g04:q12"
+   ]
+  },
+  {
+   "id": "1.3-04",
+   "task": "1.3",
+   "topic": "ALBへのTLS適用",
+   "point": "Web通信を転送中に暗号化する → ALBにACM証明書のHTTPSリスナーを設定し、HTTPをHTTPSへリダイレクトする。",
+   "services": [
+    "Application Load Balancer",
+    "AWS Certificate Manager (ACM)"
+   ],
+   "select": 2,
+   "guide": "Encrypting data in transit (for example, AWS Certificate Manager [ACM] using TLS)",
+   "items": []
+  },
+  {
+   "id": "1.3-05",
+   "task": "1.3",
+   "topic": "ACM証明書の自動更新",
+   "point": "更新可能な公開証明書の期限切れを避け、対応サービスで使う → AWS Certificate Manager発行の証明書を利用し、自動更新条件を満たす。",
+   "services": [
+    "AWS Certificate Manager (ACM)"
+   ],
+   "select": 1,
+   "guide": "Rotating encryption keys and renewing certificates",
+   "items": []
+  },
+  {
+   "id": "1.3-06",
+   "task": "1.3",
+   "topic": "KMS鍵素材の定期ローテーション",
+   "point": "AWS生成の鍵素材を使う対称カスタマーマネージドKMSキーを定期更新する → 自動キーローテーションを有効にする。",
+   "services": [
+    "AWS Key Management Service (AWS KMS)"
+   ],
+   "select": 1,
+   "guide": "Rotating encryption keys and renewing certificates",
+   "items": []
+  },
+  {
+   "id": "1.3-07",
+   "task": "1.3",
+   "topic": "EBSの新規データ暗号化",
+   "point": "今後作成するEBSボリュームとスナップショットの暗号化漏れを防ぐ → 対象リージョンでEBS暗号化をデフォルト有効化する。",
+   "services": [
+    "Amazon Elastic Block Store (Amazon EBS)"
+   ],
+   "select": 1,
+   "guide": "Encrypting data at rest (for example, AWS KMS)",
+   "items": []
+  },
+  {
+   "id": "1.3-08",
+   "task": "1.3",
+   "topic": "暗号化スナップショットの別アカウント共有",
+   "point": "KMSで暗号化したRDSスナップショットを別アカウントで復元させる → カスタマーマネージドキーのキーポリシーで共有先に許可し、スナップショットを共有する（AWSマネージドキーでは共有できない）",
+   "services": [
+    "Amazon RDS",
+    "AWS KMS"
+   ],
+   "select": 1,
+   "guide": "Implementing access policies for encryption keys",
+   "items": []
+  },
+  {
+   "id": "1.3-09",
+   "task": "1.3",
+   "topic": "S3オブジェクトのWORM保管",
+   "point": "規制で一定期間だれにも削除・上書きさせない → S3 Object Lock のコンプライアンスモード",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Implementing policies for data access, lifecycle, and protection",
+   "items": []
+  },
+  {
+   "id": "1.3-10",
+   "task": "1.3",
+   "topic": "Lake Formationの行列制御",
+   "point": "データレイク利用者ごとに許可するテーブルと行・列を制限する → Lake Formationの権限とデータフィルターを設定する。",
+   "services": [
+    "AWS Lake Formation"
+   ],
+   "select": 2,
+   "guide": "Data access and governance",
+   "items": []
+  },
+  {
+   "id": "1.3-11",
+   "task": "1.3",
+   "topic": "S3の誤削除・上書き復旧",
+   "point": "S3オブジェクトの誤削除や上書き後に旧バージョンを復元する → バケットのバージョニングを有効にする。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Data recovery",
+   "items": []
+  },
+  {
+   "id": "1.3-12",
+   "task": "1.3",
+   "topic": "RDSの時点復元",
+   "point": "障害直前までのデータ状態へ戻し、元のDBを残して復元先を作る → 自動バックアップを有効にしてポイントインタイムリカバリを行う。",
+   "services": [
+    "Amazon RDS"
+   ],
+   "select": 1,
+   "guide": "Data recovery",
+   "items": []
+  },
+  {
+   "id": "1.3-13",
+   "task": "1.3",
+   "topic": "別アカウント・リージョンへの保管",
+   "point": "バックアップを災害対策用に別アカウントかつ別リージョンへ複製する → AWS Backupのコピー先を指定し、両方のコピー先要件を設定する。",
+   "services": [
+    "AWS Backup"
+   ],
+   "select": 2,
+   "guide": "Implementing data backups and replications",
+   "items": []
+  },
+  {
+   "id": "1.3-14",
+   "task": "1.3",
+   "topic": "S3への転送中の暗号化を強制",
+   "point": "HTTPでのS3アクセスを拒否したい → バケットポリシーで aws:SecureTransport が false の要求を拒否する",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Encrypting data in transit (for example, AWS Certificate Manager [ACM] using TLS)",
+   "items": []
+  },
+  {
+   "id": "1.3-15",
+   "task": "1.3",
+   "topic": "監査証跡による準拠評価",
+   "point": "規制フレームワークに沿って監査用証拠を収集・整理する → AWS Audit Managerで評価を作成し、証拠を集約する。",
+   "services": [
+    "AWS Audit Manager"
+   ],
+   "select": 1,
+   "guide": "Aligning AWS technologies to meet compliance requirements",
+   "items": []
+  },
+  {
+   "id": "1.3-16",
+   "task": "1.3",
+   "topic": "S3の公開アクセス遮断",
+   "point": "アカウントやバケットの設定・ポリシーによる意図しない公開を防ぐ → Amazon S3 Block Public Accessを有効にする。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Implementing policies for data access, lifecycle, and protection",
+   "items": []
+  },
+  {
+   "id": "1.3-17",
+   "task": "1.3",
+   "topic": "専用HSMで鍵を自社管理",
+   "point": "シングルテナントのHSMで暗号鍵を自社だけが管理する → AWS CloudHSM",
+   "services": [
+    "AWS CloudHSM"
+   ],
+   "select": 1,
+   "guide": "Implementing access policies for encryption keys",
+   "items": []
+  },
+  {
+   "id": "1.3-18",
+   "task": "1.3",
+   "topic": "S3 ACLの一元管理",
+   "point": "オブジェクト所有権とアクセス権の管理をバケット側へ集約する → Object OwnershipをBucket owner enforcedにしてACLを無効化する。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Data access and governance",
+   "items": []
+  },
+  {
+   "id": "2.1-01",
+   "task": "2.1",
+   "topic": "SNSとSQSによる独立ファンアウト",
+   "point": "複数の処理先が同じイベントを独立処理し、停止中も各自の分を保持する → SNSから処理先ごとのSQSへ配信する。",
+   "services": [
+    "Amazon SNS",
+    "Amazon SQS"
+   ],
+   "select": 1,
+   "guide": "Queuing and messaging concepts (for example, publish/subscribe)",
+   "items": [
+    "gen:aws-saa:2026g01:q02",
+    "gen:aws-saa:2026g04:q05"
+   ]
+  },
+  {
+   "id": "2.1-02",
+   "task": "2.1",
+   "topic": "FIFOキューの顧客別順序制御",
+   "point": "同一顧客内の順序を保ちつつ顧客間は並列化する → 顧客IDをMessageGroupIdにする。",
+   "services": [
+    "Amazon SQS"
+   ],
+   "select": 1,
+   "guide": "Queuing and messaging concepts (for example, publish/subscribe)",
+   "items": [
+    "gen:aws-saa:2026g02:q07"
+   ]
+  },
+  {
+   "id": "2.1-03",
+   "task": "2.1",
+   "topic": "失敗メッセージの分離と部分再試行",
+   "point": "バッチの失敗分だけ再試行し、繰り返し失敗する注文を隔離する → ReportBatchItemFailuresとDLQのredrive policyを設定する。",
+   "services": [
+    "Amazon SQS",
+    "AWS Lambda"
+   ],
+   "select": 2,
+   "guide": "Queuing and messaging concepts (for example, publish/subscribe)",
+   "items": [
+    "gen:aws-saa:2026g02:q03"
+   ]
+  },
+  {
+   "id": "2.1-04",
+   "task": "2.1",
+   "topic": "HTTP APIとREST APIの選択",
+   "point": "APIキーや使用量プランが不要で低コスト・低レイテンシーを優先 → API Gateway HTTP API",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "select": 1,
+   "guide": "Determining the AWS services required to achieve loose coupling based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-05",
+   "task": "2.1",
+   "topic": "SFTPでのパートナー連携",
+   "point": "既存の取引先がSFTPでファイルを送受信し、アプリ側で転送サーバーを運用したくない → AWS Transfer Familyを使う。",
+   "services": [
+    "AWS Transfer Family",
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "AWS managed services with appropriate use cases (for example, AWS Transfer Family, Amazon SQS, AWS Secrets Manager)",
+   "items": []
+  },
+  {
+   "id": "2.1-06",
+   "task": "2.1",
+   "topic": "SQSの可視性タイムアウト",
+   "point": "処理中のメッセージが別のコンシューマーに再配信され二重処理される → 可視性タイムアウトを処理時間より長くする",
+   "services": [
+    "Amazon SQS"
+   ],
+   "select": 1,
+   "guide": "Determining the AWS services required to achieve loose coupling based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-07",
+   "task": "2.1",
+   "topic": "Lambdaの同時実行で下流を保護",
+   "point": "急増時にLambdaが下流DBの接続上限を超える → 予約済み同時実行数で上限を設ける",
+   "services": [
+    "AWS Lambda"
+   ],
+   "select": 1,
+   "guide": "Determining scaling strategies for components used in an architecture design",
+   "items": []
+  },
+  {
+   "id": "2.1-08",
+   "task": "2.1",
+   "topic": "アプリケーション共有データのキャッシュ",
+   "point": "複数のアプリケーションノードで共有する頻出データを低遅延で読みたい → Amazon ElastiCacheをキャッシュ層にする。",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "select": 1,
+   "guide": "Caching strategies",
+   "items": []
+  },
+  {
+   "id": "2.1-09",
+   "task": "2.1",
+   "topic": "マイクロサービスの状態外部化",
+   "point": "サービスを水平拡張し、インスタンス交換後も利用者の状態を保つ → セッション状態を外部ストアに置き、処理をステートレスにする。",
+   "services": [
+    "Amazon ElastiCache",
+    "Amazon DynamoDB"
+   ],
+   "select": 1,
+   "guide": "Design principles for microservices (for example, stateless workloads compared with stateful workloads)",
+   "items": []
+  },
+  {
+   "id": "2.1-10",
+   "task": "2.1",
+   "topic": "イベント条件によるサービス振り分け",
+   "point": "複数のイベント送信元から届くイベントを内容条件で異なるサービスへ振り分ける → EventBridgeのルールとターゲットを使う。",
+   "services": [
+    "Amazon EventBridge"
+   ],
+   "select": 1,
+   "guide": "Event-driven architectures",
+   "items": []
+  },
+  {
+   "id": "2.1-11",
+   "task": "2.1",
+   "topic": "キューの滞留量で台数を調整",
+   "point": "SQSのワーカー台数を処理待ちに合わせる → インスタンスあたりのバックログを指標にしたターゲット追跡",
+   "services": [
+    "Amazon SQS",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "select": 1,
+   "guide": "Determining scaling strategies for components used in an architecture design",
+   "items": []
+  },
+  {
+   "id": "2.1-12",
+   "task": "2.1",
+   "topic": "署名付きURLで直接アップロード",
+   "point": "大きなファイルのアップロードでWeb層を経由させない → S3の署名付きURLでクライアントから直接アップロード",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Designing event-driven, microservice, and/or multi-tier architectures based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-13",
+   "task": "2.1",
+   "topic": "既存アプリのコンテナ移行",
+   "point": "既存アプリを依存関係ごとイメージ化し、コンテナとして管理したい → Dockerイメージを作成し、Amazon ECRに保管して実行基盤へ移す。",
+   "services": [
+    "Amazon ECR",
+    "Amazon ECS"
+   ],
+   "select": 2,
+   "guide": "How to migrate applications into containers",
+   "items": []
+  },
+  {
+   "id": "2.1-14",
+   "task": "2.1",
+   "topic": "購読者ごとのメッセージフィルタリング",
+   "point": "購読者ごとに必要なイベントだけを受け取らせる → SNSのサブスクリプションフィルターポリシー",
+   "services": [
+    "Amazon SNS"
+   ],
+   "select": 1,
+   "guide": "Determining the AWS services required to achieve loose coupling based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-15",
+   "task": "2.1",
+   "topic": "既存のJMS・AMQPアプリの移行",
+   "point": "既存アプリが標準のメッセージングプロトコルを使い、コードを書き換えたくない → Amazon MQ",
+   "services": [
+    "Amazon MQ"
+   ],
+   "select": 1,
+   "guide": "Determining the AWS services required to achieve loose coupling based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-16",
+   "task": "2.1",
+   "topic": "短時間イベント処理のサーバーレス化",
+   "point": "イベント駆動で短時間だけ実行し、サーバー管理を避けたい → AWS Lambdaをイベントソースから起動する。",
+   "services": [
+    "AWS Lambda"
+   ],
+   "select": 1,
+   "guide": "Serverless technologies and patterns (for example, AWS Fargate, AWS Lambda)",
+   "items": []
+  },
+  {
+   "id": "2.1-17",
+   "task": "2.1",
+   "topic": "双方向のリアルタイム通信",
+   "point": "サーバーからクライアントへ通知を送り続ける双方向通信 → API Gateway WebSocket API",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "select": 1,
+   "guide": "Designing event-driven, microservice, and/or multi-tier architectures based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-18",
+   "task": "2.1",
+   "topic": "APIレスポンスのキャッシュ",
+   "point": "同じGETリクエストが繰り返されバックエンド負荷が高い → API Gateway のステージでキャッシュを有効にする",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "select": 1,
+   "guide": "Determining the AWS services required to achieve loose coupling based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-19",
+   "task": "2.1",
+   "topic": "非同期呼び出しの失敗の受け皿",
+   "point": "非同期で呼び出したLambdaの失敗イベントを失わずに後で調べる → 失敗時の送信先（on-failure destination）を設定する",
+   "services": [
+    "AWS Lambda"
+   ],
+   "select": 1,
+   "guide": "Determining the AWS services required to achieve loose coupling based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-20",
+   "task": "2.1",
+   "topic": "EC2用ブロックストレージの選択",
+   "point": "EC2インスタンスに接続する低遅延のブロックデバイスが必要 → Amazon EBSボリュームを使う。",
+   "services": [
+    "Amazon EBS"
+   ],
+   "select": 1,
+   "guide": "Storage types with associated characteristics (for example, object, file, block)",
+   "items": []
+  },
+  {
+   "id": "2.1-21",
+   "task": "2.1",
+   "topic": "AWSネイティブなコンテナ管理",
+   "point": "AWS上でコンテナを運用し、Kubernetes互換環境が要件でない → Amazon ECSでタスクとサービスを管理する。",
+   "services": [
+    "Amazon ECS"
+   ],
+   "select": 1,
+   "guide": "The orchestration of containers (for example, Amazon ECS, Amazon EKS)",
+   "items": []
+  },
+  {
+   "id": "2.1-22",
+   "task": "2.1",
+   "topic": "Kubernetes互換のコンテナ管理",
+   "point": "既存のKubernetesマニフェストやエコシステムとの互換性が必要 → Amazon EKSを使う。",
+   "services": [
+    "Amazon EKS"
+   ],
+   "select": 1,
+   "guide": "The orchestration of containers (for example, Amazon ECS, Amazon EKS)",
+   "items": []
+  },
+  {
+   "id": "2.1-23",
+   "task": "2.1",
+   "topic": "DynamoDBの変更をイベント化",
+   "point": "テーブルの更新をきっかけに別の処理を起動する → DynamoDB Streams と Lambda",
+   "services": [
+    "Amazon DynamoDB",
+    "AWS Lambda"
+   ],
+   "select": 1,
+   "guide": "Designing event-driven, microservice, and/or multi-tier architectures based on requirements",
+   "items": []
+  },
+  {
+   "id": "2.1-24",
+   "task": "2.1",
+   "topic": "複数段階ワークフローの制御",
+   "point": "複数の処理を順序立て、分岐・再試行・エラー処理を含めて実行する → AWS Step Functionsでワークフローを定義する。",
+   "services": [
+    "AWS Step Functions"
+   ],
+   "select": 1,
+   "guide": "Workflow orchestration (for example, AWS Step Functions)",
+   "items": []
+  },
+  {
+   "id": "2.1-25",
+   "task": "2.1",
+   "topic": "非同期処理のキューイング",
+   "point": "受付処理と時間のかかるバックエンド処理を分離し、処理待ちを吸収する → SQSキューを介し、Lambdaイベントソースマッピングで処理する。",
+   "services": [
+    "Amazon SQS",
+    "AWS Lambda"
+   ],
+   "select": 2,
+   "guide": "Queuing and messaging concepts (for example, publish/subscribe)",
+   "items": []
+  },
+  {
+   "id": "2.1-26",
+   "task": "2.1",
+   "topic": "API入力の事前検証",
+   "point": "不正な形式のリクエストをバックエンドへ渡す前に拒否する → API Gatewayのモデルとリクエスト検証を設定する。",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "select": 1,
+   "guide": "API creation and management (for example, Amazon API Gateway, REST API)",
+   "items": []
+  },
+  {
+   "id": "2.2-01",
+   "task": "2.2",
+   "topic": "複数AZのWeb層冗長化",
+   "point": "単一AZ障害でもWeb要求を処理 → 複数AZのApplication Load BalancerとAmazon EC2 Auto Scalingを組み合わせる",
+   "services": [
+    "Application Load Balancer",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "select": 2,
+   "guide": "Implementing designs to mitigate single points of failure",
+   "items": []
+  },
+  {
+   "id": "2.2-02",
+   "task": "2.2",
+   "topic": "DBのAZ障害時フェイルオーバー",
+   "point": "DBの読み取り拡張ではなくAZ障害時の自動復旧が要件 → Amazon RDS Multi-AZ配置を選ぶ",
+   "services": [
+    "Amazon RDS"
+   ],
+   "select": 1,
+   "guide": "AWS global infrastructure (for example, Availability Zones, AWS Regions, Amazon Route 53)",
+   "items": []
+  },
+  {
+   "id": "2.2-03",
+   "task": "2.2",
+   "topic": "ARCによる手動切替制御",
+   "point": "一時的なアプリ異常でDR切替を起こさず、運用者が切替を制御 → ARC routing controlを使う",
+   "services": [
+    "Amazon Application Recovery Controller (ARC)"
+   ],
+   "select": 1,
+   "guide": "Failover strategies",
+   "items": [
+    "gen:aws-saa:2026g02:q08"
+   ]
+  },
+  {
+   "id": "2.2-04",
+   "task": "2.2",
+   "topic": "縮小稼働環境へのDR切替",
+   "point": "平常時は待機系で処理せず、障害時は縮小容量ですぐ処理し秒単位RPO・分単位RTO → warm standbyとRoute 53フェイルオーバールーティング",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "select": 1,
+   "guide": "Disaster recovery (DR) strategies (for example, backup and restore, pilot light, warm standby, active-active failover, recovery point objective [RPO], recovery time objective [RTO])",
+   "items": [
+    "gen:aws-saa:2026g04:q03"
+   ]
+  },
+  {
+   "id": "2.2-05",
+   "task": "2.2",
+   "topic": "バックアップからの復旧",
+   "point": "復旧に数時間以上を許容し、平常時のDR環境を最小化 → AWS Backupで保護し、障害後に復元する",
+   "services": [
+    "AWS Backup"
+   ],
+   "select": 1,
+   "guide": "Implementing strategies to ensure the durability and availability of data (for example, backups)",
+   "items": []
+  },
+  {
+   "id": "2.2-06",
+   "task": "2.2",
+   "topic": "最小構成の待機系DR",
+   "point": "RTOは数十分から数時間、常時稼働費を抑えたい → データと中核資源を維持し、障害時に残りを起動するpilot light",
+   "services": [
+    "Amazon EC2",
+    "Amazon RDS"
+   ],
+   "select": 1,
+   "guide": "Disaster recovery (DR) strategies (for example, backup and restore, pilot light, warm standby, active-active failover, recovery point objective [RPO], recovery time objective [RTO])",
+   "items": []
+  },
+  {
+   "id": "2.2-07",
+   "task": "2.2",
+   "topic": "両リージョン同時処理",
+   "point": "両リージョンで通常時から要求を処理し、片方の障害後も継続 → Route 53で両環境へ分散し、データ層も複製する",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "select": 2,
+   "guide": "Determining the AWS services required to provide a highly available and/or fault-tolerant architecture across AWS Regions or Availability Zones",
+   "items": []
+  },
+  {
+   "id": "2.2-08",
+   "task": "2.2",
+   "topic": "AZ単位の送信経路冗長化",
+   "point": "各AZのプライベートサブネットからインターネットへ送信し、単一AZ障害を避ける → AZごとにNAT Gatewayと経路を用意する",
+   "services": [
+    "Amazon VPC"
+   ],
+   "select": 2,
+   "guide": "Basic networking concepts (for example, route tables)",
+   "items": []
+  },
+  {
+   "id": "2.2-09",
+   "task": "2.2",
+   "topic": "リージョン間オブジェクト複製",
+   "point": "別リージョンにもオブジェクトを自動複製し、地域障害からの復旧に備える → S3 Cross-Region Replicationを構成する",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Storage options and characteristics (for example, durability, replication)",
+   "items": []
+  },
+  {
+   "id": "2.2-10",
+   "task": "2.2",
+   "topic": "ファイル共有のAZ冗長化",
+   "point": "複数AZのEC2から共有ファイルへアクセスしAZ障害にも備える → Regional構成のAmazon EFSを使う",
+   "services": [
+    "Amazon Elastic File System (Amazon EFS)"
+   ],
+   "select": 1,
+   "guide": "Storage options and characteristics (for example, durability, replication)",
+   "items": []
+  },
+  {
+   "id": "2.2-11",
+   "task": "2.2",
+   "topic": "Auroraのレプリカ昇格によるフェイルオーバー",
+   "point": "プライマリ障害時に読み取り用の複製を自動で昇格させる → Aurora レプリカ（フェイルオーバーの優先度）",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "select": 1,
+   "guide": "Implementing designs to mitigate single points of failure",
+   "items": []
+  },
+  {
+   "id": "2.2-12",
+   "task": "2.2",
+   "topic": "DBフェイルオーバー時の接続管理",
+   "point": "接続プールを維持し、DBフェイルオーバー後の再接続負荷を抑える → Amazon RDS Proxyを介して接続する",
+   "services": [
+    "Amazon RDS Proxy"
+   ],
+   "select": 1,
+   "guide": "Proxy concepts (for example, Amazon RDS Proxy)",
+   "items": []
+  },
+  {
+   "id": "2.2-13",
+   "task": "2.2",
+   "topic": "待機リージョンのクォータ確保",
+   "point": "DR起動時にサービスクォータ超過で復旧が止まる懸念 → 待機環境でも必要上限を事前に確認し引き上げる",
+   "services": [
+    "Service Quotas"
+   ],
+   "select": 1,
+   "guide": "Service quotas and throttling (for example, how to configure the service quotas for a workload in a standby environment)",
+   "items": []
+  },
+  {
+   "id": "2.2-14",
+   "task": "2.2",
+   "topic": "不変インフラによる復旧",
+   "point": "設定ずれや破損したサーバーを個別修正せず復旧 → 既知のイメージから置き換え可能な不変インフラを使う",
+   "services": [
+    "Amazon EC2",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "select": 1,
+   "guide": "Immutable infrastructure",
+   "items": []
+  },
+  {
+   "id": "2.2-15",
+   "task": "2.2",
+   "topic": "宣言的構成の整合性維持",
+   "point": "再作成後も環境を同じ構成で保ちたい → AWS CloudFormationでインフラを宣言的に管理し、変更を自動化する",
+   "services": [
+    "AWS CloudFormation"
+   ],
+   "select": 1,
+   "guide": "Determining automation strategies to ensure infrastructure integrity",
+   "items": []
+  },
+  {
+   "id": "2.2-16",
+   "task": "2.2",
+   "topic": "分散処理の遅延箇所特定",
+   "point": "複数サービスをまたぐ要求の遅延やエラー原因を追跡 → AWS X-Rayでトレースとサービスマップを確認する",
+   "services": [
+    "AWS X-Ray"
+   ],
+   "select": 1,
+   "guide": "Workload visibility (for example, AWS X-Ray)",
+   "items": []
+  },
+  {
+   "id": "2.2-17",
+   "task": "2.2",
+   "topic": "可用性要件に対応する監視指標",
+   "point": "可用性SLOの達成状況を判断する → 成功率とレイテンシを測り、業務要件に沿う閾値でアラームを設定する",
+   "services": [
+    "Amazon CloudWatch"
+   ],
+   "select": 2,
+   "guide": "Identifying metrics based on business requirements to deliver a highly available solution",
+   "items": []
+  },
+  {
+   "id": "2.2-18",
+   "task": "2.2",
+   "topic": "障害範囲を限定するセル設計",
+   "point": "一部の障害が全利用者へ波及するのを防ぐ → 独立したセルに利用者や要求を分割し、障害の影響範囲を限定する",
+   "services": [
+    "Amazon Route 53",
+    "Elastic Load Balancing"
+   ],
+   "select": 1,
+   "guide": "Distributed design patterns",
+   "items": []
+  },
+  {
+   "id": "2.2-19",
+   "task": "2.2",
+   "topic": "変更不能なレガシーのDR",
+   "point": "アプリを改修できず、別リージョンで復旧可能にする → AWS Elastic Disaster Recoveryでサーバーを継続的に複製する",
+   "services": [
+    "AWS Elastic Disaster Recovery"
+   ],
+   "select": 1,
+   "guide": "Using AWS services that improve the reliability of legacy applications and applications not built for the cloud (for example, when application changes are not possible)",
+   "items": []
+  },
+  {
+   "id": "2.2-20",
+   "task": "2.2",
+   "topic": "ヘルスチェックに基づく負荷分散",
+   "point": "異常なアプリケーションインスタンスへ新規要求を送らない → Application Load Balancerのターゲットヘルスチェックを使う",
+   "services": [
+    "Application Load Balancer"
+   ],
+   "select": 1,
+   "guide": "Load balancing concepts (for example, ALB)",
+   "items": []
+  },
+  {
+   "id": "2.2-21",
+   "task": "2.2",
+   "topic": "障害時の静的エラーページ",
+   "point": "オリジン全体の障害時に利用者へメンテナンスページを出す → Route 53 のフェイルオーバーでS3の静的サイトへ切り替える",
+   "services": [
+    "Amazon Route 53",
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Determining the AWS services required to provide a highly available and/or fault-tolerant architecture across AWS Regions or Availability Zones",
+   "items": []
+  },
+  {
+   "id": "2.2-22",
+   "task": "2.2",
+   "topic": "インメモリキャッシュの自動フェイルオーバー",
+   "point": "キャッシュのプライマリノード障害でも書き込みを続ける → ElastiCache のマルチAZと自動フェイルオーバー",
+   "services": [
+    "Amazon ElastiCache"
+   ],
+   "select": 1,
+   "guide": "Implementing designs to mitigate single points of failure",
+   "items": []
+  },
+  {
+   "id": "2.2-23",
+   "task": "2.2",
+   "topic": "インスタンス異常の自動置換",
+   "point": "インスタンス障害後も必要台数を保つ → Auto Scalingのヘルスチェックと置換で正常な容量を自動回復する",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "select": 1,
+   "guide": "Determining automation strategies to ensure infrastructure integrity",
+   "items": []
+  },
+  {
+   "id": "2.2-24",
+   "task": "2.2",
+   "topic": "EBSスナップショットの別リージョン保管",
+   "point": "EC2のボリュームを定期的に別リージョンへ保管する → Amazon Data Lifecycle Manager のクロスリージョンコピー",
+   "services": [
+    "Amazon EBS"
+   ],
+   "select": 1,
+   "guide": "Implementing strategies to ensure the durability and availability of data (for example, backups)",
+   "items": []
+  },
+  {
+   "id": "2.2-25",
+   "task": "2.2",
+   "topic": "メッセージブローカーの待機系",
+   "point": "アプリ変更を抑えつつブローカー障害に備える → Amazon MQのActiveMQブローカーを複数AZのActive/Standby配置にする",
+   "services": [
+    "Amazon MQ"
+   ],
+   "select": 1,
+   "guide": "Using AWS services that improve the reliability of legacy applications and applications not built for the cloud (for example, when application changes are not possible)",
+   "items": []
+  },
+  {
+   "id": "3.1-01",
+   "task": "3.1",
+   "topic": "低比率・変動大のEFSスループット",
+   "point": "平均スループットがピークの5%以下で予測困難 → Amazon EFS Elastic スループットを選ぶ。",
+   "services": [
+    "Amazon EFS"
+   ],
+   "select": 1,
+   "guide": "Determining storage services and configurations that meet performance demands",
+   "items": [
+    "gen:aws-saa:2026g04:q09"
+   ]
+  },
+  {
+   "id": "3.1-02",
+   "task": "3.1",
+   "topic": "安定需要に合わせるEFS容量",
+   "point": "必要なスループットが予測でき、平均がピークの5%以上 → Amazon EFS Provisioned スループットを選ぶ。",
+   "services": [
+    "Amazon EFS"
+   ],
+   "select": 1,
+   "guide": "Determining storage services and configurations that meet performance demands",
+   "items": []
+  },
+  {
+   "id": "3.1-03",
+   "task": "3.1",
+   "topic": "一時データ向けの最速ローカル記憶域",
+   "point": "再作成できる一時データに最も高いI/O性能が必要で、停止時に消えてもよい → EC2 インスタンスストア",
+   "services": [
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Determining storage services and configurations that meet performance demands",
+   "items": []
+  },
+  {
+   "id": "3.1-04",
+   "task": "3.1",
+   "topic": "高IOPSが必要なブロックストレージ",
+   "point": "高い持続IOPSと低レイテンシーが必要なI/O集約型DB → Amazon EBS io2 を選ぶ。",
+   "services": [
+    "Amazon EBS"
+   ],
+   "select": 1,
+   "guide": "Storage types with associated characteristics (for example, object, file, block)",
+   "items": []
+  },
+  {
+   "id": "3.1-05",
+   "task": "3.1",
+   "topic": "大容量の連続読書き向けHDD",
+   "point": "大きなブロックで連続I/Oを行うスループット重視処理 → Amazon EBS st1 を選ぶ。",
+   "services": [
+    "Amazon EBS"
+   ],
+   "select": 1,
+   "guide": "Storage types with associated characteristics (for example, object, file, block)",
+   "items": []
+  },
+  {
+   "id": "3.1-06",
+   "task": "3.1",
+   "topic": "大容量オブジェクトの並列アップロード",
+   "point": "大きなオブジェクトのアップロードを高速化 → マルチパートアップロードを使い、パートを並列転送する。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 2,
+   "guide": "Determining storage services and configurations that meet performance demands",
+   "items": []
+  },
+  {
+   "id": "3.1-07",
+   "task": "3.1",
+   "topic": "大きなオブジェクトの並列取得",
+   "point": "大きなオブジェクトを複数部分に分けて並列取得 → Amazon S3 のバイト範囲リクエストを使う。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Determining storage services and configurations that meet performance demands",
+   "items": []
+  },
+  {
+   "id": "3.1-08",
+   "task": "3.1",
+   "topic": "Windows向け共有ファイル",
+   "point": "WindowsアプリがSMB共有とWindowsファイル機能を必要とする → Amazon FSx for Windows File Server を選ぶ。",
+   "services": [
+    "Amazon FSx for Windows File Server"
+   ],
+   "select": 1,
+   "guide": "Storage services with appropriate use cases (for example, Amazon S3, Amazon EFS, Amazon EBS)",
+   "items": []
+  },
+  {
+   "id": "3.1-09",
+   "task": "3.1",
+   "topic": "S3データを高速処理するファイルシステム",
+   "point": "S3データを低レイテンシーの並列ファイル処理に使う → Amazon FSx for Lustre とS3データリポジトリを連携する。",
+   "services": [
+    "Amazon FSx for Lustre",
+    "Amazon S3"
+   ],
+   "select": 2,
+   "guide": "Determining storage services and configurations that meet performance demands",
+   "items": []
+  },
+  {
+   "id": "3.1-10",
+   "task": "3.1",
+   "topic": "オンプレミスから使うS3ファイル共有",
+   "point": "オンプレミスでNFSまたはSMBアクセスを保ち、S3を保存先にする → AWS Storage Gateway の Amazon S3 File Gateway を使う。",
+   "services": [
+    "AWS Storage Gateway",
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Hybrid storage solutions to meet business requirements",
+   "items": []
+  },
+  {
+   "id": "3.2-01",
+   "task": "3.2",
+   "topic": "ECSタスクとEC2容量の連動拡縮",
+   "point": "ECSのタスク数とクラスターのEC2台数を別々に需要へ追従させる → Service Auto Scalingとマネージドスケーリング付きキャパシティープロバイダーを併用する。",
+   "services": [
+    "Amazon ECS",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "select": 2,
+   "guide": "Decoupling workloads so that components can scale independently",
+   "items": [
+    "gen:aws-saa:2026g02:q09"
+   ]
+  },
+  {
+   "id": "3.2-02",
+   "task": "3.2",
+   "topic": "突発負荷への追従と起動短縮",
+   "point": "CPU負荷が予測できず、EC2の起動待ちが応答に響く → CPU目標のターゲット追跡と、初期化済みインスタンスを使うウォームプールを設定する。",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "select": 2,
+   "guide": "Identifying metrics and conditions to perform scaling actions",
+   "items": [
+    "gen:aws-saa:2026g04:q11"
+   ]
+  },
+  {
+   "id": "3.2-03",
+   "task": "3.2",
+   "topic": "密結合HPCのネットワーク遅延",
+   "point": "ノード間通信が多い密結合の計算を低遅延にする → クラスタープレイスメントグループ",
+   "services": [
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements",
+   "items": []
+  },
+  {
+   "id": "3.2-04",
+   "task": "3.2",
+   "topic": "コンテナ化バッチ処理の実行管理",
+   "point": "コンテナ化されたバッチジョブをキューに入れ、必要な計算リソースの管理も任せる → AWS Batchを使う。",
+   "services": [
+    "AWS Batch"
+   ],
+   "select": 1,
+   "guide": "AWS compute services with appropriate use cases (for example, AWS Batch, Amazon EMR, AWS Fargate)",
+   "items": []
+  },
+  {
+   "id": "3.2-05",
+   "task": "3.2",
+   "topic": "CPU負荷の高いLambda関数の高速化",
+   "point": "Lambda関数のCPU処理が遅く、CPUを直接指定できない → メモリ割り当てを増やし、CPU能力も引き上げる。",
+   "services": [
+    "AWS Lambda"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate resource type and size (for example, the amount of Lambda memory) to meet business requirements",
+   "items": []
+  },
+  {
+   "id": "3.2-06",
+   "task": "3.2",
+   "topic": "サーバー管理不要の長時間コンテナ",
+   "point": "コンテナ処理がLambdaの実行時間上限を超え、サーバー管理も避けたい → Amazon ECSでAWS Fargateを実行環境にする。",
+   "services": [
+    "Amazon ECS",
+    "AWS Fargate"
+   ],
+   "select": 1,
+   "guide": "Serverless technologies and patterns (for example, AWS Lambda, Fargate)",
+   "items": []
+  },
+  {
+   "id": "3.2-07",
+   "task": "3.2",
+   "topic": "CPU集約処理向けEC2の選定",
+   "point": "GPUを必要としない計算集約型処理で高性能なCPUが必要 → コンピューティング最適化のC系インスタンスを選ぶ。",
+   "services": [
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements",
+   "items": []
+  },
+  {
+   "id": "3.2-08",
+   "task": "3.2",
+   "topic": "Lambdaのコールドスタート対策",
+   "point": "関数の初期化による応答の遅れを避けたい → プロビジョニングされた同時実行",
+   "services": [
+    "AWS Lambda"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate resource type and size (for example, the amount of Lambda memory) to meet business requirements",
+   "items": []
+  },
+  {
+   "id": "3.2-09",
+   "task": "3.2",
+   "topic": "5G利用者に近いエッジ実行",
+   "point": "5Gモバイル端末に極めて低い遅延で応答する必要がある → 通信事業者の5Gネットワーク内にAWSリソースを置けるAWS Wavelengthを使う。",
+   "services": [
+    "AWS Wavelength"
+   ],
+   "select": 1,
+   "guide": "Distributed computing concepts supported by AWS global infrastructure and edge services",
+   "items": []
+  },
+  {
+   "id": "3.2-10",
+   "task": "3.2",
+   "topic": "周期的な需要増加の事前予測",
+   "point": "日次や週次で繰り返す負荷パターンがあり、増加前に容量を準備したい → Amazon EC2 Auto Scalingの予測スケーリングを設定する。",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "select": 1,
+   "guide": "Scalability capabilities with appropriate use cases (for example, Amazon EC2 Auto Scaling, AWS Auto Scaling)",
+   "items": []
+  },
+  {
+   "id": "3.3-01",
+   "task": "3.3",
+   "topic": "RDS読み取り負荷の役割別分散",
+   "point": "繰り返す検索結果は許容鮮度の間キャッシュし、分析用の読み取り専用クエリはリードレプリカへ分散する。",
+   "services": [
+    "Amazon ElastiCache",
+    "Amazon RDS"
+   ],
+   "select": 2,
+   "guide": "Caching strategies and services (for example, Amazon ElastiCache)",
+   "items": [
+    "gen:aws-saa:2026g03:q02"
+   ]
+  },
+  {
+   "id": "3.3-02",
+   "task": "3.3",
+   "topic": "DynamoDBのマイクロ秒読み取り",
+   "point": "キー指定の読み取りでマイクロ秒応答を求め、結果整合性を許容し、アプリ側のキャッシュ管理を避けるならDAXを使う。",
+   "services": [
+    "Amazon DynamoDB Accelerator (DAX)",
+    "Amazon DynamoDB"
+   ],
+   "select": 1,
+   "guide": "Integrating caching to meet business requirements",
+   "items": [
+    "gen:aws-saa:2026g04:q02"
+   ]
+  },
+  {
+   "id": "3.3-03",
+   "task": "3.3",
+   "topic": "複数リージョンの低遅延読み取り",
+   "point": "書き込み先をプライマリリージョンに保ち、他リージョンの利用者に低遅延の読み取りを提供するならAurora Global Databaseを使う。",
+   "services": [
+    "Amazon Aurora Global Database"
+   ],
+   "select": 1,
+   "guide": "AWS global infrastructure (for example, Availability Zones, AWS Regions)",
+   "items": []
+  },
+  {
+   "id": "3.3-04",
+   "task": "3.3",
+   "topic": "短時間接続の集中を緩和",
+   "point": "Lambdaなどが短命な接続を大量に開き、DB接続上限や接続確立の負荷が問題ならRDS Proxyで接続をプール・再利用する。",
+   "services": [
+    "Amazon RDS Proxy"
+   ],
+   "select": 1,
+   "guide": "Database connections and proxies",
+   "items": []
+  },
+  {
+   "id": "3.3-05",
+   "task": "3.3",
+   "topic": "Auroraの読み取りエンドポイント",
+   "point": "複数のAuroraレプリカへ読み取りを自動で分散する → リーダーエンドポイントに接続する",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "select": 1,
+   "guide": "Configuring read replicas to meet business requirements",
+   "items": []
+  },
+  {
+   "id": "3.3-06",
+   "task": "3.3",
+   "topic": "高IOPSが必要なDBストレージ",
+   "point": "対応するRDSエンジンで、安定した低レイテンシーと高いI/O性能が必要ならProvisioned IOPS SSDを選ぶ。",
+   "services": [
+    "Amazon RDS"
+   ],
+   "select": 1,
+   "guide": "Database capacity planning (for example, capacity units, instance types, Provisioned IOPS)",
+   "items": []
+  },
+  {
+   "id": "3.3-07",
+   "task": "3.3",
+   "topic": "複数リージョンの書き込み分散",
+   "point": "複数リージョンでローカル読み書きを行うキーバリューまたはドキュメントワークロードでは、必要なリージョンへテーブルを複製し、各地のアプリをローカルエンドポイントへ接続する。",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "select": 2,
+   "guide": "Database replication (for example, read replicas)",
+   "items": []
+  },
+  {
+   "id": "3.3-08",
+   "task": "3.3",
+   "topic": "別の属性での高速検索",
+   "point": "パーティションキー以外の属性で効率よく検索する → DynamoDB のグローバルセカンダリインデックス",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "select": 1,
+   "guide": "Designing database architectures",
+   "items": []
+  },
+  {
+   "id": "3.3-09",
+   "task": "3.3",
+   "topic": "永続性を備えたインメモリDB",
+   "point": "Redis互換のデータ構造を使い、低レイテンシーに加えてインメモリDBをプライマリDBとして使う永続性も必要ならAmazon MemoryDBを選ぶ。",
+   "services": [
+    "Amazon MemoryDB"
+   ],
+   "select": 1,
+   "guide": "Database types and services (for example, serverless, relational compared with non-relational, in-memory)",
+   "items": []
+  },
+  {
+   "id": "3.3-10",
+   "task": "3.3",
+   "topic": "ホットパーティションの回避",
+   "point": "特定のキーに書き込みが集中して制限される → 値の分散が大きいパーティションキーを設計する",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "select": 1,
+   "guide": "Designing database architectures",
+   "items": []
+  },
+  {
+   "id": "3.4-01",
+   "task": "3.4",
+   "topic": "静的コンテンツの世界配信",
+   "point": "世界各地へ画像や動画を配信し、エッジでキャッシュしてオリジン負荷と応答時間を抑える → Amazon CloudFront",
+   "services": [
+    "Amazon CloudFront"
+   ],
+   "select": 1,
+   "guide": "Edge networking services with appropriate use cases (for example, Amazon CloudFront, AWS Global Accelerator)",
+   "items": []
+  },
+  {
+   "id": "3.4-02",
+   "task": "3.4",
+   "topic": "複数リージョンへの高速転送",
+   "point": "TCP/UDPアプリを複数リージョンで運用し、固定Anycast IPとヘルスチェックによる高速なリージョン切替が必要 → AWS Global Accelerator",
+   "services": [
+    "AWS Global Accelerator"
+   ],
+   "select": 1,
+   "guide": "Edge networking services with appropriate use cases (for example, Amazon CloudFront, AWS Global Accelerator)",
+   "items": []
+  },
+  {
+   "id": "3.4-03",
+   "task": "3.4",
+   "topic": "HTTPリクエストの振り分け",
+   "point": "HTTP/HTTPSのホスト名やパスに応じて異なるアプリケーションへ転送する → Application Load Balancer",
+   "services": [
+    "Application Load Balancer"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate load balancing strategy",
+   "items": []
+  },
+  {
+   "id": "3.4-04",
+   "task": "3.4",
+   "topic": "TCP・UDPの負荷分散",
+   "point": "TCP/UDP通信を低遅延で処理し、固定IPアドレスを持つレイヤー4の負荷分散が必要 → Network Load Balancer",
+   "services": [
+    "Network Load Balancer"
+   ],
+   "select": 1,
+   "guide": "Load balancing concepts (for example, Application Load Balancer [ALB])",
+   "items": []
+  },
+  {
+   "id": "3.4-05",
+   "task": "3.4",
+   "topic": "最も近いリージョンへの誘導",
+   "point": "複数リージョンのうち利用者にとって遅延の最も小さいリージョンへ誘導する → Route 53 のレイテンシーベースルーティング",
+   "services": [
+    "Amazon Route 53"
+   ],
+   "select": 1,
+   "guide": "Creating a network topology for various architectures (for example, global, hybrid, multi-tier)",
+   "items": []
+  },
+  {
+   "id": "3.4-06",
+   "task": "3.4",
+   "topic": "多数のVPCをハブ接続",
+   "point": "多数のVPCとオンプレミス網を相互接続し、個別接続の増加を避けて集中ルーティングする → AWS Transit Gateway",
+   "services": [
+    "AWS Transit Gateway"
+   ],
+   "select": 1,
+   "guide": "Creating a network topology for various architectures (for example, global, hybrid, multi-tier)",
+   "items": []
+  },
+  {
+   "id": "3.4-07",
+   "task": "3.4",
+   "topic": "サービスへのプライベート接続",
+   "point": "別アカウントのサービスへ、インターネットゲートウェイやVPC間ルートを使わずプライベート接続する → AWS PrivateLinkのVPCエンドポイント",
+   "services": [
+    "AWS PrivateLink"
+   ],
+   "select": 1,
+   "guide": "Network connection options (for example, AWS VPN, AWS Direct Connect, AWS PrivateLink)",
+   "items": []
+  },
+  {
+   "id": "3.4-08",
+   "task": "3.4",
+   "topic": "専用線とバックアップ回線",
+   "point": "オンプレミスから安定した専用接続を使い、専用線障害時も接続を維持する → AWS Direct Connectを主回線、AWS Site-to-Site VPNをバックアップにする",
+   "services": [
+    "AWS Direct Connect",
+    "AWS Site-to-Site VPN"
+   ],
+   "select": 2,
+   "guide": "Network connection options (for example, AWS VPN, AWS Direct Connect, AWS PrivateLink)",
+   "items": []
+  },
+  {
+   "id": "3.4-09",
+   "task": "3.4",
+   "topic": "IPアドレス計画の拡張",
+   "point": "VPCやアカウントの追加を見込み、IPアドレス範囲を一元管理して重複を避ける → Amazon VPC IP Address Manager (IPAM)",
+   "services": [
+    "Amazon VPC IP Address Manager (IPAM)"
+   ],
+   "select": 1,
+   "guide": "Determining network configurations that can scale to accommodate future needs",
+   "items": []
+  },
+  {
+   "id": "3.5-01",
+   "task": "3.5",
+   "topic": "複数消費者向けストリーム",
+   "point": "複数の独立した処理系が同じイベントを読み、再処理も必要 → 保持・再読込できる Amazon Kinesis Data Streams",
+   "services": [
+    "Amazon Kinesis Data Streams"
+   ],
+   "select": 1,
+   "guide": "Streaming data services with appropriate use cases (for example, Amazon Kinesis)",
+   "items": []
+  },
+  {
+   "id": "3.5-02",
+   "task": "3.5",
+   "topic": "オンプレミスからの高速転送",
+   "point": "オンプレミスのNFSやSMB上の大量データをAWSへ高速に移し、整合性も検証したい → AWS DataSync",
+   "services": [
+    "AWS DataSync"
+   ],
+   "select": 1,
+   "guide": "Data transfer services with appropriate use cases (for example, AWS DataSync, AWS Storage Gateway)",
+   "items": []
+  },
+  {
+   "id": "3.5-03",
+   "task": "3.5",
+   "topic": "回線の細い拠点からの大量移行",
+   "point": "ネットワークで転送すると数週間かかる大量データを移す → AWS Snowball Edge",
+   "services": [
+    "AWS Snowball"
+   ],
+   "select": 1,
+   "guide": "Designing data transfer solutions",
+   "items": []
+  },
+  {
+   "id": "3.5-04",
+   "task": "3.5",
+   "topic": "ストリームの定期配信",
+   "point": "ストリームを数秒から数分単位でまとめ、サーバー管理なしでAmazon S3へ配信したい → Amazon Data Firehose",
+   "services": [
+    "Amazon Data Firehose",
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Data ingestion patterns (for example, frequency)",
+   "items": []
+  },
+  {
+   "id": "3.5-05",
+   "task": "3.5",
+   "topic": "取込み口のアクセス制御",
+   "point": "VPC内からAmazon S3へ限定したデータ取込みを行う → VPCに制限したS3 Access Pointと、対象範囲を絞るIAMポリシーを設定",
+   "services": [
+    "Amazon S3",
+    "AWS Identity and Access Management (IAM)"
+   ],
+   "select": 2,
+   "guide": "Secure access to ingestion access points",
+   "items": []
+  },
+  {
+   "id": "3.5-06",
+   "task": "3.5",
+   "topic": "CSVからParquetへの変換",
+   "point": "データレイクのCSVを列指向のParquetへ変換し、ETL基盤の管理を減らしたい → AWS Glue ETLジョブ",
+   "services": [
+    "AWS Glue",
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Data transformation services with appropriate use cases (for example, AWS Glue)",
+   "items": []
+  },
+  {
+   "id": "3.5-07",
+   "task": "3.5",
+   "topic": "独自処理を伴う分散変換",
+   "point": "大規模データをSparkやHadoopで独自に分散処理し、クラスター構成も制御したい → Amazon EMR",
+   "services": [
+    "Amazon EMR"
+   ],
+   "select": 1,
+   "guide": "Selecting appropriate compute options for data processing (for example, Amazon EMR)",
+   "items": []
+  },
+  {
+   "id": "3.5-08",
+   "task": "3.5",
+   "topic": "データレイクの分析と可視化",
+   "point": "Amazon S3上のデータをSQLでサーバーレス分析し、結果をダッシュボードで共有したい → Amazon Athenaで分析しAmazon Quick Suiteで可視化",
+   "services": [
+    "Amazon Athena",
+    "Amazon Quick Suite"
+   ],
+   "select": 2,
+   "guide": "Data analytics and visualization services with appropriate use cases (for example, Amazon Athena, AWS Lake Formation, Amazon Quick)",
+   "items": []
+  },
+  {
+   "id": "4.1-01",
+   "task": "4.1",
+   "topic": "EBSボリュームの性能とコスト",
+   "point": "小さなランダムI/Oでgp2の性能が足りる容量ならgp3へ変更し、低頻度の大容量連続I/Oにはsc1を選ぶ。",
+   "services": [
+    "Amazon EBS"
+   ],
+   "select": 2,
+   "guide": "Block storage options (for example, hard disk drive [HDD] volume types, solid state drive [SSD] volume types)",
+   "items": [
+    "gen:aws-saa:2026g04:q01"
+   ]
+  },
+  {
+   "id": "4.1-02",
+   "task": "4.1",
+   "topic": "S3バージョンと未完了アップロードの整理",
+   "point": "旧バージョンは復元可能な保持期間後に期限切れにし、残存パーツは一定期間後に中止して保管料を抑える。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 2,
+   "guide": "Managing S3 object lifecycles",
+   "items": [
+    "gen:aws-saa:2026g02:q04"
+   ]
+  },
+  {
+   "id": "4.1-03",
+   "task": "4.1",
+   "topic": "共有データのリクエスト課金",
+   "point": "利用者が共有データを使い、所有者がリクエスト料とデータ転送料を負担したくない場合はRequester Paysを有効にする。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Access options (for example, an S3 bucket with Requester Pays object storage)",
+   "items": []
+  },
+  {
+   "id": "4.1-04",
+   "task": "4.1",
+   "topic": "アクセス頻度が変動するオブジェクト",
+   "point": "アクセスパターンが予測できず、低頻度化したオブジェクトを自動で低コスト階層へ移したい場合はS3 Intelligent-Tieringを選ぶ。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Storage tiering (for example, cold tiering for object storage)",
+   "items": []
+  },
+  {
+   "id": "4.1-05",
+   "task": "4.1",
+   "topic": "EFSの低頻度アクセス層",
+   "point": "共有ファイルの多くが数週間アクセスされない → EFS のライフサイクル管理で Infrequent Access へ移す",
+   "services": [
+    "Amazon EFS"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate storage tier",
+   "items": []
+  },
+  {
+   "id": "4.1-06",
+   "task": "4.1",
+   "topic": "取り出し時間で選ぶアーカイブ層",
+   "point": "めったに読まないが、読むときはミリ秒で取り出す必要がある → S3 Glacier Instant Retrieval（数時間待てるなら Flexible Retrieval・Deep Archive）",
+   "services": [
+    "Amazon S3 Glacier"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate storage tier",
+   "items": []
+  },
+  {
+   "id": "4.1-07",
+   "task": "4.1",
+   "topic": "EBSスナップショットのアーカイブ",
+   "point": "年に1度しか復元しない長期保管のスナップショット → EBS スナップショットのアーカイブ層",
+   "services": [
+    "Amazon EBS"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate backup and/or archival solution",
+   "items": []
+  },
+  {
+   "id": "4.1-08",
+   "task": "4.1",
+   "topic": "ストレージ利用状況の把握",
+   "point": "組織全体のS3の使い方とコスト削減の余地を把握する → S3 Storage Lens",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Selecting the most cost-effective storage service for a workload",
+   "items": []
+  },
+  {
+   "id": "4.1-09",
+   "task": "4.1",
+   "topic": "小さなファイルのアップロード費用",
+   "point": "小さなデータをまとめて利用する要件なら、個別オブジェクトでなく複数データを大きなオブジェクトにまとめ、S3リクエスト数を減らす。",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Designing appropriate storage strategies (for example, batch uploads to Amazon S3 compared with individual uploads)",
+   "items": []
+  },
+  {
+   "id": "4.1-10",
+   "task": "4.1",
+   "topic": "バックアップの保護と保持期間",
+   "point": "複数の対応AWSリソースを定期保護する場合は、AWS Backupのバックアッププランで取得頻度と保持期間を定め、対応リソースは低コストのコールドストレージへ移行する。",
+   "services": [
+    "AWS Backup"
+   ],
+   "select": 2,
+   "guide": "Selecting the appropriate backup and/or archival solution",
+   "items": []
+  },
+  {
+   "id": "4.2-01",
+   "task": "4.2",
+   "topic": "Compute Savings Plansの適用範囲",
+   "point": "EC2のファミリーやリージョンを変え、Lambdaも使う計画 → 対象サービスに割引を適用できるCompute Savings Plansを選ぶ。",
+   "services": [
+    "AWS Compute Savings Plans",
+    "Amazon EC2",
+    "AWS Lambda"
+   ],
+   "select": 1,
+   "guide": "AWS purchasing options (for example, Spot Instances, Reserved Instances, Savings Plans)",
+   "items": [
+    "gen:aws-saa:2026g02:q01"
+   ]
+  },
+  {
+   "id": "4.2-02",
+   "task": "4.2",
+   "topic": "EC2の適正サイズと購入方法",
+   "point": "安定した本番需要があり、ファミリーは固定でもサイズは変わりうる → 先に適正サイズへ変更し、基礎需要にEC2 Instance Savings Plansを適用する。",
+   "services": [
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate instance size for a workload",
+   "items": [
+    "gen:aws-saa:2026g03:q06"
+   ]
+  },
+  {
+   "id": "4.2-03",
+   "task": "4.2",
+   "topic": "開発環境の夜間停止",
+   "point": "平日の日中しか使わない開発用EC2の費用を減らす → 使わない時間帯に停止するスケジュールを組む",
+   "services": [
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Determining appropriate scaling methods and strategies for elastic workloads (for example, horizontal compared with vertical, EC2 hibernation)",
+   "items": []
+  },
+  {
+   "id": "4.2-04",
+   "task": "4.2",
+   "topic": "中断を許容するコンテナの割引",
+   "point": "中断されても再実行できるコンテナタスクを安く動かす → Fargate Spot",
+   "services": [
+    "AWS Fargate"
+   ],
+   "select": 1,
+   "guide": "Determining cost-effective AWS compute services with appropriate use cases (for example, AWS Lambda, Amazon EC2, AWS Fargate)",
+   "items": []
+  },
+  {
+   "id": "4.2-05",
+   "task": "4.2",
+   "topic": "予定された負荷変動のスケーリング",
+   "point": "業務時間外は台数を減らし始業前に増やす → スケジュールされたスケーリング",
+   "services": [
+    "Amazon EC2 Auto Scaling"
+   ],
+   "select": 1,
+   "guide": "Determining appropriate scaling methods and strategies for elastic workloads (for example, horizontal compared with vertical, EC2 hibernation)",
+   "items": []
+  },
+  {
+   "id": "4.2-06",
+   "task": "4.2",
+   "topic": "Arm系インスタンスで価格性能を上げる",
+   "point": "Arm で動くワークロードの価格性能比を上げる → AWS Graviton ベースのインスタンス",
+   "services": [
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Selecting the appropriate instance family for a workload",
+   "items": []
+  },
+  {
+   "id": "4.2-07",
+   "task": "4.2",
+   "topic": "Spotの中断を減らす分散",
+   "point": "Spot インスタンスの中断の影響を抑える → 複数のインスタンスタイプとAZに分散し、price-capacity-optimized で割り当てる",
+   "services": [
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Determining appropriate scaling methods and strategies for elastic workloads (for example, horizontal compared with vertical, EC2 hibernation)",
+   "items": []
+  },
+  {
+   "id": "4.2-08",
+   "task": "4.2",
+   "topic": "本番と開発環境の可用性",
+   "point": "AZ障害への耐性が必要な本番環境は複数AZに配置し、停止を許容できる開発環境は単一AZにして構成費を抑える。",
+   "services": [
+    "Amazon EC2"
+   ],
+   "select": 2,
+   "guide": "Determining the required availability for different classes of workloads (for example, production workloads, non-production workloads)",
+   "items": []
+  },
+  {
+   "id": "4.2-09",
+   "task": "4.2",
+   "topic": "端末近くでのエッジ処理",
+   "point": "端末で大量のデータが発生し、全量をクラウドへ送らず現地で処理できる → AWS IoT Greengrassでエッジ処理し、必要なデータだけ送信する。",
+   "services": [
+    "AWS IoT Greengrass"
+   ],
+   "select": 1,
+   "guide": "Distributed compute strategies (for example, edge processing)",
+   "items": []
+  },
+  {
+   "id": "4.2-10",
+   "task": "4.2",
+   "topic": "オンプレミスでAWS計算資源を利用",
+   "point": "オンプレミスのデータやアプリケーションの近くで低遅延処理が必要で、AWSの一貫した環境を使う → AWS Outpostsを選ぶ。",
+   "services": [
+    "AWS Outposts",
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Hybrid compute options (for example, AWS Outposts)",
+   "items": []
+  },
+  {
+   "id": "4.3-01",
+   "task": "4.3",
+   "topic": "予測困難な負荷の容量課金",
+   "point": "アクセス量が予測しにくく急増と低稼働を繰り返す → DynamoDB オンデマンド容量モード",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "select": 1,
+   "guide": "Database capacity planning (for example, capacity units)",
+   "items": []
+  },
+  {
+   "id": "4.3-02",
+   "task": "4.3",
+   "topic": "変動負荷のリレーショナルDB",
+   "point": "MySQLまたはPostgreSQL互換が必要で負荷変動が大きい → Aurora Serverless v2",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "select": 1,
+   "guide": "Determining cost-effective AWS database services with appropriate use cases (for example, DynamoDB compared with Amazon RDS, serverless)",
+   "items": []
+  },
+  {
+   "id": "4.3-03",
+   "task": "4.3",
+   "topic": "常時稼働DBの割引",
+   "point": "1年以上同じ構成で動き続けるRDSの費用を下げる → RDS のリザーブドインスタンス",
+   "services": [
+    "Amazon RDS"
+   ],
+   "select": 1,
+   "guide": "Determining cost-effective AWS database services with appropriate use cases (for example, DynamoDB compared with Amazon RDS, serverless)",
+   "items": []
+  },
+  {
+   "id": "4.3-04",
+   "task": "4.3",
+   "topic": "テスト用DBコピーの費用",
+   "point": "本番Auroraのデータで短期間テストしたいが、ストレージを丸ごと複製したくない → Aurora のクローン",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "select": 1,
+   "guide": "Migrating database schemas and data to different locations and/or different database engines",
+   "items": []
+  },
+  {
+   "id": "4.3-05",
+   "task": "4.3",
+   "topic": "I/O料金が大きいAurora",
+   "point": "I/O料金が費用の大部分を占めるAurora → Aurora I/O-Optimized",
+   "services": [
+    "Amazon Aurora"
+   ],
+   "select": 1,
+   "guide": "Determining cost-effective AWS database services with appropriate use cases (for example, DynamoDB compared with Amazon RDS, serverless)",
+   "items": []
+  },
+  {
+   "id": "4.3-06",
+   "task": "4.3",
+   "topic": "アクセスの少ないDynamoDBテーブル",
+   "point": "保存量が大きくアクセスの少ないテーブルの費用を下げる → DynamoDB Standard-IA テーブルクラス",
+   "services": [
+    "Amazon DynamoDB"
+   ],
+   "select": 1,
+   "guide": "Determining cost-effective AWS database services with appropriate use cases (for example, DynamoDB compared with Amazon RDS, serverless)",
+   "items": []
+  },
+  {
+   "id": "4.3-07",
+   "task": "4.3",
+   "topic": "バックアップ保持期間の最適化",
+   "point": "復旧要件を満たす最短の保持期間と頻度を定め、不要な長期スナップショットを削減",
+   "services": [
+    "Amazon RDS"
+   ],
+   "select": 1,
+   "guide": "Designing appropriate backup and retention policies (for example, snapshot frequency)",
+   "items": []
+  },
+  {
+   "id": "4.3-08",
+   "task": "4.3",
+   "topic": "列指向分析のDB選択",
+   "point": "大規模データを列単位で集計する分析用途 → 列指向のAmazon Redshiftを選ぶ",
+   "services": [
+    "Amazon Redshift"
+   ],
+   "select": 1,
+   "guide": "Determining cost-effective AWS database types (for example, time series format, columnar format)",
+   "items": []
+  },
+  {
+   "id": "4.3-09",
+   "task": "4.3",
+   "topic": "異種DB移行の分担",
+   "point": "OracleからPostgreSQLへ移行する場合、スキーマ変換にAWS DMS Schema Conversion、データ移行にAWS DMSを使う",
+   "services": [
+    "AWS DMS Schema Conversion",
+    "AWS Database Migration Service (AWS DMS)"
+   ],
+   "select": 2,
+   "guide": "Migrating database schemas and data to different locations and/or different database engines",
+   "items": []
+  },
+  {
+   "id": "4.4-01",
+   "task": "4.4",
+   "topic": "レプリケーション対象の絞込み",
+   "point": "リージョン間の転送料を抑えつつ必要なデータだけ複製する → S3 レプリケーションのルールをプレフィックスやタグで限定する",
+   "services": [
+    "Amazon S3"
+   ],
+   "select": 1,
+   "guide": "Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",
+   "items": []
+  },
+  {
+   "id": "4.4-02",
+   "task": "4.4",
+   "topic": "少量通信でのNAT方式選択",
+   "point": "低トラフィックの開発環境で可用性要件が低く、運用管理を許容できる → NATインスタンスを選び、NATゲートウェイの時間・処理料金を避ける",
+   "services": [
+    "Amazon EC2",
+    "Amazon VPC"
+   ],
+   "select": 1,
+   "guide": "NAT gateways (for example, NAT instance costs compared with NAT gateway costs)",
+   "items": []
+  },
+  {
+   "id": "4.4-03",
+   "task": "4.4",
+   "topic": "S3・DynamoDB向け経路",
+   "point": "同一リージョンのVPCからAmazon S3またはAmazon DynamoDBへ接続し、NAT処理料金を避けたい → 無料のゲートウェイVPCエンドポイントを使う",
+   "services": [
+    "Amazon VPC",
+    "Amazon S3",
+    "Amazon DynamoDB"
+   ],
+   "select": 1,
+   "guide": "Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",
+   "items": []
+  },
+  {
+   "id": "4.4-04",
+   "task": "4.4",
+   "topic": "大量の定常送信の転送料",
+   "point": "オンプレミスへ毎日大量のデータを送り返す → AWS Direct Connect でデータ転送料を下げる",
+   "services": [
+    "AWS Direct Connect"
+   ],
+   "select": 1,
+   "guide": "Configuring appropriate network connections (for example, AWS Direct Connect compared with VPN compared with internet)",
+   "items": []
+  },
+  {
+   "id": "4.4-05",
+   "task": "4.4",
+   "topic": "AZ間転送の発生を抑える配置",
+   "point": "頻繁に通信するアプリケーションとデータ層が同一リージョン内にある → 同一AZに配置してAZ間データ転送料を抑える",
+   "services": [
+    "Amazon VPC",
+    "Amazon EC2"
+   ],
+   "select": 1,
+   "guide": "Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",
+   "items": []
+  },
+  {
+   "id": "4.4-06",
+   "task": "4.4",
+   "topic": "少数VPC間の接続方式",
+   "point": "相互接続するVPCが2つだけで、推移的ルーティングが不要 → 追加のTransit Gateway料金を避け、VPCピアリングを使う",
+   "services": [
+    "Amazon VPC"
+   ],
+   "select": 1,
+   "guide": "Network routing, topology, and peering (for example, AWS Transit Gateway, VPC peering)",
+   "items": []
+  },
+  {
+   "id": "4.4-07",
+   "task": "4.4",
+   "topic": "同一リージョン内の通信経路",
+   "point": "同じリージョンのEC2どうしをパブリックIPで通信させている → プライベートIPで通信してデータ転送料を抑える",
+   "services": [
+    "Amazon EC2",
+    "Amazon VPC"
+   ],
+   "select": 1,
+   "guide": "Configuring appropriate network routes to minimize network transfer costs (for example, Region to Region, Availability Zone to Availability Zone, private to public, AWS Global Accelerator, VPC endpoints)",
+   "items": []
+  },
+  {
+   "id": "4.4-08",
+   "task": "4.4",
+   "topic": "HTTPアプリの負荷分散統合",
+   "point": "複数のHTTP/HTTPSサービスをホスト名やパスで振り分け、個別ロードバランサーの台数を抑えたい → ルールで振り分けるApplication Load Balancerを使う",
+   "services": [
+    "Elastic Load Balancing"
+   ],
+   "select": 1,
+   "guide": "Load balancing concepts (for example, ALB)",
+   "items": []
+  },
+  {
+   "id": "4.4-09",
+   "task": "4.4",
+   "topic": "API利用者別の要求抑制",
+   "point": "APIクライアントごとの急増と利用上限超過を抑えたい → 使用量プランで要求レートのスロットリングと期間クォータを設定する",
+   "services": [
+    "Amazon API Gateway"
+   ],
+   "select": 2,
+   "guide": "Selecting an appropriate throttling strategy",
+   "items": []
+  },
+  {
+   "id": "4.4-10",
+   "task": "4.4",
+   "topic": "転送料金の内訳と傾向の調査",
+   "point": "既存ワークロードのネットワーク費用を見直す → AWS Cost Explorerで費用傾向を絞り込み、AWS Cost and Usage Reportで使用量の詳細を調べる",
+   "services": [
+    "AWS Cost Explorer",
+    "AWS Cost and Usage Report"
+   ],
+   "select": 2,
+   "guide": "Reviewing existing workloads for network optimizations",
+   "items": []
+  }
+ ]
+}
