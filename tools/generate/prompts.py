@@ -7,7 +7,14 @@ AWS公式ドキュメントのURLを必ず付けさせる。
 """
 from __future__ import annotations
 
-PROMPT_VERSION = "saa-gen-2026-11-14.2"
+PROMPT_VERSION = "saa-gen-2026-11-15.1"
+
+# 設計表（saa_blueprint.json）の論点を指定するときに、GENERATE の {focus} へ入れる
+FOCUS = """【この問題の論点（設計表 {id}）】{topic}
+【正答の決め手】{point}
+【主なサービス】{services}
+この論点と決め手のとおりに作ること。別の論点にしない。
+"""
 
 SYSTEM = """あなたは AWS Certified Solutions Architect - Associate（SAA-C03）の練習問題を作る出題者です。
 本番の試験問題・いわゆる問題集（ダンプ）の文面を再現してはいけません。AWS公式ドキュメントに書かれた事実から、新しい問題を作ります。
@@ -17,7 +24,7 @@ GENERATE = """次の出題範囲から、SAA-C03 の練習問題を1問作って
 
 【出題範囲】{group} / タスク{task} {task_name}
 【このタスクで扱う主な内容】{task_desc}
-【形式】{form}
+{focus}【形式】{form}
 【避ける論点（このプールで既に出題済み）】
 {avoid}
 

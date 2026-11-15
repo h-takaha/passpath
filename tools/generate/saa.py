@@ -6,7 +6,9 @@
   python -m tools.generate.saa record-review --batch 2026g01 --accept c01,c03 --reviewer claude-opus-5-5
                                                                       # 点検で通した候補だけを教材へ
   python -m tools.generate.saa reported --db var/study.db              # 学習者が通報した問題（DBは読み取り専用）
+  python -m tools.generate.saa blueprint                               # 設計表（195問の論点）の埋まり具合と重複
 
+論点は設計表 tools/generate/saa_blueprint.json の空いたものから選び、record-review が埋める。
 候補・照合の記録・確認シートは var/gen/<batch>/（git管理外）に置き、content/ には書かない。
 content/pools/aws-saa-gen/<batch>.json へ書くのは record-review だけで、利用者が --accept で名指しした、
 照合に通った候補に限る。点検は生成・照合（Codex）とは別のAIが行い、点検者を review.reviewer に残す
@@ -34,6 +36,8 @@ GEN = ROOT / "var" / "gen"
 POOL_DIR = CONTENT / "pools" / "aws-saa-gen"
 TAXONOMY = "aws-saa-c03"
 BATCH_RE = re.compile(r"\d{4}g\d{2}")
+# 195問（本番3回分）の論点を先に決めた設計表。generate はここの空いた論点から作り、record-review が埋める
+BLUEPRINT = Path(__file__).resolve().parent / "saa_blueprint.json"
 
 
 def now() -> str:
@@ -56,6 +60,48 @@ def plan_tasks(taxonomy: dict, count: int, seed: str) -> list[dict]:
             slots.append({"group": g["name"], "task": f["id"], "task_name": f["name"], "task_desc": f.get("desc", "")})
     random.Random(seed).shuffle(slots)
     return slots
+
+
+# --- 設計表（195問の論点） ------------------------------------------------------------------
+def load_blueprint() -> dict | None:
+    return json.loads(BLUEPRINT.read_text("utf-8")) if BLUEPRINT.exists() else None
+
+
+def save_blueprint(bp: dict) -> None:
+    BLUEPRINT.write_text(json.dumps(bp, ensure_ascii=False, indent=1) + "\n", "utf-8")
+
+
+def plan_blueprint(bp: dict, taxonomy: dict, count: int) -> list[dict]:
+    """設計表のうちまだ問題の無い論点から count 個を選ぶ。埋まった割合が最も低いタスクから順に1つずつ取り、
+    分野・タスクが偏らないようにする。同じ設計表なら同じ結果になる。"""
+    fields = {f["id"]: (g, f) for g in taxonomy["groups"] for f in g["fields"]}
+    by_task: dict[str, list[dict]] = {}
+    for s in bp["slots"]:
+        by_task.setdefault(s["task"], []).append(s)
+    target = {t: len(v) for t, v in by_task.items()}
+    filled = {t: sum(1 for s in v if s.get("items")) for t, v in by_task.items()}
+    open_ = {t: [s for s in v if not s.get("items")] for t, v in by_task.items()}
+    order = list(fields)
+    out = []
+    while len(out) < count:
+        ready = [t for t in order if open_.get(t)]
+        if not ready:
+            break
+        t = min(ready, key=lambda t: (filled[t] / target[t], order.index(t)))
+        s = open_[t].pop(0)
+        filled[t] += 1
+        g, f = fields[t]
+        out.append({"group": g["name"], "task": t, "task_name": f["name"], "task_desc": f.get("desc", ""),
+                    "blueprint": s["id"], "topic": s["topic"], "point": s["point"],
+                    "services": s.get("services", []), "select": s["select"]})
+    return out
+
+
+def focus(slot: dict) -> str:
+    if not slot.get("blueprint"):
+        return ""
+    return prompts.FOCUS.format(id=slot["blueprint"], topic=slot["topic"], point=slot["point"],
+                                services="、".join(slot.get("services") or []) or "（指定なし）")
 
 
 # --- 候補の保存 --------------------------------------------------------------------------
@@ -111,7 +157,7 @@ def check_shape(item: dict, select: int) -> list[str]:
 def generate_one(provider, slot: dict, select: int, avoid: list[str], codex: dict) -> tuple[dict, str]:
     prompt = prompts.GENERATE.format(
         group=slot["group"], task=slot["task"], task_name=slot["task_name"], task_desc=slot["task_desc"],
-        form=prompts.FORM_SINGLE if select == 1 else prompts.FORM_MULTI,
+        focus=focus(slot), form=prompts.FORM_SINGLE if select == 1 else prompts.FORM_MULTI,
         avoid="\n".join(f"- {t}" for t in avoid[-60:]) or "（なし）")
     r = provider.generate(prompts.SYSTEM, [{"role": "user", "content": prompt}], codex=codex)
     d = parse_json(r.text)
@@ -125,7 +171,7 @@ def revise_one(provider, slot: dict, select: int, item: dict, grounding: dict, c
     """照合で落ちた候補を、検証者の指摘を渡して作り直させる（照合の基準は緩めない）。"""
     form = prompts.FORM_SINGLE if select == 1 else prompts.FORM_MULTI
     first = prompts.GENERATE.format(group=slot["group"], task=slot["task"], task_name=slot["task_name"],
-                                    task_desc=slot["task_desc"], form=form, avoid="（なし）")
+                                    task_desc=slot["task_desc"], focus=focus(slot), form=form, avoid="（なし）")
     keep = ("topic", "stem", "choices", "answer", "select", "rationale", "sources")
     revise = prompts.REVISE.format(
         task=slot["task"], form=form, item=json.dumps({k: item[k] for k in keep}, ensure_ascii=False, indent=1),
@@ -203,7 +249,14 @@ def cmd_generate(a) -> int:
     taxonomy = yaml.safe_load((CONTENT / "taxonomies" / f"{TAXONOMY}.yaml").read_text("utf-8"))
     data = load(a.batch)
     data.setdefault("created_at", now())
-    slots = plan_tasks(taxonomy, a.count, a.batch)
+    # 計画は最初の実行で決めて保存する（記録で設計表が埋まっても、再実行で同じ候補を続きから作る）
+    if not data.get("plan"):
+        bp = load_blueprint()
+        data["plan"] = plan_blueprint(bp, taxonomy, a.count) if bp else plan_tasks(taxonomy, a.count, a.batch)
+        if not data["plan"]:
+            raise SystemExit("設計表の論点はすべて埋まっています")
+        save(a.batch, data)
+    slots = data["plan"]
     provider = CodexProvider()
     codex = {"model": a.model, "effort": a.effort}
     rng = random.Random(a.batch + "select")
@@ -211,6 +264,7 @@ def cmd_generate(a) -> int:
     for k, slot in enumerate(slots, start=1):
         cid = f"c{k:02d}"
         select = 2 if rng.random() < a.multi_ratio else 1  # 再実行でも同じ並びになるよう毎回引く
+        select = slot.get("select") or select  # 設計表の論点は選ぶ数も決まっている
         prev = next((c for c in data["candidates"] if c["id"] == cid), None)
         if prev and not (a.redo and prev["status"] != "grounded"):
             continue  # 作成済みは飛ばす（--redo のときは照合に通っていない候補だけ作り直す）
@@ -357,6 +411,34 @@ def cmd_record(a) -> int:
     path.write_text(json.dumps(pool, ensure_ascii=False, indent=1) + "\n", "utf-8")
     Catalog()  # 書いた結果が教材の検査に通ることを確かめる（通らなければ例外）
     print(f"{path} に {len(accept)} 問を記録（計 {len(pool['items'])} 問）")
+    bp = load_blueprint()
+    marks = {by_id[cid]["slot"].get("blueprint"): f"gen:aws-saa:{a.batch}:q{int(cid[1:]):02d}" for cid in accept}
+    if bp and any(marks):
+        for s in bp["slots"]:
+            if s["id"] in marks and marks[s["id"]] not in s.setdefault("items", []):
+                s["items"].append(marks[s["id"]])
+        save_blueprint(bp)
+        print(f"{BLUEPRINT.name} の論点 {len([m for m in marks if m])} 個を埋めた")
+    return 0
+
+
+def cmd_blueprint(a) -> int:
+    """設計表の埋まり具合（タスクごと）と、同じ論点に2問以上ある箇所。"""
+    bp = load_blueprint()
+    if not bp:
+        raise SystemExit(f"設計表がありません: {BLUEPRINT}")
+    by_task: dict[str, list[dict]] = {}
+    for s in bp["slots"]:
+        by_task.setdefault(s["task"], []).append(s)
+    total = done = 0
+    for t, ss in by_task.items():
+        k = sum(1 for s in ss if s.get("items"))
+        total, done = total + len(ss), done + k
+        print(f"タスク{t:<4} {k:>3} / {len(ss):>3}")
+    print(f"計     {done:>3} / {total:>3}")
+    for s in bp["slots"]:
+        if len(s.get("items") or []) > 1:
+            print(f"重複: {s['id']} {s['topic']} ← {', '.join(s['items'])}")
     return 0
 
 
@@ -398,10 +480,11 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--accept", required=True, help="点検で通した候補ID（カンマ区切り）")
     r.add_argument("--reviewer", required=True, help="点検したAI（生成・照合とは別のもの。例 claude-opus-5-5）")
     sub.add_parser("reported").add_argument("--db", default=str(ROOT / "var" / "study.db"))
+    sub.add_parser("blueprint")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     return {"generate": cmd_generate, "status": cmd_status, "sheet": cmd_sheet, "record-review": cmd_record,
-            "reported": cmd_reported}[a.cmd](a)
+            "reported": cmd_reported, "blueprint": cmd_blueprint}[a.cmd](a)
 
 
 if __name__ == "__main__":
