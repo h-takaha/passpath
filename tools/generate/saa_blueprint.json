@@ -14,7 +14,9 @@
    ],
    "select": 1,
    "guide": "Applying AWS security best practices to IAM users and root users (for example, multi-factor authentication [MFA])",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g09:q08"
+   ]
   },
   {
    "id": "1.1-02",
@@ -364,7 +366,9 @@
    ],
    "select": 1,
    "guide": "Security services with appropriate use cases (for example, Amazon Cognito, Amazon GuardDuty, Amazon Macie)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g09:q09"
+   ]
   },
   {
    "id": "1.2-08",
@@ -598,7 +602,9 @@
    ],
    "select": 1,
    "guide": "Rotating encryption keys and renewing certificates",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g09:q03"
+   ]
   },
   {
    "id": "1.3-06",
@@ -610,7 +616,9 @@
    ],
    "select": 1,
    "guide": "Rotating encryption keys and renewing certificates",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g09:q06"
+   ]
   },
   {
    "id": "1.3-07",
@@ -869,7 +877,9 @@
    ],
    "select": 1,
    "guide": "Caching strategies",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g09:q05"
+   ]
   },
   {
    "id": "2.1-09",
@@ -1202,7 +1212,9 @@
    ],
    "select": 2,
    "guide": "Basic networking concepts (for example, route tables)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g09:q07"
+   ]
   },
   {
    "id": "2.2-09",
@@ -1463,7 +1475,9 @@
    ],
    "select": 1,
    "guide": "Storage types with associated characteristics (for example, object, file, block)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g09:q10"
+   ]
   },
   {
    "id": "3.1-05",
@@ -2188,7 +2202,9 @@
    ],
    "select": 1,
    "guide": "Determining appropriate scaling methods and strategies for elastic workloads (for example, horizontal compared with vertical, EC2 hibernation)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g09:q01"
+   ]
   },
   {
    "id": "4.2-04",
@@ -2407,15 +2423,19 @@
   {
    "id": "4.4-02",
    "task": "4.4",
-   "topic": "少量通信でのNAT方式選択",
-   "point": "低トラフィックの開発環境で可用性要件が低く、運用管理を許容できる → NATインスタンスを選び、NATゲートウェイの時間・処理料金を避ける",
+   "topic": "NATインスタンスからの移行判断",
+   "point": "自前のNATインスタンスでパッチ適用・フェイルオーバー用スクリプトの管理とインスタンスタイプ依存の帯域が負担 → AWSが管理し高可用なNATゲートウェイへ移行する",
    "services": [
-    "Amazon EC2",
-    "Amazon VPC"
+    "NAT gateway",
+    "NAT instance"
    ],
    "select": 1,
    "guide": "NAT gateways (for example, NAT instance costs compared with NAT gateway costs)",
-   "items": []
+   "items": [],
+   "docs": [
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html"
+   ]
   },
   {
    "id": "4.4-03",
