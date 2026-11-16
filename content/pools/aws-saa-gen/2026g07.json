@@ -1,0 +1,1029 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g07",
+ "exam_label": "生成07",
+ "exam_name": "SAA-C03 生成問題（2026g07）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g07:q03",
+   "no": 3,
+   "task": "2.2",
+   "topic": "RDSのAZ障害時フェイルオーバー",
+   "stem": "ある企業は、Amazon RDS上のリレーショナルデータベースを業務アプリケーションから利用しています。単一のAvailability Zone（AZ）に障害が発生した場合も、運用担当者による昇格や接続先変更を待たずに、書き込みを再開できることが要件です。読み取り処理の拡張は不要です。この要件を満たす構成のうち、必要なDBインスタンス数が最も少ないものはどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon RDSのMulti-AZ DB instance deploymentを構成し、別のAZに同期スタンバイレプリカを配置する。"
+    },
+    {
+     "key": "B",
+     "text": "Single-AZのAmazon RDS DBインスタンスに別のAZの読み取りレプリカを作成し、AZ障害時の書き込み先として利用する。"
+    },
+    {
+     "key": "C",
+     "text": "Single-AZのAmazon RDS DBインスタンスを使用し、自動バックアップからポイントインタイムリストアを実行して復旧する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon RDSのMulti-AZ DB cluster deploymentを構成し、別々のAZに2つの読み取り可能なレプリカを配置する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Multi-AZ DB instance deploymentは、別のAZに同期スタンバイレプリカを維持し、障害時に自動フェイルオーバーする。",
+     "reason": "運用担当者による復旧操作を待たずにAZ障害から復旧できる。プライマリとスタンバイの構成で要件を満たし、DBインスタンス数も最少となる。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "読み取りレプリカをAZ障害時の書き込み先として使う。",
+     "reason": "Amazon RDSの読み取りレプリカは読み取り専用で、書き込み処理を扱えないため、記載された構成では書き込みを再開できない。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "ポイントインタイムリストアで、指定時点のデータベースを復元する。",
+     "reason": "ポイントインタイムリストアは新しいDBインスタンスを作成する復元方法であり、AZ障害時にスタンバイへ自動フェイルオーバーする要件を満たさない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Multi-AZ DB cluster deploymentは、ライターに加えて2つの読み取り可能なレプリカを配置し、高可用性と読み取り処理に対応する。",
+     "reason": "AZ障害時の可用性要件は満たせるが、読み取り拡張を必要としない本要件では、ライターと2つのレプリカを使う構成は、プライマリとスタンバイで要件を満たすAよりDBインスタンス数が多い。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/scaling-ha.html",
+     "note": "Multi-AZ deploymentは別AZの同期スタンバイへ自動フェイルオーバーする。読み取りレプリカは読み取り専用で、書き込み処理を扱えない。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+     "note": "Multi-AZ DB instance deploymentは1つのスタンバイを持ち、Multi-AZ DB cluster deploymentは2つのスタンバイを持ち、読み取りトラフィックにも対応する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+     "note": "ポイントインタイムリストアは、元のDBインスタンスを変更せず、新しいDBインスタンスを作成する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T12:27:06+09:00",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "at": "2026-11-16T12:27:41+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Aは、別AZの同期スタンバイと自動フェイルオーバーについて本文で裏付けられています。Bは読み取り専用、Cは新しいDBインスタンスを作る復元手順、Dは3つのDBインスタンスを持つ構成とされており、判断はいずれも本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/scaling-ha.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/scaling-ha.html",
+      "sha256": "a412ce804e4b90f88e19388bef847687da86b7745f4dd0ce2e5cec2da56b8982",
+      "retrieved_at": "2026-11-16T03:27:06+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+      "sha256": "271a1fcd0850342d464afe904884bfd5e6144604d40a5863921ee969a317f77f",
+      "retrieved_at": "2026-11-15T08:24:20+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+      "sha256": "e0637ab9f6ebac9774fd111a442ca2a9e31e8e875ad8313ded898f21a5445c6f",
+      "retrieved_at": "2026-11-16T03:24:22+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/scaling-ha.html",
+      "quote": "Multi-AZ deployments provide high availability and durability by automatically maintaining a synchronous standby replica in a different Availability Zone. Multi-AZ deployments minimize downtime during planned maintenance or infrastructure failure by automatically failing over to the standby replica.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+      "quote": "When the deployment has one standby DB instance, it's called a Multi-AZ DB instance deployment. A Multi-AZ DB instance deployment has one standby DB instance that provides failover support, but doesn't serve read traffic.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+      "quote": "You can restore a DB instance to a specific point in time, creating a new DB instance without modifying the source DB instance.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "5e5e08c3fa69565648e60de08d6de82549eeb2cd167dc02601d5301f1ca09007",
+    "at": "2026-11-16T12:42:10+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g07:q04",
+   "no": 4,
+   "task": "2.1",
+   "topic": "SQS可視性タイムアウト",
+   "stem": "ある会社の注文処理システムは、Amazon SQS キューからメッセージを受け取り、通常8分から12分で処理してから削除します。現在の可視性タイムアウトは5分です。処理中にタイムアウトが切れると、別のコンシューマーが同じメッセージを受け取り、二重処理が発生することがあります。処理時間は12分以内と見積もられており、キュー全体に適用する最も簡単な設定変更はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Delivery delay を15分に設定する。"
+    },
+    {
+     "key": "B",
+     "text": "可視性タイムアウトを15分に設定する。"
+    },
+    {
+     "key": "C",
+     "text": "Receive message wait time を20秒に設定する。"
+    },
+    {
+     "key": "D",
+     "text": "メッセージ保持期間を14日に設定する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Delivery delay は、キューに追加されたメッセージの配信を遅らせる設定である。",
+     "reason": "問題で起きているのは、受信済みのメッセージを処理している間に可視性タイムアウトが切れることです。新規メッセージの配信を遅らせても、受信済みメッセージが別のコンシューマーに再配信される問題は解消しません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "可視性タイムアウトは、受信したメッセージを他のコンシューマーから一時的に見えなくする時間である。",
+     "reason": "現在の5分では、処理中にタイムアウトが切れて別のコンシューマーが同じメッセージを受け取る可能性があります。処理時間の上限12分を超える15分に設定すれば、処理中の再配信を防げます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Receive message wait time は、メッセージ受信時の待ち時間を設定する。",
+     "reason": "この設定は受信リクエストのポーリング方法に関係します。処理中のメッセージを他のコンシューマーから隠す時間は可視性タイムアウトで決まるため、待ち時間を20秒にしても二重処理の原因は解消しません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "メッセージ保持期間は、キューに残ったメッセージを保持する期間を設定する。",
+     "reason": "保持期間を延ばしても、受信済みメッセージが他のコンシューマーから見えなくなる時間は延びません。問題の原因に対応するには可視性タイムアウトを延長します。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/best-practices-processing-messages-timely-manner.html",
+     "note": "処理時間より短い可視性タイムアウトでは、元のコンシューマーが処理中でも別のコンシューマーに重複メッセージが渡る。処理時間を見積もれる場合は処理と削除に必要な時間に合わせて延長する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+     "note": "可視性タイムアウトは受信メッセージが他のコンシューマーから見えない時間。メッセージ保持期間、Receive message wait time、Delivery delay はそれぞれ保持期間、受信時の待ち時間、新規メッセージの配信遅延を設定する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T12:28:28+09:00",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "at": "2026-11-16T12:28:59+09:00",
+    "verdict": "supported",
+    "summary": "本文は、処理時間を見積もれる場合に処理と削除に必要な時間まで可視性タイムアウトを延長する方法を示しており、キュー全体への設定も説明しています。処理上限12分に対する15分の設定が要件を満たす選択肢はBだけなので、正答と各選択肢の判断は本文に沿っています。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/best-practices-processing-messages-timely-manner.html",
+      "final_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/best-practices-processing-messages-timely-manner.html",
+      "sha256": "54fe907492a2c36162d8d0c59892477dd8921af74bb2aa5336dad4921c514407",
+      "retrieved_at": "2026-11-16T03:28:29+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+      "final_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+      "sha256": "21f9fd272ee3e56542922c5537a2964e7f62a06ce240b3cc35b4f98c158a1d1d",
+      "retrieved_at": "2026-11-15T21:34:05+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/best-practices-processing-messages-timely-manner.html",
+      "quote": "If you know (or can reasonably estimate) how long it takes to process a message, extend the message's visibility timeout to the maximum time it takes to process and delete the message.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/best-practices-processing-messages-timely-manner.html",
+      "quote": "Alternatively, if your application requires 10 seconds to process a message but you set the visibility timeout to only 2 seconds, a duplicate message is received by another consumer while the original consumer is still working on the message.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+      "quote": "Note\nUsing the console to configure the visibility timeout configures the timeout value for all of the messages in the queue.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-queue-parameters.html",
+      "quote": "Delivery delay – The amount of time that Amazon SQS will delay before delivering a message that is added to the queue.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "fe4336868b159f8902a9cda26364dbe7f709d3923947f97e8c8b85da746bbb1a",
+    "at": "2026-11-16T12:42:10+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g07:q05",
+   "no": 5,
+   "task": "1.2",
+   "topic": "特定のVPCエンドポイント経由に限定",
+   "stem": "ある企業は、VPC内のアプリケーションから Amazon S3 バケットにアクセスしています。バケット内のデータは、指定した1つの VPC エンドポイントを経由するリクエストだけに許可し、インターネット経由や別の経路からのリクエストは拒否する必要があります。要件を満たす設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "バケットポリシーに明示的な Deny を追加し、aws:SourceVpce が指定した VPC エンドポイント ID と一致しないリクエストを拒否する。"
+    },
+    {
+     "key": "B",
+     "text": "指定した VPC エンドポイントのエンドポイントポリシーで、対象バケットへのアクセスだけを許可する。"
+    },
+    {
+     "key": "C",
+     "text": "バケットポリシーで aws:SourceVpc を使い、指定した VPC からのリクエストだけを許可する。"
+    },
+    {
+     "key": "D",
+     "text": "バケットポリシーで aws:SourceIp を使い、VPC 内のアプリケーションのプライベート IP アドレス範囲からのリクエストだけを許可する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "指定した VPC エンドポイントを経由しないリクエストを、バケットポリシーで拒否する。",
+     "reason": "aws:SourceVpce はリクエストに使われた VPC エンドポイント ID と照合できる条件キーです。指定 ID と一致しないリクエストを明示的に拒否すれば、指定エンドポイント経由に限定できます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "エンドポイントポリシーで、指定したエンドポイントを通るアクセス先を対象バケットに限定する。",
+     "reason": "エンドポイントポリシーは、そのエンドポイントを通じてサービスへアクセスする主体やリソースを制御します。エンドポイントポリシーだけでは、別の経路からバケットに来るリクエストを拒否する条件にならないため、要件を満たしません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "aws:SourceVpc で、指定した VPC からのリクエストに限定する。",
+     "reason": "aws:SourceVpc は VPC を指定する条件キーであり、同じ VPC 内に複数の VPC エンドポイントがある場合、それらのエンドポイントからのアクセスをまとめて制御する用途があります。指定した1つのエンドポイントだけに限定する要件には合いません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "aws:SourceIp で、VPC 内のアプリケーションのプライベート IP アドレス範囲からのアクセスに限定する。",
+     "reason": "Amazon S3 へのリクエストが VPC エンドポイントを通る場合、aws:SourceIp 条件キーはバケットポリシーで使用できません。そのため、この条件では要件を満たせません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html",
+     "note": "指定エンドポイント以外を拒否するバケットポリシーの例を掲載。aws:SourceVpc は VPC 内の複数エンドポイントをまとめて制御する用途として説明。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html",
+     "note": "エンドポイントポリシーはエンドポイントを通るアクセスを制御し、IDベースまたはリソースベースのポリシーを置き換えないと説明。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+     "note": "VPC エンドポイントを通る Amazon S3 リクエストでは、aws:SourceIp をバケットポリシーや ID ポリシーで使用できないと説明。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T12:29:55+09:00",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "at": "2026-11-16T12:30:26+09:00",
+    "verdict": "supported",
+    "summary": "本文は、指定したエンドポイントを使わないアクセスを aws:SourceVpce 条件で拒否できると示しており、Aを正答として裏付けています。エンドポイントポリシーはそのエンドポイント経由のアクセスを制御し、aws:SourceVpc は同一 VPC 内の複数エンドポイントをまとめて制御する用途です。aws:SourceIp の制約も本文に明記されているため、選択肢の判断はすべて本文と整合し、要件を満たす選択肢はAに定まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html",
+      "sha256": "05d6e776cd138df4ccad2f03df074a9f0dcd2f7376c3f30cb43158488f7d2f15",
+      "retrieved_at": "2026-11-16T03:29:55+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html",
+      "sha256": "42b62b4df3d1fb70bb0c659864a2df825c218b7c21ed91c3e2c202a284cb2a08",
+      "retrieved_at": "2026-11-16T03:29:56+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+      "sha256": "6dedba6318f4f7ce1f4bb5581f98b451d999067f6a4ed5a5e3b027c0012f75b0",
+      "retrieved_at": "2026-11-14T03:18:58+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html",
+      "quote": "If the specified endpoint is not used, the policy denies all access to the bucket. The aws:SourceVpce condition specifies the endpoint.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html",
+      "quote": "An endpoint policy is a resource-based policy that you attach to a VPC endpoint to control which AWS principals can use the endpoint to access an AWS service.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html",
+      "quote": "This is useful if you have multiple VPC endpoints configured in the same VPC, and you want to manage access to your Amazon S3 buckets for all of your endpoints.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+      "quote": "You can't use the aws:SourceIp condition in an identity policy or a bucket policy for requests to Amazon S3 that traverse a VPC endpoint. Instead, use the aws:VpcSourceIp condition.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "898b37bbc79acf9472e6dc34e3dccf520cb3d04fea5937e9d46ef896f60d8961",
+    "at": "2026-11-16T12:42:10+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g07:q06",
+   "no": 6,
+   "task": "2.2",
+   "topic": "Pilot lightによる最小構成の待機系DR",
+   "stem": "ある企業は、Amazon EC2上の業務アプリケーションとAmazon RDSデータベースを1つのAWSリージョンで運用しています。リージョン全体の障害に備えて別リージョンにDR環境を用意することになりました。復旧後のサービス再開まで最大90分を許容でき、データは継続的に複製して数十分以内のデータ損失に抑えたいと考えています。一方、平常時のDR環境の稼働費用はできるだけ抑えたい方針です。要件に最も合う設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "DRリージョンにはAmazon RDSのスナップショットとAmazon EC2のAMIを定期的にコピーする。障害時にデータベースを復元し、アプリケーション用のインフラストラクチャを新たに作成して起動する。"
+    },
+    {
+     "key": "B",
+     "text": "DRリージョンにAmazon RDSの読み取りレプリカを維持してデータを継続的に複製し、Amazon EC2のアプリケーションコードと設定を用意する。平常時はアプリケーションサーバーを起動せず、障害時にレプリカを昇格し、EC2の必要なリソースを起動・拡張してからAmazon Route 53でトラフィックを切り替える。"
+    },
+    {
+     "key": "C",
+     "text": "DRリージョンに本番環境の縮小版を構築し、Amazon RDSとAmazon EC2を常時稼働させて、障害時にはEC2を拡張してAmazon Route 53でトラフィックを切り替える。"
+    },
+    {
+     "key": "D",
+     "text": "DRリージョンにも本番と同等のAmazon EC2およびAmazon RDS環境を常時稼働させ、両リージョンで通常時からトラフィックを処理する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "バックアップをコピーし、障害時にデータベースを復元してアプリケーション環境を作成する。",
+     "reason": "バックアップと復元では、障害時にデータの復元と必要なインフラストラクチャの再展開が必要です。問題の要件である継続的なデータ複製と、数十分から最大90分程度での復旧に向けて中核資源をあらかじめ維持する構成には合いません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "データと中核資源をDRリージョンで維持し、アプリケーションサーバーは障害時に起動してトラフィックを切り替える。",
+     "reason": "Pilot lightは、データを別リージョンへ複製し、データベースなどの中核資源を稼働させたまま、アプリケーションサーバーなどを障害時に起動する方式です。稼働中のリソースを抑えながら、数十分程度のRTOを目指す要件に合います。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "縮小したアプリケーション環境をDRリージョンで常時稼働させ、障害時に拡張する。",
+     "reason": "これはWarm standbyに相当し、DRリージョンの環境が縮小状態ながら常時稼働して障害時にトラフィックを受け入れられる方式です。復旧を速められますが、アプリケーション環境を平常時に起動しないことで稼働費用を抑えるという要件に合いません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "両リージョンで本番相当の環境を常時稼働させ、通常時からトラフィックを処理する。",
+     "reason": "これはマルチサイトのアクティブ／アクティブ方式に相当し、復旧時間をほぼゼロに近づけられる一方、DRの選択肢の中で最も複雑で費用が高い方式です。最大90分のRTOを許容し、平常時の稼働費用を抑えたい要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+     "note": "Pilot lightはデータを別リージョンへ複製し、データベースなどを常時稼働させてアプリケーションサーバーを障害時に起動する方式。継続費用を抑え、Route 53で復旧リージョンへ切り替えられる。Backup and restore、Warm standby、アクティブ／アクティブの構成上の違いも説明されている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html",
+     "note": "DR戦略の比較では、Pilot lightのRPOとRTOは数十分、Warm standbyは数分。Backup and restoreではDRリージョンのアプリケーション資源のプロビジョニングとデータベースの復元が必要で、Warm standbyはアプリケーション全体の縮小版を維持する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T12:31:38+09:00",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "at": "2026-11-16T12:32:18+09:00",
+    "verdict": "supported",
+    "summary": "本文はPilot lightのRPO・RTOを数十分とし、データ複製用のデータベースを稼働させつつアプリケーションサーバーを障害時まで停止する説明をしています。バックアップと復元はRTOが24時間未満、Warm standbyは高コスト、Multi-site active/activeは最も複雑で費用が高いとされており、Bが要件に合う唯一の選択肢です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "final_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "sha256": "bd0df86590242e37ee8c963485a5ab6dbc37e35cdf2b5d8751cd6336087bf38c",
+      "retrieved_at": "2026-11-14T13:37:27+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html",
+      "final_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html",
+      "sha256": "c92e53ca267affefc0da2fb8db8340270a949434ddd8b27bb3921424c9ceff1f",
+      "retrieved_at": "2026-11-16T03:31:39+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-database-disaster-recovery/defining.html",
+      "quote": "Pilot light\nTens of minutes\nTens of minutes",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "quote": "Resources required to support data replication and backup, such as databases and object storage, are always on. Other elements, such as application servers, are loaded with application code and configurations, but are \"switched off\" and are only used during testing or when disaster recovery failover is invoked.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "quote": "This approach is the most complex and costly approach to disaster recovery, but it can reduce your recovery time to near zero for most disasters with the correct technology choices and implementation",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "1133303b961f2eed1a2661b67579a51206eb77324361f169fbd08c6fe48d8fb3",
+    "at": "2026-11-16T12:42:10+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g07:q07",
+   "no": 7,
+   "task": "3.1",
+   "topic": "一時データ向けの最速ローカル記憶域",
+   "stem": "ある企業が、Amazon EC2 インスタンス上で再作成可能な一時データを処理しています。このデータには高いランダム I/O 性能と非常に低いレイテンシーが必要です。データはインスタンスのホストに物理的に接続された SSD に置き、インスタンスの停止、休止、終了時に失われても問題ありません。この要件に最も合う構成はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "データを Amazon S3 バケットにオブジェクトとして保存する"
+    },
+    {
+     "key": "B",
+     "text": "Amazon EBS の Provisioned IOPS SSD ボリュームを EC2 インスタンスにアタッチする"
+    },
+    {
+     "key": "C",
+     "text": "Amazon EFS ファイルシステムを EC2 インスタンスにマウントする"
+    },
+    {
+     "key": "D",
+     "text": "SSD インスタンスストアを備えたインスタンスタイプを選び、そのインスタンスストアにデータを保存する"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Amazon S3 にデータをオブジェクトとして保存する。",
+     "reason": "Amazon S3 はオブジェクトストレージです。問題で求められているのは、ホストに物理的に接続された SSD です。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "Amazon EBS の Provisioned IOPS SSD ボリュームを EC2 インスタンスにアタッチする。",
+     "reason": "Amazon EBS は耐久性のあるブロックストレージで、ボリュームは関連するインスタンスの寿命とは独立して存続します。要件では、ホストに物理的に接続された SSD に一時データを置く必要があります。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Amazon EFS ファイルシステムを EC2 インスタンスにマウントする。",
+     "reason": "Amazon EFS は EC2 インスタンスでマウントして使うファイルストレージです。問題で求められているホスト接続型の SSD ブロックストレージとは異なります。"
+    },
+    {
+     "key": "D",
+     "correct": true,
+     "claim": "SSD インスタンスストアを備えたインスタンスタイプを選び、そこにデータを保存する。",
+     "reason": "インスタンスストアはホストに物理的に接続されたディスクによる一時的なブロックストレージです。SSD のインスタンスストアは高いランダム I/O 性能と非常に低いレイテンシーを提供し、インスタンスの停止、休止、終了時にデータが失われるため、要件に合います。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Storage.html",
+     "note": "EC2 のストレージ選択肢を説明。EBS は耐久性のあるブロックストレージでインスタンスの寿命とは独立して存続し、S3 はオブジェクトストレージ、EFS はマウントして使うファイルストレージ。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
+     "note": "インスタンスストアはホストに物理的に接続されたディスクによる一時的なブロックストレージと説明。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-volumes.html",
+     "note": "SSD インスタンスストアは高いランダム I/O 性能と非常に低いレイテンシーを提供すると説明。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T12:35:05+09:00",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "at": "2026-11-16T12:35:34+09:00",
+    "verdict": "supported",
+    "summary": "正答Dは、ホストに物理的に接続された一時ブロックストレージであり、SSDの性能特性とデータ消失条件も本文で裏付けられています。A〜Cの説明も本文のストレージ分類と特性に合致するため、要件を満たす選択肢はDだけです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Storage.html",
+      "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Storage.html",
+      "sha256": "cd03008018c02d71e8866f3a672ad80051fd26546cb1afae56bb5cd84a1e5576",
+      "retrieved_at": "2026-11-16T03:33:23+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
+      "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
+      "sha256": "77b4de03b30f473c56112fafeb597716f11cfc9bcdbd544b98d3d9daddb9c4d0",
+      "retrieved_at": "2026-11-15T08:24:21+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-volumes.html",
+      "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-volumes.html",
+      "sha256": "e6ec0d19b88be651beb908c87b6b40f45e80820783221918af78ecfea3049d95",
+      "retrieved_at": "2026-11-16T03:35:06+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
+      "quote": "An instance store provides temporary block-level storage for your EC2\ninstance. This storage is provided by disks that are physically attached to the host computer.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-volumes.html",
+      "quote": "SSDs deliver high random I/O performance with very low\nlatency, but you don't need the data to persist when the instance terminates or you can\ntake advantage of fault-tolerant architectures.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Storage.html",
+      "quote": "The data\non an instance store volume persists only during the life of the associated instance; if you stop,\nhibernate, or terminate an instance, any data on instance store volumes is lost.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "ebb0cb965c3db3e67d376e6cb8dd25db88adb310ec67c21044f477e22a1157dd",
+    "at": "2026-11-16T12:42:10+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g07:q08",
+   "no": 8,
+   "task": "3.2",
+   "topic": "密結合HPCの低遅延配置",
+   "stem": "ある研究機関は、複数の Amazon EC2 インスタンスで密結合型の HPC 計算を実行しています。計算ノード間で頻繁に通信するため、インスタンス間のネットワーク遅延を低くする必要があります。この要件に最も適した設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Spread placement group を使用する"
+    },
+    {
+     "key": "B",
+     "text": "Cluster placement group を使用する"
+    },
+    {
+     "key": "C",
+     "text": "Partition placement group を使用する"
+    },
+    {
+     "key": "D",
+     "text": "Placement group を使用せず、インスタンスを起動する"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Spread placement group は、インスタンスを異なる基盤ハードウェアに分散する。",
+     "reason": "Spread は相関障害を減らすための配置戦略です。頻繁なノード間通信に必要な低遅延を目的とする要件には、Cluster の用途が合致します。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "Cluster placement group は、インスタンスを1つの Availability Zone 内で近接配置し、密結合型のノード間通信に必要な低遅延を実現する。",
+     "reason": "ノード間通信が多い密結合 HPC の低遅延要件に適しています。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Partition placement group は、インスタンスを論理パーティションに分けて配置する。",
+     "reason": "Partition は Hadoop、Cassandra、Kafka などの大規模な分散・複製ワークロードで一般に使われる戦略です。密結合計算のノード間通信を低遅延にする要件には Cluster が適しています。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Placement group を使わない場合、Amazon EC2 は相関障害を最小化するよう、インスタンスを基盤ハードウェア上に分散して配置しようとする。",
+     "reason": "この配置方針は相関障害の最小化を目的とします。低遅延なノード間通信のためにインスタンスを近接配置する要件には Cluster placement group が適しています。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+     "note": "Cluster は Availability Zone 内でインスタンスを近接配置し、HPC に典型的な密結合ノード間通信に必要な低遅延を実現する。Partition は Hadoop、Cassandra、Kafka などの大規模分散・複製ワークロード向け、Spread は相関障害の低減向け。Placement group を使わない場合、EC2 は相関障害を最小化するようインスタンスを分散配置しようとする。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T12:36:18+09:00",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "at": "2026-11-16T12:36:46+09:00",
+    "verdict": "supported",
+    "summary": "密結合型 HPC のノード間通信に必要な低遅延を実現する設定として、本文は Cluster placement group を明示しています。A、C、D の説明も本文の記述と一致し、要件を満たす選択肢は B のみです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+      "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+      "sha256": "db1b1591747de8393ce4d8a82c01826110d644bb3cd88990d67775650377c81b",
+      "retrieved_at": "2026-11-16T03:36:19+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+      "quote": "Cluster – Packs instances close together inside an Availability Zone. This strategy enables workloads to achieve the low-latency network performance necessary for tightly coupled node-to-node communication that is typical of high-performance computing (HPC) applications.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+      "quote": "Spread – Strictly places a small group of instances across distinct underlying hardware to reduce correlated failures.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+      "quote": "If you don't launch your instances into a placement group, EC2 tries to place the instances in such a way that all of your instances are spread out across the underlying hardware to minimize correlated failures.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "c9fe79c773a46e1a50e792c4e8ac8953fb80b0b1bd5ed9ce112f91a3745acf3c",
+    "at": "2026-11-16T12:42:10+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g07:q09",
+   "no": 9,
+   "task": "3.3",
+   "topic": "複数リージョンの低遅延読み取り",
+   "stem": "ある企業は、Aurora PostgreSQL DB クラスターをプライマリリージョンで運用しています。書き込み先はプライマリリージョンに維持したまま、別の2つのAWSリージョンにいる利用者にも、各リージョン内から低遅延で読み取りを提供する必要があります。要件に最も合う設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Aurora Global Database を構成し、プライマリリージョンで書き込みを処理して、各利用者に近いセカンダリリージョンのクラスターで読み取りを処理する。"
+    },
+    {
+     "key": "B",
+     "text": "各リージョンに Aurora PostgreSQL のクロスリージョン Aurora Read Replica を作成し、読み取りを分散する。"
+    },
+    {
+     "key": "C",
+     "text": "プライマリクラスターのスナップショットを各リージョンにコピーし、コピーからクラスターを復元して読み取りに使う。"
+    },
+    {
+     "key": "D",
+     "text": "プライマリクラスターに Aurora Replica を追加し、各リージョンの利用者からクラスターの reader endpoint に接続させる。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Aurora Global Database は、プライマリリージョンで書き込みを行い、別リージョンの読み取り専用セカンダリクラスターで読み取りを提供する。",
+     "reason": "書き込みをプライマリリージョンに保ちながら、他リージョンの利用者にそのリージョン内から低遅延で読み取りを提供する要件に合う。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "Aurora PostgreSQL のクロスリージョン Aurora Read Replica を各リージョンに作成する。",
+     "reason": "AWS公式ドキュメントによると、Aurora PostgreSQL はクロスリージョン Aurora Replica をサポートしていない。この構成では要件を実現できない。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "スナップショットを各リージョンにコピーし、復元したクラスターを読み取りに使う。",
+     "reason": "クロスリージョンのスナップショットコピーは、リージョン間やデータ量によって完了まで数時間かかる場合がある。継続的に更新されるデータを低遅延で各リージョンから読む要件に合わない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "プライマリクラスターに Aurora Replica を追加し、reader endpoint で読み取りを分散する。",
+     "reason": "Aurora Replica はクラスターが配置されたAWSリージョン内で利用する読み取り用インスタンスであり、別リージョンにいる利用者の近くに読み取りクラスターを配置する要件を満たさない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+     "note": "Aurora Global Database は1つのプライマリリージョンで書き込みを受け付け、読み取り専用のセカンダリリージョンでローカルレイテンシの読み取りを提供する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html",
+     "note": "Aurora PostgreSQL はクロスリージョン Aurora Replicas をサポートせず、Aurora Replicas はクラスターを配置したリージョン内の読み取りに使う。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-copy-snapshot.html",
+     "note": "クロスリージョンのDBクラスターのスナップショットコピーは、リージョンやデータ量によって数時間かかる場合がある。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T12:37:42+09:00",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "at": "2026-11-16T12:38:21+09:00",
+    "verdict": "supported",
+    "summary": "本文はAurora Global Databaseについて、プライマリリージョンで書き込み、別リージョンの読み取り専用セカンダリからローカル遅延で読み取れると説明しており、Aを裏付けています。Aurora PostgreSQLのクロスリージョンAurora Replicaは非対応で、スナップショットコピーには数時間かかる場合があり、Aurora Replicaは同一リージョン内のクラスターに属するため、作問者の各判断と整合します。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "sha256": "355f883be8aeda142676213000c90ec2b8bc1246cc56b6a7bdd5e6f7d3d21150",
+      "retrieved_at": "2026-11-16T03:37:43+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html",
+      "sha256": "2320d6665333e23358560b4c5e8cc2d7708a2432dedaf767f5bce6d0f575f002",
+      "retrieved_at": "2026-11-16T03:37:43+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-copy-snapshot.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-copy-snapshot.html",
+      "sha256": "ead1ed2e2902a2c241d737e2686ac7f862bc85f91906a11e29dd9adecb877d90",
+      "retrieved_at": "2026-11-16T03:37:43+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "quote": "An Aurora global database consists of one primary AWS Region where your data is written, and up to 10 read-only secondary AWS Regions.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "quote": "Global reads with local latency – If you have offices around the world, you can use Aurora Global Database to keep your main sources of information updated in the primary AWS Region. Offices in your other Regions can access the information in their own Region, with local latency.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html",
+      "quote": "Aurora PostgreSQL doesn't support cross-Region Aurora Replicas. However, you can use Aurora global database to scale your Aurora PostgreSQL DB cluster's read capabilities to more than one AWS Region and to meet availability goals.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-copy-snapshot.html",
+      "quote": "Depending on the AWS Regions involved and the amount of data to be copied, a cross-Region snapshot copy can take hours to complete.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html",
+      "quote": "The Aurora Replicas can be distributed across the Availability Zones that a DB cluster spans within an AWS Region.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "d1ddd4eee36439204e9412aa49eb0ccd080a7529f0b3c14b7fc44cf0b47e1ea0",
+    "at": "2026-11-16T12:42:10+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g07:q10",
+   "no": 10,
+   "task": "4.1",
+   "topic": "共有データのリクエスト課金",
+   "stem": "ある研究機関が、他社の認証済み AWS アカウントと共有するデータセットを Amazon S3 に保存しています。他社はデータを頻繁にダウンロードし、取得後すぐに利用できる必要があります。データは少なくとも3年間保持します。研究機関はストレージ料金を負担しますが、他社によるリクエストとデータのダウンロードに伴う料金は負担したくありません。また、匿名アクセスは不要で、長距離転送の高速化も求めていません。要件に最も合う設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "対象の S3 バケットで Requester Pays を有効にする。"
+    },
+    {
+     "key": "B",
+     "text": "対象の S3 バケットで Requester Pays を有効にし、匿名リクエストも受け付ける。"
+    },
+    {
+     "key": "C",
+     "text": "S3 Transfer Acceleration を有効にしてデータ転送を高速化する。"
+    },
+    {
+     "key": "D",
+     "text": "S3 Lifecycle ルールでオブジェクトを S3 Glacier Deep Archive に移行する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Requester Pays では、リクエストした利用者がリクエスト料金とデータ転送料を負担し、バケット所有者はデータの保存料金を負担する。",
+     "reason": "研究機関がストレージ料金を負担し、他社がリクエストとダウンロードの料金を負担する要件に合う。利用者のリクエストは認証され、料金負担への同意を示す必要がある。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "Requester Pays を有効にしたバケットで、匿名リクエストも受け付ける。",
+     "reason": "Requester Pays のバケットでは匿名アクセスは許可されないため、この設定では要件を満たせない。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "S3 Transfer Acceleration を有効にして、クライアントとバケット間の転送を高速化する。",
+     "reason": "この機能は長距離転送の高速化を目的としており、問題では高速化が求められていない。また、利用時に追加のデータ転送料金が発生する場合があるため、不要な高速化機能を避ける要件に合わない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Lifecycle ルールでオブジェクトを S3 Glacier Deep Archive に移行し、長期保管する。",
+     "reason": "S3 Glacier Deep Archive のオブジェクトはリアルタイムでは利用できず、アクセス前に復元が必要となる。頻繁にダウンロードし、取得後すぐに利用する要件に合わない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+     "note": "Requester Pays ではリクエスト者がリクエストとデータ転送の料金を負担し、所有者が保存料金を負担する。匿名アクセスは許可されず、利用者は認証と料金負担への同意が必要。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+     "note": "Transfer Acceleration は長距離転送を高速化する機能で、追加のデータ転送料金が発生する場合がある。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+     "note": "S3 Glacier Deep Archive は年に1回未満のアクセスを想定した長期アーカイブ向けで、オブジェクトはリアルタイムでは利用できず、復元が必要。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T12:41:19+09:00",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.2",
+    "at": "2026-11-16T12:41:50+09:00",
+    "verdict": "supported",
+    "summary": "正答Aと選択肢ごとの判断は、提示された本文の記述に沿っています。Requester Pays は保存料金をバケット所有者が負担し、リクエスト料金とダウンロード料金をリクエスト者が負担するため、要件に合う唯一の選択肢です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+      "sha256": "cef6f96a83c91b1571221e2734c282b83616731f821a01aa64461c48b4e974e3",
+      "retrieved_at": "2026-11-16T03:39:32+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+      "sha256": "6e3eeba5aab836aec3ac591b3bba33f237174f35ce8c442ac685c8a154a066a1",
+      "retrieved_at": "2026-11-15T23:17:42+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+      "sha256": "76606e9c553b896737d25046f483c5528d6d01d035b5a99d2487050a7c222907",
+      "retrieved_at": "2026-11-15T12:34:15+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+      "quote": "With Requester Pays buckets, the requester instead of the bucket owner pays the cost of the request and the data download from the bucket. The bucket owner always pays the cost of storing data.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html",
+      "quote": "If you enable Requester Pays on a general purpose bucket, anonymous access to that bucket is not allowed. You must authenticate all requests involving Requester Pays buckets.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "fde413ddd25ddf16b0d521ae7eec169ca4b7a5cfff5d115c9edb3877bd62c639",
+    "at": "2026-11-16T12:42:10+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}
