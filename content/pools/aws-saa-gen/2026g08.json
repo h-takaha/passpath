@@ -1,0 +1,955 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g08",
+ "exam_label": "生成08",
+ "exam_name": "SAA-C03 生成問題（2026g08）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g08:q01",
+   "no": 1,
+   "task": "3.4",
+   "topic": "静的コンテンツの世界配信",
+   "stem": "あるメディア企業は、世界各地の利用者に同じ画像や動画を配信しています。利用者の応答時間を短縮し、オリジンサーバーへのリクエストを抑えるため、エッジロケーションでコンテンツをキャッシュする設計にしたいと考えています。最も要件に合うものはどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon CloudFront ディストリビューションを作成し、画像や動画を置いた Amazon S3 バケットをオリジンに指定する"
+    },
+    {
+     "key": "B",
+     "text": "AWS Global Accelerator を作成し、アプリケーションのエンドポイントとしてロードバランサーを登録する"
+    },
+    {
+     "key": "C",
+     "text": "利用者に近い AWS リージョンの Application Load Balancer に、画像や動画のリクエストを振り分ける"
+    },
+    {
+     "key": "D",
+     "text": "複数リージョンの Amazon S3 バケットを Amazon S3 Multi-Region Access Points に登録し、そのグローバルエンドポイントを使う"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Amazon CloudFront は世界中のエッジロケーションにコンテンツを配信し、キャッシュしたコンテンツを利用者に届けられる。",
+     "reason": "画像や動画などのキャッシュ可能なコンテンツをエッジで配信する要件に合う。エッジにコンテンツがあればオリジンから取得せずに応答でき、利用者の遅延とオリジンへのリクエストを抑えられる。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "AWS Global Accelerator はエッジからアプリケーションへトラフィックを転送し、アプリケーションのパフォーマンスを改善できる。",
+     "reason": "AWS Global Accelerator はエッジでパケットをアプリケーションへ中継するサービスとして説明されている。画像や動画をエッジでキャッシュして配信する要件には、キャッシュ可能なコンテンツ向けと説明されている Amazon CloudFront が合う。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Application Load Balancer はリージョン内でバックエンドへの受信トラフィックを分散できる。",
+     "reason": "ロードバランサーによるリージョン内の振り分けは、世界各地のエッジロケーションで静的コンテンツをキャッシュして配信する要件とは異なる。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Amazon S3 Multi-Region Access Points は複数リージョンの S3 バケットを対象にしたグローバルエンドポイントを提供し、リクエストをネットワーク遅延の最も低いバケットへルーティングできる。",
+     "reason": "この選択肢で説明されているのは、複数リージョンのバケットへのルーティングである。エッジで画像や動画をキャッシュして配信する要件には、CloudFront が合う。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+     "note": "CloudFront は画像やメディアファイルなどを世界中のエッジロケーションから配信する。エッジにキャッシュがあればそこから応答し、利用者の低遅延とファイルのキャッシュを実現する。"
+    },
+    {
+     "url": "https://aws.amazon.com/global-accelerator/faqs/",
+     "note": "Global Accelerator はエッジでパケットをアプリケーションへ中継する。CloudFront は画像や動画などキャッシュ可能なコンテンツの配信を改善する。FAQ では ELB のリージョン内ロードバランシングと、S3 Multi-Region Access Points による低遅延バケットへのルーティングも説明されている。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T15:16:09+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T15:16:43+09:00",
+    "verdict": "supported",
+    "summary": "正答Aは、CloudFrontが画像などを世界中のエッジロケーションから配信し、キャッシュ済みなら直ちに応答するという本文の説明に合います。Bはエッジでのパケット中継、Cはリージョン内のトラフィック分散、Dは複数リージョンのS3バケットへの低遅延ルーティングであり、選択肢ごとの判断も本文と食い違いません。要件を直接満たす選択肢はAだけです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "sha256": "a30604b10b5b3a03f4747e1cf8b5e57b942bf78dbf1bf157e212c9443d9baa9a",
+      "retrieved_at": "2026-11-15T08:24:22+00:00"
+     },
+     {
+      "url": "https://aws.amazon.com/global-accelerator/faqs/",
+      "final_url": "https://aws.amazon.com/global-accelerator/faqs/",
+      "sha256": "963497457db42db3a421bb89094709b015fd48c196b1c243cf58ac29384e76b6",
+      "retrieved_at": "2026-11-16T06:14:27+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "quote": "Amazon CloudFront is a web service that speeds up distribution of your static and dynamic web content, such as .html, .css, .js, and image files, to your users. CloudFront delivers your content through a worldwide network of data centers called edge locations.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "quote": "If the content is already in the edge location with the lowest latency, CloudFront delivers it immediately.",
+      "found": true
+     },
+     {
+      "url": "https://aws.amazon.com/global-accelerator/faqs/",
+      "quote": "CloudFront improves performance for both cacheable content (such as images and videos) and dynamic content (such as API acceleration and dynamic site delivery). Global Accelerator improves performance for a wide range of applications over TCP or UDP by proxying packets at the edge to applications running in one or more AWS Regions.",
+      "found": true
+     },
+     {
+      "url": "https://aws.amazon.com/global-accelerator/faqs/",
+      "quote": "A regional ELB load balancer is an ideal target for AWS Global Accelerator. By using a regional ELB load balancer, you can precisely distribute incoming application traffic across backends, such as Amazon EC2 instances or Amazon ECS tasks, within an AWS Region.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "407b74fbce919baa5ab2b65b5b9df010abb8ab2f1bcabf1b2d44e5a90b4709c3",
+    "at": "2026-11-16T15:43:33+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g08:q02",
+   "no": 2,
+   "task": "3.4",
+   "topic": "複数リージョンへの高速転送",
+   "stem": "あるオンライン対戦サービスは、TCPとUDPを使うアプリケーションを複数のAWSリージョンで運用しています。利用者には固定のAnycast IPアドレスを接続先として案内し、リージョンのエンドポイントに障害が起きた場合は、ヘルスチェックに基づいて新しい接続を正常なリージョンへ速やかに切り替える必要があります。DNS応答やクライアント側のDNSキャッシュ更新を待たずに切り替えられることも要件です。最も適切な設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon CloudFrontのディストリビューションを作成し、各リージョンのアプリケーションをオリジンとして設定する。"
+    },
+    {
+     "key": "B",
+     "text": "AWS Global Acceleratorの標準アクセラレーターを作成し、各リージョンのエンドポイントを登録する。"
+    },
+    {
+     "key": "C",
+     "text": "AWS Global Acceleratorのカスタムルーティングアクセラレーターを作成し、利用者を特定の宛先へ割り当てる。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon Route 53のレイテンシールーティングを設定し、各リージョンのエンドポイントをDNSレコードとして登録する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Amazon CloudFrontはエッジロケーションを使ってコンテンツを配信し、オリジンからコンテンツを取得する。",
+     "reason": "AWSの説明では、CloudFrontはキャッシュ可能なコンテンツや動的コンテンツの配信向けです。TCP/UDPアプリケーションに固定Anycast IPを提供し、リージョン間の高速な切り替えを行う要件にはAWS Global Acceleratorが示されています。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "AWS Global Acceleratorの標準アクセラレーターは、固定Anycast IPを提供し、複数リージョンの正常なエンドポイントへトラフィックをルーティングする。",
+     "reason": "標準アクセラレーターはTCPとUDPを受け付け、複数リージョンのエンドポイントを登録できます。AWS Global Acceleratorはエンドポイントのヘルスを継続的に監視し、異常時には新しい接続を別の正常なエンドポイントへ向けます。また、固定Anycast IPを入口として使うため、DNSキャッシュ更新を待たずに切り替える要件に合います。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "AWS Global Acceleratorのカスタムルーティングアクセラレーターは、利用者を特定の宛先へ決定的に割り当てる。",
+     "reason": "カスタムルーティングは宛先を特定して転送する用途で、AWSの説明ではエンドポイントのヘルスに基づくルーティングや正常なエンドポイントへのフェイルオーバーを行いません。ヘルスチェックに基づくリージョン切り替えという要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Amazon Route 53のレイテンシールーティングは、DNSクエリに対し、レイテンシーが最も低いリージョンのレコード値を応答する。",
+     "reason": "この方式はDNSクエリへの応答で接続先を選びます。要件は固定Anycast IPを入口とし、DNS応答やクライアント側のDNSキャッシュ更新を待たずに切り替えることです。AWSは、DNSベースの方式ではクライアントやリゾルバーがDNS応答を長くキャッシュする場合があり、変更が全利用者に反映されるまでの時間が分からないと説明しています。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://aws.amazon.com/global-accelerator/faqs/",
+     "note": "Global Acceleratorの固定Anycast IP、TCP/UDP対応、エンドポイントのヘルスに基づくルーティングと変更への応答、CloudFrontとの用途の違い、DNS応答キャッシュによる反映時間の不確実性を説明している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+     "note": "標準アクセラレーターはエンドポイントのヘルスを継続的に監視し、異常な場合は新しい接続を別の正常なエンドポイントへ向ける。カスタムルーティングは宛先を指定する用途で、ヘルスチェックやフェイルオーバーを行わない。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+     "note": "レイテンシールーティングはDNSクエリを受けて、レイテンシーが低いリージョンのレコード値を応答する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T15:19:26+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T15:20:00+09:00",
+    "verdict": "supported",
+    "summary": "本文は、標準アクセラレーターが静的Anycast IPを提供し、ヘルスチェックで異常を検出すると新しい接続を別の正常なエンドポイントへ向けることを裏付けています。カスタムルーティングにはヘルスチェックやフェイルオーバーがなく、Route 53のレイテンシールーティングはDNS応答で接続先を選ぶため、作問者の正答Bと選択肢ごとの判断はいずれも本文に支持され、正答は一意です。",
+    "pages": [
+     {
+      "url": "https://aws.amazon.com/global-accelerator/faqs/",
+      "final_url": "https://aws.amazon.com/global-accelerator/faqs/",
+      "sha256": "963497457db42db3a421bb89094709b015fd48c196b1c243cf58ac29384e76b6",
+      "retrieved_at": "2026-11-16T06:14:27+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+      "final_url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+      "sha256": "910c5d580998c9d2a10df6b3f4b054a0073455126dbc7de8979d38b7f6fe767b",
+      "retrieved_at": "2026-11-15T21:48:13+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+      "final_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+      "sha256": "eaa7e24c194f737989bc620e7943d697e2f7ca054795485e8c29cbb5efac8e6e",
+      "retrieved_at": "2026-11-15T21:27:55+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+      "quote": "With standard accelerators, Global Accelerator continuously monitors the health of all endpoints, and instantly begins directing traffic for all new connections to another available endpoint when it determines that an active endpoint is unhealthy.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+      "quote": "Health checks aren't used with custom routing accelerators and there is no failover, because you specify the destination to route traffic to.",
+      "found": true
+     },
+     {
+      "url": "https://aws.amazon.com/global-accelerator/faqs/",
+      "quote": "CloudFront improves performance for both cacheable content (such as images and videos) and dynamic content (such as API acceleration and dynamic site delivery). Global Accelerator improves performance for a wide range of applications over TCP or UDP by proxying packets at the edge to applications running in one or more AWS Regions.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+      "quote": "When Route 53 gets a DNS query for your domain or subdomain (example.com or acme.example.com), it checks which AWS Regions you've created latency records for, finds which Region gives the user the lowest latency, and then picks a latency record for that Region. Route 53 responds with the value from the chosen record, such as the IP address for a web server.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "33d106042ba4ce948eb84602dcf3ecb92f5bb37e2ef9083314f804ac2f098823",
+    "at": "2026-11-16T15:43:33+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g08:q06",
+   "no": 6,
+   "task": "3.4",
+   "topic": "ホスト名とパスによるHTTP振り分け",
+   "stem": "ある企業は、同一リージョンのVPC内で、顧客向けWebアプリと管理用アプリを別々のターゲットグループとして運用しています。クライアントはリージョン内のApplication Load Balancerに直接接続し、その入口で受信した各HTTP/HTTPSリクエストのホスト名とURLパスの両方に応じて、適切なターゲットグループへ転送する必要があります。CloudFrontなど別の入口サービスを追加せず、この要件を満たす設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon CloudFrontのキャッシュビヘイビアを作成し、パスパターンに応じて異なるオリジンへ転送する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon Route 53の加重ルーティングポリシーを設定し、重みに基づいて各アプリケーションへトラフィックを振り分ける。"
+    },
+    {
+     "key": "C",
+     "text": "Application Load Balancerのリスナールールにホスト名とパスの条件を設定し、条件に一致したリクエストを対応するターゲットグループへ転送する。"
+    },
+    {
+     "key": "D",
+     "text": "Application Load Balancerのデフォルトルールで、すべてのリクエストを1つのターゲットグループへ転送する。"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Amazon CloudFrontのキャッシュビヘイビアは、パスパターンに応じてオリジンを選択する。",
+     "reason": "この案はCloudFrontディストリビューションを入口にします。問題ではクライアントがリージョン内のApplication Load Balancerに直接接続し、別の入口サービスを追加しないことが要件です。CloudFrontを利用する構成はこの要件に合いません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "Amazon Route 53の加重ルーティングは、設定した重みに基づいて複数のリソースへトラフィックをルーティングする。",
+     "reason": "加重ルーティングが振り分けるのはレコードに設定した重みに基づくトラフィックです。要件は、Application Load Balancerが受信した各HTTP/HTTPSリクエストのホスト名とパスに基づく振り分けです。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "Application Load Balancerのリスナールールでは、ホスト名とパスの条件を使い、条件に合うリクエストを指定したターゲットグループへ転送できる。",
+     "reason": "Application Load Balancerのリスナールールにhost-header条件とpath-pattern条件を設定し、forwardアクションで対応するターゲットグループへ転送すれば、指定された入口でリクエストごとに要件どおり振り分けられます。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Application Load Balancerのデフォルトルールは、指定されたアクションを実行し、ターゲットグループへ転送できる。",
+     "reason": "デフォルトルールには条件を設定できません。ホスト名とパスに応じて複数のターゲットグループへ振り分けるには、条件を設定できるデフォルト以外のリスナールールが必要です。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html",
+     "note": "デフォルト以外のリスナールールにはhost-headerやpath-patternの条件を設定でき、ルールでforwardアクションを実行できる。デフォルトルールには条件を設定できない。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-creating-console.html",
+     "note": "CloudFrontディストリビューションを作成し、利用者はディストリビューションのドメイン名または設定した独自ドメイン名でコンテンツへアクセスする。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html",
+     "note": "加重ルーティングではリソースごとに相対的な重みを設定し、その重みに基づいてトラフィックを振り分ける。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T15:31:01+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T15:31:38+09:00",
+    "verdict": "supported",
+    "summary": "本文は、ALBのデフォルト以外のルールでホスト名とパスの条件を使い、forwardアクションを実行できることを示しており、Cを裏付けます。AはCloudFrontを入口にする点が要件に合わず、Bの加重ルーティングはレコードの重みに基づき、Dのデフォルトルールには条件を設定できないため、本文からCだけが要件を満たすと判断できます。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html",
+      "final_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html",
+      "sha256": "be209f7b5f37607cd35e63f07677f86698d0392fb538541326cdf0e3dce21ea2",
+      "retrieved_at": "2026-11-16T06:29:18+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-creating-console.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-creating-console.html",
+      "sha256": "d255aecc7e33df07f1d0f488f5abe2113fb17a6cd353cbf2f23334df63d5ce6e",
+      "retrieved_at": "2026-11-16T06:31:01+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html",
+      "final_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html",
+      "sha256": "d7b7b1193c7e6cdb3ca564d2ecdc67f5c76115f29d562dc7210eb8e6cfe1e210",
+      "retrieved_at": "2026-11-16T06:31:01+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html",
+      "quote": "Each rule other than the default rule can optionally include one of the following conditions: host-header, http-request-method,\npath-pattern, and source-ip.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html",
+      "quote": "Each rule must include exactly one of the following actions: forward,\nredirect, or fixed-response, and it must be the last\naction to be performed.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html",
+      "quote": "The default\nrule can't have conditions or transforms.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html",
+      "quote": "Amazon Route 53 sends traffic to a resource based on the weight you assign to the record as a share of the total weight for\nall records in the group:",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "e60c513d9fb272a35a86e5c0bead050cba51457631c58fbe13e2f85f712c40b0",
+    "at": "2026-11-16T15:43:33+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g08:q07",
+   "no": 7,
+   "task": "4.3",
+   "topic": "RDSの長期稼働割引",
+   "stem": "ある企業は、Amazon RDS for PostgreSQL のDBインスタンスを本番環境で24時間稼働させています。今後3年間、AWSリージョン、DBエンジン、インスタンスクラスを変更せずに運用する予定です。DBインスタンスの時間料金を下げることを最優先し、3年間の利用コミットメントを受け入れられます。要件に最も合う方法はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "同じリージョンとインスタンスクラスに対する Amazon RDS Reserved DB Instance を3年間の期間で購入する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon RDS On-Demand Capacity Reservation を3年間維持し、DBインスタンスの容量を確保する。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon RDS のオンデマンドDBインスタンスを継続して利用する。"
+    },
+    {
+     "key": "D",
+     "text": "Compute Savings Plans に3年間コミットする。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Amazon RDS Reserved DB Instance は、対象となるDBインスタンスのオンデマンド時間料金に割引を適用する。",
+     "reason": "Reserved DB Instance は1年または3年の期間で購入でき、オンデマンド料金より割引されます。リージョンとインスタンスクラスを維持する予定で、3年間のコミットメントも受け入れられるため、要件に合います。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "On-Demand Capacity Reservation は、指定したリージョンやアベイラビリティーゾーンで利用するDBインスタンスのコンピューティング容量を確保する。",
+     "reason": "Capacity Reservation は容量を確保しますが、課金割引は提供しません。DBインスタンスの時間料金を下げるという要件を満たしません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "オンデマンドDBインスタンスは、DBインスタンスのクラスに基づいて課金される。",
+     "reason": "オンデマンド利用を継続する方法であり、3年間の利用コミットメントによるReserved DB Instanceの割引を適用しません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Compute Savings Plans は、対象となるコンピューティング利用料金を割り引く。",
+     "reason": "Compute Savings Plans の対象は Amazon EC2、AWS Lambda、AWS Fargate の利用です。Amazon RDS のDBインスタンス料金には適用されません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+     "note": "Reserved DB Instance は1年または3年の期間で利用でき、オンデマンド料金に対する割引を提供します。割引はDBインスタンスの時間利用料金に適用されます。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/capacity-reservations.getting-started.html",
+     "note": "Amazon RDS Capacity Reservation は容量を確保しますが、課金割引は提供しません。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-services.html",
+     "note": "Compute Savings Plans の対象は Amazon EC2、AWS Lambda、AWS Fargate の利用です。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T15:32:38+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T15:33:15+09:00",
+    "verdict": "supported",
+    "summary": "正答Aは、3年間のReserved DB InstanceがオンデマンドDBインスタンス料金に割引を適用し、対象のリージョンやDBエンジン、インスタンス型の一致が必要という本文の説明に合います。Bは容量確保のみで割引がなく、Dの対象サービスにRDSは含まれません。Cの結論も本文と整合しますが、クラスに基づく課金という細部は本文から判断できません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+      "sha256": "724d6ece38ed088d0a148555e38d088deeafc160c317f4801bf96f3ca29621a8",
+      "retrieved_at": "2026-11-16T06:32:38+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/capacity-reservations.getting-started.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/capacity-reservations.getting-started.html",
+      "sha256": "b5818c6df7d849f5f2f69ece5df4630de5111254b779f533492d4bfbbc221421",
+      "retrieved_at": "2026-11-16T06:32:38+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-services.html",
+      "final_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-services.html",
+      "sha256": "753736fb1118fa640e25d091175d14ecda35c8f38b010aadcd64369c963ce2cc",
+      "retrieved_at": "2026-11-16T06:32:39+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+      "quote": "Reserved DB instances provide you with a significant discount compared to on-demand DB instance pricing. Reserved DB instances are not physical instances, but rather a billing discount applied to the use of certain on-demand DB instances in your account.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/capacity-reservations.getting-started.html",
+      "quote": "No billing discount. You can combine Capacity Reservations with Database Savings Plans or Reserved DB instances to receive a discount.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-services.html",
+      "quote": "Compute Savings Plans apply to usage across Amazon EC2, AWS Lambda, and AWS Fargate.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "dd955aa37f9268c1b18d6fc2d6468f261626bb6439dcc92016da8767e9244678",
+    "at": "2026-11-16T15:43:33+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g08:q08",
+   "no": 8,
+   "task": "2.1",
+   "topic": "Lambda同時実行数でDB保護",
+   "stem": "ある会社は、API Gateway から AWS Lambda を同期的に呼び出す注文照会 API を運用しています。Lambda は実行ごとに Amazon RDS へ1つの接続を開きます。データベースの接続上限は100で、他の処理用に20接続を確保する必要があります。利用者には注文照会の結果を同じHTTP応答で返す必要があり、アクセス急増時にもデータベースの接続上限を超えないようにします。最も適切な設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Lambda 関数にプロビジョニングされた同時実行数を80設定する"
+    },
+    {
+     "key": "B",
+     "text": "Lambda 関数の予約済み同時実行数を80に設定する"
+    },
+    {
+     "key": "C",
+     "text": "API Gateway から Lambda を非同期に呼び出し、Lambda のイベントソースに Amazon SQS を追加して最大同時実行数を80に設定する"
+    },
+    {
+     "key": "D",
+     "text": "Lambda 関数の予約済み同時実行数を120に設定する"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "プロビジョニングされた同時実行数を80に設定する。",
+     "reason": "プロビジョニングされた同時実行数は、事前に初期化しておく実行環境の数です。これを超えるトラフィックはオンデマンドの実行環境で処理されるため、同時実行数の上限としては機能せず、DB接続数を80以下に制限できません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "予約済み同時実行数を80に設定する。",
+     "reason": "予約済み同時実行数は関数の最大同時実行数を制限できます。1実行につき1接続なので最大80接続となり、他の処理用の20接続を残してもDBの接続上限100を超えません。同期呼び出しを維持できます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "API Gateway から Lambda を非同期に呼び出し、Amazon SQS のイベントソース最大同時実行数を80に設定する。",
+     "reason": "SQSイベントソースの最大同時実行数は、そのイベントソースが関数を呼び出す同時実行数を制限します。しかし、API Gateway のLambda非同期統合ではフロントエンドのREST APIメソッドは処理結果を返さないため、結果を同じHTTP応答で返す要件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "予約済み同時実行数を120に設定する。",
+     "reason": "予約済み同時実行数は関数の最大同時実行数を制限しますが、120では最大120実行となり得ます。1実行につき1接続のため、他の処理用の20接続を含めると接続上限100を超える可能性があります。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+     "note": "予約済み同時実行数は関数の最大同時実行数を定める。プロビジョニング済み同時実行数を使い切った場合、予約済み同時実行数を設定していなければオンデマンド同時実行数が使われる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html",
+     "note": "SQSイベントソースの最大同時実行数は、そのイベントソースが関数を呼び出す同時実行数を制限する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-integration-async.html",
+     "note": "API GatewayのLambda統合は既定で同期呼び出し。非同期呼び出しではフロントエンドREST APIメソッドは結果を返さない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T15:36:16+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T15:36:49+09:00",
+    "verdict": "supported",
+    "summary": "本文は、予約済み同時実行数が関数の最大同時実行数を制限することと、プロビジョニングされた同時実行数を超えて未予約の同時実行数が使われる場合があることを示しています。さらに、API Gatewayの非同期呼び出しでは処理結果がHTTP応答として返らず、SQSの最大同時実行数はSQSイベントソースからの呼び出しに適用されます。したがって、作問者の正答Bと選択肢ごとの判断は本文に裏付けられ、正答は一意です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "final_url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "sha256": "27cd075e94eaa804db824c8592c8575ea0d374c945ef5608db3281f58d8397e4",
+      "retrieved_at": "2026-11-16T06:36:16+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html",
+      "final_url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html",
+      "sha256": "45dcecd2ea5c8153e52e807bbd1d7d9bdf5723c8178e097dbcfa1481e57c6746",
+      "retrieved_at": "2026-11-15T12:56:23+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-integration-async.html",
+      "final_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-integration-async.html",
+      "sha256": "8529588928479dd74d84f18cdfcc2012da4f2cf8fec362c57874717e5687082e",
+      "retrieved_at": "2026-11-14T13:33:42+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "quote": "Reserved concurrency sets the maximum and minimum number of concurrent instances that you want to allocate to your Event Function.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "quote": "However, since there's still unreserved concurrency available, Lambda can use this to handle additional requests to function-orange (there's no throttling).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-integration-async.html",
+      "quote": "In this case, the backend Lambda function is invoked asynchronously, and the front-end REST API method doesn't return the result.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html",
+      "quote": "The maximum concurrency setting limits the number of concurrent instances of the function that an Amazon SQS event source can invoke.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "9469228c120733c05169e597602e4c1fd718e305acd5c18e64db0b60780f9159",
+    "at": "2026-11-16T15:43:33+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g08:q09",
+   "no": 9,
+   "task": "2.2",
+   "topic": "両リージョンでの同時処理",
+   "stem": "あるグローバルな注文サービスは、2つの AWS リージョンで同じアプリケーションを稼働させています。通常時から両リージョンで読み取りと書き込みを処理し、どちらか一方のリージョンが利用できなくなった場合も、残るリージョンでサービスを継続する必要があります。データはリージョン間で複製されるまでの遅延を許容でき、特定のリージョンを唯一の書き込み先にする要件はありません。この要件を満たす設計を2つ選んでください。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "各リージョンのアプリケーションロードバランサーを指すRoute 53レコードを重み付けルーティングで作成し、両方に重みを設定してヘルスチェックを関連付ける。"
+    },
+    {
+     "key": "B",
+     "text": "Route 53のフェイルオーバールーティングで一方をプライマリ、もう一方をセカンダリに設定し、プライマリが利用できなくなったときだけセカンダリへ切り替える。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon DynamoDB Global Tablesを2リージョンに構成し、各リージョンのアプリケーションがそのリージョンのレプリカに読み書きする。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon Aurora Global Databaseを2リージョンに構成し、各リージョンのアプリケーションがそのリージョンのクラスターに書き込む。"
+    },
+    {
+     "key": "E",
+     "text": "Amazon DynamoDB Global Tablesを2リージョンに構成するが、アプリケーションの全リクエストは一方のリージョンだけで処理し、もう一方のレプリカは待機させる。"
+    }
+   ],
+   "answer": [
+    "A",
+    "C"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "重み付けルーティングで両リージョンを通常時のルーティング対象にし、ヘルスチェックを設定する。",
+     "reason": "Route 53では、フェイルオーバー以外のルーティングポリシーを使ってアクティブ・アクティブ構成を作成できます。重み付けルーティングは複数のリソースへトラフィックを配分でき、ヘルスチェックで異常なエンドポイントを応答対象から外せます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "プライマリを通常時の処理先とし、障害時にセカンダリへ切り替える。",
+     "reason": "Route 53のフェイルオーバールーティングはアクティブ・パッシブ構成向けで、プライマリが正常な間はセカンダリが待機します。両リージョンで通常時から処理する要件に合いません。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "各リージョンのアプリケーションがローカルのDynamoDBレプリカを読み書きし、Global Tablesでデータを複製する。",
+     "reason": "DynamoDB Global Tablesはマルチリージョン・マルチアクティブ構成を提供し、いずれかのレプリカへの書き込みを他リージョンのレプリカへ複製します。両リージョンで通常時から書き込みを処理する要件に合います。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Aurora Global Databaseの各リージョンで書き込みを処理する。",
+     "reason": "Aurora Global Databaseでは書き込みを行うプライマリリージョンが1つで、セカンダリリージョンは読み取り専用です。両リージョンでそれぞれ書き込みを処理する要件を満たしません。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "データは2リージョンに複製するが、通常時のリクエストは一方のリージョンだけで処理する。",
+     "reason": "Global Tablesによるデータ複製は行われますが、全リクエストを一方に集約するため、もう一方のリージョンが通常時からアプリケーション処理を担う要件を満たしません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+     "note": "アクティブ・アクティブはフェイルオーバー以外のルーティングポリシーで構成でき、フェイルオーバーはプライマリと待機系のアクティブ・パッシブ構成に使う。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.html",
+     "note": "Global Tablesは複数リージョンのレプリカを持ち、任意のレプリカへの書き込みを他リージョンへ複製する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+     "note": "Aurora Global Databaseは書き込み可能なプライマリリージョンと読み取り専用のセカンダリリージョンで構成される。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T15:38:44+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T15:39:37+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答A・Cは、Route 53のアクティブ・アクティブ構成とDynamoDB Global Tablesのレプリカへの読み書きについて、本文から裏付けられます。BとDは通常時に両リージョンで書き込みを処理する要件に合わず、Eも通常時に一方だけで処理するため、提示された要件ではA・Cに絞られます。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+      "final_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+      "sha256": "ef9d9314d16ba25bbb5c9e033336b0ba575fabd4dea81057c1d0a951b85f2a26",
+      "retrieved_at": "2026-11-15T12:15:14+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.html",
+      "final_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.html",
+      "sha256": "9b29c5a96b927b58183d1896f9fd439b373f775163f9424bf8ab775002ccc102",
+      "retrieved_at": "2026-11-16T06:38:44+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "sha256": "355f883be8aeda142676213000c90ec2b8bc1246cc56b6a7bdd5e6f7d3d21150",
+      "retrieved_at": "2026-11-16T03:37:43+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+      "quote": "When a resource becomes unavailable, Route 53 can detect that it's unhealthy and stop including it when responding to queries.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.html",
+      "quote": "An application can read and write data to any replica table. DynamoDB supports eventually consistent reads across Regions, but does not support strongly consistent reads across Regions.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "quote": "An Aurora global database consists of one primary AWS Region where your data is written, and up to 10 read-only secondary AWS Regions.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "bff01df6b4284b1efc4c2929836a2b5983266c8bbe6fa0e123826ba41c738e3c",
+    "at": "2026-11-16T15:43:33+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g08:q10",
+   "no": 10,
+   "task": "1.2",
+   "topic": "AWSサービス向けインターフェイスエンドポイント",
+   "stem": "ある企業では、プライベートサブネット内のアプリケーションから AWS Secrets Manager API を呼び出して認証情報を取得します。アプリケーションにパブリック IP アドレスを割り当てず、インターネットゲートウェイや NAT デバイスを経由しないプライベート接続が必要です。また、接続先は AWS Secrets Manager API であり、Gateway Load Balancer の背後にあるカスタムアプリケーションや仮想アプライアンスではありません。どの設計が要件を満たしますか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Secrets Manager 用のゲートウェイエンドポイントを作成し、サブネットのルートテーブルに関連付ける。"
+    },
+    {
+     "key": "B",
+     "text": "AWS PrivateLink を利用する Secrets Manager のインターフェイス VPC エンドポイントを作成し、プライベート DNS を有効にする。"
+    },
+    {
+     "key": "C",
+     "text": "Secrets Manager のパブリックサービスエンドポイントへの通信を、NAT Gateway とインターネットゲートウェイ経由でルーティングする。"
+    },
+    {
+     "key": "D",
+     "text": "Gateway Load Balancer エンドポイントを作成し、そこから Secrets Manager API に直接接続する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Secrets Manager 用のゲートウェイエンドポイントを作成し、ルートテーブル経由で接続する。",
+     "reason": "ゲートウェイエンドポイントが接続先として提供するのは Amazon S3 と Amazon DynamoDB です。Secrets Manager API への接続要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "AWS PrivateLink を利用する Secrets Manager のインターフェイス VPC エンドポイントを作成し、プライベート DNS を有効にする。",
+     "reason": "Secrets Manager にはインターフェイス VPC エンドポイントを作成できます。AWS PrivateLink により、パブリック IP アドレス、インターネットゲートウェイ、NAT デバイスを使わずに API へプライベート接続できます。プライベート DNS を有効にすると、リージョンの標準 DNS 名で API に接続できます。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "NAT Gateway とインターネットゲートウェイを経由して、Secrets Manager のパブリックサービスエンドポイントへ接続する。",
+     "reason": "AWS のパブリックサービスエンドポイントへプライベートサブネットから接続するこの経路は、NAT Gateway とインターネットゲートウェイを経由します。どちらも経由しないという要件に合いません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Gateway Load Balancer エンドポイントを介して Secrets Manager API に接続する。",
+     "reason": "Gateway Load Balancer エンドポイントは、Gateway Load Balancer の背後でホストされるカスタムアプリケーションへの接続に使います。接続先は Secrets Manager API であり、そのようなカスタムアプリケーションや仮想アプライアンスではないため、要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html",
+     "note": "Secrets Manager へのインターフェイス VPC エンドポイントは AWS PrivateLink を利用し、インターネットゲートウェイや NAT デバイス、パブリック IP アドレスなしでプライベート接続できる。プライベート DNS を有効にすると、リージョンの標準 DNS 名で API に接続できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html",
+     "note": "プライベートサブネットから AWS サービスのパブリックエンドポイントへ接続する経路は、NAT Gateway、VPC のインターネットゲートウェイを経由する。AWS PrivateLink ではインターフェイス VPC エンドポイントを使って AWS サービスへ接続する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-outbound-network-traffic/accessing-aws-resources.html",
+     "note": "ゲートウェイエンドポイントは Amazon S3 と Amazon DynamoDB 向け。Gateway Load Balancer エンドポイントは Gateway Load Balancer の背後にあるカスタムアプリケーション向け。インターフェイスエンドポイントは AWS PrivateLink 対応サービス向け。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T15:42:44+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T15:43:15+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答 B は、Secrets Manager のインターフェイス VPC エンドポイントと PrivateLink によるプライベート接続、およびプライベート DNS の説明で裏付けられます。A・C・D の判断も根拠ページ本文と合致し、要件を満たす選択肢は B のみです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html",
+      "final_url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html",
+      "sha256": "a3c5084b5114142d8c80a56885c511461d250f2b7a8723592f3b8473b869d813",
+      "retrieved_at": "2026-11-16T06:40:54+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html",
+      "sha256": "09dae7442ffcdeb9228a9727f899560e4179473e3ff42327c49d37708a43b529",
+      "retrieved_at": "2026-11-16T06:42:45+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-outbound-network-traffic/accessing-aws-resources.html",
+      "final_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-outbound-network-traffic/accessing-aws-resources.html",
+      "sha256": "b4d27ad9896f4b573ff23ccb76d23f73260dc8831d2aab6681cda90f1e3a93e8",
+      "retrieved_at": "2026-11-16T06:40:54+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html",
+      "quote": "You can establish a private connection between your VPC and Secrets Manager by creating an interface VPC endpoint. Interface endpoints are powered by AWS PrivateLink, a technology that enables you to privately access Secrets Manager APIs without an internet gateway, NAT device, VPN connection, or Direct Connect connection.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html",
+      "quote": "If you enable private DNS for the endpoint, you can make API requests to Secrets Manager using its default DNS name for the Region, for example, secretsmanager.us-east-1.amazonaws.com.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-outbound-network-traffic/accessing-aws-resources.html",
+      "quote": "Gateway endpoints provide reliable connectivity to Amazon S3 and Amazon DynamoDB specifically.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html",
+      "quote": "Traffic to an AWS service from an instance in a private subnet is routed to a NAT gateway, then to the internet gateway for the VPC, and then to the AWS service.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-outbound-network-traffic/accessing-aws-resources.html",
+      "quote": "Gateway Load Balancer endpoints connect VPCs to custom applications that are hosted behind a Gateway Load Balancer.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "a3cb3fa0eb09e5f129bdf87171959070377646f1b81f67feb6041b35fa6fcfea",
+    "at": "2026-11-16T15:43:33+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}

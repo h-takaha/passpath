@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 
 from app.content.catalog import Catalog, normalize_choice
 from app.main import create_app
+from tools.generate import pages
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTH = {"Authorization": "Basic " + base64.b64encode(b"admin:pw").decode()}
@@ -65,7 +66,7 @@ def test_generated_pool_in_repo_is_well_formed():
     items = cat.pools["aws-saa-gen"]
     assert items and all(i["provenance"] == "ai_generated" and i["format"] == "mcqx" for i in items)
     for i in items:
-        assert i["sources"] and all(s["url"].startswith("https://docs.aws.amazon.com/") for s in i["sources"])
+        assert i["sources"] and all(pages.allowed(s["url"]) for s in i["sources"])  # docs.aws.amazon.com と aws.amazon.com のFAQ等
         assert i["field_provenance"] == "generated" and i["field"] == i["task"]
         assert {r["key"] for r in i["rationale"]} == {c["key"] for c in i["choices"]}
         assert {r["key"] for r in i["rationale"] if r["correct"]} == set(i["answer"].split(","))

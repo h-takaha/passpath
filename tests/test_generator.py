@@ -140,6 +140,7 @@ def test_generate_follows_blueprint_and_record_fills_it(env):
               "select": 1, "guide": "x", "items": []}
              for g in tax["groups"] for f in g["fields"] for t in [f["id"]] for k in (1, 2)]
     slots[0]["items"] = ["gen:aws-saa:2026g00:q99"]  # 1.1-01 は埋まっている
+    next(s for s in slots if s["id"] == "1.2-01")["docs"] = [URL]  # 根拠ページを指定した論点
     saa.save_blueprint({"slots": slots})
     plan = saa.plan_blueprint(saa.load_blueprint(), tax, 3)
     assert [p["blueprint"] for p in plan] == ["1.2-01", "1.3-01", "2.1-01"]  # 埋まった割合の低いタスクから
@@ -152,6 +153,7 @@ def test_generate_follows_blueprint_and_record_fills_it(env):
     replies += [ITEM, ground_reply()]
     assert run(["generate", "--batch", "2026g05", "--count", "1", "--revisions", "0"]) == 0
     assert "論点1.2-1" in seen[0] and "設計表 1.2-01" in seen[0]
+    assert "【根拠ページ（sources に必ず含める）】\n- " + URL in seen[0]
     assert run(["record-review", "--batch", "2026g05", "--accept", "c01", "--reviewer", "claude-test"]) == 0
     bp = saa.load_blueprint()
     assert next(s for s in bp["slots"] if s["id"] == "1.2-01")["items"] == ["gen:aws-saa:2026g05:q01"]

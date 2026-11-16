@@ -93,15 +93,16 @@ def plan_blueprint(bp: dict, taxonomy: dict, count: int) -> list[dict]:
         g, f = fields[t]
         out.append({"group": g["name"], "task": t, "task_name": f["name"], "task_desc": f.get("desc", ""),
                     "blueprint": s["id"], "topic": s["topic"], "point": s["point"],
-                    "services": s.get("services", []), "select": s["select"]})
+                    "services": s.get("services", []), "select": s["select"], "docs": s.get("docs", [])})
     return out
 
 
 def focus(slot: dict) -> str:
     if not slot.get("blueprint"):
         return ""
+    docs = prompts.FOCUS_DOCS.format(urls="\n".join(f"- {u}" for u in slot["docs"])) if slot.get("docs") else ""
     return prompts.FOCUS.format(id=slot["blueprint"], topic=slot["topic"], point=slot["point"],
-                                services="、".join(slot.get("services") or []) or "（指定なし）")
+                                services="、".join(slot.get("services") or []) or "（指定なし）") + docs
 
 
 # --- 候補の保存 --------------------------------------------------------------------------

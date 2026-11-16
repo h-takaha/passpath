@@ -7,13 +7,20 @@ AWS公式ドキュメントのURLを必ず付けさせる。
 """
 from __future__ import annotations
 
-PROMPT_VERSION = "saa-gen-2026-11-16.2"
+PROMPT_VERSION = "saa-gen-2026-11-16.3"
 
 # 設計表（saa_blueprint.json）の論点を指定するときに、GENERATE の {focus} へ入れる
 FOCUS = """【この問題の論点（設計表 {id}）】{topic}
 【正答の決め手】{point}
 【主なサービス】{services}
 この論点と決め手のとおりに作ること。別の論点にしない。
+"""
+
+# 設計表の論点に docs（根拠ページ）があるときに FOCUS の後へ足す。照合はツールが取得した本文だけで判定するため、
+# 決め手と誤答の制約が書かれたページを先に決めておく（3.4 の CloudFront・Global Accelerator が根拠ページ違いで3回落ちた）
+FOCUS_DOCS = """【根拠ページ（sources に必ず含める）】
+{urls}
+正答と誤答の判断は、できるだけこれらのページに書かれた事実で説明できるようにすること。
 """
 
 SYSTEM = """あなたは AWS Certified Solutions Architect - Associate（SAA-C03）の練習問題を作る出題者です。
