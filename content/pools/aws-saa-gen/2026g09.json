@@ -1,0 +1,1045 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g09",
+ "exam_label": "生成09",
+ "exam_name": "SAA-C03 生成問題（2026g09）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g09:q01",
+   "no": 1,
+   "task": "4.2",
+   "topic": "開発環境の夜間停止",
+   "stem": "ある会社では、EBS-backed の Amazon EC2 インスタンスを開発環境として利用しています。開発者が利用するのは平日の 9 時から 18 時までで、夜間や週末の利用はありません。負荷検証では現在のインスタンスタイプが必要と確認されており、営業時間中は必要な容量を確実に利用できる状態に保つ必要があります。また、長期の時間単位の利用コミットメントは避け、未使用時間帯のインスタンス使用料を抑えることを優先します。担当者の毎日の手作業を必要としない方法として、最も適切なのはどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon EC2 Instance Savings Plans を購入し、インスタンスの利用料金に割引を適用する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon EventBridge のスケジュールから AWS Lambda を実行し、平日の 9 時にインスタンスを起動して、18 時に停止する。"
+    },
+    {
+     "key": "C",
+     "text": "インスタンスタイプを小さく変更し、夜間や週末もインスタンスを実行したままにする。"
+    },
+    {
+     "key": "D",
+     "text": "担当者が平日の 18 時にインスタンスを手動で停止し、翌朝に手動で起動する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Savings Plans は時間単位のコンピューティング利用コミットメントと引き換えに割引を提供する。",
+     "reason": "問題では長期の時間単位の利用コミットメントを避ける要件がある。Savings Plans は 1 年または 3 年のコミットメントを伴うため、この条件に合わない。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "EventBridge のスケジュールと Lambda で、平日の始業時に起動し、終業時に停止する。",
+     "reason": "AWS は Lambda と EventBridge のルールで EC2 インスタンスをスケジュールに従って停止・起動できると説明している。停止中はインスタンス使用料が発生せず、EBS ボリュームの保存料は発生する。必要なインスタンスタイプを営業時間中に使えるようにしながら、未使用時間帯のインスタンス使用料を抑えられる。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "インスタンスタイプを小さくして、インスタンスを夜間や週末も実行する。",
+     "reason": "負荷検証で現在のインスタンスタイプが必要と確認されているため、小さいタイプでは営業時間中に必要な容量を満たさない。また、夜間や週末も実行を続けるため、未使用時間帯のインスタンス使用料を抑える要件にも合わない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "担当者が毎日手動でインスタンスを停止し、翌朝に起動する。",
+     "reason": "手動停止・起動は未使用時間帯のインスタンス使用料を抑えられるが、毎日の担当者の手作業が必要になる。手作業を必要としない方法という要件に合わない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html",
+     "note": "EBS-backed インスタンスは停止・起動でき、Lambda と EventBridge のルールでスケジュールに従った停止・起動を設定できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html",
+     "note": "停止中はインスタンス使用料やデータ転送料は発生せず、EBS ストレージの料金は発生する。起動後は実行時間に応じて課金される。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+     "note": "Savings Plans は 1 年または 3 年、時間単位で指定したコンピューティング利用量をコミットする料金モデル。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T19:07:53+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T19:08:29+09:00",
+    "verdict": "supported",
+    "summary": "正答 B は、Lambda と EventBridge によるスケジュール停止・起動が本文に記載されており、停止中の使用料が発生しないという説明とも整合するため裏付けられる。A は長期コミットメントの要件に合わず、C は問題文の必要容量の前提に反し、D は手作業を要するため、要件を満たす選択肢は B だけである。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html",
+      "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html",
+      "sha256": "26c4c9eaf87c2bd656c9f22b2b687cda8493a9936f710208497e97baf8908ad1",
+      "retrieved_at": "2026-11-16T10:06:00+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html",
+      "final_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html",
+      "sha256": "f8e664eff23c4ea9fb4194312202e8ef5c15c8fa62495f419339ee40e7996e23",
+      "retrieved_at": "2026-11-16T10:07:53+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+      "final_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+      "sha256": "5050091b96a26fab7dfd62f1d22d0856744aff090b9e8949e0ac20b520f79640",
+      "retrieved_at": "2026-11-15T08:24:25+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html",
+      "quote": "You can automate stopping and starting instances with the following services:\nInstance Scheduler on AWS",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html",
+      "quote": "AWS Lambda and an Amazon EventBridge rule\nYou can use Lambda and an EventBridge rule to stop and start your instances on a\nschedule.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html",
+      "quote": "You are not charged for usage or data\ntransfer fees for a stopped instance. Charges are incurred to store Amazon EBS storage\nvolumes.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+      "quote": "Savings Plans provide savings beyond On-Demand rates in exchange for a commitment of using a\nspecified amount of compute power (measured per hour) for a one or three year period.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "e2a98aa0d0f58e184882cadc502a8902c460f220b26852aed56816201793d960",
+    "at": "2026-11-16T19:24:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g09:q03",
+   "no": 3,
+   "task": "1.3",
+   "topic": "ACM証明書の自動更新",
+   "stem": "ある企業は、Route 53で管理する公開ドメインを使ったWebアプリケーションをApplication Load Balancer（ALB）で公開しています。TLS証明書の期限切れによる停止を避けるため、証明書の更新時に担当者が検証操作を行わずに済む構成にしたいと考えています。要件を満たす方法はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "AWS Certificate Manager（ACM）で公開証明書をメール検証で発行し、ALBに関連付ける。"
+    },
+    {
+     "key": "B",
+     "text": "ACMで公開証明書をDNS検証で発行し、ALBに関連付ける。発行後も、ACMが提供したDNS CNAMEレコードを公開DNSに残す。"
+    },
+    {
+     "key": "C",
+     "text": "ACMで公開証明書をDNS検証で発行し、発行後にACMが提供したDNS CNAMEレコードを削除してからALBに関連付ける。"
+    },
+    {
+     "key": "D",
+     "text": "ACMで公開証明書をDNS検証で発行し、DNS CNAMEレコードを残す。証明書はACMに保管したまま、ALBには関連付けない。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "ACMのメール検証で発行した証明書をALBに関連付ける。",
+     "reason": "メール検証の場合、ACMは期限が近づくと更新通知を送り、ドメイン所有者がメール内のリンクから検証を行う必要があります。担当者の検証操作なしで更新する要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "ACMのDNS検証で発行した公開証明書をALBに関連付け、検証用CNAMEレコードを維持する。",
+     "reason": "DNS検証で発行され、AWSサービスで使用中であり、必要なACM提供のDNS CNAMEレコードが公開DNSから参照できる証明書は、ACMの自動更新の対象になります。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "DNS検証で証明書を発行した後、検証用CNAMEレコードを削除してALBに関連付ける。",
+     "reason": "ACMの自動更新では、必要なDNS CNAMEレコードが存在し、公開DNSから参照できることが条件です。レコードを削除すると、この条件を満たしません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "DNS検証用CNAMEレコードを維持するが、証明書をAWSサービスに関連付けずACMに保管する。",
+     "reason": "ACMの自動更新対象となるには、証明書がElastic Load BalancingやCloudFrontなどのACM統合AWSサービスに関連付けられている必要があります。ACMに保管するだけでは要件を満たしません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html",
+     "note": "DNS検証で発行した証明書の自動更新条件として、AWSサービスで使用中であること、および必要なACM提供DNS CNAMEレコードが公開DNSから参照できることを説明。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-renewal.html",
+     "note": "メール検証証明書ではドメイン所有者による更新操作が必要であること、DNS検証証明書ではCNAMEレコードの維持が必要であることを説明。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T19:10:57+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T19:11:29+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Bと、各選択肢の判断は根拠ページ本文の説明と食い違いません。本文の条件から、DNS検証用CNAMEレコードを公開DNSに残し、証明書をACM統合AWSサービスで使用するBが要件を満たす選択肢として一意に決まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html",
+      "final_url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html",
+      "sha256": "0afaf5b082913f4bcd68f591bc0aa4e3044f799ebd066a546433fcbe7fb3e345",
+      "retrieved_at": "2026-11-16T06:25:52+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-renewal.html",
+      "final_url": "https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-renewal.html",
+      "sha256": "ef4fc31c9b9986beb54e2ce83f51b20fb4cc92af5b4d36c477c1f8681417521a",
+      "retrieved_at": "2026-11-16T10:10:57+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html",
+      "quote": "The certificate is currently in use by an AWS service. All required ACM-provided DNS CNAME records (one for each unique Subject Alternative Name) are present and accessible via public DNS.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-renewal.html",
+      "quote": "Your certificate must be associated with an AWS service that is integrated with ACM.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-renewal.html",
+      "quote": "Renewing a certificate requires action by the domain owner. ACM begins sending renewal notices to the email addresses associated with the domain 45 days before expiration. The notifications contain a link that the domain owner can click for renewal.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "3d9223aca503b5dd948d16bf7c15290a2d852197ec9d30a4cf510df43c642d2b",
+    "at": "2026-11-16T19:24:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g09:q05",
+   "no": 5,
+   "task": "2.1",
+   "topic": "複数ノードで共有するキャッシュ",
+   "stem": "あるECサイトでは、複数のアプリケーションノードがAmazon Aurora PostgreSQLの商品カタログを読み取っています。同じ商品情報への読み取りが繰り返され、データは頻繁には更新されません。各ノードが同期的に同じキャッシュを参照し、キャッシュにデータがない場合はデータベースから取得してキャッシュへ格納する構成が必要です。要件に最も合う設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Amazon ElastiCacheをキャッシュ層として配置し、頻出する商品情報を複数のアプリケーションノードから参照する。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon DynamoDB Accelerator (DAX)を配置し、Aurora PostgreSQLの商品情報をキャッシュする。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon SQSキューに商品情報の読み取り要求を送り、コンシューマーが非同期に処理する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon SNSトピックに商品情報の読み取り要求を発行し、購読者へ非同期に配信する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Amazon ElastiCacheを商品情報の共有キャッシュ層にする。",
+     "reason": "ElastiCacheのクエリキャッシュは、同じクエリが繰り返され、データ変更が少ない読み取り中心のアプリケーションに適しています。キャッシュミス時にデータベースから結果を取得してキャッシュへ格納し、以後のクエリにキャッシュ結果を返せます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "DAXでAurora PostgreSQLの商品情報をキャッシュする。",
+     "reason": "DAXはDynamoDB互換のキャッシュサービスで、DynamoDBへのアクセスを高速化するものです。データソースがAurora PostgreSQLである要件には合いません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "SQSキューを使い、商品情報の読み取り要求を非同期に処理する。",
+     "reason": "Amazon SQSはメッセージキューであり、コンシューマーがメッセージを取得して非同期に処理する用途に適しています。この要件では各ノードが同期的に共有キャッシュから結果を読む必要があるため、キューによる非同期処理は合いません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "SNSトピックを使い、商品情報の読み取り要求を購読者へ非同期に配信する。",
+     "reason": "Amazon SNSはトピックを介して購読者へメッセージを非同期に配信するパブリッシュ・サブスクライブ型のサービスです。同期的に共有キャッシュから結果を読むという要件には合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+     "note": "同じクエリが繰り返され、データ変更が少ない読み取り中心のアプリケーションで、ElastiCacheのクエリキャッシュが有効。キャッシュミス時はDBから取得してキャッシュに格納する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+     "note": "DAXはDynamoDB互換のキャッシュサービスで、DynamoDBの読み取りワークロードを高速化する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html",
+     "note": "SQSはキューからコンシューマーが取得するメッセージング、SNSは購読者へ配信するパブリッシュ・サブスクライブ型のメッセージング。処理は非同期で、用途は非同期タスク処理や通知など。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T19:16:35+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T19:17:06+09:00",
+    "verdict": "supported",
+    "summary": "本文は、ElastiCacheのクエリキャッシュが、頻繁に繰り返され変更の少ない読み取りに適し、キャッシュミス時にデータベースから取得した結果を格納すると説明しています。DAXはDynamoDB向けで、SQSとSNSは非同期メッセージングの用途として記載されているため、作問者の正答と各選択肢の判断は本文に裏付けられています。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "sha256": "d91fea9594c0425e566ccf70a7ab5c06982cf22dd238425d3d5b1616c36e3cc8",
+      "retrieved_at": "2026-11-15T12:11:54+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+      "final_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+      "sha256": "6a389d55a3bf2feb792b28de0dd692cbde58e68ca4b4f2ae7c72a1234a010ec5",
+      "retrieved_at": "2026-11-15T08:24:22+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html",
+      "final_url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html",
+      "sha256": "f2488e11ae689ea079ed1d370b90a00e25ae25dc486fc34e18a2a74fd8a0bccc",
+      "retrieved_at": "2026-11-15T13:00:08+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+      "quote": "DAX is a DynamoDB-compatible caching service that enables you to benefit from fast in-memory performance for demanding applications.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/sns-or-sqs-or-eventbridge.html",
+      "quote": "Amazon SQS is a fully managed message queuing service that enables decoupling and scaling of microservices, distributed systems, and serverless applications. Amazon SNS is a fully managed publish-subscribe (pub/sub) messaging model that delivers messages to subscribed endpoints such as HTTP/HTTPS endpoints, email addresses, SMS, Amazon SQS queues, and AWS Lambda functions.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "1ea3c1bc430c4d26e0693f882f88513930adc78f24ee27cf70166568d9f374ec",
+    "at": "2026-11-16T19:24:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g09:q06",
+   "no": 6,
+   "task": "1.3",
+   "topic": "KMS鍵素材の自動ローテーション",
+   "stem": "ある企業は、保存データの暗号化に AWS KMS の対称カスタマーマネージドキーを使用しています。このキーの鍵素材は AWS KMS が生成したものです。企業は、既存のキーを使い続け、定期的な鍵素材の更新をオペレーターの手作業なしで行う必要があります。要件に最も合う設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "既存のKMSキーで自動キーローテーションを有効にする。"
+    },
+    {
+     "key": "B",
+     "text": "キーをAWSマネージドキーに置き換え、AWS KMSによる年次ローテーションを利用する。"
+    },
+    {
+     "key": "C",
+     "text": "既存のキーに外部からインポートした鍵素材を設定し、自動キーローテーションを有効にする。"
+    },
+    {
+     "key": "D",
+     "text": "既存のキーで自動キーローテーションを無効のままにし、オペレーターが毎年オンデマンドローテーションを実行する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "既存の対称カスタマーマネージドキーで自動キーローテーションを有効にする。",
+     "reason": "AWS KMSが生成した鍵素材を持つ対称カスタマーマネージドキーは自動ローテーションをサポートします。これにより、AWS KMSが定期的に鍵素材を更新し、オペレーターが更新を手作業で予定する必要がありません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "AWSマネージドキーに置き換えて、自動の年次ローテーションを使う。",
+     "reason": "AWSマネージドキーはAWS KMSによって年次ローテーションされますが、要件はカスタマーマネージドキーを使い続けることです。AWSマネージドキーではローテーションの有効・無効を利用者が設定できません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "外部からインポートした鍵素材を使うキーで自動ローテーションを有効にする。",
+     "reason": "インポートした鍵素材を持つKMSキーは自動ローテーションをサポートしません。要件の定期的な自動更新を満たせません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "オペレーターが毎年オンデマンドローテーションを実行する。",
+     "reason": "オンデマンドローテーションは鍵素材を更新できますが、毎年オペレーターが実行する手作業が必要です。手作業なしで定期更新する要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+     "note": "自動ローテーションはAWS生成の鍵素材を持つ対称カスタマーマネージドキーで利用できる。AWSマネージドキーは年次ローテーションされ、利用者はローテーションを有効・無効にできない。オンデマンドローテーションは別の操作として説明されている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+     "note": "カスタマーマネージドキーでは、利用者が鍵ポリシーの設定や鍵素材のローテーションなどを管理できる。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T19:18:02+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T19:18:33+09:00",
+    "verdict": "supported",
+    "summary": "正答Aは、AWS KMS生成の鍵素材を持つ対称カスタマーメイドキーで自動ローテーションがサポートされ、AWS KMSが更新を予定するという本文の説明に合致します。Bはカスタマーメイドキーを使い続ける条件を満たさず、Cは自動ローテーションの対象外、Dはオペレーターによる定期実行が必要です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+      "final_url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+      "sha256": "fd76e4ca5a9cc2841f2c9161bff8a8391047ce5cbfd9ee902911de89626ce695",
+      "retrieved_at": "2026-11-16T10:18:02+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+      "final_url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+      "sha256": "5448cc8c08d5c5aa603fe35e1c3f0f4b2cede4dd7967aa8b6016411169083656",
+      "retrieved_at": "2026-11-14T13:44:52+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+      "quote": "Automatic key rotation is supported only on symmetric encryption KMS keys with key material that AWS KMS generates (AWS_KMS\norigin).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+      "quote": "AWS KMS rotates the KMS key automatically on the next rotation date\ndefined by your rotation period. You don't need to remember or schedule the\nupdate.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+      "quote": "AWS KMS always rotates the key material for AWS managed KMS keys every year.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+      "quote": "All AWS managed keys are automatically rotated every year. You cannot change this\nrotation schedule.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "6b3fd27d1a8178b35fcbdd6621a128088dea0e285f5622d74a5c6e000d21febf",
+    "at": "2026-11-16T19:24:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g09:q07",
+   "no": 7,
+   "task": "2.2",
+   "topic": "AZごとの送信経路冗長化",
+   "stem": "ある企業は、2つのAvailability Zoneにあるプライベートサブネットでバッチ処理用のEC2インスタンスを稼働させています。インスタンスはパブリックIPv4アドレスを持たず、インターネット上の更新サーバーへIPv4で送信する必要があります。単一のAvailability Zoneに障害が発生しても、稼働を続けるAvailability Zoneからインターネットへの送信を継続できる構成にします。要件を満たすために実施する設定はどれですか。（2つ選択）",
+   "choices": [
+    {
+     "key": "A",
+     "text": "各Availability ZoneのパブリックサブネットにパブリックNAT Gatewayを1つずつ作成し、それぞれにElastic IPアドレスを関連付ける。"
+    },
+    {
+     "key": "B",
+     "text": "両方のプライベートサブネットのルートテーブルで、IPv4のデフォルトルートをAvailability Zone AのパブリックNAT Gatewayに向ける。"
+    },
+    {
+     "key": "C",
+     "text": "各プライベートサブネットのルートテーブルで、IPv4のデフォルトルートを同じAvailability ZoneにあるパブリックNAT Gatewayに向ける。"
+    },
+    {
+     "key": "D",
+     "text": "各プライベートサブネットのルートテーブルに、IPv4のデフォルトルートをインターネットゲートウェイに向ける設定を追加する。"
+    },
+    {
+     "key": "E",
+     "text": "各Availability ZoneにプライベートNAT Gatewayを作成し、プライベートサブネットからインターネットゲートウェイ経由で送信する。"
+    }
+   ],
+   "answer": [
+    "A",
+    "C"
+   ],
+   "select": 2,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "各Availability ZoneにパブリックNAT Gatewayを作成する。",
+     "reason": "NAT Gatewayは特定のAvailability Zoneに作成されます。各AZに配置することで、1つのAZのNAT Gatewayが使えなくなっても、残るAZのリソースが同じAZのNAT Gatewayを利用できる構成にできます。パブリックNAT Gatewayはパブリックサブネットに作成し、作成時にElastic IPアドレスを関連付けます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "両方のプライベートサブネットから、AZ AのNAT Gatewayを利用する。",
+     "reason": "複数AZのリソースが1つのNAT Gatewayを共有すると、そのNAT GatewayがあるAZの障害時に、他AZのリソースもインターネット接続を失います。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "各プライベートサブネットから、同じAZにあるNAT GatewayへIPv4のデフォルトルートを設定する。",
+     "reason": "プライベートサブネットからNAT Gateway経由でインターネットへ接続するには、ルートテーブルでIPv4のインターネット向け通信をNAT Gatewayに送ります。各AZのリソースが同じAZのNAT Gatewayを使う設定は、AZ単位の障害への耐性を高めます。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "プライベートサブネットからインターネットゲートウェイへ直接ルーティングする。",
+     "reason": "インターネットゲートウェイ経由でインターネットへアクセスするには、EC2インスタンスにパブリックIPv4アドレスまたはIPv6アドレスが必要です。パブリックIPv4アドレスを持たない要件には合いません。"
+    },
+    {
+     "key": "E",
+     "correct": false,
+     "claim": "プライベートNAT Gatewayからインターネットゲートウェイへ送信する。",
+     "reason": "プライベートNAT Gatewayは他のVPCやオンプレミスネットワークへの接続に使用できますが、プライベートNAT Gatewayからインターネットゲートウェイへルーティングした通信は、インターネットゲートウェイによってドロップされます。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+     "note": "NAT Gatewayは特定のAZに作成される。複数AZで1つのNAT Gatewayを共有すると、そのAZの障害時に他AZのリソースもインターネット接続を失うため、AZごとの作成と同じAZを使うルーティングが推奨されている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+     "note": "パブリックNAT Gatewayはパブリックサブネットに作成し、作成時にElastic IPアドレスを関連付ける。プライベートNAT Gatewayからインターネットゲートウェイへルーティングした通信はドロップされる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+     "note": "インターネットゲートウェイを使ってインターネットへアクセスするリソースにはパブリックIPv4アドレスまたはIPv6アドレスが必要。パブリックIPアドレスを割り当てない場合はNATデバイスを使用できる。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T19:19:41+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T19:20:17+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答A・Cは、各AZにパブリックNAT Gatewayを配置し、各プライベートサブネットから同じAZのGatewayを使うという本文の推奨に合致します。B・D・Eの誤りの判断も本文で裏付けられるため、正答は一意です。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+      "sha256": "af50e1c484cea7cdf537d158b676d5c421c2576818a51550319e04b8d36d3619",
+      "retrieved_at": "2026-11-16T10:19:41+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "sha256": "be0c5c2de22fad57d52987feafa98d869d426e69d375781a0a7ee617339015b0",
+      "retrieved_at": "2026-11-15T08:24:26+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+      "final_url": "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+      "sha256": "a8daa7dcf2f98405db2c7b7f1aafc70d85f555bbe274c7eec76cfe47e97a2dc2",
+      "retrieved_at": "2026-11-15T23:20:23+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+      "quote": "Each NAT gateway is created in a specific Availability Zone and implemented with redundancy in that zone. There is a quota on the number of NAT gateways that you can create in each Availability Zone.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+      "quote": "If you have resources in multiple Availability Zones and they share one NAT gateway, and if the NAT gateway's Availability Zone is down, resources in the other Availability Zones lose internet access. To improve resiliency, create a NAT gateway in each Availability Zone, and configure your routing to ensure that resources use the NAT gateway in the same Availability Zone.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "quote": "Public – (Default) Instances in private subnets can connect to the internet through a public NAT gateway, but the instances can't receive unsolicited inbound connections from the internet. You create a public NAT gateway in a public subnet and must associate an Elastic IP address with the NAT gateway at creation.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "quote": "You can't associate an Elastic IP address with a private NAT gateway. You can attach an internet gateway to a VPC with a private NAT gateway, but if you route traffic from the private NAT gateway to the internet gateway, the internet gateway drops the traffic.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/working-with-igw.html",
+      "quote": "For example, your EC2 instances must have a public IPv4 or IPv6 address, and the security groups for your instances must allow specific traffic to and from the internet.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "b3c3edaa715d94e05723542628a7114fd43c6e10c17a6b146803e90cea23bc25",
+    "at": "2026-11-16T19:24:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g09:q08",
+   "no": 8,
+   "task": "1.1",
+   "topic": "ルートユーザーのMFA設定",
+   "stem": "ある企業が新しいAWSアカウントを作成しました。従業員はAWS IAM Identity Center経由でアクセスし、MFAを使用しています。一方、アカウントのルートユーザーにはMFAが設定されていません。ルートユーザーの認証情報が漏えいした場合の不正アクセスリスクを下げるため、ルートユーザーのサインインにパスワードに加えて追加の認証要素を要求するには、どの対応が最も適切ですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "AWS Management Consoleでルートユーザーとしてサインインし、ルートユーザーのセキュリティ認証情報からMFAデバイスを登録する。"
+    },
+    {
+     "key": "B",
+     "text": "AWS IAM Identity Centerで従業員全員にMFAを要求する設定を行い、ルートユーザーには追加設定をしない。"
+    },
+    {
+     "key": "C",
+     "text": "IAMアカウントのパスワードポリシーで、パスワードの複雑さと変更要件を強化する。"
+    },
+    {
+     "key": "D",
+     "text": "IAMユーザーのパスワードポリシーに、ルートユーザーのパスワードも含めるよう設定する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "ルートユーザーにMFAデバイスを登録する。",
+     "reason": "AWSは、強い権限を持つルートユーザーの認証情報を保護するため、パスワードに加える第2の認証要素としてMFAを推奨しています。ルートユーザーのMFAはAWS Management Consoleから設定できます。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "従業員のAWS IAM Identity CenterアクセスにMFAを要求する。",
+     "reason": "この設定は従業員のサインインに関するものです。ルートユーザーの認証情報にMFAを追加する要件を満たすには、ルートユーザーにも別途MFAを設定する必要があります。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "IAMアカウントのパスワードポリシーを強化する。",
+     "reason": "IAMのアカウントパスワードポリシーはIAMユーザーのパスワードに適用されますが、ルートユーザーのパスワードには適用されません。また、追加の認証要素を設定する対応ではありません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "IAMユーザー向けのパスワードポリシーをルートユーザーにも適用する。",
+     "reason": "IAMのアカウントパスワードポリシーはルートユーザーのパスワードには適用されないため、この方法ではルートユーザーの認証情報を保護する要件を満たしません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+     "note": "ルートユーザーは特権操作を実行できるため、メールアドレスとパスワードに加える第2の認証要素としてMFAを追加することが重要と説明している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+     "note": "AWSアカウントのルートユーザーにMFAを有効化でき、MFAの種類としてパスキーとセキュリティキー、仮想認証アプリ、ハードウェアTOTPトークンを挙げている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
+     "note": "IAMアカウントのパスワードポリシーはIAMユーザー向けであり、AWSアカウントのルートユーザーパスワードには適用されないと明記している。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T19:21:14+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T19:21:45+09:00",
+    "verdict": "supported",
+    "summary": "本文は、ルートユーザーのサインインにパスワードに加えてMFAを設定することを明記し、ルートユーザー向けのコンソール設定手順も示しています。IAMパスワードポリシーはルートユーザーのパスワードには適用されないため、提示された選択肢ではAだけが要件を満たします。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "sha256": "607a691c9e27660d008a23fea0a9803491dfadbb4c2b41b01959ed8ec67efed7",
+      "retrieved_at": "2026-11-16T10:21:15+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "sha256": "e095def95157522cc56710a87ec7bad746c1d26d595f8d9712b0523f65a798e6",
+      "retrieved_at": "2026-11-16T10:21:15+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
+      "final_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
+      "sha256": "d908cf3f7c966913265d6f8ffbe0b2d003406858e8cfe81a0478eddc586f1fc7",
+      "retrieved_at": "2026-11-16T10:21:15+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "quote": "Because a root user can perform privileged actions, it's crucial to add MFA for the root user as a second authentication factor in addition to the email address and password as sign-in credentials.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html",
+      "quote": "You can enable MFA for the AWS account root user and IAM users. When you enable MFA for the root user, it only affects the root user credentials.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html",
+      "quote": "The IAM password policy does not apply to the AWS account root user password or IAM user access keys.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "9e336e90fb4758dd2183df1407d20007d9c9201019c1901ed53e209e0db6bfce",
+    "at": "2026-11-16T19:24:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g09:q09",
+   "no": 9,
+   "task": "1.2",
+   "topic": "DDoS保護レベルの強化",
+   "stem": "ある企業は、Amazon CloudFront の背後にあるインターネット公開アプリケーションを運用しています。AWS Shield Standard による保護に加えて、DDoS攻撃への保護を強化し、攻撃発生時に AWS Shield Response Team（SRT）の支援を受けられるようにしたいと考えています。企業は AWS Business Support plan を利用しています。要件に最も合う対応はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "AWS Shield Standard を有効にする。"
+    },
+    {
+     "key": "B",
+     "text": "AWS Shield Advanced にサブスクライブし、CloudFront ディストリビューションを保護対象に追加する。"
+    },
+    {
+     "key": "C",
+     "text": "AWS WAF の Web ACL を作成し、アプリケーションのリクエストにルールを適用する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon CloudFront を導入する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "AWS Shield Standard を有効にして、DDoS攻撃への保護を提供する。",
+     "reason": "AWS Shield Standard は AWS の顧客に自動で含まれ、一般的な DDoS 保護を提供します。追加の保護と SRT の支援を求める要件には、AWS Shield Advanced が適しています。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "AWS Shield Advanced にサブスクライブし、CloudFront ディストリビューションを保護対象に追加する。",
+     "reason": "AWS Shield Advanced は対象リソースへの拡張された DDoS 保護を提供し、CloudFront ディストリビューションを保護できます。また、SRT の支援を利用できます。企業は SRT 利用に必要な Business Support plan を利用しています。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "AWS WAF の Web ACL を作成し、アプリケーションのリクエストにルールを適用する。",
+     "reason": "AWS WAF の Web ACL は DDoS 攻撃の影響を抑える助けになりますが、設問が求める拡張された DDoS 保護と SRT の支援には AWS Shield Advanced が必要です。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Amazon CloudFront を導入する。",
+     "reason": "CloudFront は AWS Shield Advanced で保護できるリソースの一つですが、CloudFront の導入だけでは、設問が求める Shield Advanced の保護と SRT の支援を得る対応になりません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+     "note": "AWS Shield Standard は追加料金なしで自動的に含まれ、Shield Advanced は拡張された DDoS 保護と SRT の専用サポートを提供する。CloudFront ディストリビューションも Shield Advanced の保護対象。AWS WAF の Web ACL は DDoS 攻撃の影響を抑える助けになる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/waf/latest/developerguide/authorize-srt.html",
+     "note": "SRT の利用には Business Support plan または Enterprise Support plan が必要。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T19:22:31+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T19:23:10+09:00",
+    "verdict": "supported",
+    "summary": "作問者の正答Bは、CloudFrontディストリビューションがShield Advancedの保護対象であり、同サービスにSRTの専用サポートが含まれるという本文の記述で裏付けられます。Business SupportもSRT利用要件を満たします。選択肢Aの「有効にする」という操作は本文に記載がなく、Standardは自動的に含まれるとされていますが、Aを不正解とする判断自体は本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "final_url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "sha256": "4a75112b9ccc9b9c5ad65f5f72857b6dac120c450527cefb1eef27dde3dc9d3c",
+      "retrieved_at": "2026-11-15T09:46:41+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/authorize-srt.html",
+      "final_url": "https://docs.aws.amazon.com/waf/latest/developerguide/authorize-srt.html",
+      "sha256": "9d7113e536804ee061eab92edfbb21450c41847c0edc606c6e9afdea9a2dd425",
+      "retrieved_at": "2026-11-16T10:22:31+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "quote": "Shield Advanced provides expanded DDoS attack protection for your\nAmazon EC2 instances, Elastic Load Balancing load balancers, CloudFront distributions, Route 53 hosted zones, and AWS Global Accelerator standard accelerators.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "quote": "Shield Advanced options and features include automatic application layer DDoS mitigation, advanced event visibility, and dedicated\nsupport from the Shield Response Team (SRT).",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/authorize-srt.html",
+      "quote": "To use the services of the Shield Response Team (SRT), you must be subscribed to the Business Support\nplan or the Enterprise\nSupport plan.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "quote": "AWS Shield Standard is\nautomatically included at no extra cost beyond what you already pay for AWS WAF and your\nother AWS services.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "d40fc49f88eed94e4feac57d34bac84da6e6d6395901d0f132a02d79a552299d",
+    "at": "2026-11-16T19:24:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g09:q10",
+   "no": 10,
+   "task": "3.1",
+   "topic": "高IOPSデータベース向けEBS",
+   "stem": "ある企業は、I/O集約型のデータベースをNitroベースのEC2インスタンスで稼働させています。データベースのワークロードは16 KiBのランダムI/Oが中心で、単一のEBSボリュームから持続的に100,000 IOPSを得る必要があります。また、平均レイテンシーを1ミリ秒未満に抑える必要があります。要件を満たすボリュームタイプはどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "128 GiBのAmazon EBS gp3ボリュームを作成し、80,000 IOPSをプロビジョニングする"
+    },
+    {
+     "key": "B",
+     "text": "128 GiBのAmazon EBS io2ボリュームを作成し、100,000 IOPSをプロビジョニングする"
+    },
+    {
+     "key": "C",
+     "text": "128 GiBのAmazon EBS io1ボリュームを作成し、64,000 IOPSをプロビジョニングする"
+    },
+    {
+     "key": "D",
+     "text": "1 TiBのAmazon EBS gp2ボリュームを作成する"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "Amazon EBS gp3ボリュームは最大80,000 IOPSを提供する。",
+     "reason": "要件は単一ボリュームで持続的に100,000 IOPSを得ることだが、この設定の上限は80,000 IOPSである。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "Amazon EBS io2は最大256,000 IOPSをプロビジョニングでき、16 KiB I/Oで平均レイテンシーを500マイクロ秒未満に設計されている。",
+     "reason": "Nitroベースのインスタンスでは100,000 IOPSをプロビジョニングでき、指定されたI/Oサイズで平均レイテンシーの要件も満たす。128 GiBのボリュームは、io2の1,000 IOPS/GiBの比率で100,000 IOPSを支えられる。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Amazon EBS io1ボリュームは最大64,000 IOPSをプロビジョニングできる。",
+     "reason": "設定した64,000 IOPSでは、単一ボリュームに必要な100,000 IOPSに届かない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Amazon EBS gp2ボリュームは最大16,000 IOPSを提供する。",
+     "reason": "1 TiBのgp2ボリュームでも、最大IOPSは要件の100,000 IOPSに届かない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+     "note": "EBSボリュームタイプ別の最大IOPSは、gp3が80,000、io2 Block Expressが256,000、io1が64,000、gp2が16,000。Nitroベースのインスタンスはio2で最大256,000 IOPSをサポートする。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html",
+     "note": "io2 Block Expressは16 KiB I/Oで平均レイテンシー500マイクロ秒未満を設計目標とし、最大256,000 IOPS、IOPSとGiBの比率は最大1,000:1。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T19:24:02+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T19:24:35+09:00",
+    "verdict": "supported",
+    "summary": "正答Bは本文で裏付けられています。128 GiBのio2は1,000 IOPS/GiBの比率から100,000 IOPSを支えられ、Nitroベースのインスタンスで16 KiB I/Oの平均レイテンシーも500マイクロ秒未満とされています。他の選択肢の最大IOPSは要件を下回るため、正答はBに一意に定まります。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+      "final_url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+      "sha256": "aa6c1d3bfac3a0bd4d2ba54f078e8c412ae58e16446d5aff9f9c09db97070c49",
+      "retrieved_at": "2026-11-14T03:25:04+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html",
+      "final_url": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html",
+      "sha256": "090fb4c1ad573d7516d157205ec8fc7f73760f9ee0b59a0c691e18eec78f11f3",
+      "retrieved_at": "2026-11-16T10:24:02+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+      "quote": "Max IOPS\n80,000 3 (25.6 KiB I/O 4)\n16,000 (16 KiB I/O 4)\n256,000 3 (16 KiB I/O 4)\n64,000 (16 KiB I/O 4)",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html",
+      "quote": "When attached to\nNitro-based instances, io2 Block Express volumes are designed to deliver an average\nlatency of under 500 microseconds for 16KiB I/O operations.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html",
+      "quote": "Provisioned IOPS up to 256,000, with an IOPS:GiB ratio of 1,000:1. Maximum IOPS can be\nprovisioned with volumes 256 GiB and larger (1,000 IOPS × 256 GiB = 256,000 IOPS).",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "5e595195bbf050d3d9a6ed56e9fe83a547150928e09e7a4655f6fc55ae7f9b61",
+    "at": "2026-11-16T19:24:56+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}
