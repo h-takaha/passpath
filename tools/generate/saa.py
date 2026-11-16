@@ -174,7 +174,10 @@ def revise_one(provider, slot: dict, select: int, item: dict, grounding: dict, c
                                     task_desc=slot["task_desc"], focus=focus(slot), form=form, avoid="（なし）")
     keep = ("topic", "stem", "choices", "answer", "select", "rationale", "sources")
     revise = prompts.REVISE.format(
-        task=slot["task"], form=form, item=json.dumps({k: item[k] for k in keep}, ensure_ascii=False, indent=1),
+        task=slot["task"], form=form,
+        topic_rule=prompts.TOPIC_KEEP.format(id=slot["blueprint"], topic=slot["topic"]) if slot.get("blueprint")
+        else prompts.TOPIC_FREE,
+        item=json.dumps({k: item[k] for k in keep}, ensure_ascii=False, indent=1),
         verdict=grounding.get("verdict"), summary=grounding.get("summary", ""),
         notes="\n".join(f"- {c.get('key')}: {'OK' if c.get('ok') else 'NG'} {c.get('note', '')}"
                         for c in grounding.get("choices", [])))

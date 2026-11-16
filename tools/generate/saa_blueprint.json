@@ -320,7 +320,9 @@
    ],
    "select": 1,
    "guide": "Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g06:q07"
+   ]
   },
   {
    "id": "1.2-05",
@@ -578,7 +580,9 @@
    ],
    "select": 2,
    "guide": "Encrypting data in transit (for example, AWS Certificate Manager [ACM] using TLS)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g06:q10"
+   ]
   },
   {
    "id": "1.3-05",
@@ -804,7 +808,9 @@
    ],
    "select": 1,
    "guide": "Determining the AWS services required to achieve loose coupling based on requirements",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g06:q04"
+   ]
   },
   {
    "id": "2.1-05",
@@ -817,7 +823,9 @@
    ],
    "select": 1,
    "guide": "AWS managed services with appropriate use cases (for example, AWS Transfer Family, Amazon SQS, AWS Secrets Manager)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g06:q08"
+   ]
   },
   {
    "id": "2.1-06",
@@ -1141,7 +1149,9 @@
    ],
    "select": 1,
    "guide": "Implementing strategies to ensure the durability and availability of data (for example, backups)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g06:q09"
+   ]
   },
   {
    "id": "2.2-06",
@@ -1898,7 +1908,9 @@
    ],
    "select": 1,
    "guide": "Data transfer services with appropriate use cases (for example, AWS DataSync, AWS Storage Gateway)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g06:q06"
+   ]
   },
   {
    "id": "3.5-03",
@@ -2251,7 +2263,9 @@
    ],
    "select": 1,
    "guide": "Determining cost-effective AWS database services with appropriate use cases (for example, DynamoDB compared with Amazon RDS, serverless)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g06:q03"
+   ]
   },
   {
    "id": "4.3-03",

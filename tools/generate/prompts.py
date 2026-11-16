@@ -7,7 +7,7 @@ AWS公式ドキュメントのURLを必ず付けさせる。
 """
 from __future__ import annotations
 
-PROMPT_VERSION = "saa-gen-2026-11-15.1"
+PROMPT_VERSION = "saa-gen-2026-11-16.1"
 
 # 設計表（saa_blueprint.json）の論点を指定するときに、GENERATE の {focus} へ入れる
 FOCUS = """【この問題の論点（設計表 {id}）】{topic}
@@ -48,7 +48,7 @@ GENERATE = """次の出題範囲から、SAA-C03 の練習問題を1問作って
  "sources": [{{"url": "https://docs.aws.amazon.com/...", "note": "..."}}]}}"""
 
 REVISE = """次の練習問題は、根拠ページとの照合で通りませんでした。検証者の指摘を踏まえて、問題を作り直してください。
-出題範囲（タスク{task}）と形式（{form}）は変えないこと。論点は同じでも別でもよい。
+出題範囲（タスク{task}）と形式（{form}）は変えないこと。{topic_rule}
 
 【元の問題（JSON）】
 {item}
@@ -66,7 +66,11 @@ REVISE = """次の練習問題は、根拠ページとの照合で通りませ�
 
 出力は最初の指示と同じ形のJSONだけ。"""
 
-FORM_SINGLE = "単一選択。選択肢は A〜D の4つ、正答は1つ（select: 1）"
+# REVISE の {topic_rule}。設計表の論点を指定したときは、作り直しで別の論点に移らせない（2026g05 c08 が NAT から S3 エンドポイントへ移った）
+TOPIC_FREE = "論点は同じでも別でもよい。"
+TOPIC_KEEP = "論点（設計表 {id}「{topic}」）と正答の決め手は変えないこと。他の選択肢を外す条件を問題文に足して直す。"
+
+FORM_SINGLE ="単一選択。選択肢は A〜D の4つ、正答は1つ（select: 1）"
 FORM_MULTI = "複数選択。選択肢は A〜E の5つ、正答は2つ（select: 2）。問題文の最後に「（2つ選択）」と書く"
 
 GROUND = """次の練習問題の正答と選択肢ごとの判断が、下の【根拠ページ本文】と食い違わないかを判定してください。

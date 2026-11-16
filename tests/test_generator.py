@@ -170,3 +170,20 @@ def test_rejected_candidate_is_revised_with_feedback(env):
     # 照合に通った候補は --redo でも作り直さない
     assert run(["generate", "--batch", "2026g02", "--count", "1", "--redo"]) == 0
     assert not replies
+
+
+def test_revise_keeps_blueprint_topic():
+    """設計表の論点で作った候補は、作り直しでも同じ論点のまま直させる（別の論点へ移らせない）。"""
+    seen = []
+
+    class Fake:
+        def generate(self, system, messages, images=None, codex=None):
+            seen.append(messages[-1]["content"])
+            return Result(json.dumps(ITEM, ensure_ascii=False), "codex", "fake")
+    slot = {"group": "分野4", "task": "4.4", "task_name": "n", "task_desc": "d", "blueprint": "4.4-02",
+            "topic": "少量通信でのNAT方式選択", "point": "p", "services": []}
+    saa.revise_one(Fake(), slot, 1, dict(ITEM, task="4.4"), ground_reply("unclear"), {})
+    assert "設計表 4.4-02「少量通信でのNAT方式選択」" in seen[0] and "別でもよい" not in seen[0]
+    saa.revise_one(Fake(), {k: v for k, v in slot.items() if k != "blueprint"}, 1, dict(ITEM, task="4.4"),
+                   ground_reply("unclear"), {})
+    assert "別でもよい" in seen[1]
