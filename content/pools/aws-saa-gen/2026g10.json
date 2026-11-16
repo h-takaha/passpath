@@ -1,0 +1,924 @@
+{
+ "pool": "aws-saa-gen",
+ "exam": "2026g10",
+ "exam_label": "生成10",
+ "exam_name": "SAA-C03 生成問題（2026g10）",
+ "part": "saa",
+ "part_label": "SAA-C03",
+ "format": "mcqx",
+ "provenance": "ai_generated",
+ "taxonomy": "aws-saa-c03",
+ "note": "tools.generate.saa で生成し、根拠ページとの照合と、生成とは別のAIによる点検を経て record-review で記録した問題。",
+ "items": [
+  {
+   "id": "gen:aws-saa:2026g10:q02",
+   "no": 2,
+   "task": "3.5",
+   "topic": "遠隔地からS3への高速アップロード",
+   "stem": "世界各地の顧客が、既存のアプリケーションから大きなファイルを1つのAmazon S3バケットへ定期的にアップロードしています。複数大陸にまたがるネットワーク経路を最適化して転送を速め、アップロードしたデータをオンラインでS3に保存する要件に最も合う設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "バケットで Amazon S3 Transfer Acceleration を有効にし、アプリケーションから `bucket-name.s3-accelerate.amazonaws.com` エンドポイントを使用してアップロードする。"
+    },
+    {
+     "key": "B",
+     "text": "Amazon S3 のマルチパートアップロードを使用し、ファイルのパートを並列にアップロードする。"
+    },
+    {
+     "key": "C",
+     "text": "通常の Amazon S3 エンドポイントを使用して、ファイルをバケットにアップロードする。"
+    },
+    {
+     "key": "D",
+     "text": "AWS Snowball Edge デバイスにファイルをコピーしてAWSへ返送し、データをバケットにインポートする。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Amazon S3 Transfer Acceleration を有効にし、専用の高速化エンドポイントを使う。",
+     "reason": "Transfer Acceleration は、世界各地のクライアントから1つの汎用バケットへアップロードする用途や、大陸間で定期的に大量データを転送する用途向けです。CloudFront のエッジロケーションを経由し、S3まで最適化されたネットワーク経路でデータを転送します。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "マルチパートアップロードでファイルのパートを並列に送る。",
+     "reason": "マルチパートアップロードは、安定した広帯域ネットワーク上でパートを並列送信し、利用可能な帯域を活用する方法です。問題の要件である、複数大陸にまたがる転送経路の最適化には、Transfer Acceleration が適しています。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "通常の Amazon S3 エンドポイントへアップロードする。",
+     "reason": "通常のエンドポイントは標準のデータ転送に使えますが、Transfer Acceleration のエッジロケーション経由の最適化された経路を使うには、高速化用エンドポイントを使用します。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "AWS Snowball Edge デバイスでデータを運び、S3にインポートする。",
+     "reason": "Snowball Edge のインポートでは、デバイスを受け取ってデータをコピーし、AWSへ返送してからS3にインポートします。顧客がアプリケーションから定期的にオンラインでアップロードする要件には合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+     "note": "Transfer Acceleration は長距離転送や世界各地から中央バケットへのアップロード向けで、CloudFront エッジロケーションから最適化された経路でS3へ転送する。高速化用エンドポイントと通常のエンドポイントが記載されている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+     "note": "大きなオブジェクトのマルチパートアップロードは、パートを並列に送信してスループットを向上できる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/how-it-works.html",
+     "note": "Snowball Edge のインポートは、デバイスの受領、データ転送、AWSへの返送を経てS3へインポートする。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T20:01:26+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T20:02:02+09:00",
+    "verdict": "supported",
+    "summary": "正答Aは、世界各地からのアップロードと大陸間の定期転送に向けて転送速度を最適化し、指定された高速化エンドポイントを使うという本文の説明に合います。Bは並列送信、Dはデバイスを返送してからのインポートに関する本文の説明と整合し、要件にある経路最適化とオンライン転送にはAが最も合います。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+      "sha256": "6e3eeba5aab836aec3ac591b3bba33f237174f35ce8c442ac685c8a154a066a1",
+      "retrieved_at": "2026-11-15T23:17:42+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "sha256": "800b90db157e6d67cdbe47153f6459daed1ea7e4bec8a0194c1cb752adff0528",
+      "retrieved_at": "2026-11-16T11:01:26+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/how-it-works.html",
+      "final_url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/how-it-works.html",
+      "sha256": "ea2e0702f947fa812bf526fe81eb53c2fa6467def636026e73ada220bc7d80ff",
+      "retrieved_at": "2026-11-16T11:01:27+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+      "quote": "Transfer Acceleration is designed to optimize transfer speeds from across the world into S3 general purpose buckets. Transfer Acceleration takes advantage of the globally distributed edge locations in Amazon CloudFront.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+      "quote": "To access the bucket that is enabled for Transfer Acceleration, you must use the endpoint bucket-name.s3-accelerate.amazonaws.com.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "quote": "If you upload large objects over a stable high-bandwidth network, use multipart upload to maximize the use of your available bandwidth by uploading object parts in parallel for multi-threaded performance.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/how-it-works.html",
+      "quote": "When you’re done transferring data, ship the Snowball back to AWS, and we import your data into Amazon S3.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "b24e82ec46e50125c0126ac8b6d94770a57b000c9dfee8f606a59d987379d7ff",
+    "at": "2026-11-16T20:22:32+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g10:q04",
+   "no": 4,
+   "task": "3.3",
+   "topic": "短命接続のプールと再利用",
+   "stem": "ある通販会社は、AWS Lambda から Amazon RDS for PostgreSQL に接続する注文処理を運用しています。アクセスが集中すると、多数の Lambda 実行環境が短時間だけ使うデータベース接続を一斉に確立し、データベースの接続上限に達したり、接続確立の負荷が高まったりします。各処理は注文データを書き込む必要があり、アプリケーションの接続処理を大きく変更せずに、データベース接続をプールして再利用する設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Lambda の接続先を Amazon RDS Proxy に変更し、RDS Proxy が管理する接続プールを利用する。"
+    },
+    {
+     "key": "B",
+     "text": "RDS DB インスタンスを大型化し、Lambda からデータベースへ直接接続する構成を維持する。"
+    },
+    {
+     "key": "C",
+     "text": "RDS のリードレプリカを追加し、Lambda の注文処理をリードレプリカに振り分ける。"
+    },
+    {
+     "key": "D",
+     "text": "ElastiCache のクエリキャッシュを導入し、Lambda の注文処理をキャッシュ経由にする。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "Amazon RDS Proxy を介して接続し、Proxy の接続プールを利用する。",
+     "reason": "RDS Proxy はデータベース接続をプールして再利用し、接続の開閉に伴うオーバーヘッドやデータベース側の同時接続数を抑える設計に適している。AWS は Lambda のように短時間の接続が多数発生する用途を例示している。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "DB インスタンスを大型化し、直接接続を続ける。",
+     "reason": "インスタンスの大型化では接続をプールして再利用する構成にならず、問題となっている短時間の接続確立の集中を解消する設計ではない。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "リードレプリカへ注文処理を振り分ける。",
+     "reason": "RDS のリードレプリカは読み取り専用であり、注文データを書き込む処理の接続先にはできない。また、接続のプールと再利用を行う選択肢ではない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "ElastiCache のクエリキャッシュを注文処理の経路に追加する。",
+     "reason": "ElastiCache のクエリキャッシュは、同じクエリが繰り返され、データの変更頻度が低い読み取り中心のワークロードに適している。注文処理では書き込みが必要であり、短命なデータベース接続をプールして再利用する要件に合わない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+     "note": "RDS Proxy は接続プールを作成して接続を再利用し、接続の頻繁な確立によるオーバーヘッドを低減する。Lambda の短時間の接続集中も用途として説明されている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+     "note": "リードレプリカは読み取り専用で、プライマリは読み書き、レプリカは読み取りアクセスを提供する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+     "note": "クエリキャッシュは、同じクエリを繰り返す、データ変更が少ない読み取り中心のワークロードで効果的とされている。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T20:07:42+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T20:08:14+09:00",
+    "verdict": "supported",
+    "summary": "正答 A は、RDS Proxy が接続をプールして再利用するという本文の説明で裏付けられます。リードレプリカは読み取り専用で、ElastiCache のクエリキャッシュは読み取り中心の用途として説明されているため、書き込みを伴う処理の接続プール要件を満たす選択肢は A だけです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+      "sha256": "02f866ffb13125383adf42055c9cc063ab71acfdeb314b6c834185a79cbf63fe",
+      "retrieved_at": "2026-11-16T11:07:42+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "sha256": "c3195ebda37dd981ed09fa992eaaccf44ed92641e4f1b92d0fb6ef0452dcce14",
+      "retrieved_at": "2026-11-15T08:24:20+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "sha256": "d91fea9594c0425e566ccf70a7ab5c06982cf22dd238425d3d5b1616c36e3cc8",
+      "retrieved_at": "2026-11-15T12:11:54+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+      "quote": "RDS Proxy establishes a database connection pool and reuses connections in this pool. This approach avoids the memory and CPU overhead of opening a new database connection each time.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+      "quote": "RDS Proxy is fully compatible with the engine versions that it supports. You can enable RDS Proxy for most applications with no code changes.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "quote": "A read replica is a read-only copy of a DB instance.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/caching-database-query-results.html",
+      "quote": "Read-heavy applications where the same queries are executed repeatedly with data that changes infrequently.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "b0d268cf2b92608533c132e22f75b8e73b34a3ad4fe8219a3395a3861218872f",
+    "at": "2026-11-16T20:22:32+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g10:q05",
+   "no": 5,
+   "task": "4.1",
+   "topic": "変動アクセスの自動階層化",
+   "stem": "ある企業は、128 KBを超える分析用オブジェクトを Amazon S3 に保存しています。アクセス頻度は予測できず、時間とともに変化します。アクセス頻度が下がったオブジェクトの保存コストを自動的に抑えたい一方、必要なオブジェクトは復元を待たずに読み出せる必要があり、データ取り出し料金も避けたいと考えています。要件に最も合う方法はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "オブジェクトを S3 Standard に保存し続ける。"
+    },
+    {
+     "key": "B",
+     "text": "S3 Lifecycle で、作成から一定期間が経過したオブジェクトを S3 Standard-IA に移行する。"
+    },
+    {
+     "key": "C",
+     "text": "オブジェクトを S3 Intelligent-Tiering に保存する。"
+    },
+    {
+     "key": "D",
+     "text": "S3 Lifecycle で、作成から一定期間が経過したオブジェクトを S3 Glacier Deep Archive に移行する。"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "オブジェクトを S3 Standard に保存し続ける。",
+     "reason": "S3 Standard は頻繁にアクセスされるデータ向けです。アクセス頻度が変化したときに、保存コストを自動で抑えるという要件に合いません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "作成からの経過期間を条件に S3 Standard-IA へ移行する。",
+     "reason": "S3 Standard-IA は復元を待たずにミリ秒単位でアクセスできますが、データ取り出し料金がかかります。問題では取り出し料金を避ける必要があるため、要件に合いません。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "S3 Intelligent-Tiering にオブジェクトを保存する。",
+     "reason": "アクセスパターンが不明または変化するデータ向けで、アクセス状況に応じてオブジェクトを低コストのアクセス階層へ自動で移します。取り出し料金はかからず、Archive Instant Access 階層もミリ秒単位でアクセスできます。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "作成からの経過期間を条件に S3 Glacier Deep Archive へ移行する。",
+     "reason": "S3 Glacier Deep Archive のオブジェクトは、アクセスする前に復元が必要です。復元を待たずに読み出す要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+     "note": "S3 Intelligent-Tiering は不明・変化するアクセスパターン向けで、自動階層化し、取り出し料金がない。S3 Standard-IA はミリ秒アクセスだが取り出し料金がかかる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+     "note": "アクセス状況に応じた自動階層化と Archive Instant Access 階層のミリ秒アクセスについて説明している。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+     "note": "S3 Glacier Deep Archive のオブジェクトはリアルタイムに利用できず、アクセス前に復元が必要。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T20:10:44+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T20:11:17+09:00",
+    "verdict": "supported",
+    "summary": "本文は、アクセスパターンが不明または変化するデータには S3 Intelligent-Tiering が適し、取り出し料金がなく、Archive Instant Access 階層でミリ秒単位のアクセスが可能としています。128 KBを超えるため自動階層化の対象であり、復元不要・取り出し料金なしの要件を満たす選択肢は C だけです。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "sha256": "28226278ce21d93b488eec6bf3f1d563a4683d810138550c8265e3e12e1bdc1b",
+      "retrieved_at": "2026-11-15T08:24:26+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+      "sha256": "f8ac75f40c4dc666fe2071da0b9e10db52dd3d4deed5fb351f9fb64d6e7c65eb",
+      "retrieved_at": "2026-11-15T08:24:26+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+      "sha256": "3013699b3ab3e4aea95bf04e44988e9ee98245bc5517c4824d6f43fde3e6e7fe",
+      "retrieved_at": "2026-11-16T11:09:10+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "quote": "S3 Intelligent-Tiering is the ideal storage class when you want to optimize storage costs for data that has unknown or changing access patterns. There are no retrieval fees for S3 Intelligent-Tiering.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+      "quote": "If an object is not accessed for 90 consecutive days, the object moves to the Archive Instant Access tier. The Archive Instant Access tier provides low latency and high-throughput performance.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "quote": "S3 Standard-IA and S3 One Zone-IA objects are available for millisecond access (similar to the S3 Standard storage class). Amazon S3 charges a retrieval fee for these objects, so they are most suitable for infrequently accessed data.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "quote": "S3 Glacier Deep Archive (DEEP_ARCHIVE) – Use for archiving data that rarely needs to be accessed. Data in this storage class is archived, and not available for real-time access.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "7e3a4737beb4cb5b263f44ffff63cbaeb96c52fb2623f66f91da5128fc601c4b",
+    "at": "2026-11-16T20:22:32+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g10:q06",
+   "no": 6,
+   "task": "4.2",
+   "topic": "中断許容コンテナの割引",
+   "stem": "ある企業は、Amazon ECSで画像処理のバッチタスクを実行しています。タスクは中断されても再実行でき、高可用性や低レイテンシーは必要ありません。実行頻度や処理量は一定ではなく、1年または3年のコンピューティング利用への金銭的コミットメントもできません。タスクはAWS Fargateで実行する要件があり、この条件に合う最もコスト効率の高い容量を選んでください。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "AWS Fargateのオンデマンド容量プロバイダーを使う。"
+    },
+    {
+     "key": "B",
+     "text": "AWS Fargate Spotの容量プロバイダーを使う。"
+    },
+    {
+     "key": "C",
+     "text": "Amazon EC2 Spot Instancesを使うため、Amazon ECSクラスターにEC2 Auto Scalingグループの容量プロバイダーを設定する。"
+    },
+    {
+     "key": "D",
+     "text": "AWS Fargateのオンデマンド容量を使い、Compute Savings Plansを購入する。"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "AWS Fargateのオンデマンド容量でタスクを実行する。",
+     "reason": "オンデマンド容量はFargateの選択肢ですが、中断を許容できる要件では、Fargate SpotがFargate料金より割引された料金で利用できます。最もコスト効率の高い容量を選ぶ要件には合いません。"
+    },
+    {
+     "key": "B",
+     "correct": true,
+     "claim": "AWS Fargate Spotの容量プロバイダーでタスクを実行する。",
+     "reason": "Fargate SpotはFargate料金より割引された料金で、中断を許容するAmazon ECSタスクを実行できます。バッチジョブのような中断許容ワークロードに適しており、要件に合います。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "Amazon ECSのEC2 Auto Scalingグループ容量プロバイダーでAmazon EC2 Spot Instancesを使う。",
+     "reason": "この容量プロバイダーは、指定したAmazon EC2 Auto Scalingグループに関連付けられたEC2容量を使います。タスクをAWS Fargateで実行する要件に合いません。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "AWS Fargateのオンデマンド利用にCompute Savings Plansを適用する。",
+     "reason": "Compute Savings PlansはFargate利用に適用できますが、1年または3年の期間とコンピューティング利用への金銭的コミットメントを伴います。問題文のコミットメント要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html",
+     "note": "Fargate Spotは中断許容タスクをFargate料金より割引された料金で実行でき、容量回収時には2分前に通知される。FargateとFargate Spotの容量プロバイダーを説明。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-cluster-best-practice.html",
+     "note": "Fargate Spotはバッチジョブなど中断許容ワークロードに適する。Fargateはタスク用リソースをプロビジョニングし、EC2容量プロバイダーは指定したEC2 Auto Scalingグループに関連付けられる。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+     "note": "Compute Savings PlansはFargateに適用されるが、1年または3年の期間と利用への金銭的コミットメントを伴う。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T20:13:48+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T20:14:21+09:00",
+    "verdict": "supported",
+    "summary": "根拠本文は、Fargate Spotが中断許容のバッチ処理に適し、高可用性や低レイテンシーを必要としない場合にも適すると述べています。Fargate必須の条件ではEC2容量は該当せず、Compute Savings Plansには1年または3年の期間と金銭的コミットメントがあるため、正答Bだけが要件を満たします。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html",
+      "sha256": "a555d403a78bcc2bea266e4f2c3d11e52820d6bf93e40023d3c7a90ee9125408",
+      "retrieved_at": "2026-11-16T11:12:12+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-cluster-best-practice.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-cluster-best-practice.html",
+      "sha256": "9ea722d6247442eff9dcaee4319dfcf9d5bdcb84882e23216fe7c158911f605b",
+      "retrieved_at": "2026-11-16T11:12:13+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+      "final_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+      "sha256": "20634f37e00f43929712b91b56a684f75d4a4f4bbd43a01d9ef63e1d6b52d8fc",
+      "retrieved_at": "2026-11-14T13:19:31+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-cluster-best-practice.html",
+      "quote": "Fargate Spot works best for interruption-tolerant workloads such as batch jobs, development or staging environments. They're also suitable for any other scenario where high availability and low latency isn't a requirement.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "d46ae5e16378b28853abfaa8d80b96e922fd5af6413a2e47e657c5297dc6c495",
+    "at": "2026-11-16T20:22:32+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g10:q08",
+   "no": 8,
+   "task": "2.1",
+   "topic": "セッション状態の外部化",
+   "stem": "ある会社は、複数のアプリケーションインスタンスで構成するマイクロサービスを運用しています。ログインセッションを維持しながら水平スケーリングできるようにし、障害やスケーリングでインスタンスが交換された後も、利用者が次のリクエストで同じセッションを利用できることが要件です。特定のインスタンスへのルーティングに依存せず、どのアプリケーションインスタンスでもセッション状態を読み書きできる設計はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "セッション状態を各アプリケーションインスタンスのプロセスメモリに保存し、Application Load Balancerの配下でインスタンスを増減する。"
+    },
+    {
+     "key": "B",
+     "text": "セッション状態を各アプリケーションインスタンスのプロセスメモリに保存し、Application Load Balancerのスティッキーセッションで利用者を同じターゲットへルーティングする。"
+    },
+    {
+     "key": "C",
+     "text": "セッション状態をAmazon DynamoDBに保存し、各アプリケーションインスタンスが必要なセッションを読み書きするステートレスな構成にする。"
+    },
+    {
+     "key": "D",
+     "text": "セッション状態をAmazon SQSのキューにメッセージとして保存し、各リクエストでセッションIDに対応するメッセージを取得する。"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": false,
+     "claim": "セッション状態を各インスタンスのプロセスメモリに保持する。",
+     "reason": "AWS Well-Architected Frameworkは、インスタンス交換後も可用性に影響しないよう、リクエスト間でローカルメモリに依存しない設計を示しています。この案はセッション状態をインスタンス外に置く要件を満たしません。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "スティッキーセッションで利用者のリクエストを同じターゲットへルーティングする。",
+     "reason": "スティッキーセッションはリクエストを特定のターゲットに結び付けますが、この案では状態を各インスタンスのメモリに保持しています。インスタンス交換後もセッションを利用でき、どのインスタンスでも状態を読み書きできるという要件を満たしません。AWS Well-Architected Frameworkは、セッションデータをデータベースやキャッシュなどへオフロードする方法を示しています。"
+    },
+    {
+     "key": "C",
+     "correct": true,
+     "claim": "Amazon DynamoDBにセッション状態を保存し、各インスタンスから読み書きする。",
+     "reason": "セッション状態をアプリケーションインスタンスから独立したストアに置くため、各インスタンスがセッションを利用できます。AWSのWeb Store on AWSの構成例でも、DynamoDBがユーザーセッションを永続化し、バックエンドのマイクロサービスはステートレスに構成されています。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "Amazon SQSのキューからセッションIDに対応するメッセージを取得する。",
+     "reason": "Amazon SQSでは、キューからメッセージを取得するときに特定のメッセージを指定できません。セッションIDを使って対応する状態を読み書きする要件に合いません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_mitigate_interaction_failure_stateless.html",
+     "note": "ステートレス設計ではリクエスト間にローカルメモリへ依存せず、サーバーを交換できる。セッションデータをデータベースやキャッシュへオフロードする例としてAmazon DynamoDBなどを挙げている。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/solutions/web-store-on-aws/",
+     "note": "DynamoDBテーブルがユーザーセッションを永続化し、バックエンドのマイクロサービスをステートレスとして構成する例。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/step-receive-delete-message.html",
+     "note": "SQSではメッセージ取得時に特定のメッセージを指定できない。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T20:18:23+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 1
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T20:19:09+09:00",
+    "verdict": "supported",
+    "summary": "根拠本文は、ローカルメモリへの依存を避けてセッションデータをオフロードする設計を支持し、DynamoDBによるユーザーセッションの永続化例を示しています。SQSでは特定メッセージを指定して取得できないため、本文に基づく正答はCで、他の選択肢を誤りとする判断にも食い違いはありません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_mitigate_interaction_failure_stateless.html",
+      "final_url": "https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_mitigate_interaction_failure_stateless.html",
+      "sha256": "c8d051faf2d7252c4c419d9746eb11bf3b63510818039cafcd03f76b6b5c5520",
+      "retrieved_at": "2026-11-16T11:18:23+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/solutions/web-store-on-aws/",
+      "final_url": "https://docs.aws.amazon.com/solutions/web-store-on-aws/",
+      "sha256": "a44017f44272904a475cecb686bacf6124869b05301b9f4214b1af8a889cbb8d",
+      "retrieved_at": "2026-11-16T11:16:45+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/step-receive-delete-message.html",
+      "final_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/step-receive-delete-message.html",
+      "sha256": "5be8e0eb86682668feb71c54fb8fbf1a29f89dc108a862da3d3bf5c8e6f5b5ce",
+      "retrieved_at": "2026-11-16T11:16:46+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_mitigate_interaction_failure_stateless.html",
+      "quote": "Systems should either not require state, or should offload state such that between different client requests, there is no dependence on locally stored data on disk and in memory. This allows servers to be replaced at will without causing an availability impact.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/solutions/web-store-on-aws/",
+      "quote": "The Amazon DynamoDB table persists the user sessions and frontend application configurations.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/step-receive-delete-message.html",
+      "quote": "When you retrieve messages from an Amazon SQS queue, you cannot target specific messages.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "08f8f4ffcc9f93604232a604fcba355abf8268a6c190ae45c1c594aa1dc0ca98",
+    "at": "2026-11-16T20:22:32+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g10:q09",
+   "no": 9,
+   "task": "2.2",
+   "topic": "S3のリージョン間オブジェクト複製",
+   "stem": "ある企業は、Amazon S3に業務データを保存しています。リージョン障害に備え、新しく保存されるオブジェクトを別のAWSリージョンにも自動的に複製し、復旧用のコピーを保管したいと考えています。要件に最も合う方法はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "ソースバケットと別リージョンの宛先バケットに、Amazon S3 Cross-Region Replication（CRR）のライブレプリケーション規則を構成する。"
+    },
+    {
+     "key": "B",
+     "text": "ソースバケットと同じリージョンに宛先バケットを作成し、Amazon S3 Same-Region Replication（SRR）のライブレプリケーション規則を構成する。"
+    },
+    {
+     "key": "C",
+     "text": "S3 Batch Replicationジョブを1回実行し、対象オブジェクトを別リージョンのバケットへ複製する。"
+    },
+    {
+     "key": "D",
+     "text": "Amazon S3 Transfer Accelerationを有効にし、CloudFrontエッジロケーション経由でソースバケットへの転送を高速化する。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "CRRは、異なるAWSリージョンにあるS3バケット間のライブレプリケーションに使う。",
+     "reason": "ライブレプリケーションは新規および更新されたオブジェクトを自動的に複製するため、別リージョンに復旧用コピーを保管する要件に合う。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "SRRは、同じAWSリージョン内のS3バケット間でライブレプリケーションを行う。",
+     "reason": "宛先がソースと同じリージョンにあるため、別リージョンにコピーを保管する要件を満たさない。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "S3 Batch Replicationは、既存オブジェクトをオンデマンドで複製する。",
+     "reason": "1回実行するジョブは既存オブジェクトの複製には使えるが、新規オブジェクトを継続的に自動複製する方法ではない。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "S3 Transfer Accelerationは、CloudFrontのエッジロケーションを使ってクライアントとS3バケット間の長距離転送を高速化する。",
+     "reason": "この方法が対象にするのはバケットとのデータ転送の高速化であり、別リージョンのバケットに復旧用コピーを保管する要件には合わない。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+     "note": "ライブレプリケーションは新規・更新オブジェクトを自動複製する。CRRは異なるリージョン間、SRRは同じリージョン内で使う。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html",
+     "note": "Batch Replicationは既存オブジェクトなどをオンデマンドで複製する。ライブレプリケーションは新規オブジェクトを継続的に自動複製する。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-getting-started.html",
+     "note": "Transfer AccelerationはCloudFrontのエッジロケーション経由で、クライアントとS3バケット間の長距離ファイル転送を高速化する。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T20:20:23+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T20:20:54+09:00",
+    "verdict": "supported",
+    "summary": "正答Aは、新規・更新オブジェクトの自動複製にライブレプリケーションを使い、異なるリージョン間ではCRRを使うという本文の説明に合致します。Bは同一リージョン向け、Cは既存オブジェクトのオンデマンド複製、Dはクライアントとバケット間の転送高速化であり、作問者の各判断も本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+      "sha256": "8eacb7d3f3e4dd00499b9e0d4c03d5d4616a94fb360ce1de93f504011caec676",
+      "retrieved_at": "2026-11-16T11:20:23+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html",
+      "sha256": "66612c036177ce4cd850aae9681069405c6fe2858397a762ca0b90043e1bb311",
+      "retrieved_at": "2026-11-16T11:20:23+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-getting-started.html",
+      "final_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-getting-started.html",
+      "sha256": "ffa1d1bdae0e2cd9912d3816b1043fe479795cc063841ad48fcaba7122dadef4",
+      "retrieved_at": "2026-11-16T11:20:24+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+      "quote": "To automatically replicate new and updated objects as they are written to the source bucket, use live replication.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+      "quote": "Cross-Region Replication (CRR) – You can use CRR to replicate objects across Amazon S3 buckets in different AWS Regions.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html",
+      "quote": "Instead, S3 Batch Replication occurs on demand on existing objects.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-getting-started.html",
+      "quote": "You can use Amazon S3 Transfer Acceleration for fast, easy, and secure transfers of files over long distances between your client and an S3 bucket.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "8b84f12f8e3a03573797ae21407bf900dc43307d81ba8d59f6389b7d6668e25b",
+    "at": "2026-11-16T20:22:32+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": "gen:aws-saa:2026g10:q10",
+   "no": 10,
+   "task": "1.3",
+   "topic": "EBSの新規データ暗号化",
+   "stem": "ある企業は、us-west-2 で稼働するアプリケーション用に Amazon EBS ボリュームを作成し、スナップショットをコピーしています。今後作成するボリュームとスナップショットコピーの暗号化漏れを防ぎたいと考えています。既存のボリュームとスナップショットは対象外です。要件を満たす設定はどれですか。",
+   "choices": [
+    {
+     "key": "A",
+     "text": "us-west-2 で EBS 暗号化をデフォルトで有効にする。"
+    },
+    {
+     "key": "B",
+     "text": "ボリュームを作成する各リクエストで暗号化を指定し、スナップショットをコピーする各リクエストでも暗号化を指定する。"
+    },
+    {
+     "key": "C",
+     "text": "us-west-2 の EBS 暗号化用デフォルト KMS キーを設定するが、EBS 暗号化のデフォルト設定は有効にしない。"
+    },
+    {
+     "key": "D",
+     "text": "us-east-1 で EBS 暗号化をデフォルトで有効にする。"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "select": 1,
+   "rationale": [
+    {
+     "key": "A",
+     "correct": true,
+     "claim": "us-west-2 で EBS 暗号化をデフォルトで有効にする。",
+     "reason": "EBS 暗号化のデフォルト設定はリージョンごとに有効化でき、新規ボリュームとスナップショットコピーの暗号化を強制します。"
+    },
+    {
+     "key": "B",
+     "correct": false,
+     "claim": "各作成・コピーのリクエストで個別に暗号化を指定する。",
+     "reason": "個別指定でも暗号化できますが、各リクエストで暗号化パラメータを指定する方法では、指定漏れを防ぐ要件を満たしません。"
+    },
+    {
+     "key": "C",
+     "correct": false,
+     "claim": "デフォルト KMS キーだけを設定し、EBS 暗号化のデフォルト設定は有効にしない。",
+     "reason": "デフォルト KMS キーの設定は暗号化に使うキーの選択です。新規ボリュームとスナップショットコピーの暗号化を強制するには、EBS 暗号化のデフォルト設定を有効にする必要があります。"
+    },
+    {
+     "key": "D",
+     "correct": false,
+     "claim": "us-east-1 で EBS 暗号化をデフォルトで有効にする。",
+     "reason": "この設定はリージョン固有です。us-east-1 で有効にしても、要件の対象である us-west-2 の新規リソースには適用されません。"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+     "note": "EBS暗号化のデフォルト設定は新しいボリュームとスナップショットコピーに適用され、リージョン固有です。デフォルト KMS キーの選択と暗号化の有効化も説明されています。"
+    },
+    {
+     "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+     "note": "暗号化のデフォルト設定を有効にしていない場合、作成リクエストで暗号化パラメータを指定する必要があります。"
+    }
+   ],
+   "generated": {
+    "provider": "codex",
+    "model": "gpt-6-luna high",
+    "at": "2026-11-16T20:21:42+09:00",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "revision": 0
+   },
+   "grounding": {
+    "model": "gpt-6-luna high",
+    "prompt_version": "saa-gen-2026-11-16.3",
+    "at": "2026-11-16T20:22:13+09:00",
+    "verdict": "supported",
+    "summary": "本文は、リージョンごとに暗号化のデフォルト設定を有効にすると、新規ボリュームとスナップショットコピーの暗号化を強制でき、既存リソースには影響しないと説明しています。したがって正答は A で、提示された各選択肢の判断も本文と食い違いません。",
+    "pages": [
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+      "final_url": "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+      "sha256": "d9101d6599e58b0284b3515d3723745fe4eae2b936c2495e8eb32d41a7264207",
+      "retrieved_at": "2026-11-16T11:21:43+00:00"
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+      "final_url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+      "sha256": "b8299f33e36fd6ba51dd2e2db109680427897e04f082dd75e512b41b43db548a",
+      "retrieved_at": "2026-11-16T11:21:43+00:00"
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+      "quote": "You can configure your AWS account to enforce the encryption of the new EBS volumes\nand snapshot copies that you create.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+      "quote": "Encryption by default has no effect on existing EBS volumes or snapshots.\nConsiderations\nEncryption by default is a Region-specific setting.",
+      "found": true
+     },
+     {
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+      "quote": "If you enable your account for encryption by default, volumes and snapshot copies\ncreated from unencrypted snapshots are always encrypted. Otherwise, you must specify\nthe encryption parameters in the request.",
+      "found": true
+     }
+    ]
+   },
+   "verified": true,
+   "review": {
+    "sha256": "65a472b880e08bf3c2d2845d660f7d36aa1cc1dc14c5efd1339b2adb20b6aac6",
+    "at": "2026-11-16T20:22:32+09:00",
+    "checks": [
+     "grounding",
+     "ai-review"
+    ],
+    "reviewer": "claude-opus-5-5"
+   }
+  }
+ ]
+}
