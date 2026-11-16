@@ -335,7 +335,9 @@
    ],
    "select": 1,
    "guide": "Designing VPC architectures with security components (for example, security groups, route tables, network ACLs, NAT gateways)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g07:q05"
+   ]
   },
   {
    "id": "1.2-06",
@@ -837,7 +839,9 @@
    ],
    "select": 1,
    "guide": "Determining the AWS services required to achieve loose coupling based on requirements",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g07:q04"
+   ]
   },
   {
    "id": "2.1-07",
@@ -1109,7 +1113,9 @@
    ],
    "select": 1,
    "guide": "AWS global infrastructure (for example, Availability Zones, AWS Regions, Amazon Route 53)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g07:q03"
+   ]
   },
   {
    "id": "2.2-03",
@@ -1164,7 +1170,9 @@
    ],
    "select": 1,
    "guide": "Disaster recovery (DR) strategies (for example, backup and restore, pilot light, warm standby, active-active failover, recovery point objective [RPO], recovery time objective [RTO])",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g07:q06"
+   ]
   },
   {
    "id": "2.2-07",
@@ -1435,7 +1443,9 @@
    ],
    "select": 1,
    "guide": "Determining storage services and configurations that meet performance demands",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g07:q07"
+   ]
   },
   {
    "id": "3.1-04",
@@ -1562,7 +1572,9 @@
    ],
    "select": 1,
    "guide": "Selecting the appropriate compute options and features (for example, EC2 instance types) to meet business requirements",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g07:q08"
+   ]
   },
   {
    "id": "3.2-04",
@@ -1689,7 +1701,9 @@
    ],
    "select": 1,
    "guide": "AWS global infrastructure (for example, Availability Zones, AWS Regions)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g07:q09"
+   ]
   },
   {
    "id": "3.3-04",
@@ -2026,7 +2040,9 @@
    ],
    "select": 1,
    "guide": "Access options (for example, an S3 bucket with Requester Pays object storage)",
-   "items": []
+   "items": [
+    "gen:aws-saa:2026g07:q10"
+   ]
   },
   {
    "id": "4.1-04",
