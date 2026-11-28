@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
@@ -108,6 +109,50 @@ class LocalProvider:
             return {"ok": False, "detail": str(e)}
 
 
+# agent-ops/codex-usage が読む共通台帳（仕様は agent-ops codex-usage/LEDGER.md）。
+# 呼び出し1回につき1行。トークン・model・effort・所要時間だけで、問題文や回答は書かない。
+DEFAULT_USAGE_LEDGER = r"C:\lab\data\codex-usage\ledger.jsonl"
+
+
+def record_codex_usage(*, purpose: str, model: str, effort: str, stdout: str, duration_ms: float,
+                       error_kind: str | None) -> None:
+    try:
+        events = []
+        for line in (stdout or "").splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(event, dict):
+                events.append(event)
+        usage = next((e.get("usage") or {} for e in reversed(events) if e.get("type") == "turn.completed"), {})
+        thread_id = next((e.get("thread_id") for e in events if e.get("type") == "thread.started"), None)
+
+        def count(key: str) -> int:
+            try:
+                return int(usage.get(key) or 0)
+            except (TypeError, ValueError):
+                return 0
+
+        row = {"v": 1, "ts": datetime.now(timezone.utc).isoformat(), "tool": "study", "purpose": purpose,
+               "model": model, "model_source": "arg", "effort": effort,
+               "input_tokens": count("input_tokens"), "cached_input_tokens": count("cached_input_tokens"),
+               "output_tokens": count("output_tokens"), "reasoning_output_tokens": count("reasoning_output_tokens"),
+               "duration_ms": round(duration_ms), "ok": error_kind is None, "error_kind": error_kind,
+               "trigger": "app", "thread_id": thread_id}
+        path = Path(os.environ.get("CODEX_USAGE_LEDGER") or DEFAULT_USAGE_LEDGER)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except Exception:  # 台帳の失敗で学習を止めない
+        pass
+
+
+def _error_kind(proc) -> str:
+    text = f"{proc.stdout or ''} {proc.stderr or ''}".lower()
+    return "quota" if any(w in text for w in ("usage limit", "usage_limit", "quota", "rate limit", "429")) else "exit"
+
+
 class CodexProvider:
     """Codex CLI を非対話で1回呼ぶ。作業ディレクトリは空の一時フォルダ、sandbox は read-only。"""
     name = "codex"
@@ -130,21 +175,29 @@ class CodexProvider:
                   "ファイル操作やコマンド実行はしないでください。\n\n" + "\n\n".join(transcript))
         with tempfile.TemporaryDirectory(prefix="study-codex-") as tmp:
             out = Path(tmp) / "last.md"
+            # 回答は -o のファイルから読む。stdout の JSONL は使用量の記録にだけ使う
             cmd = [self._exe(), "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-rules",
-                   "--sandbox", "read-only", "--color", "never",
+                   "--sandbox", "read-only", "--color", "never", "--json",
                    "-m", model, "-c", f'model_reasoning_effort="{effort}"',
                    "-C", tmp, "-o", str(out), "-"]
             for k, b in enumerate(images or []):
                 p = Path(tmp) / f"image{k}.png"
                 p.write_bytes(b)
                 cmd += ["--image", str(p)]
+            started = time.monotonic()
             try:
                 proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
                                       timeout=CODEX_TIMEOUT)
             except subprocess.TimeoutExpired as e:
+                record_codex_usage(purpose="generate", model=model, effort=effort, stdout="",
+                                   duration_ms=(time.monotonic() - started) * 1000, error_kind="timeout")
                 raise ProviderError(f"Codex が {CODEX_TIMEOUT} 秒で応答しませんでした") from e
-            if proc.returncode != 0 or not out.exists():
-                tail = (proc.stderr or proc.stdout or "")[-600:]
+            failed = proc.returncode != 0 or not out.exists()
+            record_codex_usage(purpose="generate", model=model, effort=effort, stdout=proc.stdout,
+                               duration_ms=(time.monotonic() - started) * 1000,
+                               error_kind=_error_kind(proc) if failed else None)
+            if failed:
+                tail = (proc.stderr or "")[-600:]
                 raise ProviderError(f"Codex の実行に失敗しました（exit {proc.returncode}）: {tail}")
             return Result(out.read_text("utf-8").strip(), self.name, f"{model} {effort}")
 
@@ -164,11 +217,15 @@ class CodexProvider:
             cmd = [self._exe(), "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-rules",
                    "--sandbox", "read-only", "--color", "never", "--json",
                    "-m", model, "-c", f'model_reasoning_effort="{effort}"', "-C", tmp, "-"]
+            started = time.monotonic()
             try:
                 proc = subprocess.run(cmd, input=instruction, capture_output=True, text=True, encoding="utf-8",
                                       timeout=CODEX_IMAGE_TIMEOUT)
             except subprocess.TimeoutExpired as e:
+                record_codex_usage(purpose="image", model=model, effort=effort, stdout="",
+                                   duration_ms=(time.monotonic() - started) * 1000, error_kind="timeout")
                 raise ProviderError(f"Codex の画像生成が {CODEX_IMAGE_TIMEOUT} 秒で終わりませんでした") from e
+            image_ms = (time.monotonic() - started) * 1000
         thread_id = None
         for line in proc.stdout.splitlines():
             try:
@@ -180,6 +237,8 @@ class CodexProvider:
                 break
         folder = gen_root / thread_id if thread_id else None
         pngs = sorted(folder.glob("*.png"), key=lambda p: p.stat().st_mtime) if folder and folder.is_dir() else []
+        record_codex_usage(purpose="image", model=model, effort=effort, stdout=proc.stdout, duration_ms=image_ms,
+                           error_kind=None if pngs else _error_kind(proc))
         if not pngs:
             tail = (proc.stderr or "")[-400:]
             raise ProviderError(f"Codex が画像を作れませんでした（exit {proc.returncode}, thread {thread_id}）: {tail}")
