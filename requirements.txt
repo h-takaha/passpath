@@ -5,3 +5,8 @@ pymupdf==1.28.2
 PyYAML==6.0.3
 httpx==0.28.1
 numpy==2.5.3
+
+# 推移的な依存の脆弱性の下限（2026-11-30、pip-audit の修正版）。直接は使わないが、
+# 下限を書かないと update の pip install -r で古い版が残るので、ここで引き上げる。
+certifi>=2026.10.18
+opentelemetry-api>=1.45.2
