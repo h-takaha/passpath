@@ -10,7 +10,12 @@ from app.content.catalog import Catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 POOLS = ROOT / "content" / "pools"
-EXPECTED = {"ipa-st-am2": 25, "ipa-koudo-am1": 30}
+EXPECTED = {"ipa-st-am2": 25, "ipa-koudo-am1": 30, "ipa-sc-am2": 25}
+# 回数: ST は H21〜R7（R2はST未実施）。SC は H28〜R7 の春秋（R2は春中止・10月実施）
+EXAMS = {"ipa-st-am2": 16, "ipa-koudo-am1": 16, "ipa-sc-am2": 19}
+# 記述のプール: (回数, 1回の問数)。SC の午後Ⅰ・Ⅱは R5春まで、午後は R5秋から
+WRITTEN = {"ipa-st-pm1": (16, (3, 4)), "ipa-sc-pm1": (14, (3, 3)), "ipa-sc-pm2": (14, (2, 2)), "ipa-sc-pm": (5, (4, 4))}
+SETSUMON_POOLS = ("ipa-st-pm1", "ipa-st-pm2", "ipa-sc-pm1", "ipa-sc-pm2", "ipa-sc-pm")
 
 
 def pool_files(pool):
@@ -20,7 +25,7 @@ def pool_files(pool):
 @pytest.mark.parametrize("pool,count", EXPECTED.items())
 def test_mcq_pools_complete_and_verified(pool, count):
     files = pool_files(pool)
-    assert len(files) == 16  # H21〜R7（R2はST未実施）
+    assert len(files) == EXAMS[pool]
     for f in files:
         d = json.loads(f.read_text("utf-8"))
         assert [i["no"] for i in d["items"]] == list(range(1, count + 1)), f.name
@@ -42,11 +47,15 @@ def test_review_hashes_bind_regions():
 
 
 def test_written_and_essay_pools():
-    for f in pool_files("ipa-st-pm1"):
-        d = json.loads(f.read_text("utf-8"))
-        assert 3 <= len(d["items"]) <= 4
-        for it in d["items"]:
-            assert it["pages"] and it["intent"] and it["fields"] and it["answer_regions"], it["id"]
+    for pool, (n_exams, (lo, hi)) in WRITTEN.items():
+        files = pool_files(pool)
+        assert len(files) == n_exams, pool
+        for f in files:
+            d = json.loads(f.read_text("utf-8"))
+            assert lo <= len(d["items"]) <= hi, f
+            for it in d["items"]:
+                assert it["verified"], (it["id"], it["issues"])
+                assert it["pages"] and it["intent"] and it["fields"] and it["answer_regions"], it["id"]
     for f in pool_files("ipa-st-pm2"):
         d = json.loads(f.read_text("utf-8"))
         assert 2 <= len(d["items"]) <= 3
@@ -84,13 +93,19 @@ def test_course_definition_references_valid_pools():
     assert [s.legacy_name for s in st.subjects] == ["午前Ⅰ", "午前Ⅱ", "午後Ⅰ", "午後Ⅱ"]
     assert cat.citation(st, cat.item("ipa:2025r07h:st:am2:q12")) == "出典：令和7年度 春期 ITストラテジスト試験 午前Ⅱ 問12"
     assert cat.citation(st, cat.item("ipa:2019r01a:koudo:am1:q03")) == "出典：令和元年度 秋期 ITストラテジスト試験 午前Ⅰ 問3"
+    sc = cat.courses["ipa-sc"]
+    assert [s.id for s in sc.subjects] == ["A1", "A2", "B"]
+    assert cat.citation(sc, cat.item("ipa:2025r07a:sc:pm:q1")) == "出典：令和7年度 秋期 情報処理安全確保支援士試験 午後 問1"
+    assert cat.citation(sc, cat.item("ipa:2020r02o:sc:am2:q01")) == "出典：令和2年度 10月 情報処理安全確保支援士試験 午前Ⅱ 問1"
+    # 平成28年度は前身の情報セキュリティスペシャリスト試験
+    assert cat.citation(sc, cat.item("ipa:2016h28a:sc:pm1:q1")) == "出典：平成28年度 秋期 情報セキュリティスペシャリスト試験 午後Ⅰ 問1"
 
 
 def test_setsumon_regions_cover_every_question_and_are_reviewed():
     """回答欄に出す設問の切り抜き: 公式の設問の並びと一致し、目視確認の記録が範囲のハッシュに結び付いている。"""
     from tools.ingest.setsumon import expected_keys, regions_hash
     review = yaml.safe_load((ROOT / "content/sources/overrides/setsumon_review.yaml").read_text("utf-8"))
-    for pool in ("ipa-st-pm1", "ipa-st-pm2"):
+    for pool in SETSUMON_POOLS:
         for f in pool_files(pool):
             d = json.loads(f.read_text("utf-8"))
             assert review["regions_sha256"][f"{d['exam']}_{d['part']}"] == regions_hash(d["items"]), f.name

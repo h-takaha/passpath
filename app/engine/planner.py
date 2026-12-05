@@ -33,11 +33,12 @@ def has_b(course: Course) -> bool:
 
 
 def phase(course: Course, on: date) -> str:
-    """A群の実施期間が終わるまでは 'A'、その後は 'B'。記述・論述の無いコースは常に 'A'。"""
+    """A群の実施期間が終わるまでは 'A'、その後は 'B'。記述・論述の無いコースは常に 'A'。
+    試験期間が未定（exam_windows が空）のコースは、先に受けるA群に向けて 'A' とする。"""
     if not has_b(course):
         return "A"
     a = next((w for w in course.exam_windows if w["group"] == "A"), None)
-    if a and on <= date.fromisoformat(a["end"]):
+    if not a or on <= date.fromisoformat(a["end"]):
         return "A"
     return "B"
 
@@ -160,7 +161,8 @@ def build_plan(db: Database, cat: Catalog, course: Course, minutes: int, on: dat
     if not has_b(course):
         focus = "未回答の問題から出題します。復習は「演習」で選べます。"
     else:
-        focus = ("科目A群の試験期間までは四択を中心にします" if ph == "A"
+        focus = ("試験期間が未定のため、四択を中心にします" if not a
+                 else "科目A群の試験期間までは四択を中心にします" if ph == "A"
                  else "科目B群に向けて記述・論述を中心にします")
         focus += ("。四択は図解生成済み・未回答の問題から出題します。" if course.require_infographic
                   else "。四択は未回答の問題から出題します。") + "復習は「演習」で選べます。"

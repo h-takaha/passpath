@@ -177,6 +177,9 @@ class Catalog:
                     "comment_common": d.get("comment_common", ""),
                     "provenance": d.get("provenance", "official"),
                 })
+                if d.get("citation_exam_name"):
+                    # 試験名が変わった回（例: 支援士試験の前身、情報セキュリティスペシャリスト試験）の出典表記
+                    item["citation_exam_name"] = d["citation_exam_name"]
                 if generated:
                     self._check_generated(f, item)
                     # 生成問題の分野は生成時に割り当てたタスク（推定ではない）
@@ -242,7 +245,8 @@ class Catalog:
     def citation(self, course: Course, item: dict) -> str:
         if item.get("provenance") == GENERATED:
             return f"AI生成問題（{course.citation_exam_name} タスク{item['task']}）{item['exam_label']} 問{item['no']}"
-        return f"出典：{item['exam_label']} {course.citation_exam_name} {item['part_label']} 問{item['no']}"
+        name = item.get("citation_exam_name") or course.citation_exam_name
+        return f"出典：{item['exam_label']} {name} {item['part_label']} 問{item['no']}"
 
     def source_info(self, doc_id: str | None) -> dict | None:
         if not doc_id:

@@ -35,7 +35,7 @@ def list_written(cid: str, request: Request):
     out = []
     for it in cat.subject_items(course, sub.id):
         d = drafts.get(it["id"])
-        out.append({"id": it["id"], "label": f"{it['exam_label']} 問{it['no']}", "exam": it["exam"], "no": it["no"],
+        out.append({"id": it["id"], "label": f"{it['exam_label']} {it['part_label']} 問{it['no']}", "exam": it["exam"], "no": it["no"],
                     "intent": it["intent"][:140], "status": ("submitted" if d and d["submitted_at"] else "draft" if d else "new"),
                     "self_grades": d["self_grades"] if d else {},
                     "has_reader_material": bool(request.app.state.reader_materials.path(it["id"]))})

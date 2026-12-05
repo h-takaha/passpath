@@ -1,4 +1,4 @@
-"""午後Ⅰ（記述, B-1）・午後Ⅱ（論述, B-2）の取込み。
+"""午後（記述・論述）の取込み。ST: 午後Ⅰ（記述, B-1）・午後Ⅱ（論述, B-2）。SC: 午後Ⅰ・午後Ⅱ・午後（すべて記述, B）。
 
 問題冊子は画像のみ: OCRで「問N」見出しのあるページを求め、問ごとのページ範囲（原本ページ画像で表示）を決める。
 解答例・出題趣旨・採点講評はテキスト層から逐語で取り込む（PDF組版の改行を除く以外は変更しない）。
@@ -14,7 +14,8 @@ import sys
 
 import yaml
 
-from .common import POOLS, doc_text_lines, exam_label, exams, join_paragraph, manifest, open_doc, write_json
+from .common import (PM_PARTS, POOLS, citation_name, doc_text_lines, exam_label, exam_name, join_paragraph,
+                     manifest, open_doc, parts, targets, write_json)
 from .mcq import REVIEW
 from .ocr import ocr_page
 
@@ -77,8 +78,23 @@ def parse_pm1_answers(lines: list[str]) -> dict:
                 answers[-1]["answer"] = (answers[-1]["answer"] + ("\n" if re.match(r"^[②-⑨・]", s) else "") + s).strip()
             else:
                 answers.append({"setsumon": cur_set, "sub": "", "answer": s})
-        result[q] = {"intent": intent, "answers": answers}
+        result[q] = {"intent": intent, "answers": _merge_alternatives(answers)}
     return result
+
+
+def _merge_alternatives(answers: list[dict]) -> list[dict]:
+    """同じ設問・小問の解答例が複数行ある（①〜③の別解を並べた表など）ときは1つの解答欄にまとめる。
+    解答欄のキーは 設問+小問 なので、分けたままだと同じキーの欄が並んで入力が上書きされる。"""
+    merged: list[dict] = []
+    index: dict[tuple, int] = {}
+    for a in answers:
+        k = (a["setsumon"], a["sub"])
+        if k in index:
+            merged[index[k]]["answer"] += "\n" + a["answer"]
+        else:
+            index[k] = len(merged)
+            merged.append(dict(a))
+    return merged
 
 
 def _answer_entry(setsumon: str, rest: str) -> dict:
@@ -150,7 +166,8 @@ def question_pages(doc_id: str, expected: list[str]) -> tuple[dict[str, list[int
         if pi == 0:
             continue
         joined = texts[-1]
-        if "問題に関する質問にはお答えできません" in joined or "注意事項は問題冊子の表紙" in joined:
+        # 裏表紙（注意事項の続き）から後は問題ではない。OCRは「問題」を「同題」と読むことがある（SC 平成28年度秋期 午後Ⅱ）
+        if "質問にはお答えできません" in joined or "注意事項は問題冊子の表紙" in joined:
             end = min(end, pi)
         if not starts and any(k in joined for k in _INSTRUCTION):
             instruction_pages.append(pi)
@@ -173,8 +190,12 @@ def question_pages(doc_id: str, expected: list[str]) -> tuple[dict[str, list[int
     pages: dict[str, list[int]] = {}
     for k, q in enumerate(order):
         stop = starts[order[k + 1]] if k + 1 < len(order) else end
-        pages[q] = [p for p in range(starts[q], stop)
-                    if len(texts[p].strip()) > 20 and not any(k in texts[p] for k in _NON_CONTENT)]
+        keep = [p for p in range(starts[q], stop) if len(texts[p].strip()) > 20]
+        # メモ用紙・白紙のページは問の後ろ（冊子の末尾）にだけ来る。本文に「メモ用紙」が出る問（SC 令和5年度秋期
+        # 午後 問4 の表4「IDとPWをメモ用紙などに書き写して」）があるため、末尾に続くページだけを除く
+        while keep and any(k in texts[keep[-1]] for k in _NON_CONTENT):
+            keep.pop()
+        pages[q] = keep
     q_text = {q: "\n".join(texts[p] for p in ps) for q, ps in pages.items()}
     return pages, q_text, notes
 
@@ -245,25 +266,46 @@ def apply_review(data: dict) -> None:
                 it["verified"] = True
 
 
-def record_review(exams_: list[str]) -> None:
+def pm_parts(exam: str, only: set[str] | None = None) -> list[str]:
+    """その回で台帳にある午後の区分（PM_PARTS の順）。only を渡すとその区分だけ。"""
+    have = set(parts(exam))
+    return [p for p in PM_PARTS if p in have and (not only or p in only)]
+
+
+def record_review(exams_: list[str], only: set[str] | None = None) -> None:
     data = yaml.safe_load(REVIEW.read_text("utf-8"))
     hashes = data.get("regions_sha256") or {}
     for exam in exams_:
-        for pool, part in (("ipa-st-pm1", "st_pm1"), ("ipa-st-pm2", "st_pm2")):
+        for part in pm_parts(exam, only):
+            pool = PM_PARTS[part][0]
             d = json.loads((POOLS / pool / f"{exam}.json").read_text("utf-8"))
             hashes[f"{exam}_{part}"] = pages_hash(d["items"])
     head = REVIEW.read_text("utf-8").split("regions_sha256:")[0].rstrip()
     REVIEW.write_text(head + "\n" + yaml.safe_dump({"regions_sha256": dict(sorted(hashes.items()))},
                                                    allow_unicode=True), "utf-8")
+    # 記録したページ割当てをプールへ反映する（OCRをやり直さないので、設問の切り抜き範囲も残る）
+    for exam in exams_:
+        for part in pm_parts(exam, only):
+            path = POOLS / PM_PARTS[part][0] / f"{exam}.json"
+            d = json.loads(path.read_text("utf-8"))
+            apply_review(d)
+            write_json(path, d)
 
 
 def b1_limits(ocr_text: str) -> list[int]:
     return [int(n) for n in _LIMIT.findall(ocr_text) if 5 <= int(n) <= 150]
 
 
-def ingest_pm1(exam: str) -> dict:
+def _names(part: str, exam: str) -> dict:
+    """プールに書く試験名。出典表記がコースの試験名と異なる回（SCの平成28年度）だけ citation_exam_name を持つ。"""
+    cite = citation_name(part, exam)
+    return {"exam_name": exam_name(part, exam), **({"citation_exam_name": cite} if cite else {})}
+
+
+def ingest_written(exam: str, part: str) -> dict:
+    pool, part_label, _fmt = PM_PARTS[part]
     docs = manifest()
-    qs, ans, cmnt = (f"{exam}_st_pm1_{k}" for k in ("qs", "ans", "cmnt"))
+    qs, ans, cmnt = (f"{exam}_{part}_{k}" for k in ("qs", "ans", "cmnt"))
     answers = parse_pm1_answers(doc_text_lines(ans))
     ans_regions = answer_regions(ans)
     pages, q_text, notes = question_pages(qs, sorted(answers, key=int))
@@ -285,7 +327,7 @@ def ingest_pm1(exam: str) -> dict:
         issues += [n for n in notes if n.startswith(f"問{q}:")]
         mapped = len(limits) == len(fields) and bool(fields)
         items.append({
-            "id": f"ipa:{exam}:st:pm1:q{int(q)}",
+            "id": f"ipa:{exam}:{part.replace('_', ':')}:q{int(q)}",
             "no": int(q),
             "pages": ps,
             "intent": a["intent"],
@@ -301,8 +343,8 @@ def ingest_pm1(exam: str) -> dict:
     missing = sorted(set(answers) - set(pages), key=int)
     data = {
         "issues": [f"問{m}: 問題ページを特定できない" for m in missing],
-        "pool": "ipa-st-pm1", "exam": exam, "exam_label": exam_label(exam), "exam_name": "ITストラテジスト試験",
-        "part": "st_pm1", "part_label": "午後Ⅰ", "format": "written",
+        "pool": pool, "exam": exam, "exam_label": exam_label(exam), **_names(part, exam),
+        "part": part, "part_label": part_label, "format": "written",
         "question_doc": {"id": qs, "sha256": docs[qs]["sha256"]},
         "answer_doc": {"id": ans, "sha256": docs[ans]["sha256"]},
         "comment_doc": {"id": cmnt, "sha256": docs[cmnt]["sha256"]},
@@ -310,13 +352,14 @@ def ingest_pm1(exam: str) -> dict:
         "items": items,
     }
     apply_review(data)
-    write_json(POOLS / "ipa-st-pm1" / f"{exam}.json", data)
+    write_json(POOLS / pool / f"{exam}.json", data)
     return data
 
 
-def ingest_pm2(exam: str, limits: dict[str, dict]) -> dict:
+def ingest_essay(exam: str, part: str, limits: dict[str, dict]) -> dict:
+    pool, part_label, _fmt = PM_PARTS[part]
     docs = manifest()
-    qs, ans, cmnt = (f"{exam}_st_pm2_{k}" for k in ("qs", "ans", "cmnt"))
+    qs, ans, cmnt = (f"{exam}_{part}_{k}" for k in ("qs", "ans", "cmnt"))
     intents = parse_paragraphs(doc_text_lines(ans))
     pages, q_text, notes = question_pages(qs, sorted((k for k in intents if k.isdigit()), key=int))
     comments = parse_paragraphs(doc_text_lines(cmnt))
@@ -329,7 +372,7 @@ def ingest_pm2(exam: str, limits: dict[str, dict]) -> dict:
             issues.append("出題趣旨を取り出せない")
         issues += [n for n in notes if n.startswith(f"問{q}:")]
         items.append({
-            "id": f"ipa:{exam}:st:pm2:q{int(q)}",
+            "id": f"ipa:{exam}:{part.replace('_', ':')}:q{int(q)}",
             "no": int(q),
             "pages": ps,
             "intent": intents.get(q, ""),
@@ -341,8 +384,8 @@ def ingest_pm2(exam: str, limits: dict[str, dict]) -> dict:
     missing = sorted({k for k in intents if k.isdigit()} - set(pages), key=int)
     data = {
         "issues": [f"問{m}: 問題ページを特定できない" for m in missing],
-        "pool": "ipa-st-pm2", "exam": exam, "exam_label": exam_label(exam), "exam_name": "ITストラテジスト試験",
-        "part": "st_pm2", "part_label": "午後Ⅱ", "format": "essay",
+        "pool": pool, "exam": exam, "exam_label": exam_label(exam), **_names(part, exam),
+        "part": part, "part_label": part_label, "format": "essay",
         "question_doc": {"id": qs, "sha256": docs[qs]["sha256"]},
         "answer_doc": {"id": ans, "sha256": docs[ans]["sha256"]},
         "comment_doc": {"id": cmnt, "sha256": docs[cmnt]["sha256"]},
@@ -351,16 +394,16 @@ def ingest_pm2(exam: str, limits: dict[str, dict]) -> dict:
         "items": items,
     }
     apply_review(data)
-    write_json(POOLS / "ipa-st-pm2" / f"{exam}.json", data)
+    write_json(POOLS / pool / f"{exam}.json", data)
     return data
 
 
-def refresh_comments(targets: list[str]) -> int:
+def refresh_comments(exams_: list[str], only: set[str] | None = None) -> int:
     """採点講評だけを原本のテキスト層から取り直す。OCR・ページ範囲・切り抜きは触らない。"""
     changed = 0
-    for exam in targets:
-        for pool, part in (("ipa-st-pm1", "st_pm1"), ("ipa-st-pm2", "st_pm2")):
-            path = POOLS / pool / f"{exam}.json"
+    for exam in exams_:
+        for part in pm_parts(exam, only):
+            path = POOLS / PM_PARTS[part][0] / f"{exam}.json"
             data = json.loads(path.read_text("utf-8"))
             if data["comment_doc"]["sha256"] != manifest()[f"{exam}_{part}_cmnt"]["sha256"]:
                 raise ValueError(f"{exam} {part}: 採点講評の原本が台帳と一致しません")
@@ -378,19 +421,24 @@ def refresh_comments(targets: list[str]) -> int:
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--record-review"]:
-        record_review(argv[1:] or exams())
+        record_review(*targets(argv[1:], PM_PARTS))
         return 0
     if argv[:1] == ["--comments"]:
-        refresh_comments(argv[1:] or exams())
+        refresh_comments(*targets(argv[1:], PM_PARTS))
         return 0
 
     from .common import OVERRIDES
     limits_all = yaml.safe_load((OVERRIDES / "pm2_limits.yaml").read_text("utf-8"))
     bad = 0
-    for exam in [e for e in exams() if not argv or e in argv]:
-        d1 = ingest_pm1(exam)
-        d2 = ingest_pm2(exam, limits_all["exams"].get(exam) or {})
-        for d in (d1, d2):
+    exams_, only = targets(argv, PM_PARTS)
+    for exam in exams_:
+        done = []
+        for part in pm_parts(exam, only):
+            if PM_PARTS[part][2] == "essay":
+                done.append(ingest_essay(exam, part, limits_all["exams"].get(exam) or {}))
+            else:
+                done.append(ingest_written(exam, part))
+        for d in done:
             nv = [i for i in d["items"] if not i["verified"]]
             bad += bool(nv) or bool(d["issues"])
             pages = {i["no"]: i["pages"] for i in d["items"]}

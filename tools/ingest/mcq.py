@@ -14,14 +14,22 @@ from dataclasses import dataclass
 
 import yaml
 
-from .common import OVERRIDES, POOLS, doc_text_lines, exam_label, exams, manifest, open_doc, write_json
+from .common import (OVERRIDES, POOLS, citation_name, doc_text_lines, exam_label, exams, manifest, open_doc,
+                     parts, write_json)
 from .ocr import Line, ocr_page
 
 PARTS = {
     # part: (pool, 問題数, 区分ラベル, 試験名)
     "st_am2": ("ipa-st-am2", 25, "午前Ⅱ", "ITストラテジスト試験"),
     "koudo_am1": ("ipa-koudo-am1", 30, "午前Ⅰ", "高度試験共通"),
+    "sc_am2": ("ipa-sc-am2", 25, "午前Ⅱ", "情報処理安全確保支援士試験"),
 }
+
+
+def mcq_parts(exam: str) -> list[str]:
+    """その回で台帳にある四択の区分（PARTS の順）。"""
+    have = set(parts(exam))
+    return [p for p in PARTS if p in have]
 CHOICES = "アイウエ"
 _DIGIT_FIX = str.maketrans({"O": "0", "o": "0", "l": "1", "I": "1", "|": "1", "１": "1", "２": "2", "３": "3",
                             "４": "4", "５": "5", "６": "6", "７": "7", "８": "8", "９": "9", "０": "0"})
@@ -209,13 +217,6 @@ def ingest(exam: str, part: str) -> dict:
             "verified": not item_issues,
             "issues": item_issues,
         })
-    review = None
-    if len(items) == expected:
-        h = regions_hash(items)
-        if reviewed_hash(exam, part) == h:
-            review = {"method": "visual-contact-sheet", "regions_sha256": h}
-            for it in items:
-                it["verified"] = True  # 補完した見出しも目視で一致を確認済み（issuesは記録として残す）
     pool_issues = []
     if len(heads) != expected:
         pool_issues.append(f"見出しを {len(heads)}/{expected} 問しか検出できない")
@@ -223,7 +224,8 @@ def ingest(exam: str, part: str) -> dict:
         "pool": pool,
         "exam": exam,
         "exam_label": label,
-        "exam_name": exam_name,
+        "exam_name": citation_name(part, exam) or exam_name,
+        **({"citation_exam_name": citation_name(part, exam)} if citation_name(part, exam) else {}),
         "part": part,
         "part_label": part_label,
         "format": "mcq4",
@@ -233,11 +235,24 @@ def ingest(exam: str, part: str) -> dict:
         "page_size": [round(width, 2), round(height, 2)],
         "verified": not pool_issues,
         "issues": pool_issues,
-        "segmentation_review": review,
+        "segmentation_review": None,
         "items": items,
     }
+    apply_review(data, expected)
     write_json(POOLS / pool / f"{exam}.json", data)
     return data
+
+
+def apply_review(data: dict, expected: int) -> None:
+    """目視確認の記録（範囲ハッシュ）と一致する回は、補完した見出しの問も verified にする（issuesは記録として残す）。"""
+    items = data["items"]
+    if len(items) != expected:
+        return
+    h = regions_hash(items)
+    if reviewed_hash(data["exam"], data["part"]) == h:
+        data["segmentation_review"] = {"method": "visual-contact-sheet", "regions_sha256": h}
+        for it in items:
+            it["verified"] = True
 
 
 def record_review(exams_: list[str]) -> None:
@@ -245,12 +260,20 @@ def record_review(exams_: list[str]) -> None:
     data = yaml.safe_load(REVIEW.read_text("utf-8"))
     hashes = data.get("regions_sha256") or {}
     for exam in exams_:
-        for part, (pool, *_rest) in PARTS.items():
+        for part in mcq_parts(exam):
+            pool = PARTS[part][0]
             d = json.loads((POOLS / pool / f"{exam}.json").read_text("utf-8"))
             hashes[f"{exam}_{part}"] = regions_hash(d["items"])
     data["regions_sha256"] = dict(sorted(hashes.items()))
     head = REVIEW.read_text("utf-8").split("regions_sha256:")[0].rstrip()
     REVIEW.write_text(head + "\n" + yaml.safe_dump({"regions_sha256": data["regions_sha256"]}, allow_unicode=True), "utf-8")
+    # 記録した範囲をプールへ反映する（OCRをやり直さない）
+    for exam in exams_:
+        for part in mcq_parts(exam):
+            path = POOLS / PARTS[part][0] / f"{exam}.json"
+            d = json.loads(path.read_text("utf-8"))
+            apply_review(d, PARTS[part][1])
+            write_json(path, d)
 
 
 def main(argv: list[str]) -> int:
@@ -260,7 +283,7 @@ def main(argv: list[str]) -> int:
     targets = [e for e in exams() if not argv or e in argv]
     bad = 0
     for exam in targets:
-        for part in PARTS:
+        for part in mcq_parts(exam):
             d = ingest(exam, part)
             nv = sum(1 for i in d["items"] if not i["verified"])
             status = "OK" if d["verified"] and not nv else "CHECK"
