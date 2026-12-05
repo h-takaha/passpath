@@ -21,15 +21,22 @@ import numpy as np
 import pymupdf
 import yaml
 
-from .common import OVERRIDES, POOLS, exams, open_doc, write_json
+from .common import OVERRIDES, PM_PARTS, POOLS, open_doc, parts, targets, write_json
 
 REVIEW = OVERRIDES / "setsumon_review.yaml"
-PARTS = (("ipa-st-pm1", "st_pm1"), ("ipa-st-pm2", "st_pm2"))
+
+
+def pm_pools(exam: str, only: set[str] | None = None) -> list[tuple[str, str]]:
+    """その回の午後の (プール, 区分)。only を渡すとその区分だけ。"""
+    have = set(parts(exam))
+    return [(pool, part) for part, (pool, *_r) in PM_PARTS.items() if part in have and (not only or part in only)]
 ZEN = str.maketrans("１２３４５６７８９", "123456789")
 # OCRは「設」を「殳」「言殳」と読んだり落としたりする（実測）。小書きのァィゥは ア・イ・ウ の誤読として受ける。
 # 「設」を落とした「問N」は問の見出し・冒頭の「設問1～3に答えよ」と紛れるので、先頭ページの上部では受けない
 _HEAD = re.compile(r"^(設|股|殳|言殳)?[問間]\s*([1-9１-９アイウァィゥ])")
 LEAD_ZONE = 150.0
+_BRACKET_HEAD = re.compile(r"^〔[^〕]{1,40}〕について.*答")
+_GARBLED = re.compile(r"[几殳又]|三ロ|=ロ")
 OCR_DPIS = (200, 300, 400)
 _KANA = {"ァ": "ア", "ィ": "イ", "ゥ": "ウ"}
 PAD = 5.0      # 見出しの上に取る余白（pt）
@@ -76,7 +83,8 @@ def _is_footer(ln, height: float) -> bool:
 def _scan(doc: pymupdf.Document, pages: list[int], ocr, dpi: int):
     """番号の読めた見出し・見出しの断片かもしれない短い行・ページごとの本文の上下端。"""
     heads: list[tuple[str, int, float, float]] = []   # (設問, pages内の位置, 見出しの上端, 左端)
-    shorts: list[tuple[int, float, float]] = []
+    shorts: list[tuple[int, float, float, str]] = []
+    brackets: list[tuple[int, float]] = []   # 「設問N」が抜けて「〔…〕について，…に答えよ」だけ残った行
     extent: dict[int, tuple[float, float]] = {}
     for k, pno in enumerate(pages):
         page = doc[pno]
@@ -90,12 +98,15 @@ def _scan(doc: pymupdf.Document, pages: list[int], ocr, dpi: int):
                 key = m[2].translate(ZEN)
                 heads.append((_KANA.get(key, key), k, ln.y0, ln.x0))
             elif len(ln.text) <= 4:
-                shorts.append((k, ln.y0, ln.x0))
-    return heads, shorts, extent
+                shorts.append((k, ln.y0, ln.x0, ln.text))
+            elif _BRACKET_HEAD.match(ln.text) and ln.x0 < page.rect.width * 0.4:
+                brackets.append((k, ln.y0))
+    return heads, shorts, extent, brackets
 
 
-def _assign(keys: list[str], heads: list, frags: list, n_pages: int):
-    """設問は問の末尾に並ぶ。本文中の「設問1～3に答えよ」を拾わないよう、後ろから順に当てる。"""
+def _assign(keys: list[str], heads: list, frags: list, n_pages: int, loose: list | None = None):
+    """設問は問の末尾に並ぶ。本文中の「設問1～3に答えよ」を拾わないよう、後ろから順に当てる。
+    loose は最後の手段の候補（ページを限らない）。見出しにも同じページの断片にも当たらない設問だけに使う。"""
     chosen: list[tuple[str, int, float]] = []
     notes: list[str] = []
     limit = (n_pages, 0.0)
@@ -105,6 +116,8 @@ def _assign(keys: list[str], heads: list, frags: list, n_pages: int):
             # 断片は直後の見出しと同じページ（見出しがページ上部なら前ページも）のものだけを受ける
             cand = sorted((f[0], f[1]) for f in frags if (f[0], f[1] + 8) < limit
                           and (f[0] == limit[0] or (f[0] == limit[0] - 1 and limit[1] < LEAD_ZONE)))
+            if not cand and loose:
+                cand = sorted(c for c in loose if (c[0], c[1] + 8) < limit)
             if not cand:
                 return None, [f"設問{key}の見出しをOCRで特定できない"]
             notes.append(f"設問{key}: 見出しをOCRが読めないため、見出し位置の断片行から補完した")
@@ -123,9 +136,11 @@ def find_regions(doc: pymupdf.Document, pages: list[int], keys: list[str], ocr=N
     frags: list = []
     extent: dict[int, tuple[float, float]] = {}
     all_shorts: list = []
+    all_brackets: list = []
     chosen = None
     for dpi in OCR_DPIS:
-        found, shorts, ext = _scan(doc, pages, ocr, dpi)
+        found, shorts, ext, brs = _scan(doc, pages, ocr, dpi)
+        all_brackets += [b for b in brs if not any(o[0] == b[0] and abs(o[1] - b[1]) < 8 for o in all_brackets)]
         heads += [h for h in found if not any(o[0] == h[0] and o[1] == h[1] and abs(o[2] - h[2]) < 8 for o in heads)]
         extent = extent or ext
         all_shorts += shorts
@@ -139,6 +154,13 @@ def find_regions(doc: pymupdf.Document, pages: list[int], keys: list[str], ocr=N
         frags = [s for s in all_shorts if abs(s[2] - left) <= 6
                  and not any(h[1] == s[0] and abs(h[2] - s[1]) < 8 for h in heads)]
         chosen, notes = _assign(keys, heads, frags, len(pages))
+    if not chosen:
+        # 最後の手段（SC で実測）: 見出しの語が丸ごと抜けて「〔…〕について，…に答えよ。」だけが残った行と、
+        # 「設」が崩れた形の断片（「几又」「ル又」「-三ロ」「ニ=ロ」）を、ページを限らずに当てる
+        shaped = [(s[0], s[1]) for s in all_shorts if _GARBLED.search(s[3])
+                  and (not heads or abs(s[2] - left) <= 6)]
+        loose = sorted(set(shaped) | set(all_brackets))
+        chosen, notes = _assign(keys, heads, frags, len(pages), loose)
         if not chosen:
             return {}, notes, []
     out: dict[str, list[dict]] = {}
@@ -194,27 +216,27 @@ def ingest(exam: str, pool: str) -> dict:
     return data
 
 
-def record_review(exams_: list[str]) -> None:
+def record_review(exams_: list[str], only: set[str] | None = None) -> None:
     hashes = _reviewed()
     for exam in exams_:
-        for pool, part in PARTS:
+        for pool, part in pm_pools(exam, only):
             hashes[f"{exam}_{part}"] = regions_hash(json.loads(pool_file(pool, exam).read_text("utf-8"))["items"])
     head = REVIEW.read_text("utf-8").split("regions_sha256:")[0].rstrip() if REVIEW.exists() else ""
     REVIEW.write_text(head + "\n" + yaml.safe_dump({"regions_sha256": dict(sorted(hashes.items()))}, allow_unicode=True), "utf-8")
     for exam in exams_:
-        for pool, _ in PARTS:
+        for pool, _ in pm_pools(exam, only):
             data = json.loads(pool_file(pool, exam).read_text("utf-8"))
             apply_review(data)
             write_json(pool_file(pool, exam), data)
 
 
-def make_sheets(out: Path, exams_: list[str]) -> list[Path]:
+def make_sheets(out: Path, exams_: list[str], only: set[str] | None = None) -> list[Path]:
     """設問ごとの切り抜きの実物を、問・設問のラベルを付けて並べる。画面と同じ描画（render_png）を使う。"""
     from app.content.render import render_png
     out.mkdir(parents=True, exist_ok=True)
     made = []
     for exam in exams_:
-        for pool, part in PARTS:
+        for pool, part in pm_pools(exam, only):
             data = json.loads(pool_file(pool, exam).read_text("utf-8"))
             doc = open_doc(data["question_doc"]["id"])
             cells = []
@@ -247,15 +269,16 @@ def make_sheets(out: Path, exams_: list[str]) -> list[Path]:
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--record-review"]:
-        record_review(argv[1:] or exams())
+        record_review(*targets(argv[1:], PM_PARTS))
         return 0
     if argv[:1] == ["--sheet"]:
-        for p in make_sheets(Path(argv[1]), argv[2:] or exams()):
+        for p in make_sheets(Path(argv[1]), *targets(argv[2:], PM_PARTS)):
             print(p)
         return 0
     bad = 0
-    for exam in [e for e in exams() if not argv or e in argv]:
-        for pool, part in PARTS:
+    exams_, only = targets(argv, PM_PARTS)
+    for exam in exams_:
+        for pool, part in pm_pools(exam, only):
             d = ingest(exam, pool)
             miss = [i for i in d["items"] if i["setsumon_issues"]]
             bad += bool(miss)

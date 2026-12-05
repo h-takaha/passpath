@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pymupdf
 
-from .common import CACHE, POOLS
+from .common import CACHE, PM_PARTS, POOLS
 
 STRIP_H, STRIP_W, LABEL_W = 40, 300, 80
 
@@ -47,5 +47,5 @@ def make_sheet(pool: str, out: Path) -> Path:
 
 if __name__ == "__main__":
     out = Path(sys.argv[1])
-    for pool in sys.argv[2:] or ["ipa-st-pm1", "ipa-st-pm2"]:
+    for pool in sys.argv[2:] or [p for p, *_r in PM_PARTS.values()]:
         print(make_sheet(pool, out))

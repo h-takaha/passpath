@@ -18,7 +18,7 @@ export async function writtenListView(main, [cid]) {
     h('div', { class: 'card item-rows' }, data.items.map(i =>
       h('div', { class: 'item-row' },
         h('div', { class: 'grow' }, h('a', { href: `/c/${cid}/written/${encodeURIComponent(i.id)}`, 'data-link': '' }, h('b', null, i.label)),
-          h('div', { class: 'small muted' }, i.intent.replace(/^ITストラテジストには，?/, '').slice(0, 80), '…'),
+          h('div', { class: 'small muted' }, i.intent.replace(/^(ITストラテジスト|情報処理安全確保支援士|情報セキュリティスペシャリスト)には，?/, '').slice(0, 80), '…'),
           i.has_reader_material ? h('div', { class: 'small' }, '📘 翔泳社解説あり') : null),
         badge(i.status === 'submitted' ? 'ok' : i.status === 'draft' ? 'warn' : 'est', label[i.status])))));
 }
@@ -28,7 +28,7 @@ export async function writtenView(main, [cid, itemId]) {
   let data = await api(`/api/courses/${cid}/written/${encodeURIComponent(itemId)}`);
   const it = data.item;
   setCrumb([{ label: course.course.name, href: `/c/${cid}` }, { label: `${it.subject_name} 記述`, href: `/c/${cid}/written` },
-    { label: `${it.exam_label} 問${it.no}` }]);
+    { label: `${it.exam_label} ${it.part_label || ""} 問${it.no}` }]);
   const answers = { ...(data.draft?.answers || {}) };
   let started = Date.now(), panel = null;
   const status = h('span', { class: 'small faint' });

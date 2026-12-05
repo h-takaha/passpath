@@ -6,6 +6,10 @@
 最初のコースは **IPA ITストラテジスト試験（ST・2026年度制度）**。
 2つ目の **AWS Certified Solutions Architect – Associate（SAA-C03）** は、本番の問題が非公開のためAI生成問題で学ぶ
 （根拠ページとの照合と、別のAIによる点検を経たものだけ出題。問題は `tools.generate.saa` で作る。`docs/aws-saa.md`）。
+3つ目の **IPA 情報処理安全確保支援士試験（SC）** は、H28〜R7 の IPA 公式過去問（春秋の年2回、全19回）で学ぶ。
+科目A-2（旧午前Ⅱ）475問と、科目B（記述）として R5秋以降の午後・R5春までの午後Ⅰ・午後Ⅱを出す。
+科目A-1 は ST と共通の高度午前Ⅰプールを参照する（免除の設定あり）。解答後の解説・図解・記述の開示は ST と同じ。
+平成28年度は前身の情報セキュリティスペシャリスト試験で、出典もその名前で表示する。
 
 - 科目A-1／A-2（旧午前Ⅰ／Ⅱ）: IPA公式過去問 880問（H21〜R7、全16回分）で演習・復習・模擬試験
 - 科目B-1・B-2の回答欄には、その欄で答える設問を原本の切り抜きで並べる（B-1は設問1・2…ごと、B-2は設問ア・イ・ウごと）
@@ -53,6 +57,7 @@ DBは読み取り専用で参照し、生成と保存はサーバーの通常経
 .venv\Scripts\python.exe -m tools.generate_infographics --db var\dev.db --images var\ai_images --limit 50 --env-file .env --run
 ```
 
+`--subject A2` のように科目を絞れます（科目A-1を免除する資格で午前Ⅰを除くときなど。複数指定可）。
 既定の接続先は開発用8118。稼働環境を対象にする場合は `--url`・`--db`・`--images`・`--env-file` を合わせます。
 結果は `var/infographic-batch.json` に残します（`--report` で変更可能）。中断時は同じ引数に `--resume` を足すと
 同じ問題列を再開し、作成中なら同じメッセージを待ちます。送信エラーの自動再送や生成エラーの自動再試行はしません。
@@ -101,6 +106,21 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 ```
 
 取込みは Windows 内蔵OCR（日本語）を使うため Windows 専用。稼働（表示）には不要。
+
+SC（支援士）も同じ手順で取り込む（`fetch` が H28 以降の SC の PDF も集める）。午後のツールは区分名を引数に
+取ると、その区分だけを処理する。午後を取り込み直すと設問の切り抜き範囲が消えるため、他の資格の回を巻き込まないように指定する。
+
+```powershell
+.venv\Scripts\python.exe -m tools.ingest.mcq 2025r07a 2025r07h ...          # 四択（sc_am2 を含む回）
+.venv\Scripts\python.exe -m tools.ingest.pm sc_pm sc_pm1 sc_pm2               # SC の午後だけ
+.venv\Scripts\python.exe -m tools.ingest.pm_sheet var\pm-sheets ipa-sc-pm ipa-sc-pm1 ipa-sc-pm2
+.venv\Scripts\python.exe -m tools.ingest.pm --record-review sc_pm sc_pm1 sc_pm2
+.venv\Scripts\python.exe -m tools.ingest.setsumon sc_pm sc_pm1 sc_pm2
+.venv\Scripts\python.exe -m tools.ingest.setsumon --sheet var\setsumon-sheets sc_pm sc_pm1 sc_pm2
+.venv\Scripts\python.exe -m tools.ingest.setsumon --record-review sc_pm sc_pm1 sc_pm2
+```
+
+`mcq --record-review` は記録したハッシュをそのままプールへ反映する（OCRをやり直さない）。
 検証の考え方と結果は `CONTEXT.md`、構成は `DESIGN.md`。
 
 ### 翔泳社の読者特典（B-1・B-2）

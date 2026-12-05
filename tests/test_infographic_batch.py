@@ -31,6 +31,14 @@ def test_candidates_skip_existing_diagrams_and_answered_items(tmp_path):
     assert picks[:2] == [items[2]["id"], items[3]["id"]]
 
 
+def test_candidates_limit_to_subjects():
+    # 科目A-1を免除する受験者向けに、A-2だけを対象にできる
+    cat = Catalog()
+    a2 = {i["id"] for i in cat.subject_items(cat.courses["ipa-sc"], "A2")}
+    picks = batch.candidates(cat, "ipa-sc", set(), set(), ["A2"])
+    assert set(picks) == a2 and len(picks) == 475
+
+
 @pytest.mark.parametrize("pending", [True, False])
 def test_resume_waits_same_message_and_never_resends_unknown_post(tmp_path, monkeypatch, pending):
     db_path = tmp_path / "db.sqlite"

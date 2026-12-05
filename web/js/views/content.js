@@ -4,6 +4,8 @@ import { setCrumb } from '../app.js';
 
 const POOL_NAMES = { 'ipa-koudo-am1': '高度試験共通 午前Ⅰ（科目A-1）', 'ipa-st-am2': 'ST 午前Ⅱ（科目A-2）',
   'ipa-st-pm1': 'ST 午後Ⅰ（科目B-1）', 'ipa-st-pm2': 'ST 午後Ⅱ（科目B-2）',
+  'ipa-sc-am2': 'SC 午前Ⅱ（科目A-2）', 'ipa-sc-pm': 'SC 午後（科目B）',
+  'ipa-sc-pm1': 'SC 午後Ⅰ（令和5年度春期まで・科目Bの練習）', 'ipa-sc-pm2': 'SC 午後Ⅱ（令和5年度春期まで・科目Bの練習）',
   'aws-saa-gen': 'AWS SAA-C03（AI生成問題）' };
 
 export async function contentView(main) {
