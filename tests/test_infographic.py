@@ -241,3 +241,55 @@ def test_elementary_memo_must_match_official_answer(tmp_path, monkeypatch):
     c.post("/api/ai/ask", json={**BODY, "quick": "infographic_elementary", "thread": "wrong"})
     assert _wait(c, "wrong")[-1]["status"] == "error"
     assert fake.image_calls == 0
+
+
+WRITTEN_ITEM = "ipa:2016h28a:sc:pm1:q1"
+WRITTEN_MEMO = {
+    "title": "組込み機器のSSHを守る",
+    "goal": "事例のどこに着目すれば、組込み機器の認証と鍵の弱点を設問ごとに説明できるかを理解する。",
+    "core": ["SSH（Secure Shell）のホスト鍵はサーバの真正性を示す", "パスワード認証を無効にすると辞書攻撃が効かない"],
+    "setsumon": [{"label": "設問2(2)", "asks": "パスワード強度に依存しない認証方式", "point": "公開鍵認証を有効にしパスワード認証を無効にする",
+                  "basis": "本文の辞書攻撃の記述"},
+                 {"label": "設問3(2)", "asks": "同じホスト鍵による攻撃", "point": "中間者攻撃でなりすましに気付けない"}],
+    "pitfalls": ["公開鍵認証を有効にするだけでは足りない"],
+}
+WRITTEN_BODY = {"course": "ipa-sc", "item_id": WRITTEN_ITEM, "kind": "written", "quick": "infographic", "provider": "local"}
+
+
+def test_normalize_written_keeps_setsumon_and_rejects_empty():
+    memo = infographic.normalize_written(json.dumps(WRITTEN_MEMO, ensure_ascii=False))
+    assert [q["label"] for q in memo["setsumon"]] == ["設問2(2)", "設問3(2)"] and "options" not in memo
+    with pytest.raises(ValueError):
+        infographic.normalize_written(json.dumps({**WRITTEN_MEMO, "setsumon": []}, ensure_ascii=False))
+    prompt = infographic.to_image_prompt(memo)
+    assert "記述式" in prompt and "設問3(2)" in prompt and "中間者攻撃" in prompt and "選択肢の検討" not in prompt
+
+
+def test_written_infographic_is_made_from_official_answers_and_saved(tmp_path, monkeypatch):
+    fake = FakeCodex(memo=WRITTEN_MEMO)
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**WRITTEN_BODY, "thread": "w1"})
+    m = _wait(c, "w1")[-1]
+    assert m["status"] == "done" and m["quick"] == "infographic" and m["provider"] == "codex"
+    content = json.loads(m["text"])
+    assert content["image"].endswith(".png") and content["memo"]["setsumon"][0]["label"] == "設問2(2)"
+    sent = fake.last_messages[0]["content"]
+    assert "公式の解答例" in sent and "設問ごと" in sent  # 解答例を文脈に、記述用のメモを依頼する
+    # 提出後の自動表示（cache_only）は AI を呼ばずに保存済みを出す
+    r = c.post("/api/ai/ask", json={**WRITTEN_BODY, "thread": "w2", "cache_only": True}).json()
+    assert r["cached"] is True and fake.calls == 1 and fake.image_calls == 1
+
+
+def test_written_infographic_without_setsumon_is_an_error(tmp_path, monkeypatch):
+    fake = FakeCodex(memo={**WRITTEN_MEMO, "setsumon": []})
+    c = _app(tmp_path, monkeypatch, fake)
+    c.post("/api/ai/ask", json={**WRITTEN_BODY, "thread": "w3"})
+    m = _wait(c, "w3")[-1]
+    assert m["status"] == "error" and fake.image_calls == 0
+
+
+def test_infographic_is_refused_for_essays(tmp_path, monkeypatch):
+    c = _app(tmp_path, monkeypatch, FakeCodex())
+    item = "ipa:2025r07h:st:pm2:q1"
+    r = c.post("/api/ai/ask", json={"course": "ipa-st", "item_id": item, "kind": "essay", "quick": "infographic"})
+    assert r.status_code in (400, 404)

@@ -85,6 +85,64 @@ ELEMENTARY_PROMPT = """通常の図解では理解しきれなかった学習者
 """ + json.dumps(SCHEMA, ensure_ascii=False)
 
 
+# 記述式（午後・科目B）の図解。選択肢の代わりに、設問ごとに「何が問われ、公式の解答例の要点は何で、
+# 問題文のどこを根拠にするか」を書かせる。正答の照合は、公式の解答例を文脈に渡して内容で守る（設問の形は表記を確かめる）。
+WRITTEN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "title": _str,
+        "goal": _str,
+        "core": {"type": "array", "items": _str, "minItems": 1},
+        "example": _str,
+        "setsumon": {"type": "array", "minItems": 1, "items": {"type": "object", "properties": {
+            "label": _str, "asks": _str, "point": _str, "basis": _str},
+            "required": ["label", "asks", "point"]}},
+        "pitfalls": {"type": "array", "items": _str},
+    },
+    "required": ["title", "goal", "core", "setsumon"],
+}
+
+_WRITTEN_FIELDS = """- setsumon: 設問ごとに（3〜8項目。小問が多いときは関連する小問をまとめてよい）、label（例「設問1」「設問2(1)」）、
+  asks（何が問われているか）、point（公式の解答例・解答の要点が押さえていること。解答例を丸写しせず、なぜそれが答えになるかが
+  分かるように要約する）、basis（問題文のどの記述・どの知識が根拠になるか。本文の該当箇所を短く示す）。
+  公式の解答例と食い違うことは書かない。解答例が読み取れない設問は point を「原本の解答例を参照」とする。
+- pitfalls: 答案で落としやすい点（問われたことからずれる・条件の拾い漏れ・用語の取り違えなど。あれば）。
+
+内容は問題文と公式の出題趣旨・解答例・採点講評に基づける。確信できないことは書かない。"""
+
+WRITTEN_PROMPT = """この記述式の問題（事例を読んで設問に答える）を解いた学習者のために、理解を深める図解を作ります。
+ここでは図の作り方は考えず、図解で「何を理解させたいか」を整理した教えるメモを書いてください。描き方は別の担当が決めます。
+
+メモの書き方:
+- title: 図解の見出し（20字以内）。
+- goal: この図解を見終えた学習者が理解していること（1〜2文）。解答例を覚えることではなく、事例のどこに着目すれば
+  同じ種類の設問に自分で答えられるかを目標にする。
+- core: この問題を解くのに必要な理解（3〜6項目）。事例の状況（登場する組織・システム・攻撃や障害の流れ）の要点と、
+  設問を解くのに必要な技術の仕組み・用語・判断の基準を、似た問題にも使える形で書く。
+  略語（TLS・WAF など）は、略していない語句と日本語の意味を添える。重要な略語やキーワードは、元の語の意味・語の成り立ち・
+  命名の由来（語源）を短く説明する。語源・由来が不確かなら「要確認」とし、推測や語呂合わせを語源として書かない。
+- example: 理解を助ける具体例（あれば。事例の構成やデータの流れを短く追うなど）。
+""" + _WRITTEN_FIELDS + """
+
+出力は次の JSON Schema に従う JSON オブジェクト1つだけにしてください（前後に文章やコードフェンスを付けない）:
+""" + json.dumps(WRITTEN_SCHEMA, ensure_ascii=False)
+
+WRITTEN_ELEMENTARY_PROMPT = """通常の図解では理解しきれなかった学習者のために、この記述式の問題（事例を読んで設問に答える）の
+「図解（小学生向け）」の教えるメモを作ってください。小学校高学年の子が専門知識なしで理解できることを目指します。
+学習者を子ども扱いせず、落ち着いた日本語で丁寧に教えてください。図の種類や配置は決めず、何をどの順に理解してほしいかを書きます。
+
+- title: 身近な言葉の見出し（20字以内）。
+- goal: この図解を見たあと、事例で何が起きていて、設問の答えがなぜそうなるかを自分の言葉で説明できるようになるか（1〜2文）。
+- core: 理解の中身を3〜6項目。事例の登場人物・仕組みを日常の言葉で説明してから、一つずつ理由をつなぐ。
+  専門用語はまず日常の言葉で意味を説明してから正式名称を添える。略語には略していない語句と日本語の意味を添える。
+  重要な略語やキーワードは語源や命名の由来をやさしく説明し、由来が不確かなら「要確認」とする。
+- example: 身近な具体例を一つ。例の何が事例の何に対応するかを示し、例えが実際の仕組みと違うところは説明する。
+""" + _WRITTEN_FIELDS + """
+やさしくしても事実・条件・因果関係は変えない。
+出力は次の JSON Schema に従う JSON オブジェクト1つだけ（前後の文章・コードフェンスなし）:
+""" + json.dumps(WRITTEN_SCHEMA, ensure_ascii=False)
+
+
 def _clean(s, n: int = 300) -> str:
     return re.sub(r"\s+", " ", str(s or "")).strip()[:n]
 
@@ -118,6 +176,31 @@ def normalize(text: str, official_answer: str | None = None) -> dict:
     marked = [o["label"] for o in memo["options"] if o["is_answer"]]
     if memo["options"] and marked != [memo["answer"]]:
         raise ValueError("図解のメモで、正答とした選択肢と各選択肢の判断が食い違うため使いません")
+    return memo
+
+
+def normalize_written(text: str) -> dict:
+    """記述式の教えるメモを検証して整える。形が足りないときは ValueError（画面にエラーとして出す）。"""
+    m = re.search(r"\{.*\}", text or "", re.S)
+    try:
+        raw = json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError:
+        raw = None
+    if not isinstance(raw, dict):
+        raise ValueError("図解のメモを読み取れませんでした")
+    memo = {"title": _clean(raw.get("title"), 40), "goal": _clean(raw.get("goal")),
+            "core": [_clean(c) for c in raw.get("core") or [] if _clean(c)][:6],
+            "example": _clean(raw.get("example"), 400), "setsumon": [],
+            "pitfalls": [_clean(p) for p in raw.get("pitfalls") or [] if _clean(p)][:4]}
+    for q in raw.get("setsumon") or []:
+        if isinstance(q, dict) and _clean(q.get("label"), 20) and _clean(q.get("point")):
+            memo["setsumon"].append({"label": _clean(q.get("label"), 20), "asks": _clean(q.get("asks")),
+                                     "point": _clean(q.get("point")), "basis": _clean(q.get("basis"))})
+    memo["setsumon"] = memo["setsumon"][:8]
+    if not memo["title"] or not memo["goal"] or not memo["core"]:
+        raise ValueError("図解のメモに見出し・目標・理解の中身が足りません")
+    if not memo["setsumon"]:
+        raise ValueError("図解のメモに設問ごとの要点がありません")
     return memo
 
 
@@ -172,6 +255,12 @@ def to_image_prompt(memo: dict, *, elementary: bool = False) -> str:
         lines.append("- 選択肢の検討（正答は " + memo["answer"] + "）:")
         lines += [f"  - {o['label']}（{'正答' if o['is_answer'] else '正答ではない'}）主張: {o['claim']} ／ 理由: {o['reason']}"
                   + (f" ／ 実は: {o['describes']}" if o.get("describes") else "") for o in memo["options"]]
+    if memo.get("setsumon"):
+        lines.insert(1, "この問題は記述式（事例を読んで設問に答える）。設問ごとの公式解答例の要点と、問題文の根拠を取り違えない。"
+                        "事例の会社名・システム名・用語はメモの表記のまま使う。\n")
+        lines.append("- 設問ごとの考え方（要点は公式の解答例に基づく）:")
+        lines += [f"  - {q['label']} 問われていること: {q['asks']} ／ 要点: {q['point']}"
+                  + (f" ／ 根拠: {q['basis']}" if q.get("basis") else "") for q in memo["setsumon"]]
     if memo.get("pitfalls"):
         lines.append("- 間違えやすい点:")
         lines += [f"  - {p}" for p in memo["pitfalls"]]

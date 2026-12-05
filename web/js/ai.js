@@ -204,7 +204,7 @@ function infographicBody(text, regenerate) {
     detail());
 }
 
-// 教えるメモ: 目標 → 理解してほしいこと → 具体例 → 選択肢ごとの判断 → 間違えやすい点
+// 教えるメモ: 目標 → 理解してほしいこと → 具体例 → 選択肢ごとの判断（記述式は設問ごとの考え方） → 間違えやすい点
 function memoView(m) {
   const sec = (label, body) => h('div', { class: 'memo-sec' }, h('div', { class: 'memo-label' }, label), body);
   return h('div', { class: 'memo' },
@@ -217,5 +217,10 @@ function memoView(m) {
         h('div', null, h('span', { class: 'muted' }, '主張: '), o.claim),
         h('div', null, h('span', { class: 'muted' }, '理由: '), o.reason),
         o.describes ? h('div', null, h('span', { class: 'muted' }, '実は何の説明か: '), o.describes) : null)))) : null,
+    (m.setsumon || []).length ? sec('設問ごとの考え方（要点は公式の解答例による）', h('ul', { class: 'memo-options' }, m.setsumon.map(q =>
+      h('li', null, h('b', null, q.label),
+        q.asks ? h('div', null, h('span', { class: 'muted' }, '問われていること: '), q.asks) : null,
+        h('div', null, h('span', { class: 'muted' }, '要点: '), q.point),
+        q.basis ? h('div', null, h('span', { class: 'muted' }, '根拠: '), q.basis) : null)))) : null,
     (m.pitfalls || []).length ? sec('間違えやすい点', h('ul', null, m.pitfalls.map(p => h('li', null, p)))) : null);
 }
