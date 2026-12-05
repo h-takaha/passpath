@@ -9,8 +9,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from ..ai import service as ai
-from ..ai.prompts import (CODEX_ONLY_QUICKS, GENERIC_QUICKS, PERSONAL_QUICKS, QUICK_PROMPTS, mcq_explain_prompt,
-                          mcq_personal_prompt)
+from ..ai.prompts import (CODEX_ONLY_QUICKS, GENERIC_QUICKS, PERSONAL_QUICKS, QUICK_PROMPTS, WRITTEN_INFOGRAPHIC_PROMPTS,
+                          mcq_explain_prompt, mcq_personal_prompt)
 from ..ai.providers import CODEX_EFFORT_LABELS, PROVIDERS, codex_choice, codex_models
 from .common import ctx, get_course
 
@@ -69,6 +69,12 @@ def ask(a: AskIn, request: Request):
         else:
             raise HTTPException(400)
         display = QUICK_DISPLAY.get(a.quick) or QUICK_PROMPTS[a.quick].split("\n")[0]
+    elif a.quick in CODEX_ONLY_QUICKS and a.kind == "written" and item and item["format"] == "written":
+        # 記述式の図解: 学習者の答案に依らないので、問題ごとに保存して使い回す（四択と同じキー）
+        cache_key, personal = ai.IMAGE_KEYS[a.quick], False
+        text, display = WRITTEN_INFOGRAPHIC_PROMPTS[a.quick], QUICK_DISPLAY[a.quick]
+    elif a.quick in CODEX_ONLY_QUICKS:
+        raise HTTPException(400, "この問題は図解の対象外です")
     elif a.quick:
         if a.quick not in QUICK_PROMPTS or a.quick == "explain":
             raise HTTPException(400)

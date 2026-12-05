@@ -38,6 +38,9 @@ QUICK_PROMPTS = {
     "infographic": infographic.PROMPT,
     "infographic_elementary": infographic.ELEMENTARY_PROMPT,
 }
+# 記述式（午後・科目B）の図解の①。選択肢の代わりに設問ごとの要点と根拠を書かせる
+WRITTEN_INFOGRAPHIC_PROMPTS = {"infographic": infographic.WRITTEN_PROMPT,
+                               "infographic_elementary": infographic.WRITTEN_ELEMENTARY_PROMPT}
 # 図解は Codex で作る（ローカルLLMでは図の選び方・中身の正確さが足りないため。2026-10-05 の比較による）
 CODEX_ONLY_QUICKS = {"infographic", "infographic_elementary"}
 

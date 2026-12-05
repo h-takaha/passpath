@@ -79,3 +79,12 @@ def test_resume_waits_same_message_and_never_resends_unknown_post(tmp_path, monk
             batch.main()
         assert requests == ["GET", "POST"]
         assert json.loads(report.read_text("utf-8"))["status"] == "stopped"
+
+
+def test_candidates_include_written_subject_even_after_submission():
+    # 記述式の図解は答案に依らないので、提出済み（answered）でも対象にする
+    cat = Catalog()
+    b = [i["id"] for i in cat.subject_items(cat.courses["ipa-sc"], "B")]
+    picks = batch.candidates(cat, "ipa-sc", {b[0]}, {b[1]}, ["B"])
+    assert len(picks) == len(b) - 1 and b[0] not in picks and b[1] in picks
+    assert batch.candidates(cat, "ipa-sc", set(), set()) == batch.candidates(cat, "ipa-sc", set(), set(), ["A1", "A2"])

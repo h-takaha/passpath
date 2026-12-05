@@ -1,4 +1,7 @@
-"""既存のStudy APIで未生成の四択図解を順番に作る。DBは読み取り専用。"""
+"""既存のStudy APIで未生成の図解を順番に作る。DBは読み取り専用。
+
+既定は四択の全科目。--subject で記述式（科目B）も指定できる（記述は答案に依らない図解なので、提出済みの問題も対象）。
+"""
 from __future__ import annotations
 
 import argparse
@@ -28,9 +31,10 @@ def snapshot(db_path: Path, image_dir: Path, course: str):
 def candidates(cat, course_id, ready, answered, subjects=None):
     course = cat.courses[course_id]
     pools = {s.id: sorted((i for i in cat.subject_items(course, s.id)
-                          if i["id"] not in ready and i["id"] not in answered),
+                          if i["id"] not in ready and (s.module == "written" or i["id"] not in answered)),
                          key=lambda i: (-int(i["exam"][:4]), i["no"]))
-             for s in course.subjects if s.module == "mcq" and (not subjects or s.id in subjects)}
+             for s in course.subjects
+             if (s.module == "mcq" and not subjects) or (subjects and s.id in subjects and s.module in ("mcq", "written"))}
     out = []
     while any(pools.values()):
         for sid in sorted(pools, key=lambda s: (s != "A2", s)):
@@ -56,7 +60,7 @@ def main():
     p.add_argument("--url", default="http://127.0.0.1:8118")
     p.add_argument("--env-file", type=Path)
     p.add_argument("--course", default="ipa-st")
-    p.add_argument("--subject", action="append", help="対象の科目ID（例 A2）。複数指定可。未指定なら四択の全科目")
+    p.add_argument("--subject", action="append", help="対象の科目ID（例 A2、記述式の B）。複数指定可。未指定なら四択の全科目")
     p.add_argument("--limit", type=int, default=50)
     p.add_argument("--report", type=Path, default=Path("var/infographic-batch.json"))
     p.add_argument("--resume", action="store_true", help="reportに保存した同じ問題列を再開する")
@@ -65,7 +69,8 @@ def main():
     if a.limit < 1:
         p.error("--limit must be positive")
     ready, answered = snapshot(a.db, a.images, a.course)
-    items = candidates(Catalog(), a.course, ready, answered, a.subject)[:a.limit]
+    cat = Catalog()
+    items = candidates(cat, a.course, ready, answered, a.subject)[:a.limit]
     report = {"url": a.url, "course": a.course, "ready_before": len(ready), "items": items,
               "completed": [], "skipped": [], "status": "preview"}
     if a.resume:
@@ -97,7 +102,8 @@ def main():
                     report["skipped"].append(iid)
                     save()
                     continue
-                thread = f"{a.course}:{iid}:mcq"
+                kind = "written" if cat.items[iid]["format"] == "written" else "mcq"
+                thread = f"{a.course}:{iid}:{kind}"
                 def messages():
                     r = client.get("/api/ai/thread", params={"thread": thread})
                     r.raise_for_status()
@@ -109,7 +115,7 @@ def main():
                 else:
                     # POST失敗時は自動再送しない。次の実行で同じthreadの状態を確認する。
                     r = client.post("/api/ai/ask", json={"course": a.course, "item_id": iid,
-                                    "kind": "mcq", "quick": "infographic", "provider": "codex"})
+                                    "kind": kind, "quick": "infographic", "provider": "codex"})
                     r.raise_for_status()
                     mid = r.json()["message_id"]
                 report["current"] = {"item_id": iid, "message_id": mid}

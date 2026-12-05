@@ -111,7 +111,11 @@ export async function writtenView(main, [cid, itemId]) {
           await api(`/api/courses/${cid}/written/${encodeURIComponent(itemId)}/grade`, { method: 'POST', body: { grades } });
         } }, l))));
     panel = aiPanel({ course: cid, itemId, kind: 'written', thread: data.thread,
-      intro: 'AIの講評は推定評価です。IPAの採点結果ではありません。', quicks: [['simpler', 'もっと簡単に'], ['memorize', '覚えるべきこと']] });
+      intro: 'AIの講評は推定評価です。IPAの採点結果ではありません。図解はAIが公式の解答例をもとに作ったものです。',
+      quicks: [['infographic', '図解（Codex）'], ['infographic_elementary', '図解（小学生向け）'],
+        ['simpler', 'もっと簡単に'], ['memorize', '覚えるべきこと']] });
+    // 保存済みの図解があれば、提出後に AI を呼ばずに出す（無ければ何もしない）
+    panel.ask({ quick: 'infographic', cache_only: true });
     return h('div', { class: 'stack', style: { marginTop: '16px' } },
       h('div', { class: 'block-official' }, h('div', { class: 'row' }, OFFICIAL(), h('b', null, '解答例・解答の要点（原本）')),
         h('img', { src: it.answer_image, alt: '公式の解答例（原本）', style: { width: '100%', marginTop: '8px', background: '#fff', filter: 'var(--img-filter)' } }),
