@@ -25,12 +25,12 @@ def snapshot(db_path: Path, image_dir: Path, course: str):
     return ready, answered
 
 
-def candidates(cat, course_id, ready, answered):
+def candidates(cat, course_id, ready, answered, subjects=None):
     course = cat.courses[course_id]
     pools = {s.id: sorted((i for i in cat.subject_items(course, s.id)
                           if i["id"] not in ready and i["id"] not in answered),
                          key=lambda i: (-int(i["exam"][:4]), i["no"]))
-             for s in course.subjects if s.module == "mcq"}
+             for s in course.subjects if s.module == "mcq" and (not subjects or s.id in subjects)}
     out = []
     while any(pools.values()):
         for sid in sorted(pools, key=lambda s: (s != "A2", s)):
@@ -56,6 +56,7 @@ def main():
     p.add_argument("--url", default="http://127.0.0.1:8118")
     p.add_argument("--env-file", type=Path)
     p.add_argument("--course", default="ipa-st")
+    p.add_argument("--subject", action="append", help="対象の科目ID（例 A2）。複数指定可。未指定なら四択の全科目")
     p.add_argument("--limit", type=int, default=50)
     p.add_argument("--report", type=Path, default=Path("var/infographic-batch.json"))
     p.add_argument("--resume", action="store_true", help="reportに保存した同じ問題列を再開する")
@@ -64,7 +65,7 @@ def main():
     if a.limit < 1:
         p.error("--limit must be positive")
     ready, answered = snapshot(a.db, a.images, a.course)
-    items = candidates(Catalog(), a.course, ready, answered)[:a.limit]
+    items = candidates(Catalog(), a.course, ready, answered, a.subject)[:a.limit]
     report = {"url": a.url, "course": a.course, "ready_before": len(ready), "items": items,
               "completed": [], "skipped": [], "status": "preview"}
     if a.resume:
