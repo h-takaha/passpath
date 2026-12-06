@@ -138,6 +138,8 @@ def main(argv: list[str]) -> int:
             if f.name == "fields.json":
                 continue
             data = json.loads(f.read_text("utf-8"))
+            if "question_doc" not in data:  # 生成プールなど原本PDFの無いもの
+                continue
             doc = open_doc(data["question_doc"]["id"])
             changed = False
             stats = {"qwen": 0, "windows": 0}
