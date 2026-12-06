@@ -1,0 +1,3238 @@
+{
+ "raw": {
+  "ipa:2025r07a:es:am2:q01": {
+   "candidates": [
+    "03",
+    "02",
+    "04"
+   ],
+   "topic": "パイプライン実行時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q02": {
+   "candidates": [
+    "03",
+    "02",
+    "05"
+   ],
+   "topic": "投機実行",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q03": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "FeRAMの特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q04": {
+   "candidates": [
+    "06",
+    "07",
+    "08"
+   ],
+   "topic": "触覚フィードバック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q05": {
+   "candidates": [
+    "04",
+    "10",
+    "03"
+   ],
+   "topic": "応答時間の計算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q06": {
+   "candidates": [
+    "05",
+    "06",
+    "02"
+   ],
+   "topic": "セマフォとデッドロック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q07": {
+   "candidates": [
+    "05",
+    "03",
+    "02"
+   ],
+   "topic": "ページテーブル容量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q08": {
+   "candidates": [
+    "05",
+    "13",
+    "06"
+   ],
+   "topic": "Yocto Project",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q09": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "DRAMの特徴",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q10": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "バイポーラ増幅",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q11": {
+   "candidates": [
+    "06",
+    "03",
+    "10"
+   ],
+   "topic": "クロック分周",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q12": {
+   "candidates": [
+    "07",
+    "12",
+    "23"
+   ],
+   "topic": "UXの定義",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q13": {
+   "candidates": [
+    "10",
+    "03",
+    "01"
+   ],
+   "topic": "サブネットの利用可能IP数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q14": {
+   "candidates": [
+    "11",
+    "06",
+    "03"
+   ],
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q15": {
+   "candidates": [
+    "11",
+    "10",
+    "15"
+   ],
+   "topic": "第三者中継",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "DNSSECの検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q17": {
+   "candidates": [
+    "06",
+    "11",
+    "02"
+   ],
+   "topic": "メモリ安全性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q18": {
+   "candidates": [
+    "13",
+    "12",
+    "21"
+   ],
+   "topic": "ソフトウェアプロダクトライン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q19": {
+   "candidates": [
+    "21",
+    "06",
+    "20"
+   ],
+   "topic": "STAMP/STPA",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q20": {
+   "candidates": [
+    "13",
+    "20",
+    "02"
+   ],
+   "topic": "ドメインエンジニアリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q21": {
+   "candidates": [
+    "21",
+    "06",
+    "20"
+   ],
+   "topic": "ファウンドリー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q22": {
+   "candidates": [
+    "19",
+    "21",
+    "17"
+   ],
+   "topic": "SCM",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q23": {
+   "candidates": [
+    "20",
+    "19",
+    "21"
+   ],
+   "topic": "死の谷",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q24": {
+   "candidates": [
+    "11",
+    "06",
+    "03"
+   ],
+   "topic": "耐タンパ性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:es:am2:q25": {
+   "candidates": [
+    "21",
+    "17",
+    "20"
+   ],
+   "topic": "デジタルツイン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q01": {
+   "candidates": [
+    "03",
+    "05",
+    "06"
+   ],
+   "topic": "CPU特権レベル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q02": {
+   "candidates": [
+    "03",
+    "06",
+    "10"
+   ],
+   "topic": "NVMeとPCIe",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q03": {
+   "candidates": [
+    "03",
+    "04",
+    "01"
+   ],
+   "topic": "多段キャッシュのヒット率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q04": {
+   "candidates": [
+    "06",
+    "03",
+    "10"
+   ],
+   "topic": "I2Cセンサー読出し",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q05": {
+   "candidates": [
+    "04",
+    "15",
+    "03"
+   ],
+   "topic": "アベイラビリティ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q06": {
+   "candidates": [
+    "05",
+    "02",
+    "03"
+   ],
+   "topic": "ディスパッチャ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q07": {
+   "candidates": [
+    "05",
+    "03",
+    "02"
+   ],
+   "topic": "最適適合方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q08": {
+   "candidates": [
+    "05",
+    "09",
+    "03"
+   ],
+   "topic": "ディスク索引方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q09": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "論理回路の真理値表",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q10": {
+   "candidates": [
+    "03",
+    "01",
+    "04"
+   ],
+   "topic": "メモリアクセス時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q11": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "全加算器の論理ゲート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q12": {
+   "candidates": [
+    "07",
+    "12",
+    "15"
+   ],
+   "topic": "ユーザビリティ評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q13": {
+   "candidates": [
+    "10",
+    "03",
+    "11"
+   ],
+   "topic": "TCPの信頼性制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q14": {
+   "candidates": [
+    "11",
+    "10",
+    "06"
+   ],
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q15": {
+   "candidates": [
+    "11",
+    "10",
+    "01"
+   ],
+   "topic": "楕円曲線暗号",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "15"
+   ],
+   "topic": "NTP増幅攻撃対策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q17": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "ペトリネット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q18": {
+   "candidates": [
+    "06",
+    "12",
+    "03"
+   ],
+   "topic": "組込みデバッグツール",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q19": {
+   "candidates": [
+    "04",
+    "22",
+    "14"
+   ],
+   "topic": "FMEA",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q20": {
+   "candidates": [
+    "23",
+    "21",
+    "20"
+   ],
+   "topic": "特許専用実施権",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q21": {
+   "candidates": [
+    "23",
+    "21",
+    "11"
+   ],
+   "topic": "AGPLのソース開示",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q22": {
+   "candidates": [
+    "19",
+    "17",
+    "22"
+   ],
+   "topic": "ポーターの基本戦略",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q23": {
+   "candidates": [
+    "13",
+    "20",
+    "12"
+   ],
+   "topic": "プロダクトライン開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q24": {
+   "candidates": [
+    "06",
+    "21",
+    "03"
+   ],
+   "topic": "IMU",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:es:am2:q25": {
+   "candidates": [
+    "21",
+    "17",
+    "19"
+   ],
+   "topic": "製品ライフサイクル管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q01": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "big.LITTLE",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q02": {
+   "candidates": [
+    "03",
+    "04",
+    "01"
+   ],
+   "topic": "命令ミックスのMIPS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q03": {
+   "candidates": [
+    "03",
+    "02",
+    "01"
+   ],
+   "topic": "パイプライン実行時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q04": {
+   "candidates": [
+    "03",
+    "02",
+    "01"
+   ],
+   "topic": "ビッグエンディアン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q05": {
+   "candidates": [
+    "04",
+    "15",
+    "01"
+   ],
+   "topic": "稼働率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q06": {
+   "candidates": [
+    "05",
+    "03",
+    "02"
+   ],
+   "topic": "デッドロック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q07": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "局所参照性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q08": {
+   "candidates": [
+    "05",
+    "04",
+    "14"
+   ],
+   "topic": "リソーススタベーション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q09": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "プロファイラ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q10": {
+   "candidates": [
+    "06",
+    "03",
+    "21"
+   ],
+   "topic": "PWM制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q11": {
+   "candidates": [
+    "06",
+    "03",
+    "02"
+   ],
+   "topic": "インターバルタイマー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q12": {
+   "candidates": [
+    "06",
+    "03",
+    "11"
+   ],
+   "topic": "フォトカプラ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q13": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "スパニングツリープロトコル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q14": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "SAML",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q15": {
+   "candidates": [
+    "11",
+    "10",
+    "21"
+   ],
+   "topic": "NOTICE",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q16": {
+   "candidates": [
+    "11",
+    "16",
+    "05"
+   ],
+   "topic": "証拠保全の揮発性順序",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q17": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "ストラテジパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q18": {
+   "candidates": [
+    "13",
+    "12",
+    "17"
+   ],
+   "topic": "ドメインエンジニアリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q19": {
+   "candidates": [
+    "02",
+    "06",
+    "12"
+   ],
+   "topic": "状態遷移",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q20": {
+   "candidates": [
+    "23",
+    "20",
+    "21"
+   ],
+   "topic": "半導体IPのライセンス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q21": {
+   "candidates": [
+    "03",
+    "20",
+    "06"
+   ],
+   "topic": "RISC-V",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q22": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "ブランドリポジショニング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q23": {
+   "candidates": [
+    "20",
+    "19",
+    "17"
+   ],
+   "topic": "死の谷",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q24": {
+   "candidates": [
+    "06",
+    "08",
+    "03"
+   ],
+   "topic": "IMU",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:es:am2:q25": {
+   "candidates": [
+    "10",
+    "21",
+    "03"
+   ],
+   "topic": "LoRaWAN",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q01": {
+   "candidates": [
+    "03",
+    "04",
+    "06"
+   ],
+   "topic": "スヌープ型キャッシュ一貫性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q02": {
+   "candidates": [
+    "06",
+    "03",
+    "10"
+   ],
+   "topic": "I2Cアドレスとレジスタ読出し",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q03": {
+   "candidates": [
+    "10",
+    "21",
+    "06"
+   ],
+   "topic": "BLEビーコン測位",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q04": {
+   "candidates": [
+    "03",
+    "04",
+    "01"
+   ],
+   "topic": "磁気ディスク平均待ち時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q05": {
+   "candidates": [
+    "05",
+    "03",
+    "01"
+   ],
+   "topic": "ページフォールト発生頻度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q06": {
+   "candidates": [
+    "06",
+    "07",
+    "08"
+   ],
+   "topic": "ハプティックデバイス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q07": {
+   "candidates": [
+    "04",
+    "03",
+    "01"
+   ],
+   "topic": "アムダールの法則",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q08": {
+   "candidates": [
+    "05",
+    "02",
+    "03"
+   ],
+   "topic": "ガーベジコレクション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q09": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "eMMCの構造",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q10": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "ウェイト・レディ信号",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q11": {
+   "candidates": [
+    "05",
+    "03",
+    "02"
+   ],
+   "topic": "仮想記憶とページ置換",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q12": {
+   "candidates": [
+    "06",
+    "01",
+    "03"
+   ],
+   "topic": "論理回路の波形",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q13": {
+   "candidates": [
+    "06",
+    "03",
+    "10"
+   ],
+   "topic": "クロック分周と通信速度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q14": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "ROMのアクセス性能",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q15": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "FTPの制御・データ接続",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "21"
+   ],
+   "topic": "NOTICEのIoT機器調査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q17": {
+   "candidates": [
+    "10",
+    "11",
+    "07"
+   ],
+   "topic": "Enhanced Openの暗号化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q18": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "IPsecによるネットワーク層暗号化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q19": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "シーケンス図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q20": {
+   "candidates": [
+    "04",
+    "05",
+    "12"
+   ],
+   "topic": "マイクロサービスの変更容易性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q21": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "スタック使用量と呼出し関係",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q22": {
+   "candidates": [
+    "12",
+    "06",
+    "02"
+   ],
+   "topic": "状態遷移図のイベント順序",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q23": {
+   "candidates": [
+    "23",
+    "21",
+    "20"
+   ],
+   "topic": "特許の専用実施権",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q24": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "ドキュメント自動生成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:es:am2:q25": {
+   "candidates": [
+    "21",
+    "19",
+    "12"
+   ],
+   "topic": "製品ライフサイクル管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q01": {
+   "candidates": [
+    "03"
+   ],
+   "topic": "アウトオブオーダ実行",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q02": {
+   "candidates": [
+    "03"
+   ],
+   "topic": "プログラムカウンタ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q03": {
+   "candidates": [
+    "03",
+    "04"
+   ],
+   "topic": "メモリインタリーブ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q04": {
+   "candidates": [
+    "06",
+    "03"
+   ],
+   "topic": "I/Oポートの初期化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q05": {
+   "candidates": [
+    "10",
+    "21"
+   ],
+   "topic": "MQTT",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q06": {
+   "candidates": [
+    "04",
+    "03"
+   ],
+   "topic": "密結合マルチプロセッサ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q07": {
+   "candidates": [
+    "05",
+    "02"
+   ],
+   "topic": "ラウンドロビン方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q08": {
+   "candidates": [
+    "05",
+    "03"
+   ],
+   "topic": "ページテーブル管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q09": {
+   "candidates": [
+    "05",
+    "02",
+    "04"
+   ],
+   "topic": "空き領域の割当て",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q10": {
+   "candidates": [
+    "02",
+    "09"
+   ],
+   "topic": "ハッシュ探索の計算量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q11": {
+   "candidates": [
+    "06",
+    "03"
+   ],
+   "topic": "PWM復調回路",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q12": {
+   "candidates": [
+    "06",
+    "03"
+   ],
+   "topic": "ROMのアドレスデコード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q13": {
+   "candidates": [
+    "06",
+    "03"
+   ],
+   "topic": "TTL論理回路",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q14": {
+   "candidates": [
+    "06",
+    "03",
+    "05"
+   ],
+   "topic": "CPUの低消費電力化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q15": {
+   "candidates": [
+    "10"
+   ],
+   "topic": "ICMPの機能",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q16": {
+   "candidates": [
+    "11",
+    "01"
+   ],
+   "topic": "共通鍵の必要数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q17": {
+   "candidates": [
+    "11",
+    "16"
+   ],
+   "topic": "証拠の揮発性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q18": {
+   "candidates": [
+    "11"
+   ],
+   "topic": "エンベロープ暗号化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q19": {
+   "candidates": [
+    "04",
+    "06",
+    "21"
+   ],
+   "topic": "フェールセーフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q20": {
+   "candidates": [
+    "12",
+    "02"
+   ],
+   "topic": "ペトリネットモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q21": {
+   "candidates": [
+    "05",
+    "07",
+    "12"
+   ],
+   "topic": "MVCパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q22": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "アサーションチェック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q23": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "スプリント運用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q24": {
+   "candidates": [
+    "07",
+    "08",
+    "21"
+   ],
+   "topic": "ディジタルサイネージ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:es:am2:q25": {
+   "candidates": [
+    "21",
+    "17",
+    "04"
+   ],
+   "topic": "ディジタルツイン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q01": {
+   "candidates": [
+    "03",
+    "02",
+    "05"
+   ],
+   "topic": "メモリマップドI/Oのvolatile",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q02": {
+   "candidates": [
+    "03",
+    "01",
+    "02"
+   ],
+   "topic": "ビッグエンディアンのロード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q03": {
+   "candidates": [
+    "03",
+    "05",
+    "06"
+   ],
+   "topic": "外部割込みの要因",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q04": {
+   "candidates": [
+    "03",
+    "04",
+    "05"
+   ],
+   "topic": "スヌープキャッシュ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q05": {
+   "candidates": [
+    "03",
+    "01",
+    "04"
+   ],
+   "topic": "実効メモリアクセス時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q06": {
+   "candidates": [
+    "04",
+    "15",
+    "18"
+   ],
+   "topic": "可用性の継続性要求",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q07": {
+   "candidates": [
+    "05",
+    "03",
+    "02"
+   ],
+   "topic": "RTOSのタスクコンテキスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q08": {
+   "candidates": [
+    "05",
+    "03",
+    "01"
+   ],
+   "topic": "ページテーブル容量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q09": {
+   "candidates": [
+    "05",
+    "01",
+    "14"
+   ],
+   "topic": "周期タスクのスケジューリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q10": {
+   "candidates": [
+    "06",
+    "10",
+    "21"
+   ],
+   "topic": "環境発電無線技術",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q11": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "PLLの構成回路",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q12": {
+   "candidates": [
+    "06",
+    "03",
+    "21"
+   ],
+   "topic": "モータ駆動装置の変換",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q13": {
+   "candidates": [
+    "06",
+    "21",
+    "03"
+   ],
+   "topic": "LiDARの測距原理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q14": {
+   "candidates": [
+    "10",
+    "03",
+    "01"
+   ],
+   "topic": "サブネットのホスト数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q15": {
+   "candidates": [
+    "11",
+    "06",
+    "23"
+   ],
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q16": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "公開鍵暗号の鍵数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "01"
+   ],
+   "topic": "楕円曲線暗号",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q18": {
+   "candidates": [
+    "12",
+    "02",
+    "07"
+   ],
+   "topic": "UMLシーケンス図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q19": {
+   "candidates": [
+    "06",
+    "12",
+    "02"
+   ],
+   "topic": "JTAGデバッグ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q20": {
+   "candidates": [
+    "12",
+    "06",
+    "13"
+   ],
+   "topic": "ハードウェア・ソフトウェア協調設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q21": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "モジュール結合度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q22": {
+   "candidates": [
+    "12",
+    "13",
+    "01"
+   ],
+   "topic": "探索的テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q23": {
+   "candidates": [
+    "13",
+    "12",
+    "20"
+   ],
+   "topic": "ドメインエンジニアリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q24": {
+   "candidates": [
+    "08",
+    "06",
+    "07"
+   ],
+   "topic": "ARグラス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:es:am2:q25": {
+   "candidates": [
+    "10",
+    "06",
+    "21"
+   ],
+   "topic": "LPWA規格",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q01": {
+   "candidates": [
+    "06",
+    "03",
+    "05"
+   ],
+   "topic": "パワーゲーティング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q02": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "MLCの記憶方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q03": {
+   "candidates": [
+    "03",
+    "04",
+    "05"
+   ],
+   "topic": "メモリインタリーブ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q04": {
+   "candidates": [
+    "03",
+    "04",
+    "06"
+   ],
+   "topic": "平均回転待ち時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q05": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "転送・展開時間の計算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q06": {
+   "candidates": [
+    "04",
+    "22",
+    "01"
+   ],
+   "topic": "指数分布と機器信頼度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q07": {
+   "candidates": [
+    "05",
+    "02",
+    "06"
+   ],
+   "topic": "優先度逆転",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q08": {
+   "candidates": [
+    "05",
+    "02",
+    "12"
+   ],
+   "topic": "セマフォのP・V操作",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q09": {
+   "candidates": [
+    "05",
+    "03",
+    "04"
+   ],
+   "topic": "ページサイズと内部断片化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q10": {
+   "candidates": [
+    "05",
+    "02",
+    "03"
+   ],
+   "topic": "LRUページ置換",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q11": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "コンパイラ最適化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q12": {
+   "candidates": [
+    "03",
+    "06",
+    "01"
+   ],
+   "topic": "DRAMのリフレッシュ周期",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q13": {
+   "candidates": [
+    "06",
+    "21",
+    "20"
+   ],
+   "topic": "SoCのIPコア",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q14": {
+   "candidates": [
+    "06",
+    "03",
+    "20"
+   ],
+   "topic": "SRAM型FPGA",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q15": {
+   "candidates": [
+    "06",
+    "03",
+    "02"
+   ],
+   "topic": "タイマ割込み周期",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q16": {
+   "candidates": [
+    "06",
+    "01",
+    "03"
+   ],
+   "topic": "TTL AND回路",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q17": {
+   "candidates": [
+    "10",
+    "05",
+    "12"
+   ],
+   "topic": "FTPの制御・データ接続",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q18": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "共通鍵の必要数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "08"
+   ],
+   "topic": "SAMLとシングルサインオン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q20": {
+   "candidates": [
+    "21",
+    "06",
+    "20"
+   ],
+   "topic": "SoC開発の特徴",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q21": {
+   "candidates": [
+    "02",
+    "06",
+    "12"
+   ],
+   "topic": "スタック使用量の検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q22": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "仮想デバイスドライバ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q23": {
+   "candidates": [
+    "12",
+    "11",
+    "13"
+   ],
+   "topic": "ファジングテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q24": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "引数の値呼出し",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:es:am2:q25": {
+   "candidates": [
+    "23",
+    "20",
+    "21"
+   ],
+   "topic": "特許の専用実施権",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q01": {
+   "candidates": [
+    "06",
+    "05",
+    "02"
+   ],
+   "topic": "メモリマップドI/O",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q02": {
+   "candidates": [
+    "03",
+    "04",
+    "10"
+   ],
+   "topic": "バススヌープ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q03": {
+   "candidates": [
+    "06",
+    "03",
+    "02"
+   ],
+   "topic": "出力ポートの初期化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q04": {
+   "candidates": [
+    "06",
+    "12",
+    "03"
+   ],
+   "topic": "バウンダリスキャン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q05": {
+   "candidates": [
+    "03",
+    "10",
+    "06"
+   ],
+   "topic": "シリアル・パラレル転送",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q06": {
+   "candidates": [
+    "04",
+    "15",
+    "10"
+   ],
+   "topic": "アプリケーション監視",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q07": {
+   "candidates": [
+    "05",
+    "03",
+    "02"
+   ],
+   "topic": "スレッド間通信",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q08": {
+   "candidates": [
+    "05",
+    "02",
+    "12"
+   ],
+   "topic": "セマフォのV操作",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q09": {
+   "candidates": [
+    "05",
+    "01",
+    "02"
+   ],
+   "topic": "デッドラインスケジューリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q10": {
+   "candidates": [
+    "05",
+    "02",
+    "04"
+   ],
+   "topic": "優先度逆転",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q11": {
+   "candidates": [
+    "13",
+    "05",
+    "12"
+   ],
+   "topic": "分散バージョン管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q12": {
+   "candidates": [
+    "06",
+    "01",
+    "03"
+   ],
+   "topic": "NAND論理回路",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q13": {
+   "candidates": [
+    "06",
+    "03",
+    "02"
+   ],
+   "topic": "マトリクスキーセンス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q14": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "インクリメンタルエンコーダ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q15": {
+   "candidates": [
+    "03",
+    "06",
+    "02"
+   ],
+   "topic": "ROMアドレス範囲",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q16": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "出力ポートの駆動",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q17": {
+   "candidates": [
+    "10",
+    "04",
+    "15"
+   ],
+   "topic": "DNSラウンドロビン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q18": {
+   "candidates": [
+    "11",
+    "06",
+    "01"
+   ],
+   "topic": "電磁波解析攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q19": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "共通鍵暗号方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q20": {
+   "candidates": [
+    "06",
+    "12",
+    "02"
+   ],
+   "topic": "FPGA設計フロー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q21": {
+   "candidates": [
+    "13",
+    "02",
+    "23"
+   ],
+   "topic": "MISRA C",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q22": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "条件網羅",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q23": {
+   "candidates": [
+    "12",
+    "14",
+    "01"
+   ],
+   "topic": "直交表による組合せテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q24": {
+   "candidates": [
+    "12",
+    "13",
+    "16"
+   ],
+   "topic": "ソフトウェア検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:es:am2:q25": {
+   "candidates": [
+    "23",
+    "06",
+    "13"
+   ],
+   "topic": "特許ライセンス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q01": {
+   "candidates": [
+    "03",
+    "02",
+    "06"
+   ],
+   "topic": "スーパスカラ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q02": {
+   "candidates": [
+    "03",
+    "05",
+    "06"
+   ],
+   "topic": "内部割込み要因",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q03": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "MLCフラッシュメモリ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q04": {
+   "candidates": [
+    "06",
+    "03",
+    "08"
+   ],
+   "topic": "PWM信号の音声出力",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q05": {
+   "candidates": [
+    "10",
+    "06",
+    "21"
+   ],
+   "topic": "ZigBee",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q06": {
+   "candidates": [
+    "04",
+    "02",
+    "01"
+   ],
+   "topic": "性能評価のシミュレーション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q07": {
+   "candidates": [
+    "05",
+    "02",
+    "12"
+   ],
+   "topic": "Java EEの構成要素",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q08": {
+   "candidates": [
+    "02",
+    "09",
+    "01"
+   ],
+   "topic": "ハッシュ表の探索時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q09": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "プロファイラ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q10": {
+   "candidates": [
+    "05",
+    "11",
+    "10"
+   ],
+   "topic": "SELinuxのアクセス制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q11": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "PLLのロック周波数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q12": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "D/A変換の出力電圧",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q13": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "ロータリエンコーダの分解能",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q14": {
+   "candidates": [
+    "11",
+    "06",
+    "03"
+   ],
+   "topic": "マイクロプロセッサの耐タンパ性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q15": {
+   "candidates": [
+    "06",
+    "03",
+    "10"
+   ],
+   "topic": "シリアル通信クロックの分周",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q16": {
+   "candidates": [
+    "06",
+    "21",
+    "01"
+   ],
+   "topic": "熱電変換素子",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q17": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "FTPの制御用・データ用接続",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q18": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "共通鍵の必要数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "23"
+   ],
+   "topic": "TLSの個人認証証明書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q20": {
+   "candidates": [
+    "07",
+    "12",
+    "05"
+   ],
+   "topic": "フォールプルーフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q21": {
+   "candidates": [
+    "13",
+    "12",
+    "05"
+   ],
+   "topic": "開発リポジトリの目的",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q22": {
+   "candidates": [
+    "12",
+    "05",
+    "07"
+   ],
+   "topic": "MVCパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q23": {
+   "candidates": [
+    "12",
+    "04",
+    "17"
+   ],
+   "topic": "性能効率性の定義",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q24": {
+   "candidates": [
+    "12",
+    "06",
+    "13"
+   ],
+   "topic": "CIカバレージ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:es:am2:q25": {
+   "candidates": [
+    "21",
+    "17",
+    "07"
+   ],
+   "topic": "マッシュアップ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q01": {
+   "candidates": [
+    "03",
+    "10",
+    "04"
+   ],
+   "topic": "バススヌープ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q02": {
+   "candidates": [
+    "03",
+    "04",
+    "02"
+   ],
+   "topic": "実効アクセス時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q03": {
+   "candidates": [
+    "03",
+    "06",
+    "08"
+   ],
+   "topic": "ユニファイドメモリ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q04": {
+   "candidates": [
+    "06",
+    "03",
+    "10"
+   ],
+   "topic": "I2Cの2線式通信",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q05": {
+   "candidates": [
+    "03",
+    "06",
+    "10"
+   ],
+   "topic": "パラレル転送のタイミング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q06": {
+   "candidates": [
+    "04",
+    "03",
+    "22"
+   ],
+   "topic": "指数分布による故障率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q07": {
+   "candidates": [
+    "05",
+    "03",
+    "04"
+   ],
+   "topic": "イベントフラグ通知",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q08": {
+   "candidates": [
+    "05",
+    "03",
+    "04"
+   ],
+   "topic": "ページサイズと内部断片化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q09": {
+   "candidates": [
+    "05",
+    "03",
+    "06"
+   ],
+   "topic": "アイドル時の休止命令",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q10": {
+   "candidates": [
+    "05",
+    "02",
+    "14"
+   ],
+   "topic": "優先度スケジューリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q11": {
+   "candidates": [
+    "02",
+    "05",
+    "12"
+   ],
+   "topic": "定数畳込み",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q12": {
+   "candidates": [
+    "06",
+    "03",
+    "02"
+   ],
+   "topic": "PWMモータ制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q13": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "FeRAMの特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q14": {
+   "candidates": [
+    "06",
+    "03",
+    "02"
+   ],
+   "topic": "NAND論理回路",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q15": {
+   "candidates": [
+    "06",
+    "03",
+    "02"
+   ],
+   "topic": "PWM信号の復調",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q16": {
+   "candidates": [
+    "06",
+    "03",
+    "02"
+   ],
+   "topic": "出力ポートの論理制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q17": {
+   "candidates": [
+    "10",
+    "03",
+    "11"
+   ],
+   "topic": "TCPとUDPのチェックサム",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q18": {
+   "candidates": [
+    "11",
+    "17",
+    "10"
+   ],
+   "topic": "クラウドのEDoS攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q19": {
+   "candidates": [
+    "10",
+    "11",
+    "15"
+   ],
+   "topic": "DNSゾーン転送制限",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q20": {
+   "candidates": [
+    "12",
+    "18",
+    "02"
+   ],
+   "topic": "DFDの階層化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q21": {
+   "candidates": [
+    "06",
+    "12",
+    "13"
+   ],
+   "topic": "ハードウェアとソフトウェアの協調設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q22": {
+   "candidates": [
+    "02",
+    "12",
+    "13"
+   ],
+   "topic": "Observerパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q23": {
+   "candidates": [
+    "12",
+    "02",
+    "06"
+   ],
+   "topic": "状態遷移図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q24": {
+   "candidates": [
+    "02",
+    "03",
+    "12"
+   ],
+   "topic": "スタック使用量の検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:es:am2:q25": {
+   "candidates": [
+    "23",
+    "20",
+    "17"
+   ],
+   "topic": "特許のサブライセンス",
+   "method": "luna-batch-v1"
+  }
+ },
+ "taxonomy": "ipa-ccsf",
+ "provenance": "estimated",
+ "method": "codex:gpt-6-luna low 冊子単位で概念と中分類top-3（候補1位）",
+ "items": {
+  "ipa:2025r07a:es:am2:q01": {
+   "field": "03",
+   "topic": "パイプライン実行時間"
+  },
+  "ipa:2025r07a:es:am2:q02": {
+   "field": "03",
+   "topic": "投機実行"
+  },
+  "ipa:2025r07a:es:am2:q03": {
+   "field": "03",
+   "topic": "FeRAMの特性"
+  },
+  "ipa:2025r07a:es:am2:q04": {
+   "field": "06",
+   "topic": "触覚フィードバック"
+  },
+  "ipa:2025r07a:es:am2:q05": {
+   "field": "04",
+   "topic": "応答時間の計算"
+  },
+  "ipa:2025r07a:es:am2:q06": {
+   "field": "05",
+   "topic": "セマフォとデッドロック"
+  },
+  "ipa:2025r07a:es:am2:q07": {
+   "field": "05",
+   "topic": "ページテーブル容量"
+  },
+  "ipa:2025r07a:es:am2:q08": {
+   "field": "05",
+   "topic": "Yocto Project"
+  },
+  "ipa:2025r07a:es:am2:q09": {
+   "field": "03",
+   "topic": "DRAMの特徴"
+  },
+  "ipa:2025r07a:es:am2:q10": {
+   "field": "06",
+   "topic": "バイポーラ増幅"
+  },
+  "ipa:2025r07a:es:am2:q11": {
+   "field": "06",
+   "topic": "クロック分周"
+  },
+  "ipa:2025r07a:es:am2:q12": {
+   "field": "07",
+   "topic": "UXの定義"
+  },
+  "ipa:2025r07a:es:am2:q13": {
+   "field": "10",
+   "topic": "サブネットの利用可能IP数"
+  },
+  "ipa:2025r07a:es:am2:q14": {
+   "field": "11",
+   "topic": "サイドチャネル攻撃"
+  },
+  "ipa:2025r07a:es:am2:q15": {
+   "field": "11",
+   "topic": "第三者中継"
+  },
+  "ipa:2025r07a:es:am2:q16": {
+   "field": "11",
+   "topic": "DNSSECの検証"
+  },
+  "ipa:2025r07a:es:am2:q17": {
+   "field": "06",
+   "topic": "メモリ安全性"
+  },
+  "ipa:2025r07a:es:am2:q18": {
+   "field": "13",
+   "topic": "ソフトウェアプロダクトライン"
+  },
+  "ipa:2025r07a:es:am2:q19": {
+   "field": "21",
+   "topic": "STAMP/STPA"
+  },
+  "ipa:2025r07a:es:am2:q20": {
+   "field": "13",
+   "topic": "ドメインエンジニアリング"
+  },
+  "ipa:2025r07a:es:am2:q21": {
+   "field": "21",
+   "topic": "ファウンドリー"
+  },
+  "ipa:2025r07a:es:am2:q22": {
+   "field": "19",
+   "topic": "SCM"
+  },
+  "ipa:2025r07a:es:am2:q23": {
+   "field": "20",
+   "topic": "死の谷"
+  },
+  "ipa:2025r07a:es:am2:q24": {
+   "field": "11",
+   "topic": "耐タンパ性"
+  },
+  "ipa:2025r07a:es:am2:q25": {
+   "field": "21",
+   "topic": "デジタルツイン"
+  },
+  "ipa:2024r06a:es:am2:q01": {
+   "field": "03",
+   "topic": "CPU特権レベル"
+  },
+  "ipa:2024r06a:es:am2:q02": {
+   "field": "03",
+   "topic": "NVMeとPCIe"
+  },
+  "ipa:2024r06a:es:am2:q03": {
+   "field": "03",
+   "topic": "多段キャッシュのヒット率"
+  },
+  "ipa:2024r06a:es:am2:q04": {
+   "field": "06",
+   "topic": "I2Cセンサー読出し"
+  },
+  "ipa:2024r06a:es:am2:q05": {
+   "field": "04",
+   "topic": "アベイラビリティ"
+  },
+  "ipa:2024r06a:es:am2:q06": {
+   "field": "05",
+   "topic": "ディスパッチャ"
+  },
+  "ipa:2024r06a:es:am2:q07": {
+   "field": "05",
+   "topic": "最適適合方式"
+  },
+  "ipa:2024r06a:es:am2:q08": {
+   "field": "05",
+   "topic": "ディスク索引方式"
+  },
+  "ipa:2024r06a:es:am2:q09": {
+   "field": "06",
+   "topic": "論理回路の真理値表"
+  },
+  "ipa:2024r06a:es:am2:q10": {
+   "field": "03",
+   "topic": "メモリアクセス時間"
+  },
+  "ipa:2024r06a:es:am2:q11": {
+   "field": "06",
+   "topic": "全加算器の論理ゲート"
+  },
+  "ipa:2024r06a:es:am2:q12": {
+   "field": "07",
+   "topic": "ユーザビリティ評価"
+  },
+  "ipa:2024r06a:es:am2:q13": {
+   "field": "10",
+   "topic": "TCPの信頼性制御"
+  },
+  "ipa:2024r06a:es:am2:q14": {
+   "field": "11",
+   "topic": "サイドチャネル攻撃"
+  },
+  "ipa:2024r06a:es:am2:q15": {
+   "field": "11",
+   "topic": "楕円曲線暗号"
+  },
+  "ipa:2024r06a:es:am2:q16": {
+   "field": "11",
+   "topic": "NTP増幅攻撃対策"
+  },
+  "ipa:2024r06a:es:am2:q17": {
+   "field": "12",
+   "topic": "ペトリネット"
+  },
+  "ipa:2024r06a:es:am2:q18": {
+   "field": "06",
+   "topic": "組込みデバッグツール"
+  },
+  "ipa:2024r06a:es:am2:q19": {
+   "field": "04",
+   "topic": "FMEA"
+  },
+  "ipa:2024r06a:es:am2:q20": {
+   "field": "23",
+   "topic": "特許専用実施権"
+  },
+  "ipa:2024r06a:es:am2:q21": {
+   "field": "23",
+   "topic": "AGPLのソース開示"
+  },
+  "ipa:2024r06a:es:am2:q22": {
+   "field": "19",
+   "topic": "ポーターの基本戦略"
+  },
+  "ipa:2024r06a:es:am2:q23": {
+   "field": "13",
+   "topic": "プロダクトライン開発"
+  },
+  "ipa:2024r06a:es:am2:q24": {
+   "field": "06",
+   "topic": "IMU"
+  },
+  "ipa:2024r06a:es:am2:q25": {
+   "field": "21",
+   "topic": "製品ライフサイクル管理"
+  },
+  "ipa:2023r05a:es:am2:q01": {
+   "field": "03",
+   "topic": "big.LITTLE"
+  },
+  "ipa:2023r05a:es:am2:q02": {
+   "field": "03",
+   "topic": "命令ミックスのMIPS"
+  },
+  "ipa:2023r05a:es:am2:q03": {
+   "field": "03",
+   "topic": "パイプライン実行時間"
+  },
+  "ipa:2023r05a:es:am2:q04": {
+   "field": "03",
+   "topic": "ビッグエンディアン"
+  },
+  "ipa:2023r05a:es:am2:q05": {
+   "field": "04",
+   "topic": "稼働率"
+  },
+  "ipa:2023r05a:es:am2:q06": {
+   "field": "05",
+   "topic": "デッドロック"
+  },
+  "ipa:2023r05a:es:am2:q07": {
+   "field": "03",
+   "topic": "局所参照性"
+  },
+  "ipa:2023r05a:es:am2:q08": {
+   "field": "05",
+   "topic": "リソーススタベーション"
+  },
+  "ipa:2023r05a:es:am2:q09": {
+   "field": "02",
+   "topic": "プロファイラ"
+  },
+  "ipa:2023r05a:es:am2:q10": {
+   "field": "06",
+   "topic": "PWM制御"
+  },
+  "ipa:2023r05a:es:am2:q11": {
+   "field": "06",
+   "topic": "インターバルタイマー"
+  },
+  "ipa:2023r05a:es:am2:q12": {
+   "field": "06",
+   "topic": "フォトカプラ"
+  },
+  "ipa:2023r05a:es:am2:q13": {
+   "field": "10",
+   "topic": "スパニングツリープロトコル"
+  },
+  "ipa:2023r05a:es:am2:q14": {
+   "field": "11",
+   "topic": "SAML"
+  },
+  "ipa:2023r05a:es:am2:q15": {
+   "field": "11",
+   "topic": "NOTICE"
+  },
+  "ipa:2023r05a:es:am2:q16": {
+   "field": "11",
+   "topic": "証拠保全の揮発性順序"
+  },
+  "ipa:2023r05a:es:am2:q17": {
+   "field": "12",
+   "topic": "ストラテジパターン"
+  },
+  "ipa:2023r05a:es:am2:q18": {
+   "field": "13",
+   "topic": "ドメインエンジニアリング"
+  },
+  "ipa:2023r05a:es:am2:q19": {
+   "field": "02",
+   "topic": "状態遷移"
+  },
+  "ipa:2023r05a:es:am2:q20": {
+   "field": "23",
+   "topic": "半導体IPのライセンス"
+  },
+  "ipa:2023r05a:es:am2:q21": {
+   "field": "03",
+   "topic": "RISC-V"
+  },
+  "ipa:2023r05a:es:am2:q22": {
+   "field": "19",
+   "topic": "ブランドリポジショニング"
+  },
+  "ipa:2023r05a:es:am2:q23": {
+   "field": "20",
+   "topic": "死の谷"
+  },
+  "ipa:2023r05a:es:am2:q24": {
+   "field": "06",
+   "topic": "IMU"
+  },
+  "ipa:2023r05a:es:am2:q25": {
+   "field": "10",
+   "topic": "LoRaWAN"
+  },
+  "ipa:2022r04a:es:am2:q01": {
+   "field": "03",
+   "topic": "スヌープ型キャッシュ一貫性"
+  },
+  "ipa:2022r04a:es:am2:q02": {
+   "field": "06",
+   "topic": "I2Cアドレスとレジスタ読出し"
+  },
+  "ipa:2022r04a:es:am2:q03": {
+   "field": "10",
+   "topic": "BLEビーコン測位"
+  },
+  "ipa:2022r04a:es:am2:q04": {
+   "field": "03",
+   "topic": "磁気ディスク平均待ち時間"
+  },
+  "ipa:2022r04a:es:am2:q05": {
+   "field": "05",
+   "topic": "ページフォールト発生頻度"
+  },
+  "ipa:2022r04a:es:am2:q06": {
+   "field": "06",
+   "topic": "ハプティックデバイス"
+  },
+  "ipa:2022r04a:es:am2:q07": {
+   "field": "04",
+   "topic": "アムダールの法則"
+  },
+  "ipa:2022r04a:es:am2:q08": {
+   "field": "05",
+   "topic": "ガーベジコレクション"
+  },
+  "ipa:2022r04a:es:am2:q09": {
+   "field": "03",
+   "topic": "eMMCの構造"
+  },
+  "ipa:2022r04a:es:am2:q10": {
+   "field": "03",
+   "topic": "ウェイト・レディ信号"
+  },
+  "ipa:2022r04a:es:am2:q11": {
+   "field": "05",
+   "topic": "仮想記憶とページ置換"
+  },
+  "ipa:2022r04a:es:am2:q12": {
+   "field": "06",
+   "topic": "論理回路の波形"
+  },
+  "ipa:2022r04a:es:am2:q13": {
+   "field": "06",
+   "topic": "クロック分周と通信速度"
+  },
+  "ipa:2022r04a:es:am2:q14": {
+   "field": "03",
+   "topic": "ROMのアクセス性能"
+  },
+  "ipa:2022r04a:es:am2:q15": {
+   "field": "10",
+   "topic": "FTPの制御・データ接続"
+  },
+  "ipa:2022r04a:es:am2:q16": {
+   "field": "11",
+   "topic": "NOTICEのIoT機器調査"
+  },
+  "ipa:2022r04a:es:am2:q17": {
+   "field": "10",
+   "topic": "Enhanced Openの暗号化"
+  },
+  "ipa:2022r04a:es:am2:q18": {
+   "field": "10",
+   "topic": "IPsecによるネットワーク層暗号化"
+  },
+  "ipa:2022r04a:es:am2:q19": {
+   "field": "12",
+   "topic": "シーケンス図"
+  },
+  "ipa:2022r04a:es:am2:q20": {
+   "field": "04",
+   "topic": "マイクロサービスの変更容易性"
+  },
+  "ipa:2022r04a:es:am2:q21": {
+   "field": "02",
+   "topic": "スタック使用量と呼出し関係"
+  },
+  "ipa:2022r04a:es:am2:q22": {
+   "field": "12",
+   "topic": "状態遷移図のイベント順序"
+  },
+  "ipa:2022r04a:es:am2:q23": {
+   "field": "23",
+   "topic": "特許の専用実施権"
+  },
+  "ipa:2022r04a:es:am2:q24": {
+   "field": "02",
+   "topic": "ドキュメント自動生成"
+  },
+  "ipa:2022r04a:es:am2:q25": {
+   "field": "21",
+   "topic": "製品ライフサイクル管理"
+  },
+  "ipa:2021r03a:es:am2:q01": {
+   "field": "03",
+   "topic": "アウトオブオーダ実行"
+  },
+  "ipa:2021r03a:es:am2:q02": {
+   "field": "03",
+   "topic": "プログラムカウンタ"
+  },
+  "ipa:2021r03a:es:am2:q03": {
+   "field": "03",
+   "topic": "メモリインタリーブ"
+  },
+  "ipa:2021r03a:es:am2:q04": {
+   "field": "06",
+   "topic": "I/Oポートの初期化"
+  },
+  "ipa:2021r03a:es:am2:q05": {
+   "field": "10",
+   "topic": "MQTT"
+  },
+  "ipa:2021r03a:es:am2:q06": {
+   "field": "04",
+   "topic": "密結合マルチプロセッサ"
+  },
+  "ipa:2021r03a:es:am2:q07": {
+   "field": "05",
+   "topic": "ラウンドロビン方式"
+  },
+  "ipa:2021r03a:es:am2:q08": {
+   "field": "05",
+   "topic": "ページテーブル管理"
+  },
+  "ipa:2021r03a:es:am2:q09": {
+   "field": "05",
+   "topic": "空き領域の割当て"
+  },
+  "ipa:2021r03a:es:am2:q10": {
+   "field": "02",
+   "topic": "ハッシュ探索の計算量"
+  },
+  "ipa:2021r03a:es:am2:q11": {
+   "field": "06",
+   "topic": "PWM復調回路"
+  },
+  "ipa:2021r03a:es:am2:q12": {
+   "field": "06",
+   "topic": "ROMのアドレスデコード"
+  },
+  "ipa:2021r03a:es:am2:q13": {
+   "field": "06",
+   "topic": "TTL論理回路"
+  },
+  "ipa:2021r03a:es:am2:q14": {
+   "field": "06",
+   "topic": "CPUの低消費電力化"
+  },
+  "ipa:2021r03a:es:am2:q15": {
+   "field": "10",
+   "topic": "ICMPの機能"
+  },
+  "ipa:2021r03a:es:am2:q16": {
+   "field": "11",
+   "topic": "共通鍵の必要数"
+  },
+  "ipa:2021r03a:es:am2:q17": {
+   "field": "11",
+   "topic": "証拠の揮発性"
+  },
+  "ipa:2021r03a:es:am2:q18": {
+   "field": "11",
+   "topic": "エンベロープ暗号化"
+  },
+  "ipa:2021r03a:es:am2:q19": {
+   "field": "04",
+   "topic": "フェールセーフ"
+  },
+  "ipa:2021r03a:es:am2:q20": {
+   "field": "12",
+   "topic": "ペトリネットモデル"
+  },
+  "ipa:2021r03a:es:am2:q21": {
+   "field": "05",
+   "topic": "MVCパターン"
+  },
+  "ipa:2021r03a:es:am2:q22": {
+   "field": "12",
+   "topic": "アサーションチェック"
+  },
+  "ipa:2021r03a:es:am2:q23": {
+   "field": "13",
+   "topic": "スプリント運用"
+  },
+  "ipa:2021r03a:es:am2:q24": {
+   "field": "07",
+   "topic": "ディジタルサイネージ"
+  },
+  "ipa:2021r03a:es:am2:q25": {
+   "field": "21",
+   "topic": "ディジタルツイン"
+  },
+  "ipa:2020r02o:es:am2:q01": {
+   "field": "03",
+   "topic": "メモリマップドI/Oのvolatile"
+  },
+  "ipa:2020r02o:es:am2:q02": {
+   "field": "03",
+   "topic": "ビッグエンディアンのロード"
+  },
+  "ipa:2020r02o:es:am2:q03": {
+   "field": "03",
+   "topic": "外部割込みの要因"
+  },
+  "ipa:2020r02o:es:am2:q04": {
+   "field": "03",
+   "topic": "スヌープキャッシュ"
+  },
+  "ipa:2020r02o:es:am2:q05": {
+   "field": "03",
+   "topic": "実効メモリアクセス時間"
+  },
+  "ipa:2020r02o:es:am2:q06": {
+   "field": "04",
+   "topic": "可用性の継続性要求"
+  },
+  "ipa:2020r02o:es:am2:q07": {
+   "field": "05",
+   "topic": "RTOSのタスクコンテキスト"
+  },
+  "ipa:2020r02o:es:am2:q08": {
+   "field": "05",
+   "topic": "ページテーブル容量"
+  },
+  "ipa:2020r02o:es:am2:q09": {
+   "field": "05",
+   "topic": "周期タスクのスケジューリング"
+  },
+  "ipa:2020r02o:es:am2:q10": {
+   "field": "06",
+   "topic": "環境発電無線技術"
+  },
+  "ipa:2020r02o:es:am2:q11": {
+   "field": "06",
+   "topic": "PLLの構成回路"
+  },
+  "ipa:2020r02o:es:am2:q12": {
+   "field": "06",
+   "topic": "モータ駆動装置の変換"
+  },
+  "ipa:2020r02o:es:am2:q13": {
+   "field": "06",
+   "topic": "LiDARの測距原理"
+  },
+  "ipa:2020r02o:es:am2:q14": {
+   "field": "10",
+   "topic": "サブネットのホスト数"
+  },
+  "ipa:2020r02o:es:am2:q15": {
+   "field": "11",
+   "topic": "サイドチャネル攻撃"
+  },
+  "ipa:2020r02o:es:am2:q16": {
+   "field": "11",
+   "topic": "公開鍵暗号の鍵数"
+  },
+  "ipa:2020r02o:es:am2:q17": {
+   "field": "11",
+   "topic": "楕円曲線暗号"
+  },
+  "ipa:2020r02o:es:am2:q18": {
+   "field": "12",
+   "topic": "UMLシーケンス図"
+  },
+  "ipa:2020r02o:es:am2:q19": {
+   "field": "06",
+   "topic": "JTAGデバッグ"
+  },
+  "ipa:2020r02o:es:am2:q20": {
+   "field": "12",
+   "topic": "ハードウェア・ソフトウェア協調設計"
+  },
+  "ipa:2020r02o:es:am2:q21": {
+   "field": "12",
+   "topic": "モジュール結合度"
+  },
+  "ipa:2020r02o:es:am2:q22": {
+   "field": "12",
+   "topic": "探索的テスト"
+  },
+  "ipa:2020r02o:es:am2:q23": {
+   "field": "13",
+   "topic": "ドメインエンジニアリング"
+  },
+  "ipa:2020r02o:es:am2:q24": {
+   "field": "08",
+   "topic": "ARグラス"
+  },
+  "ipa:2020r02o:es:am2:q25": {
+   "field": "10",
+   "topic": "LPWA規格"
+  },
+  "ipa:2019h31h:es:am2:q01": {
+   "field": "06",
+   "topic": "パワーゲーティング"
+  },
+  "ipa:2019h31h:es:am2:q02": {
+   "field": "03",
+   "topic": "MLCの記憶方式"
+  },
+  "ipa:2019h31h:es:am2:q03": {
+   "field": "03",
+   "topic": "メモリインタリーブ"
+  },
+  "ipa:2019h31h:es:am2:q04": {
+   "field": "03",
+   "topic": "平均回転待ち時間"
+  },
+  "ipa:2019h31h:es:am2:q05": {
+   "field": "03",
+   "topic": "転送・展開時間の計算"
+  },
+  "ipa:2019h31h:es:am2:q06": {
+   "field": "04",
+   "topic": "指数分布と機器信頼度"
+  },
+  "ipa:2019h31h:es:am2:q07": {
+   "field": "05",
+   "topic": "優先度逆転"
+  },
+  "ipa:2019h31h:es:am2:q08": {
+   "field": "05",
+   "topic": "セマフォのP・V操作"
+  },
+  "ipa:2019h31h:es:am2:q09": {
+   "field": "05",
+   "topic": "ページサイズと内部断片化"
+  },
+  "ipa:2019h31h:es:am2:q10": {
+   "field": "05",
+   "topic": "LRUページ置換"
+  },
+  "ipa:2019h31h:es:am2:q11": {
+   "field": "02",
+   "topic": "コンパイラ最適化"
+  },
+  "ipa:2019h31h:es:am2:q12": {
+   "field": "03",
+   "topic": "DRAMのリフレッシュ周期"
+  },
+  "ipa:2019h31h:es:am2:q13": {
+   "field": "06",
+   "topic": "SoCのIPコア"
+  },
+  "ipa:2019h31h:es:am2:q14": {
+   "field": "06",
+   "topic": "SRAM型FPGA"
+  },
+  "ipa:2019h31h:es:am2:q15": {
+   "field": "06",
+   "topic": "タイマ割込み周期"
+  },
+  "ipa:2019h31h:es:am2:q16": {
+   "field": "06",
+   "topic": "TTL AND回路"
+  },
+  "ipa:2019h31h:es:am2:q17": {
+   "field": "10",
+   "topic": "FTPの制御・データ接続"
+  },
+  "ipa:2019h31h:es:am2:q18": {
+   "field": "11",
+   "topic": "共通鍵の必要数"
+  },
+  "ipa:2019h31h:es:am2:q19": {
+   "field": "11",
+   "topic": "SAMLとシングルサインオン"
+  },
+  "ipa:2019h31h:es:am2:q20": {
+   "field": "21",
+   "topic": "SoC開発の特徴"
+  },
+  "ipa:2019h31h:es:am2:q21": {
+   "field": "02",
+   "topic": "スタック使用量の検証"
+  },
+  "ipa:2019h31h:es:am2:q22": {
+   "field": "12",
+   "topic": "仮想デバイスドライバ"
+  },
+  "ipa:2019h31h:es:am2:q23": {
+   "field": "12",
+   "topic": "ファジングテスト"
+  },
+  "ipa:2019h31h:es:am2:q24": {
+   "field": "02",
+   "topic": "引数の値呼出し"
+  },
+  "ipa:2019h31h:es:am2:q25": {
+   "field": "23",
+   "topic": "特許の専用実施権"
+  },
+  "ipa:2018h30h:es:am2:q01": {
+   "field": "06",
+   "topic": "メモリマップドI/O"
+  },
+  "ipa:2018h30h:es:am2:q02": {
+   "field": "03",
+   "topic": "バススヌープ"
+  },
+  "ipa:2018h30h:es:am2:q03": {
+   "field": "06",
+   "topic": "出力ポートの初期化"
+  },
+  "ipa:2018h30h:es:am2:q04": {
+   "field": "06",
+   "topic": "バウンダリスキャン"
+  },
+  "ipa:2018h30h:es:am2:q05": {
+   "field": "03",
+   "topic": "シリアル・パラレル転送"
+  },
+  "ipa:2018h30h:es:am2:q06": {
+   "field": "04",
+   "topic": "アプリケーション監視"
+  },
+  "ipa:2018h30h:es:am2:q07": {
+   "field": "05",
+   "topic": "スレッド間通信"
+  },
+  "ipa:2018h30h:es:am2:q08": {
+   "field": "05",
+   "topic": "セマフォのV操作"
+  },
+  "ipa:2018h30h:es:am2:q09": {
+   "field": "05",
+   "topic": "デッドラインスケジューリング"
+  },
+  "ipa:2018h30h:es:am2:q10": {
+   "field": "05",
+   "topic": "優先度逆転"
+  },
+  "ipa:2018h30h:es:am2:q11": {
+   "field": "13",
+   "topic": "分散バージョン管理"
+  },
+  "ipa:2018h30h:es:am2:q12": {
+   "field": "06",
+   "topic": "NAND論理回路"
+  },
+  "ipa:2018h30h:es:am2:q13": {
+   "field": "06",
+   "topic": "マトリクスキーセンス"
+  },
+  "ipa:2018h30h:es:am2:q14": {
+   "field": "06",
+   "topic": "インクリメンタルエンコーダ"
+  },
+  "ipa:2018h30h:es:am2:q15": {
+   "field": "03",
+   "topic": "ROMアドレス範囲"
+  },
+  "ipa:2018h30h:es:am2:q16": {
+   "field": "06",
+   "topic": "出力ポートの駆動"
+  },
+  "ipa:2018h30h:es:am2:q17": {
+   "field": "10",
+   "topic": "DNSラウンドロビン"
+  },
+  "ipa:2018h30h:es:am2:q18": {
+   "field": "11",
+   "topic": "電磁波解析攻撃"
+  },
+  "ipa:2018h30h:es:am2:q19": {
+   "field": "11",
+   "topic": "共通鍵暗号方式"
+  },
+  "ipa:2018h30h:es:am2:q20": {
+   "field": "06",
+   "topic": "FPGA設計フロー"
+  },
+  "ipa:2018h30h:es:am2:q21": {
+   "field": "13",
+   "topic": "MISRA C"
+  },
+  "ipa:2018h30h:es:am2:q22": {
+   "field": "12",
+   "topic": "条件網羅"
+  },
+  "ipa:2018h30h:es:am2:q23": {
+   "field": "12",
+   "topic": "直交表による組合せテスト"
+  },
+  "ipa:2018h30h:es:am2:q24": {
+   "field": "12",
+   "topic": "ソフトウェア検証"
+  },
+  "ipa:2018h30h:es:am2:q25": {
+   "field": "23",
+   "topic": "特許ライセンス"
+  },
+  "ipa:2017h29h:es:am2:q01": {
+   "field": "03",
+   "topic": "スーパスカラ"
+  },
+  "ipa:2017h29h:es:am2:q02": {
+   "field": "03",
+   "topic": "内部割込み要因"
+  },
+  "ipa:2017h29h:es:am2:q03": {
+   "field": "03",
+   "topic": "MLCフラッシュメモリ"
+  },
+  "ipa:2017h29h:es:am2:q04": {
+   "field": "06",
+   "topic": "PWM信号の音声出力"
+  },
+  "ipa:2017h29h:es:am2:q05": {
+   "field": "10",
+   "topic": "ZigBee"
+  },
+  "ipa:2017h29h:es:am2:q06": {
+   "field": "04",
+   "topic": "性能評価のシミュレーション"
+  },
+  "ipa:2017h29h:es:am2:q07": {
+   "field": "05",
+   "topic": "Java EEの構成要素"
+  },
+  "ipa:2017h29h:es:am2:q08": {
+   "field": "02",
+   "topic": "ハッシュ表の探索時間"
+  },
+  "ipa:2017h29h:es:am2:q09": {
+   "field": "02",
+   "topic": "プロファイラ"
+  },
+  "ipa:2017h29h:es:am2:q10": {
+   "field": "05",
+   "topic": "SELinuxのアクセス制御"
+  },
+  "ipa:2017h29h:es:am2:q11": {
+   "field": "06",
+   "topic": "PLLのロック周波数"
+  },
+  "ipa:2017h29h:es:am2:q12": {
+   "field": "06",
+   "topic": "D/A変換の出力電圧"
+  },
+  "ipa:2017h29h:es:am2:q13": {
+   "field": "06",
+   "topic": "ロータリエンコーダの分解能"
+  },
+  "ipa:2017h29h:es:am2:q14": {
+   "field": "11",
+   "topic": "マイクロプロセッサの耐タンパ性"
+  },
+  "ipa:2017h29h:es:am2:q15": {
+   "field": "06",
+   "topic": "シリアル通信クロックの分周"
+  },
+  "ipa:2017h29h:es:am2:q16": {
+   "field": "06",
+   "topic": "熱電変換素子"
+  },
+  "ipa:2017h29h:es:am2:q17": {
+   "field": "10",
+   "topic": "FTPの制御用・データ用接続"
+  },
+  "ipa:2017h29h:es:am2:q18": {
+   "field": "11",
+   "topic": "共通鍵の必要数"
+  },
+  "ipa:2017h29h:es:am2:q19": {
+   "field": "11",
+   "topic": "TLSの個人認証証明書"
+  },
+  "ipa:2017h29h:es:am2:q20": {
+   "field": "07",
+   "topic": "フォールプルーフ"
+  },
+  "ipa:2017h29h:es:am2:q21": {
+   "field": "13",
+   "topic": "開発リポジトリの目的"
+  },
+  "ipa:2017h29h:es:am2:q22": {
+   "field": "12",
+   "topic": "MVCパターン"
+  },
+  "ipa:2017h29h:es:am2:q23": {
+   "field": "12",
+   "topic": "性能効率性の定義"
+  },
+  "ipa:2017h29h:es:am2:q24": {
+   "field": "12",
+   "topic": "CIカバレージ"
+  },
+  "ipa:2017h29h:es:am2:q25": {
+   "field": "21",
+   "topic": "マッシュアップ"
+  },
+  "ipa:2016h28h:es:am2:q01": {
+   "field": "03",
+   "topic": "バススヌープ"
+  },
+  "ipa:2016h28h:es:am2:q02": {
+   "field": "03",
+   "topic": "実効アクセス時間"
+  },
+  "ipa:2016h28h:es:am2:q03": {
+   "field": "03",
+   "topic": "ユニファイドメモリ"
+  },
+  "ipa:2016h28h:es:am2:q04": {
+   "field": "06",
+   "topic": "I2Cの2線式通信"
+  },
+  "ipa:2016h28h:es:am2:q05": {
+   "field": "03",
+   "topic": "パラレル転送のタイミング"
+  },
+  "ipa:2016h28h:es:am2:q06": {
+   "field": "04",
+   "topic": "指数分布による故障率"
+  },
+  "ipa:2016h28h:es:am2:q07": {
+   "field": "05",
+   "topic": "イベントフラグ通知"
+  },
+  "ipa:2016h28h:es:am2:q08": {
+   "field": "05",
+   "topic": "ページサイズと内部断片化"
+  },
+  "ipa:2016h28h:es:am2:q09": {
+   "field": "05",
+   "topic": "アイドル時の休止命令"
+  },
+  "ipa:2016h28h:es:am2:q10": {
+   "field": "05",
+   "topic": "優先度スケジューリング"
+  },
+  "ipa:2016h28h:es:am2:q11": {
+   "field": "02",
+   "topic": "定数畳込み"
+  },
+  "ipa:2016h28h:es:am2:q12": {
+   "field": "06",
+   "topic": "PWMモータ制御"
+  },
+  "ipa:2016h28h:es:am2:q13": {
+   "field": "03",
+   "topic": "FeRAMの特性"
+  },
+  "ipa:2016h28h:es:am2:q14": {
+   "field": "06",
+   "topic": "NAND論理回路"
+  },
+  "ipa:2016h28h:es:am2:q15": {
+   "field": "06",
+   "topic": "PWM信号の復調"
+  },
+  "ipa:2016h28h:es:am2:q16": {
+   "field": "06",
+   "topic": "出力ポートの論理制御"
+  },
+  "ipa:2016h28h:es:am2:q17": {
+   "field": "10",
+   "topic": "TCPとUDPのチェックサム"
+  },
+  "ipa:2016h28h:es:am2:q18": {
+   "field": "11",
+   "topic": "クラウドのEDoS攻撃"
+  },
+  "ipa:2016h28h:es:am2:q19": {
+   "field": "10",
+   "topic": "DNSゾーン転送制限"
+  },
+  "ipa:2016h28h:es:am2:q20": {
+   "field": "12",
+   "topic": "DFDの階層化"
+  },
+  "ipa:2016h28h:es:am2:q21": {
+   "field": "06",
+   "topic": "ハードウェアとソフトウェアの協調設計"
+  },
+  "ipa:2016h28h:es:am2:q22": {
+   "field": "02",
+   "topic": "Observerパターン"
+  },
+  "ipa:2016h28h:es:am2:q23": {
+   "field": "12",
+   "topic": "状態遷移図"
+  },
+  "ipa:2016h28h:es:am2:q24": {
+   "field": "02",
+   "topic": "スタック使用量の検証"
+  },
+  "ipa:2016h28h:es:am2:q25": {
+   "field": "23",
+   "topic": "特許のサブライセンス"
+  }
+ }
+}

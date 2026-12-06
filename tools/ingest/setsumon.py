@@ -21,7 +21,7 @@ import numpy as np
 import pymupdf
 import yaml
 
-from .common import OVERRIDES, PM_PARTS, POOLS, open_doc, parts, targets, write_json
+from .common import OVERRIDES, PM_PARTS, POOLS, pm_spec, open_doc, parts, targets, write_json
 
 REVIEW = OVERRIDES / "setsumon_review.yaml"
 
@@ -29,13 +29,15 @@ REVIEW = OVERRIDES / "setsumon_review.yaml"
 def pm_pools(exam: str, only: set[str] | None = None) -> list[tuple[str, str]]:
     """その回の午後の (プール, 区分)。only を渡すとその区分だけ。"""
     have = set(parts(exam))
-    return [(pool, part) for part, (pool, *_r) in PM_PARTS.items() if part in have and (not only or part in only)]
+    return [(pm_spec(part, exam)[0], part) for part in PM_PARTS if part in have and (not only or part in only)]
 ZEN = str.maketrans("１２３４５６７８９", "123456789")
 # OCRは「設」を「殳」「言殳」と読んだり落としたりする（実測）。小書きのァィゥは ア・イ・ウ の誤読として受ける。
 # 「設」を落とした「問N」は問の見出し・冒頭の「設問1～3に答えよ」と紛れるので、先頭ページの上部では受けない
 _HEAD = re.compile(r"^(設|股|殳|言殳)?[問間]\s*([1-9１-９アイウァィゥ])")
 LEAD_ZONE = 150.0
 _BRACKET_HEAD = re.compile(r"^〔[^〕]{1,40}〕について.*答")
+# 設問が1つだけの問は番号の無い「設問 次の(1)～(3)に答えよ。」（DB 平成28年度春期 午後Ⅱ 問2）
+_BARE_HEAD = re.compile(r"^(設|股|殳|言殳)[問間](?![0-9１-９アイウァィゥ]|\s*[でのはをにがと~～〜])")
 _GARBLED = re.compile(r"[几殳又]|三ロ|=ロ")
 OCR_DPIS = (200, 300, 400)
 _KANA = {"ァ": "ア", "ィ": "イ", "ゥ": "ウ"}
@@ -77,7 +79,8 @@ def ink_extent(page: pymupdf.Page) -> tuple[float, float] | None:
 
 def _is_footer(ln, height: float) -> bool:
     """ページ下端の「－10－」のようなページ番号。"""
-    return ln.y0 > height * 0.9 and len(ln.text) <= 8
+    # 用紙の小さい回（AP 令和3年度秋期 午後）は最下行の「設問3」も下端の1割に入るので、見出しの形の行は除かない
+    return ln.y0 > height * 0.9 and len(ln.text) <= 8 and not _HEAD.match(ln.text)
 
 
 def _scan(doc: pymupdf.Document, pages: list[int], ocr, dpi: int):
@@ -94,9 +97,15 @@ def _scan(doc: pymupdf.Document, pages: list[int], ocr, dpi: int):
             extent[k] = ink
         for ln in lines:
             m = _HEAD.match(ln.text)
+            # 「設問アで述べた…」のように直後が助詞の行は、前の設問を受けた本文で見出しではない（SA 令和3年度春期 午後Ⅱ 問3）
+            # 「設問1～3に答えよ」（問の冒頭の指示。PM 令和2年度10月 午後Ⅰ 問3）も同じく見出しではない
+            if m and ln.text[m.end():m.end() + 1] in tuple("でのはをにがと~～〜-－"):
+                m = None
             if m and ln.x0 < page.rect.width * 0.3 and (m[1] or k > 0 or ln.y0 > LEAD_ZONE):
                 key = m[2].translate(ZEN)
                 heads.append((_KANA.get(key, key), k, ln.y0, ln.x0))
+            elif _BARE_HEAD.match(ln.text) and ln.x0 < page.rect.width * 0.3:
+                heads.append(("BARE", k, ln.y0, ln.x0))  # 設問が1つだけの問でだけ「設問1」とみなす（find_regions）
             elif len(ln.text) <= 4:
                 shorts.append((k, ln.y0, ln.x0, ln.text))
             elif _BRACKET_HEAD.match(ln.text) and ln.x0 < page.rect.width * 0.4:
@@ -140,6 +149,7 @@ def find_regions(doc: pymupdf.Document, pages: list[int], keys: list[str], ocr=N
     chosen = None
     for dpi in OCR_DPIS:
         found, shorts, ext, brs = _scan(doc, pages, ocr, dpi)
+        found = [("1", *f[1:]) if f[0] == "BARE" else f for f in found if f[0] != "BARE" or keys == ["1"]]
         all_brackets += [b for b in brs if not any(o[0] == b[0] and abs(o[1] - b[1]) < 8 for o in all_brackets)]
         heads += [h for h in found if not any(o[0] == h[0] and o[1] == h[1] and abs(o[2] - h[2]) < 8 for o in heads)]
         extent = extent or ext

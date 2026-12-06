@@ -38,6 +38,7 @@ def item_payload(cat: Catalog, course: Course, item: dict, state: dict | None = 
         "answer_source": cat.source_info(item["answer_doc"]),
         "comment_source": cat.source_info(item.get("comment_doc")),
         "ocr_text": item.get("ocr_text", ""),
+        "ocr_engine": item.get("ocr_engine", "windows"),
         "field": item.get("field"), "field_name": item.get("field_name"), "topic": item.get("topic"),
         "field_provenance": item.get("field_provenance"),
         "verified": item["verified"], "issues": item.get("issues", []),

@@ -1,0 +1,41 @@
+# コース定義: IPA 応用情報技術者試験（AP）
+# 出典: IPA「応用情報技術者試験」区分ページ（試験時間・出題形式・出題数）と「CBT方式での実施について」（2026-12-06 確認）。
+# 過去問は平成28年度〜令和7年度（利用者の決定 2026-12-06）。受験は2027年度（新制度）で日程が未発表のため試験期間は置かない。
+id: ipa-ap
+order: 9
+name: 応用情報技術者試験
+short_name: AP
+provider: IPA（情報処理推進機構）
+citation_exam_name: 応用情報技術者試験
+edition: "2026"
+edition_note: >-
+  2026年度（CBT方式・前期と後期）の制度で練習する。現行制度は2026年度で終了し、2027年度から新試験制度へ移行予定。
+  新制度が確定したら別の定義として足す。
+official_url: https://www.ipa.go.jp/shiken/kubun/ap.html
+past_questions_url: https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html
+taxonomy: ipa-ccsf
+exam_windows: []
+subjects:
+  - id: A
+    name: 科目A
+    legacy_name: 午前
+    module: mcq
+    pools: [ipa-ap-am]
+    format: 多肢選択式（四肢択一）
+    minutes: 150
+    questions: 80
+    answer_count: 80
+    points_per_question: 1.25   # IPA配点: 各1.25点（上限100点）
+    pass: {score: 60, max: 100}
+  - id: B
+    name: 科目B
+    legacy_name: 午後
+    module: written
+    # 11問中5問（問1の情報セキュリティは必須、問2〜問11から4問を選択）
+    pools: [ipa-ap-pm]
+    format: 記述式
+    minutes: 150
+    questions: 11
+    answer_count: 5
+    pass: {score: 60, max: 100}
+extensions: []

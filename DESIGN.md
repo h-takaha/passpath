@@ -42,6 +42,15 @@ tools/ingest/        教材取込み（取得・OCR・切り分け・突合・�
   情報セキュリティスペシャリスト試験なので、プールの `citation_exam_name` で出典の試験名を切り替える。
 - `exam_windows` が空のコース（試験日程が未定）は、今日の学習を四択中心（phase A）にする。
 - 取込みツールの午後の区分は `tools/ingest/common.py` の `PM_PARTS`（区分 → プール・ラベル・形式）が正本。
+  ES の午後Ⅱは R5秋から論述に変わったため、`PM_CHANGES` で回ごとに別のプール（`ipa-es-pm2-essay`）へ振り分ける
+  （`pm_spec(part, exam)`）。AP の午後は11問なので、問番号の読取りは `max_question(part)` で2桁まで受ける。
+- 高度7区分（`ipa-sa` … `ipa-db`）は ST と同じ4科目構成で、A-1 は `ipa-koudo-am1` を参照するだけ（免除の設定あり。
+  ST と同じ期の午前Ⅰしか持たないが、A-1免除の予定のため追加しない）。B-2 は SA・PM・SM・AU・ES が論述、NW・DB が記述。
+  ES は B-1 に `ipa-es-pm1` と R4秋までの記述の午後Ⅱ `ipa-es-pm2` を並べ、B-2 は `ipa-es-pm2-essay`（3問中1問）。
+  AP（`ipa-ap`）は科目A（`ipa-ap-am` 80問）と科目B（`ipa-ap-pm` 11問中5問・記述）。
+- 論述の画面とAIの観点は、コース定義の `essay:`（役割・立場・つながり・構成の流れ・分析例）で資格ごとに変える
+  （`Course.essay_guide`。無ければ ST の値）。実務経験ストック（`st_experience`）は論述のある区分で共用する。
+  設問ごとの字数は `content/sources/overrides/pm2_limits.yaml`（ST は `exams`、ほかは `parts.<区分>.<回>`）。
 
 ### 資格を追加する
 
@@ -72,7 +81,12 @@ tools/ingest/        教材取込み（取得・OCR・切り分け・突合・�
   目視転記し、OCRの読取りと照合した記録を `overrides/` に置く。
 - **出典**: PDFごとに URL・sha256・取得日時を台帳に記録。画面には IPA の推奨表記で出典を表示し、原本PDFへリンク。
 - **AIと公式の区別**: 公式情報には「IPA公式」、AIの出力には「AI生成」（provider・model・生成時刻つき）、
-  分野分類には「推定」を付ける。AIの出力を自動で教材へ書き込む経路は持たない（例外は下の「生成プール」の確認済み候補だけ）。
+  分野分類には「推定」を付ける。AIの出力を自動で教材へ書き込む経路は持たない（例外は下の「生成プール」の確認済み候補と、
+  次の2つの機械処理だけ。どちらも問題・正答・切り抜き範囲には触れない）。
+  - 分野の推定（`tools.ingest.classify`、Codex gpt-6-luna low）: `fields.json` に `provenance: estimated` で置き、画面に「推定」。
+  - 問題文の読取りテキスト（`tools.ingest.retext`、ローカル qwen3.5:9b）: `ocr_text` を置き換え、各問に `ocr_engine` を残す。
+    同じ範囲の Windows OCR と文字の出現数で照らし、作り変え・欠落の疑いがある範囲は Windows OCR のまま。
+    画面のテキスト表示には読み取ったモデル名を出す。問題の正本は常に原本画像（テキストはAIの文脈と補助表示だけ）。
 - **検証に通らない問題は出題しない**（`verified: false` は演習・今日の学習・模試の対象外）。
 
 ### 生成プール（公式問題の無い資格）

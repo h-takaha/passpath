@@ -187,7 +187,7 @@ def feedback(eid: int, f: FeedbackIn, request: Request):
     label = {"analysis": "設問要求の分析を確認してください", "outline": "論文構成を確認してください",
              "write": "論文を評価してください（AI推定評価）"}.get(f.stage, "確認してください")
     return ai.ask(db, cat, thread=f"{e['course']}:essay:{eid}", course_id=e["course"], item_id=e["item_id"], kind="essay",
-                  text=essay_feedback_prompt(e, f.stage), provider=f.provider, display=label, essay_id=eid,
+                  text=essay_feedback_prompt(e, f.stage, get_course(cat, e["course"]).essay_guide), provider=f.provider, display=label, essay_id=eid,
                   codex={"model": f.codex_model, "effort": f.codex_effort})
 
 

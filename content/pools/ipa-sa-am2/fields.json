@@ -1,0 +1,2934 @@
+{
+ "raw": {
+  "ipa:2025r07h:sa:am2:q01": {
+   "candidates": [
+    "12",
+    "02",
+    "09"
+   ],
+   "topic": "DFD図形要素",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q02": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "SOLID設計原則",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q03": {
+   "candidates": [
+    "11",
+    "05",
+    "10"
+   ],
+   "topic": "シングルサインオン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q04": {
+   "candidates": [
+    "02",
+    "04",
+    "05"
+   ],
+   "topic": "MapReduce",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q05": {
+   "candidates": [
+    "02",
+    "12",
+    "13"
+   ],
+   "topic": "Observerパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q06": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "静的解析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q07": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "ミューテーションテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q08": {
+   "candidates": [
+    "02",
+    "12",
+    "13"
+   ],
+   "topic": "サイクロマティック複雑度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q09": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "値呼出し",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q10": {
+   "candidates": [
+    "12",
+    "15",
+    "14"
+   ],
+   "topic": "カークパトリック評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q11": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "ユースケース駆動開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q12": {
+   "candidates": [
+    "12",
+    "18",
+    "14"
+   ],
+   "topic": "構造化インタビュー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q13": {
+   "candidates": [
+    "12",
+    "18",
+    "02"
+   ],
+   "topic": "ユースケース図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q14": {
+   "candidates": [
+    "18",
+    "13",
+    "14"
+   ],
+   "topic": "ラボ契約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q15": {
+   "candidates": [
+    "19",
+    "21",
+    "01"
+   ],
+   "topic": "協調フィルタリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "DNSリフレクション攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q17": {
+   "candidates": [
+    "11",
+    "01",
+    "14"
+   ],
+   "topic": "リスク発生確率計算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q18": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "SSH",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q19": {
+   "candidates": [
+    "10",
+    "11",
+    "15"
+   ],
+   "topic": "SMTP-AUTH",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q20": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "セットアソシアティブ方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q21": {
+   "candidates": [
+    "04",
+    "05",
+    "10"
+   ],
+   "topic": "コンテナオーケストレーション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q22": {
+   "candidates": [
+    "04",
+    "01",
+    "03"
+   ],
+   "topic": "キャッシュヒット率計算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q23": {
+   "candidates": [
+    "09",
+    "21",
+    "17"
+   ],
+   "topic": "ニモニックコード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q24": {
+   "candidates": [
+    "09",
+    "02",
+    "04"
+   ],
+   "topic": "トランザクション隔離性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:sa:am2:q25": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "レイヤ2ブリッジ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q01": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "INVESTによる評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q02": {
+   "candidates": [
+    "09",
+    "05",
+    "21"
+   ],
+   "topic": "インプロセスDB",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q03": {
+   "candidates": [
+    "04",
+    "05",
+    "10"
+   ],
+   "topic": "サーキットブレーカー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q04": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "デザインパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q05": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "モジュール結合度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q06": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "アサーション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q07": {
+   "candidates": [
+    "02",
+    "12",
+    "13"
+   ],
+   "topic": "アスペクト指向",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q08": {
+   "candidates": [
+    "02",
+    "01",
+    "05"
+   ],
+   "topic": "参照透過性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q09": {
+   "candidates": [
+    "02",
+    "01",
+    "05"
+   ],
+   "topic": "ユニフィケーション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q10": {
+   "candidates": [
+    "12",
+    "05",
+    "15"
+   ],
+   "topic": "移行プロセス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q11": {
+   "candidates": [
+    "12",
+    "15",
+    "05"
+   ],
+   "topic": "廃棄プロセス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q12": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "リーン開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q13": {
+   "candidates": [
+    "17",
+    "19",
+    "12"
+   ],
+   "topic": "デザイン思考",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q14": {
+   "candidates": [
+    "23",
+    "18",
+    "17"
+   ],
+   "topic": "政府調達協定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q15": {
+   "candidates": [
+    "21",
+    "06",
+    "20"
+   ],
+   "topic": "ファウンドリー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q16": {
+   "candidates": [
+    "11",
+    "23",
+    "16"
+   ],
+   "topic": "eシール",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q17": {
+   "candidates": [
+    "11",
+    "05",
+    "23"
+   ],
+   "topic": "コード署名証明書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q18": {
+   "candidates": [
+    "11",
+    "01",
+    "03"
+   ],
+   "topic": "AES鍵長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "OCSP",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q20": {
+   "candidates": [
+    "11",
+    "23",
+    "16"
+   ],
+   "topic": "JISEC評価対象",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q21": {
+   "candidates": [
+    "03",
+    "02",
+    "01"
+   ],
+   "topic": "スーパースカラ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q22": {
+   "candidates": [
+    "03",
+    "04",
+    "05"
+   ],
+   "topic": "シンプロビジョニング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q23": {
+   "candidates": [
+    "04",
+    "05",
+    "03"
+   ],
+   "topic": "フェールソフト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q24": {
+   "candidates": [
+    "09",
+    "05",
+    "03"
+   ],
+   "topic": "待ちグラフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:sa:am2:q25": {
+   "candidates": [
+    "10",
+    "05",
+    "17"
+   ],
+   "topic": "HTTPリダイレクト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q01": {
+   "candidates": [
+    "12",
+    "16",
+    "04"
+   ],
+   "topic": "アシュアランスケース",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q02": {
+   "candidates": [
+    "12",
+    "02",
+    "17"
+   ],
+   "topic": "DFDの階層化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q03": {
+   "candidates": [
+    "12",
+    "17",
+    "02"
+   ],
+   "topic": "SysMLの図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q04": {
+   "candidates": [
+    "05",
+    "12",
+    "07"
+   ],
+   "topic": "MVCアーキテクチャ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q05": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "メソッドのオーバーライド",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q06": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "デザインパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q07": {
+   "candidates": [
+    "01",
+    "02",
+    "12"
+   ],
+   "topic": "チューリングテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q08": {
+   "candidates": [
+    "12",
+    "05",
+    "04"
+   ],
+   "topic": "ソフトウェア品質特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q09": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "UMLステートマシン図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q10": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "ペアプログラミング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q11": {
+   "candidates": [
+    "12",
+    "13",
+    "15"
+   ],
+   "topic": "ソフトウェア受入れテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q12": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "スプリントレトロスペクティブ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q13": {
+   "candidates": [
+    "22",
+    "19",
+    "17"
+   ],
+   "topic": "ABCによるコスト配賦",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q14": {
+   "candidates": [
+    "23",
+    "18",
+    "17"
+   ],
+   "topic": "WTO政府調達協定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q15": {
+   "candidates": [
+    "14",
+    "18",
+    "23"
+   ],
+   "topic": "実費償還契約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q16": {
+   "candidates": [
+    "23",
+    "11",
+    "17"
+   ],
+   "topic": "個人データのスコアリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q17": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "共通鍵暗号",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q18": {
+   "candidates": [
+    "11",
+    "06",
+    "03"
+   ],
+   "topic": "TPMの鍵管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q19": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "ベイジアンフィルター",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q20": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "ディジタル署名の検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q21": {
+   "candidates": [
+    "03",
+    "06",
+    "02"
+   ],
+   "topic": "ハーバードアーキテクチャ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q22": {
+   "candidates": [
+    "10",
+    "02",
+    "05"
+   ],
+   "topic": "遠隔手続呼出し（RPC）",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q23": {
+   "candidates": [
+    "17",
+    "09",
+    "15"
+   ],
+   "topic": "クラウドサービス派生データ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q24": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "コミットの完了条件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sa:am2:q25": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "レイヤー2スイッチ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q01": {
+   "candidates": [
+    "13",
+    "12",
+    "18"
+   ],
+   "topic": "インセプションデッキ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q02": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "GoFデザインパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q03": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "リフレクション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q04": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "インプロセスDB",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q05": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "ストラテジパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q06": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "モジュール結合度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q07": {
+   "candidates": [
+    "12",
+    "18",
+    "17"
+   ],
+   "topic": "DFDの作成手順",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q08": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "探索的テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q09": {
+   "candidates": [
+    "12",
+    "14",
+    "15"
+   ],
+   "topic": "バグ管理図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q10": {
+   "candidates": [
+    "22",
+    "12",
+    "15"
+   ],
+   "topic": "FMEA",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q11": {
+   "candidates": [
+    "12",
+    "15",
+    "13"
+   ],
+   "topic": "廃棄プロセス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q12": {
+   "candidates": [
+    "12",
+    "13",
+    "18"
+   ],
+   "topic": "プロセスの修整",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q13": {
+   "candidates": [
+    "19",
+    "17",
+    "22"
+   ],
+   "topic": "BSCの内部プロセスKPI",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q14": {
+   "candidates": [
+    "21",
+    "06",
+    "20"
+   ],
+   "topic": "LSI製造委託先",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q15": {
+   "candidates": [
+    "18",
+    "12",
+    "13"
+   ],
+   "topic": "ラボ契約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q16": {
+   "candidates": [
+    "23",
+    "11",
+    "12"
+   ],
+   "topic": "eシール",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "21"
+   ],
+   "topic": "マルチベクトル型DDoS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q18": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "共通鍵暗号",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q19": {
+   "candidates": [
+    "11",
+    "23",
+    "16"
+   ],
+   "topic": "CRYPTRECの役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q20": {
+   "candidates": [
+    "10",
+    "11",
+    "04"
+   ],
+   "topic": "NAPTのセキュリティ効果",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q21": {
+   "candidates": [
+    "03",
+    "04",
+    "02"
+   ],
+   "topic": "キャッシュ平均アクセス時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q22": {
+   "candidates": [
+    "04",
+    "09",
+    "03"
+   ],
+   "topic": "シェアードエブリシング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q23": {
+   "candidates": [
+    "04",
+    "03",
+    "15"
+   ],
+   "topic": "MTBF・MTTR",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q24": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "待ちグラフとロック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:sa:am2:q25": {
+   "candidates": [
+    "10",
+    "03",
+    "21"
+   ],
+   "topic": "VoIP接続構成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q01": {
+   "candidates": [
+    "12",
+    "11",
+    "16"
+   ],
+   "topic": "アシュアランスケース",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q02": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "垂直型プロトタイプ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q03": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "ウォークスルー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q04": {
+   "candidates": [
+    "12",
+    "02",
+    "07"
+   ],
+   "topic": "イベント処理設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q05": {
+   "candidates": [
+    "12",
+    "04",
+    "05"
+   ],
+   "topic": "マイクロサービスの利点",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q06": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "クラスの汎化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q07": {
+   "candidates": [
+    "12",
+    "02",
+    "01"
+   ],
+   "topic": "判定条件網羅",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q08": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "値呼出し",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q09": {
+   "candidates": [
+    "12",
+    "18",
+    "13"
+   ],
+   "topic": "システム適格性確認テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q10": {
+   "candidates": [
+    "01",
+    "12",
+    "04"
+   ],
+   "topic": "回復性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q11": {
+   "candidates": [
+    "12",
+    "05",
+    "13"
+   ],
+   "topic": "保守時の変更プロセス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q12": {
+   "candidates": [
+    "12",
+    "13",
+    "18"
+   ],
+   "topic": "開発モデル選択",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q13": {
+   "candidates": [
+    "17",
+    "19",
+    "18"
+   ],
+   "topic": "ビジネスモデルキャンバス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q14": {
+   "candidates": [
+    "12",
+    "07",
+    "02"
+   ],
+   "topic": "ユースケース図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q15": {
+   "candidates": [
+    "23",
+    "17",
+    "18"
+   ],
+   "topic": "WTO政府調達協定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q16": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "カスタマーエクスペリエンス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "格納型XSS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "証明書失効確認",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q19": {
+   "candidates": [
+    "11",
+    "21",
+    "10"
+   ],
+   "topic": "NOTICEのIoT調査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q20": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "サブミッションポート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q21": {
+   "candidates": [
+    "03",
+    "02",
+    "04"
+   ],
+   "topic": "パイプライン実行時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q22": {
+   "candidates": [
+    "04",
+    "10",
+    "03"
+   ],
+   "topic": "SANの接続方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q23": {
+   "candidates": [
+    "04",
+    "03",
+    "05"
+   ],
+   "topic": "フォールトトレランス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q24": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "SQL集計と外部結合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:sa:am2:q25": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "TCPポート確認コマンド",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q01": {
+   "candidates": [
+    "12",
+    "02",
+    "17"
+   ],
+   "topic": "DFDの階層化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q02": {
+   "candidates": [
+    "12",
+    "02",
+    "01"
+   ],
+   "topic": "ペトリネット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q03": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "GoFデザインパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q04": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "メソッドのオーバーライド",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q05": {
+   "candidates": [
+    "02",
+    "12",
+    "13"
+   ],
+   "topic": "モジュール独立性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q06": {
+   "candidates": [
+    "07",
+    "05",
+    "12"
+   ],
+   "topic": "使用性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q07": {
+   "candidates": [
+    "12",
+    "02",
+    "01"
+   ],
+   "topic": "挿入テストデータ網羅",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q08": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "アサーションチェック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q09": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "リグレッションテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q10": {
+   "candidates": [
+    "12",
+    "05",
+    "13"
+   ],
+   "topic": "ソフトウェア結合テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q11": {
+   "candidates": [
+    "12",
+    "14",
+    "13"
+   ],
+   "topic": "バグ管理図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q12": {
+   "candidates": [
+    "01",
+    "12",
+    "21"
+   ],
+   "topic": "チューリングテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q13": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "KPTレトロスペクティブ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q14": {
+   "candidates": [
+    "12",
+    "18",
+    "02"
+   ],
+   "topic": "アクティビティ図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q15": {
+   "candidates": [
+    "23",
+    "20",
+    "19"
+   ],
+   "topic": "ランニングロイヤリティ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q16": {
+   "candidates": [
+    "23",
+    "20",
+    "13"
+   ],
+   "topic": "グラントバック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q17": {
+   "candidates": [
+    "01",
+    "20",
+    "21"
+   ],
+   "topic": "ディープラーニング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q18": {
+   "candidates": [
+    "03",
+    "02",
+    "05"
+   ],
+   "topic": "プログラムカウンタ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q19": {
+   "candidates": [
+    "05",
+    "03",
+    "04"
+   ],
+   "topic": "ページフォールト時間短縮",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q20": {
+   "candidates": [
+    "04",
+    "03",
+    "10"
+   ],
+   "topic": "二重端末の稼働率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q21": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "完全関数従属性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q22": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "VoIP機器の接続構成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q23": {
+   "candidates": [
+    "11",
+    "10",
+    "23"
+   ],
+   "topic": "コードサイニング証明書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q24": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "共通鍵暗号方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:sa:am2:q25": {
+   "candidates": [
+    "11",
+    "05",
+    "10"
+   ],
+   "topic": "セキュアOSの強制アクセス制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q01": {
+   "candidates": [
+    "12",
+    "09",
+    "02"
+   ],
+   "topic": "CRUDマトリックス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q02": {
+   "candidates": [
+    "18",
+    "12",
+    "13"
+   ],
+   "topic": "要件分析結果の承認者",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q03": {
+   "candidates": [
+    "13",
+    "12",
+    "15"
+   ],
+   "topic": "運用シナリオの確立",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q04": {
+   "candidates": [
+    "12",
+    "11",
+    "16"
+   ],
+   "topic": "アシュアランスケース",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q05": {
+   "candidates": [
+    "12",
+    "18",
+    "07"
+   ],
+   "topic": "ソフトウェア要件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q06": {
+   "candidates": [
+    "12",
+    "05",
+    "04"
+   ],
+   "topic": "品質特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q07": {
+   "candidates": [
+    "12",
+    "02",
+    "09"
+   ],
+   "topic": "要件分析技法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q08": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "ソフトウェア構築",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q09": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "ブラックボックステスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q10": {
+   "candidates": [
+    "22",
+    "12",
+    "14"
+   ],
+   "topic": "品質コスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q11": {
+   "candidates": [
+    "02",
+    "01",
+    "12"
+   ],
+   "topic": "流れ図のトレース",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q12": {
+   "candidates": [
+    "12",
+    "18",
+    "13"
+   ],
+   "topic": "適格性確認テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q13": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "スプリント振り返り",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q14": {
+   "candidates": [
+    "18",
+    "12",
+    "17"
+   ],
+   "topic": "要件の識別",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q15": {
+   "candidates": [
+    "23",
+    "18",
+    "17"
+   ],
+   "topic": "政府調達協定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q16": {
+   "candidates": [
+    "21",
+    "22",
+    "23"
+   ],
+   "topic": "非経常費用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q17": {
+   "candidates": [
+    "17",
+    "19",
+    "22"
+   ],
+   "topic": "バランススコアカード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q18": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "ファイバチャネル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q19": {
+   "candidates": [
+    "04",
+    "03",
+    "01"
+   ],
+   "topic": "マルチプロセッサ性能",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q20": {
+   "candidates": [
+    "15",
+    "04",
+    "17"
+   ],
+   "topic": "キャパシティプランニング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q21": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "候補キー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q22": {
+   "candidates": [
+    "03",
+    "10",
+    "04"
+   ],
+   "topic": "SAN",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q23": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "格納型XSS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q24": {
+   "candidates": [
+    "11",
+    "23",
+    "12"
+   ],
+   "topic": "コモンクライテリア",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:sa:am2:q25": {
+   "candidates": [
+    "11",
+    "09",
+    "12"
+   ],
+   "topic": "SQLインジェクション対策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q01": {
+   "candidates": [
+    "13",
+    "12",
+    "07"
+   ],
+   "topic": "ユーザストーリー評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q02": {
+   "candidates": [
+    "12",
+    "18",
+    "17"
+   ],
+   "topic": "機能要件の設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q03": {
+   "candidates": [
+    "12",
+    "02",
+    "09"
+   ],
+   "topic": "クラス図の多重度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q04": {
+   "candidates": [
+    "12",
+    "06",
+    "17"
+   ],
+   "topic": "SysMLパラメトリック図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q05": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "GoFデザインパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q06": {
+   "candidates": [
+    "06",
+    "12",
+    "02"
+   ],
+   "topic": "ハードウェアソフト協調設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q07": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "ペトリネット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q08": {
+   "candidates": [
+    "06",
+    "04",
+    "03"
+   ],
+   "topic": "フェールセーフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q09": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "エラー埋込み法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q10": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "ペアプログラミング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q11": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "探索的テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q12": {
+   "candidates": [
+    "22",
+    "06",
+    "14"
+   ],
+   "topic": "FMEA",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q13": {
+   "candidates": [
+    "13",
+    "12",
+    "20"
+   ],
+   "topic": "ドメインエンジニアリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q14": {
+   "candidates": [
+    "17",
+    "19",
+    "22"
+   ],
+   "topic": "戦略投資のKPI",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q15": {
+   "candidates": [
+    "23",
+    "20",
+    "13"
+   ],
+   "topic": "特許ライセンスのグラントバック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q16": {
+   "candidates": [
+    "18",
+    "14",
+    "23"
+   ],
+   "topic": "実費償還型契約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q17": {
+   "candidates": [
+    "01",
+    "02",
+    "05"
+   ],
+   "topic": "データ分析モデリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q18": {
+   "candidates": [
+    "03",
+    "01",
+    "04"
+   ],
+   "topic": "CPIによる実行時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q19": {
+   "candidates": [
+    "02",
+    "10",
+    "05"
+   ],
+   "topic": "RPC",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q20": {
+   "candidates": [
+    "01",
+    "03",
+    "02"
+   ],
+   "topic": "並列処理の高速化率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q21": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "UMLクラス図の表設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q22": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "VoIPゲートウェイ接続",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q23": {
+   "candidates": [
+    "11",
+    "10",
+    "23"
+   ],
+   "topic": "コードサイニング証明書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q24": {
+   "candidates": [
+    "11",
+    "01",
+    "03"
+   ],
+   "topic": "AES鍵長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sa:am2:q25": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "SMTP-AUTH",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q01": {
+   "candidates": [
+    "12",
+    "18",
+    "17"
+   ],
+   "topic": "システム要求分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q02": {
+   "candidates": [
+    "12",
+    "18",
+    "02"
+   ],
+   "topic": "システム方式設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q03": {
+   "candidates": [
+    "12",
+    "02",
+    "09"
+   ],
+   "topic": "DFD図形要素",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q04": {
+   "candidates": [
+    "12",
+    "02",
+    "04"
+   ],
+   "topic": "ペトリネット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q05": {
+   "candidates": [
+    "09",
+    "12",
+    "18"
+   ],
+   "topic": "論理データモデル作成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q06": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "構造化設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q07": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "モジュール分割技法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q08": {
+   "candidates": [
+    "12",
+    "07",
+    "17"
+   ],
+   "topic": "利用時の効率性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q09": {
+   "candidates": [
+    "13",
+    "02",
+    "06"
+   ],
+   "topic": "MISRA-C",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q10": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "ブラックボックステスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q11": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "エラー埋込み法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q12": {
+   "candidates": [
+    "04",
+    "15",
+    "12"
+   ],
+   "topic": "保守性とMTTR",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q13": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "ユースケース駆動開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q14": {
+   "candidates": [
+    "11",
+    "12",
+    "23"
+   ],
+   "topic": "プライバシバイデザイン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q15": {
+   "candidates": [
+    "23",
+    "21",
+    "17"
+   ],
+   "topic": "環境物品等",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q16": {
+   "candidates": [
+    "18",
+    "12",
+    "13"
+   ],
+   "topic": "モデル取引契約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q17": {
+   "candidates": [
+    "17",
+    "12",
+    "09"
+   ],
+   "topic": "機能情報関連図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q18": {
+   "candidates": [
+    "03",
+    "04",
+    "06"
+   ],
+   "topic": "RAID方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q19": {
+   "candidates": [
+    "04",
+    "10",
+    "05"
+   ],
+   "topic": "障害透明性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q20": {
+   "candidates": [
+    "04",
+    "01",
+    "22"
+   ],
+   "topic": "累積故障率と故障率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q21": {
+   "candidates": [
+    "09",
+    "05",
+    "12"
+   ],
+   "topic": "コミットとログ書込み",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q22": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "SAN",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q23": {
+   "candidates": [
+    "11",
+    "16",
+    "17"
+   ],
+   "topic": "情報セキュリティのモニタ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q24": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "Web攻撃と対策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:sa:am2:q25": {
+   "candidates": [
+    "11",
+    "10",
+    "03"
+   ],
+   "topic": "無線LAN暗号化",
+   "method": "luna-batch-v1"
+  }
+ },
+ "taxonomy": "ipa-ccsf",
+ "provenance": "estimated",
+ "method": "codex:gpt-6-luna low 冊子単位で概念と中分類top-3（候補1位）",
+ "items": {
+  "ipa:2025r07h:sa:am2:q01": {
+   "field": "12",
+   "topic": "DFD図形要素"
+  },
+  "ipa:2025r07h:sa:am2:q02": {
+   "field": "12",
+   "topic": "SOLID設計原則"
+  },
+  "ipa:2025r07h:sa:am2:q03": {
+   "field": "11",
+   "topic": "シングルサインオン"
+  },
+  "ipa:2025r07h:sa:am2:q04": {
+   "field": "02",
+   "topic": "MapReduce"
+  },
+  "ipa:2025r07h:sa:am2:q05": {
+   "field": "02",
+   "topic": "Observerパターン"
+  },
+  "ipa:2025r07h:sa:am2:q06": {
+   "field": "12",
+   "topic": "静的解析"
+  },
+  "ipa:2025r07h:sa:am2:q07": {
+   "field": "12",
+   "topic": "ミューテーションテスト"
+  },
+  "ipa:2025r07h:sa:am2:q08": {
+   "field": "02",
+   "topic": "サイクロマティック複雑度"
+  },
+  "ipa:2025r07h:sa:am2:q09": {
+   "field": "02",
+   "topic": "値呼出し"
+  },
+  "ipa:2025r07h:sa:am2:q10": {
+   "field": "12",
+   "topic": "カークパトリック評価"
+  },
+  "ipa:2025r07h:sa:am2:q11": {
+   "field": "12",
+   "topic": "ユースケース駆動開発"
+  },
+  "ipa:2025r07h:sa:am2:q12": {
+   "field": "12",
+   "topic": "構造化インタビュー"
+  },
+  "ipa:2025r07h:sa:am2:q13": {
+   "field": "12",
+   "topic": "ユースケース図"
+  },
+  "ipa:2025r07h:sa:am2:q14": {
+   "field": "18",
+   "topic": "ラボ契約"
+  },
+  "ipa:2025r07h:sa:am2:q15": {
+   "field": "19",
+   "topic": "協調フィルタリング"
+  },
+  "ipa:2025r07h:sa:am2:q16": {
+   "field": "11",
+   "topic": "DNSリフレクション攻撃"
+  },
+  "ipa:2025r07h:sa:am2:q17": {
+   "field": "11",
+   "topic": "リスク発生確率計算"
+  },
+  "ipa:2025r07h:sa:am2:q18": {
+   "field": "10",
+   "topic": "SSH"
+  },
+  "ipa:2025r07h:sa:am2:q19": {
+   "field": "10",
+   "topic": "SMTP-AUTH"
+  },
+  "ipa:2025r07h:sa:am2:q20": {
+   "field": "03",
+   "topic": "セットアソシアティブ方式"
+  },
+  "ipa:2025r07h:sa:am2:q21": {
+   "field": "04",
+   "topic": "コンテナオーケストレーション"
+  },
+  "ipa:2025r07h:sa:am2:q22": {
+   "field": "04",
+   "topic": "キャッシュヒット率計算"
+  },
+  "ipa:2025r07h:sa:am2:q23": {
+   "field": "09",
+   "topic": "ニモニックコード"
+  },
+  "ipa:2025r07h:sa:am2:q24": {
+   "field": "09",
+   "topic": "トランザクション隔離性"
+  },
+  "ipa:2025r07h:sa:am2:q25": {
+   "field": "10",
+   "topic": "レイヤ2ブリッジ"
+  },
+  "ipa:2024r06h:sa:am2:q01": {
+   "field": "13",
+   "topic": "INVESTによる評価"
+  },
+  "ipa:2024r06h:sa:am2:q02": {
+   "field": "09",
+   "topic": "インプロセスDB"
+  },
+  "ipa:2024r06h:sa:am2:q03": {
+   "field": "04",
+   "topic": "サーキットブレーカー"
+  },
+  "ipa:2024r06h:sa:am2:q04": {
+   "field": "12",
+   "topic": "デザインパターン"
+  },
+  "ipa:2024r06h:sa:am2:q05": {
+   "field": "12",
+   "topic": "モジュール結合度"
+  },
+  "ipa:2024r06h:sa:am2:q06": {
+   "field": "12",
+   "topic": "アサーション"
+  },
+  "ipa:2024r06h:sa:am2:q07": {
+   "field": "02",
+   "topic": "アスペクト指向"
+  },
+  "ipa:2024r06h:sa:am2:q08": {
+   "field": "02",
+   "topic": "参照透過性"
+  },
+  "ipa:2024r06h:sa:am2:q09": {
+   "field": "02",
+   "topic": "ユニフィケーション"
+  },
+  "ipa:2024r06h:sa:am2:q10": {
+   "field": "12",
+   "topic": "移行プロセス"
+  },
+  "ipa:2024r06h:sa:am2:q11": {
+   "field": "12",
+   "topic": "廃棄プロセス"
+  },
+  "ipa:2024r06h:sa:am2:q12": {
+   "field": "13",
+   "topic": "リーン開発"
+  },
+  "ipa:2024r06h:sa:am2:q13": {
+   "field": "17",
+   "topic": "デザイン思考"
+  },
+  "ipa:2024r06h:sa:am2:q14": {
+   "field": "23",
+   "topic": "政府調達協定"
+  },
+  "ipa:2024r06h:sa:am2:q15": {
+   "field": "21",
+   "topic": "ファウンドリー"
+  },
+  "ipa:2024r06h:sa:am2:q16": {
+   "field": "11",
+   "topic": "eシール"
+  },
+  "ipa:2024r06h:sa:am2:q17": {
+   "field": "11",
+   "topic": "コード署名証明書"
+  },
+  "ipa:2024r06h:sa:am2:q18": {
+   "field": "11",
+   "topic": "AES鍵長"
+  },
+  "ipa:2024r06h:sa:am2:q19": {
+   "field": "11",
+   "topic": "OCSP"
+  },
+  "ipa:2024r06h:sa:am2:q20": {
+   "field": "11",
+   "topic": "JISEC評価対象"
+  },
+  "ipa:2024r06h:sa:am2:q21": {
+   "field": "03",
+   "topic": "スーパースカラ"
+  },
+  "ipa:2024r06h:sa:am2:q22": {
+   "field": "03",
+   "topic": "シンプロビジョニング"
+  },
+  "ipa:2024r06h:sa:am2:q23": {
+   "field": "04",
+   "topic": "フェールソフト"
+  },
+  "ipa:2024r06h:sa:am2:q24": {
+   "field": "09",
+   "topic": "待ちグラフ"
+  },
+  "ipa:2024r06h:sa:am2:q25": {
+   "field": "10",
+   "topic": "HTTPリダイレクト"
+  },
+  "ipa:2023r05h:sa:am2:q01": {
+   "field": "12",
+   "topic": "アシュアランスケース"
+  },
+  "ipa:2023r05h:sa:am2:q02": {
+   "field": "12",
+   "topic": "DFDの階層化"
+  },
+  "ipa:2023r05h:sa:am2:q03": {
+   "field": "12",
+   "topic": "SysMLの図"
+  },
+  "ipa:2023r05h:sa:am2:q04": {
+   "field": "05",
+   "topic": "MVCアーキテクチャ"
+  },
+  "ipa:2023r05h:sa:am2:q05": {
+   "field": "02",
+   "topic": "メソッドのオーバーライド"
+  },
+  "ipa:2023r05h:sa:am2:q06": {
+   "field": "12",
+   "topic": "デザインパターン"
+  },
+  "ipa:2023r05h:sa:am2:q07": {
+   "field": "01",
+   "topic": "チューリングテスト"
+  },
+  "ipa:2023r05h:sa:am2:q08": {
+   "field": "12",
+   "topic": "ソフトウェア品質特性"
+  },
+  "ipa:2023r05h:sa:am2:q09": {
+   "field": "12",
+   "topic": "UMLステートマシン図"
+  },
+  "ipa:2023r05h:sa:am2:q10": {
+   "field": "12",
+   "topic": "ペアプログラミング"
+  },
+  "ipa:2023r05h:sa:am2:q11": {
+   "field": "12",
+   "topic": "ソフトウェア受入れテスト"
+  },
+  "ipa:2023r05h:sa:am2:q12": {
+   "field": "13",
+   "topic": "スプリントレトロスペクティブ"
+  },
+  "ipa:2023r05h:sa:am2:q13": {
+   "field": "22",
+   "topic": "ABCによるコスト配賦"
+  },
+  "ipa:2023r05h:sa:am2:q14": {
+   "field": "23",
+   "topic": "WTO政府調達協定"
+  },
+  "ipa:2023r05h:sa:am2:q15": {
+   "field": "14",
+   "topic": "実費償還契約"
+  },
+  "ipa:2023r05h:sa:am2:q16": {
+   "field": "23",
+   "topic": "個人データのスコアリング"
+  },
+  "ipa:2023r05h:sa:am2:q17": {
+   "field": "11",
+   "topic": "共通鍵暗号"
+  },
+  "ipa:2023r05h:sa:am2:q18": {
+   "field": "11",
+   "topic": "TPMの鍵管理"
+  },
+  "ipa:2023r05h:sa:am2:q19": {
+   "field": "11",
+   "topic": "ベイジアンフィルター"
+  },
+  "ipa:2023r05h:sa:am2:q20": {
+   "field": "11",
+   "topic": "ディジタル署名の検証"
+  },
+  "ipa:2023r05h:sa:am2:q21": {
+   "field": "03",
+   "topic": "ハーバードアーキテクチャ"
+  },
+  "ipa:2023r05h:sa:am2:q22": {
+   "field": "10",
+   "topic": "遠隔手続呼出し（RPC）"
+  },
+  "ipa:2023r05h:sa:am2:q23": {
+   "field": "17",
+   "topic": "クラウドサービス派生データ"
+  },
+  "ipa:2023r05h:sa:am2:q24": {
+   "field": "09",
+   "topic": "コミットの完了条件"
+  },
+  "ipa:2023r05h:sa:am2:q25": {
+   "field": "10",
+   "topic": "レイヤー2スイッチ"
+  },
+  "ipa:2022r04h:sa:am2:q01": {
+   "field": "13",
+   "topic": "インセプションデッキ"
+  },
+  "ipa:2022r04h:sa:am2:q02": {
+   "field": "12",
+   "topic": "GoFデザインパターン"
+  },
+  "ipa:2022r04h:sa:am2:q03": {
+   "field": "12",
+   "topic": "リフレクション"
+  },
+  "ipa:2022r04h:sa:am2:q04": {
+   "field": "09",
+   "topic": "インプロセスDB"
+  },
+  "ipa:2022r04h:sa:am2:q05": {
+   "field": "12",
+   "topic": "ストラテジパターン"
+  },
+  "ipa:2022r04h:sa:am2:q06": {
+   "field": "12",
+   "topic": "モジュール結合度"
+  },
+  "ipa:2022r04h:sa:am2:q07": {
+   "field": "12",
+   "topic": "DFDの作成手順"
+  },
+  "ipa:2022r04h:sa:am2:q08": {
+   "field": "12",
+   "topic": "探索的テスト"
+  },
+  "ipa:2022r04h:sa:am2:q09": {
+   "field": "12",
+   "topic": "バグ管理図"
+  },
+  "ipa:2022r04h:sa:am2:q10": {
+   "field": "22",
+   "topic": "FMEA"
+  },
+  "ipa:2022r04h:sa:am2:q11": {
+   "field": "12",
+   "topic": "廃棄プロセス"
+  },
+  "ipa:2022r04h:sa:am2:q12": {
+   "field": "12",
+   "topic": "プロセスの修整"
+  },
+  "ipa:2022r04h:sa:am2:q13": {
+   "field": "19",
+   "topic": "BSCの内部プロセスKPI"
+  },
+  "ipa:2022r04h:sa:am2:q14": {
+   "field": "21",
+   "topic": "LSI製造委託先"
+  },
+  "ipa:2022r04h:sa:am2:q15": {
+   "field": "18",
+   "topic": "ラボ契約"
+  },
+  "ipa:2022r04h:sa:am2:q16": {
+   "field": "23",
+   "topic": "eシール"
+  },
+  "ipa:2022r04h:sa:am2:q17": {
+   "field": "11",
+   "topic": "マルチベクトル型DDoS"
+  },
+  "ipa:2022r04h:sa:am2:q18": {
+   "field": "11",
+   "topic": "共通鍵暗号"
+  },
+  "ipa:2022r04h:sa:am2:q19": {
+   "field": "11",
+   "topic": "CRYPTRECの役割"
+  },
+  "ipa:2022r04h:sa:am2:q20": {
+   "field": "10",
+   "topic": "NAPTのセキュリティ効果"
+  },
+  "ipa:2022r04h:sa:am2:q21": {
+   "field": "03",
+   "topic": "キャッシュ平均アクセス時間"
+  },
+  "ipa:2022r04h:sa:am2:q22": {
+   "field": "04",
+   "topic": "シェアードエブリシング"
+  },
+  "ipa:2022r04h:sa:am2:q23": {
+   "field": "04",
+   "topic": "MTBF・MTTR"
+  },
+  "ipa:2022r04h:sa:am2:q24": {
+   "field": "09",
+   "topic": "待ちグラフとロック"
+  },
+  "ipa:2022r04h:sa:am2:q25": {
+   "field": "10",
+   "topic": "VoIP接続構成"
+  },
+  "ipa:2021r03h:sa:am2:q01": {
+   "field": "12",
+   "topic": "アシュアランスケース"
+  },
+  "ipa:2021r03h:sa:am2:q02": {
+   "field": "12",
+   "topic": "垂直型プロトタイプ"
+  },
+  "ipa:2021r03h:sa:am2:q03": {
+   "field": "12",
+   "topic": "ウォークスルー"
+  },
+  "ipa:2021r03h:sa:am2:q04": {
+   "field": "12",
+   "topic": "イベント処理設計"
+  },
+  "ipa:2021r03h:sa:am2:q05": {
+   "field": "12",
+   "topic": "マイクロサービスの利点"
+  },
+  "ipa:2021r03h:sa:am2:q06": {
+   "field": "12",
+   "topic": "クラスの汎化"
+  },
+  "ipa:2021r03h:sa:am2:q07": {
+   "field": "12",
+   "topic": "判定条件網羅"
+  },
+  "ipa:2021r03h:sa:am2:q08": {
+   "field": "02",
+   "topic": "値呼出し"
+  },
+  "ipa:2021r03h:sa:am2:q09": {
+   "field": "12",
+   "topic": "システム適格性確認テスト"
+  },
+  "ipa:2021r03h:sa:am2:q10": {
+   "field": "01",
+   "topic": "回復性"
+  },
+  "ipa:2021r03h:sa:am2:q11": {
+   "field": "12",
+   "topic": "保守時の変更プロセス"
+  },
+  "ipa:2021r03h:sa:am2:q12": {
+   "field": "12",
+   "topic": "開発モデル選択"
+  },
+  "ipa:2021r03h:sa:am2:q13": {
+   "field": "17",
+   "topic": "ビジネスモデルキャンバス"
+  },
+  "ipa:2021r03h:sa:am2:q14": {
+   "field": "12",
+   "topic": "ユースケース図"
+  },
+  "ipa:2021r03h:sa:am2:q15": {
+   "field": "23",
+   "topic": "WTO政府調達協定"
+  },
+  "ipa:2021r03h:sa:am2:q16": {
+   "field": "19",
+   "topic": "カスタマーエクスペリエンス"
+  },
+  "ipa:2021r03h:sa:am2:q17": {
+   "field": "11",
+   "topic": "格納型XSS"
+  },
+  "ipa:2021r03h:sa:am2:q18": {
+   "field": "11",
+   "topic": "証明書失効確認"
+  },
+  "ipa:2021r03h:sa:am2:q19": {
+   "field": "11",
+   "topic": "NOTICEのIoT調査"
+  },
+  "ipa:2021r03h:sa:am2:q20": {
+   "field": "10",
+   "topic": "サブミッションポート"
+  },
+  "ipa:2021r03h:sa:am2:q21": {
+   "field": "03",
+   "topic": "パイプライン実行時間"
+  },
+  "ipa:2021r03h:sa:am2:q22": {
+   "field": "04",
+   "topic": "SANの接続方式"
+  },
+  "ipa:2021r03h:sa:am2:q23": {
+   "field": "04",
+   "topic": "フォールトトレランス"
+  },
+  "ipa:2021r03h:sa:am2:q24": {
+   "field": "09",
+   "topic": "SQL集計と外部結合"
+  },
+  "ipa:2021r03h:sa:am2:q25": {
+   "field": "10",
+   "topic": "TCPポート確認コマンド"
+  },
+  "ipa:2019r01a:sa:am2:q01": {
+   "field": "12",
+   "topic": "DFDの階層化"
+  },
+  "ipa:2019r01a:sa:am2:q02": {
+   "field": "12",
+   "topic": "ペトリネット"
+  },
+  "ipa:2019r01a:sa:am2:q03": {
+   "field": "12",
+   "topic": "GoFデザインパターン"
+  },
+  "ipa:2019r01a:sa:am2:q04": {
+   "field": "02",
+   "topic": "メソッドのオーバーライド"
+  },
+  "ipa:2019r01a:sa:am2:q05": {
+   "field": "02",
+   "topic": "モジュール独立性"
+  },
+  "ipa:2019r01a:sa:am2:q06": {
+   "field": "07",
+   "topic": "使用性"
+  },
+  "ipa:2019r01a:sa:am2:q07": {
+   "field": "12",
+   "topic": "挿入テストデータ網羅"
+  },
+  "ipa:2019r01a:sa:am2:q08": {
+   "field": "12",
+   "topic": "アサーションチェック"
+  },
+  "ipa:2019r01a:sa:am2:q09": {
+   "field": "12",
+   "topic": "リグレッションテスト"
+  },
+  "ipa:2019r01a:sa:am2:q10": {
+   "field": "12",
+   "topic": "ソフトウェア結合テスト"
+  },
+  "ipa:2019r01a:sa:am2:q11": {
+   "field": "12",
+   "topic": "バグ管理図"
+  },
+  "ipa:2019r01a:sa:am2:q12": {
+   "field": "01",
+   "topic": "チューリングテスト"
+  },
+  "ipa:2019r01a:sa:am2:q13": {
+   "field": "13",
+   "topic": "KPTレトロスペクティブ"
+  },
+  "ipa:2019r01a:sa:am2:q14": {
+   "field": "12",
+   "topic": "アクティビティ図"
+  },
+  "ipa:2019r01a:sa:am2:q15": {
+   "field": "23",
+   "topic": "ランニングロイヤリティ"
+  },
+  "ipa:2019r01a:sa:am2:q16": {
+   "field": "23",
+   "topic": "グラントバック"
+  },
+  "ipa:2019r01a:sa:am2:q17": {
+   "field": "01",
+   "topic": "ディープラーニング"
+  },
+  "ipa:2019r01a:sa:am2:q18": {
+   "field": "03",
+   "topic": "プログラムカウンタ"
+  },
+  "ipa:2019r01a:sa:am2:q19": {
+   "field": "05",
+   "topic": "ページフォールト時間短縮"
+  },
+  "ipa:2019r01a:sa:am2:q20": {
+   "field": "04",
+   "topic": "二重端末の稼働率"
+  },
+  "ipa:2019r01a:sa:am2:q21": {
+   "field": "09",
+   "topic": "完全関数従属性"
+  },
+  "ipa:2019r01a:sa:am2:q22": {
+   "field": "10",
+   "topic": "VoIP機器の接続構成"
+  },
+  "ipa:2019r01a:sa:am2:q23": {
+   "field": "11",
+   "topic": "コードサイニング証明書"
+  },
+  "ipa:2019r01a:sa:am2:q24": {
+   "field": "11",
+   "topic": "共通鍵暗号方式"
+  },
+  "ipa:2019r01a:sa:am2:q25": {
+   "field": "11",
+   "topic": "セキュアOSの強制アクセス制御"
+  },
+  "ipa:2018h30a:sa:am2:q01": {
+   "field": "12",
+   "topic": "CRUDマトリックス"
+  },
+  "ipa:2018h30a:sa:am2:q02": {
+   "field": "18",
+   "topic": "要件分析結果の承認者"
+  },
+  "ipa:2018h30a:sa:am2:q03": {
+   "field": "13",
+   "topic": "運用シナリオの確立"
+  },
+  "ipa:2018h30a:sa:am2:q04": {
+   "field": "12",
+   "topic": "アシュアランスケース"
+  },
+  "ipa:2018h30a:sa:am2:q05": {
+   "field": "12",
+   "topic": "ソフトウェア要件"
+  },
+  "ipa:2018h30a:sa:am2:q06": {
+   "field": "12",
+   "topic": "品質特性"
+  },
+  "ipa:2018h30a:sa:am2:q07": {
+   "field": "12",
+   "topic": "要件分析技法"
+  },
+  "ipa:2018h30a:sa:am2:q08": {
+   "field": "12",
+   "topic": "ソフトウェア構築"
+  },
+  "ipa:2018h30a:sa:am2:q09": {
+   "field": "12",
+   "topic": "ブラックボックステスト"
+  },
+  "ipa:2018h30a:sa:am2:q10": {
+   "field": "22",
+   "topic": "品質コスト"
+  },
+  "ipa:2018h30a:sa:am2:q11": {
+   "field": "02",
+   "topic": "流れ図のトレース"
+  },
+  "ipa:2018h30a:sa:am2:q12": {
+   "field": "12",
+   "topic": "適格性確認テスト"
+  },
+  "ipa:2018h30a:sa:am2:q13": {
+   "field": "13",
+   "topic": "スプリント振り返り"
+  },
+  "ipa:2018h30a:sa:am2:q14": {
+   "field": "18",
+   "topic": "要件の識別"
+  },
+  "ipa:2018h30a:sa:am2:q15": {
+   "field": "23",
+   "topic": "政府調達協定"
+  },
+  "ipa:2018h30a:sa:am2:q16": {
+   "field": "21",
+   "topic": "非経常費用"
+  },
+  "ipa:2018h30a:sa:am2:q17": {
+   "field": "17",
+   "topic": "バランススコアカード"
+  },
+  "ipa:2018h30a:sa:am2:q18": {
+   "field": "10",
+   "topic": "ファイバチャネル"
+  },
+  "ipa:2018h30a:sa:am2:q19": {
+   "field": "04",
+   "topic": "マルチプロセッサ性能"
+  },
+  "ipa:2018h30a:sa:am2:q20": {
+   "field": "15",
+   "topic": "キャパシティプランニング"
+  },
+  "ipa:2018h30a:sa:am2:q21": {
+   "field": "09",
+   "topic": "候補キー"
+  },
+  "ipa:2018h30a:sa:am2:q22": {
+   "field": "03",
+   "topic": "SAN"
+  },
+  "ipa:2018h30a:sa:am2:q23": {
+   "field": "11",
+   "topic": "格納型XSS"
+  },
+  "ipa:2018h30a:sa:am2:q24": {
+   "field": "11",
+   "topic": "コモンクライテリア"
+  },
+  "ipa:2018h30a:sa:am2:q25": {
+   "field": "11",
+   "topic": "SQLインジェクション対策"
+  },
+  "ipa:2017h29a:sa:am2:q01": {
+   "field": "13",
+   "topic": "ユーザストーリー評価"
+  },
+  "ipa:2017h29a:sa:am2:q02": {
+   "field": "12",
+   "topic": "機能要件の設計"
+  },
+  "ipa:2017h29a:sa:am2:q03": {
+   "field": "12",
+   "topic": "クラス図の多重度"
+  },
+  "ipa:2017h29a:sa:am2:q04": {
+   "field": "12",
+   "topic": "SysMLパラメトリック図"
+  },
+  "ipa:2017h29a:sa:am2:q05": {
+   "field": "12",
+   "topic": "GoFデザインパターン"
+  },
+  "ipa:2017h29a:sa:am2:q06": {
+   "field": "06",
+   "topic": "ハードウェアソフト協調設計"
+  },
+  "ipa:2017h29a:sa:am2:q07": {
+   "field": "12",
+   "topic": "ペトリネット"
+  },
+  "ipa:2017h29a:sa:am2:q08": {
+   "field": "06",
+   "topic": "フェールセーフ"
+  },
+  "ipa:2017h29a:sa:am2:q09": {
+   "field": "12",
+   "topic": "エラー埋込み法"
+  },
+  "ipa:2017h29a:sa:am2:q10": {
+   "field": "13",
+   "topic": "ペアプログラミング"
+  },
+  "ipa:2017h29a:sa:am2:q11": {
+   "field": "12",
+   "topic": "探索的テスト"
+  },
+  "ipa:2017h29a:sa:am2:q12": {
+   "field": "22",
+   "topic": "FMEA"
+  },
+  "ipa:2017h29a:sa:am2:q13": {
+   "field": "13",
+   "topic": "ドメインエンジニアリング"
+  },
+  "ipa:2017h29a:sa:am2:q14": {
+   "field": "17",
+   "topic": "戦略投資のKPI"
+  },
+  "ipa:2017h29a:sa:am2:q15": {
+   "field": "23",
+   "topic": "特許ライセンスのグラントバック"
+  },
+  "ipa:2017h29a:sa:am2:q16": {
+   "field": "18",
+   "topic": "実費償還型契約"
+  },
+  "ipa:2017h29a:sa:am2:q17": {
+   "field": "01",
+   "topic": "データ分析モデリング"
+  },
+  "ipa:2017h29a:sa:am2:q18": {
+   "field": "03",
+   "topic": "CPIによる実行時間"
+  },
+  "ipa:2017h29a:sa:am2:q19": {
+   "field": "02",
+   "topic": "RPC"
+  },
+  "ipa:2017h29a:sa:am2:q20": {
+   "field": "01",
+   "topic": "並列処理の高速化率"
+  },
+  "ipa:2017h29a:sa:am2:q21": {
+   "field": "09",
+   "topic": "UMLクラス図の表設計"
+  },
+  "ipa:2017h29a:sa:am2:q22": {
+   "field": "10",
+   "topic": "VoIPゲートウェイ接続"
+  },
+  "ipa:2017h29a:sa:am2:q23": {
+   "field": "11",
+   "topic": "コードサイニング証明書"
+  },
+  "ipa:2017h29a:sa:am2:q24": {
+   "field": "11",
+   "topic": "AES鍵長"
+  },
+  "ipa:2017h29a:sa:am2:q25": {
+   "field": "10",
+   "topic": "SMTP-AUTH"
+  },
+  "ipa:2016h28a:sa:am2:q01": {
+   "field": "12",
+   "topic": "システム要求分析"
+  },
+  "ipa:2016h28a:sa:am2:q02": {
+   "field": "12",
+   "topic": "システム方式設計"
+  },
+  "ipa:2016h28a:sa:am2:q03": {
+   "field": "12",
+   "topic": "DFD図形要素"
+  },
+  "ipa:2016h28a:sa:am2:q04": {
+   "field": "12",
+   "topic": "ペトリネット"
+  },
+  "ipa:2016h28a:sa:am2:q05": {
+   "field": "09",
+   "topic": "論理データモデル作成"
+  },
+  "ipa:2016h28a:sa:am2:q06": {
+   "field": "12",
+   "topic": "構造化設計"
+  },
+  "ipa:2016h28a:sa:am2:q07": {
+   "field": "12",
+   "topic": "モジュール分割技法"
+  },
+  "ipa:2016h28a:sa:am2:q08": {
+   "field": "12",
+   "topic": "利用時の効率性"
+  },
+  "ipa:2016h28a:sa:am2:q09": {
+   "field": "13",
+   "topic": "MISRA-C"
+  },
+  "ipa:2016h28a:sa:am2:q10": {
+   "field": "12",
+   "topic": "ブラックボックステスト"
+  },
+  "ipa:2016h28a:sa:am2:q11": {
+   "field": "12",
+   "topic": "エラー埋込み法"
+  },
+  "ipa:2016h28a:sa:am2:q12": {
+   "field": "04",
+   "topic": "保守性とMTTR"
+  },
+  "ipa:2016h28a:sa:am2:q13": {
+   "field": "12",
+   "topic": "ユースケース駆動開発"
+  },
+  "ipa:2016h28a:sa:am2:q14": {
+   "field": "11",
+   "topic": "プライバシバイデザイン"
+  },
+  "ipa:2016h28a:sa:am2:q15": {
+   "field": "23",
+   "topic": "環境物品等"
+  },
+  "ipa:2016h28a:sa:am2:q16": {
+   "field": "18",
+   "topic": "モデル取引契約"
+  },
+  "ipa:2016h28a:sa:am2:q17": {
+   "field": "17",
+   "topic": "機能情報関連図"
+  },
+  "ipa:2016h28a:sa:am2:q18": {
+   "field": "03",
+   "topic": "RAID方式"
+  },
+  "ipa:2016h28a:sa:am2:q19": {
+   "field": "04",
+   "topic": "障害透明性"
+  },
+  "ipa:2016h28a:sa:am2:q20": {
+   "field": "04",
+   "topic": "累積故障率と故障率"
+  },
+  "ipa:2016h28a:sa:am2:q21": {
+   "field": "09",
+   "topic": "コミットとログ書込み"
+  },
+  "ipa:2016h28a:sa:am2:q22": {
+   "field": "10",
+   "topic": "SAN"
+  },
+  "ipa:2016h28a:sa:am2:q23": {
+   "field": "11",
+   "topic": "情報セキュリティのモニタ"
+  },
+  "ipa:2016h28a:sa:am2:q24": {
+   "field": "11",
+   "topic": "Web攻撃と対策"
+  },
+  "ipa:2016h28a:sa:am2:q25": {
+   "field": "11",
+   "topic": "無線LAN暗号化"
+  }
+ }
+}

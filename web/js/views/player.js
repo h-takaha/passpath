@@ -130,7 +130,11 @@ export async function playerView(main, [cid, sid]) {
       prefs.set('qview', v);
       fill(body, v === 'text'
         ? h('div', null, h('div', { class: 'notice small', style: { marginBottom: '6px' } },
-          '機械読取（OCR）のテキストです。誤字・表の崩れがあり得ます。正確な問題文は原本画像で確認してください。'),
+          (it.ocr_engine && it.ocr_engine !== 'windows'
+            ? `AI（ローカルLLM ${it.ocr_engine.replace('+windows', '')}）による読取りのテキストです`
+              + (it.ocr_engine.endsWith('+windows') ? '（一部はOCR）' : '')
+            : '機械読取（OCR）のテキストです')
+          + '。誤字・表の崩れがあり得ます。正確な問題文は原本画像で確認してください。'),
           h('div', { class: 'ocr-text' }, it.ocr_text))
         : h('a', { class: 'qimg-wrap', style: { display: 'block' }, href: `${it.image}?dpi=300`, target: '_blank', rel: 'noopener',
           title: 'タップで拡大表示（高解像度）' }, img));

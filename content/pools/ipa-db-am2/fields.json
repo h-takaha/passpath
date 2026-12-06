@@ -1,0 +1,3259 @@
+{
+ "raw": {
+  "ipa:2025r07a:db:am2:q01": {
+   "candidates": [
+    "09",
+    "02",
+    "10"
+   ],
+   "topic": "プロパティグラフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q02": {
+   "candidates": [
+    "09",
+    "12",
+    "18"
+   ],
+   "topic": "概念データモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q03": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "UML多重度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q04": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "多対多関係の中間表",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q05": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "関数従属の推移律",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q06": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "第3正規形",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q07": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "SQLの3値論理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "遅延制約検査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "集合演算による同値判定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係代数の商演算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "外部キーの削除規則",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q12": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "障害回復とログ処理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q13": {
+   "candidates": [
+    "09",
+    "03",
+    "05"
+   ],
+   "topic": "クラスタ化インデックス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q14": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "REDOのべき等性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q15": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "トランザクション隔離水準",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q16": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "直列化可能性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q17": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "デッドロック検出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q18": {
+   "candidates": [
+    "11",
+    "09",
+    "10"
+   ],
+   "topic": "ブロックチェーン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q19": {
+   "candidates": [
+    "11",
+    "06",
+    "03"
+   ],
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q20": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "RSAデジタル署名",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "01"
+   ],
+   "topic": "前方秘匿性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q22": {
+   "candidates": [
+    "03",
+    "04",
+    "05"
+   ],
+   "topic": "キャッシュ平均アクセス時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q23": {
+   "candidates": [
+    "03",
+    "04",
+    "09"
+   ],
+   "topic": "RAID6のデータ復元",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q24": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "抽象クラス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:db:am2:q25": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "XPのプラクティス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q01": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "シーケンス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q02": {
+   "candidates": [
+    "09",
+    "10",
+    "05"
+   ],
+   "topic": "ストアドプロシージャ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q03": {
+   "candidates": [
+    "09",
+    "02",
+    "03"
+   ],
+   "topic": "B+木インデックス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q04": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "転置インデックス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q05": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "代理キー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q06": {
+   "candidates": [
+    "12",
+    "09",
+    "02"
+   ],
+   "topic": "UML多重度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q07": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "外部結合と集計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "集合演算による葉抽出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "等結合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "相関副問合せ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係代数の和両立性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q12": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "ダーティリード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q13": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "待ちグラフの永久待ち",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q14": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "分離レベルとMVCC",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q15": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "不整合検索異状",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q16": {
+   "candidates": [
+    "09",
+    "02",
+    "10"
+   ],
+   "topic": "複合イベント処理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q17": {
+   "candidates": [
+    "09",
+    "17",
+    "19"
+   ],
+   "topic": "ファクトテーブル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q18": {
+   "candidates": [
+    "09",
+    "05",
+    "16"
+   ],
+   "topic": "データリネージ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q19": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "パスワード空間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q20": {
+   "candidates": [
+    "11",
+    "01",
+    "05"
+   ],
+   "topic": "ベイジアンフィルター",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q21": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "ブロックチェーンの改ざん検出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q22": {
+   "candidates": [
+    "03",
+    "04",
+    "06"
+   ],
+   "topic": "RAID性能と耐障害性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q23": {
+   "candidates": [
+    "04",
+    "10",
+    "05"
+   ],
+   "topic": "セッション共有型負荷分散",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q24": {
+   "candidates": [
+    "06",
+    "13",
+    "12"
+   ],
+   "topic": "組込みプラットフォーム開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:db:am2:q25": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "テスト駆動開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q01": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "CAP定理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q02": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "データシャーディング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q03": {
+   "candidates": [
+    "09",
+    "12",
+    "18"
+   ],
+   "topic": "概念データモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q04": {
+   "candidates": [
+    "09",
+    "02",
+    "04"
+   ],
+   "topic": "B+木検索計算量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q05": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "多対多の関連表",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q06": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "第3正規形への分解",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q07": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "関数従属性と正規形",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q08": {
+   "candidates": [
+    "09",
+    "12",
+    "22"
+   ],
+   "topic": "受注データの正規化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "19"
+   ],
+   "topic": "順位関数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "10"
+   ],
+   "topic": "FULL OUTER JOIN",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "14"
+   ],
+   "topic": "関係の商演算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q12": {
+   "candidates": [
+    "09",
+    "02",
+    "04"
+   ],
+   "topic": "2相ロック方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q13": {
+   "candidates": [
+    "09",
+    "02",
+    "04"
+   ],
+   "topic": "B+木インデックス検索",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q14": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "REDOのべき等性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q15": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "障害時のDB回復",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q16": {
+   "candidates": [
+    "09",
+    "04",
+    "02"
+   ],
+   "topic": "隔離性水準と処理性能",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q17": {
+   "candidates": [
+    "09",
+    "02",
+    "04"
+   ],
+   "topic": "直列化可能性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q18": {
+   "candidates": [
+    "09",
+    "11",
+    "10"
+   ],
+   "topic": "ブロックチェーンのハッシュ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "04"
+   ],
+   "topic": "DRDoS攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q20": {
+   "candidates": [
+    "15",
+    "11",
+    "16"
+   ],
+   "topic": "インシデント対応手順",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q21": {
+   "candidates": [
+    "11",
+    "05",
+    "12"
+   ],
+   "topic": "エクスプロイトコード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q22": {
+   "candidates": [
+    "04",
+    "03",
+    "06"
+   ],
+   "topic": "RAID6",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q23": {
+   "candidates": [
+    "15",
+    "04",
+    "14"
+   ],
+   "topic": "キャパシティプランニング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q24": {
+   "candidates": [
+    "12",
+    "09",
+    "02"
+   ],
+   "topic": "データ中心アプローチ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:db:am2:q25": {
+   "candidates": [
+    "12",
+    "05",
+    "15"
+   ],
+   "topic": "ステージング環境",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q01": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "BASE特性と結果整合性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q02": {
+   "candidates": [
+    "12",
+    "02",
+    "09"
+   ],
+   "topic": "UML関連の多重度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q03": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "関数従属性の属性閉包",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q04": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "関数従属性の最小被覆",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q05": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "第3正規形の条件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q06": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "外部結合とNULL補完",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q07": {
+   "candidates": [
+    "09",
+    "02",
+    "22"
+   ],
+   "topic": "外部結合後の平均集計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "NOT EXISTSによる上司参照判定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "UNIONの重複排除",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "関係代数の共通集合演算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "等結合の関係代数表現",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q12": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "相関副問合せによる最年長除外",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q13": {
+   "candidates": [
+    "09",
+    "05",
+    "15"
+   ],
+   "topic": "ロック順序とデッドロック回避",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q14": {
+   "candidates": [
+    "09",
+    "05",
+    "15"
+   ],
+   "topic": "隔離性水準と反復読取り",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q15": {
+   "candidates": [
+    "09",
+    "05",
+    "12"
+   ],
+   "topic": "ACID特性の原子性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q16": {
+   "candidates": [
+    "09",
+    "04",
+    "02"
+   ],
+   "topic": "CEPによるイベント処理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q17": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "Jupyter Labの対話型環境",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q18": {
+   "candidates": [
+    "09",
+    "17",
+    "02"
+   ],
+   "topic": "データレイク",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q19": {
+   "candidates": [
+    "11",
+    "03",
+    "01"
+   ],
+   "topic": "AESの鍵長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q20": {
+   "candidates": [
+    "11",
+    "05",
+    "15"
+   ],
+   "topic": "DLPによる情報持出し防止",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q21": {
+   "candidates": [
+    "10",
+    "11",
+    "03"
+   ],
+   "topic": "IPsecによるネットワーク層暗号化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q22": {
+   "candidates": [
+    "04",
+    "03",
+    "05"
+   ],
+   "topic": "シンプロビジョニング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q23": {
+   "candidates": [
+    "04",
+    "10",
+    "05"
+   ],
+   "topic": "分散処理のアクセス透過性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q24": {
+   "candidates": [
+    "05",
+    "12",
+    "02"
+   ],
+   "topic": "保守性の定量評価指標",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:db:am2:q25": {
+   "candidates": [
+    "05",
+    "02",
+    "12"
+   ],
+   "topic": "ソースからの文書自動生成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q01": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "CAP定理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q02": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "組織階層モデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q03": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "関数従属性と正規形",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q04": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "ER図と表間の関係",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q05": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "正規化分解の性質",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q06": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "SQLの差集合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q07": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "トランザクション隔離性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "自己結合と外部結合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係の射影数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "集約と条件付き集計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係代数の和両立性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q12": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "分散コミット制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q13": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "二相ロック方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q14": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "データベースロック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q15": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "入れ子ループ結合計算量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q16": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "多版同時実行制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q17": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "IndexedDB API",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q18": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "Apache SparkとRDD",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q19": {
+   "candidates": [
+    "15",
+    "11",
+    "16"
+   ],
+   "topic": "インシデント対応手順",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q20": {
+   "candidates": [
+    "11",
+    "01",
+    "02"
+   ],
+   "topic": "ベイジアンフィルタ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "06"
+   ],
+   "topic": "パケットフィルタリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q22": {
+   "candidates": [
+    "03",
+    "06",
+    "01"
+   ],
+   "topic": "ECCメモリの誤り訂正",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q23": {
+   "candidates": [
+    "04",
+    "03",
+    "01"
+   ],
+   "topic": "サーバ冗長化の容量設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q24": {
+   "candidates": [
+    "07",
+    "12",
+    "05"
+   ],
+   "topic": "使用性とユーザビリティ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:db:am2:q25": {
+   "candidates": [
+    "17",
+    "21",
+    "02"
+   ],
+   "topic": "マッシュアップ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q01": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "CAP定理の可用性と一貫性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q02": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "結果整合性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q03": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関数従属と候補キー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q04": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "ログとロールフォワード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q05": {
+   "candidates": [
+    "09",
+    "02",
+    "18"
+   ],
+   "topic": "第2・第3正規形",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q06": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "表間の対応関係と外部キー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q07": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "NULL値の補完",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "NOT EXISTSによる副問い合わせ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係代数の直積",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "性別ごとの最年長者抽出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "トランザクションの直列化可能性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q12": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "セーブポイント",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q13": {
+   "candidates": [
+    "09",
+    "02",
+    "03"
+   ],
+   "topic": "ハッシュ方式の格納",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q14": {
+   "candidates": [
+    "09",
+    "02",
+    "04"
+   ],
+   "topic": "楽観的同時実行制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q15": {
+   "candidates": [
+    "09",
+    "10",
+    "02"
+   ],
+   "topic": "複合イベント処理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q16": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "キーバリューストア",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q17": {
+   "candidates": [
+    "09",
+    "19",
+    "02"
+   ],
+   "topic": "OLAPの軸変更",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q18": {
+   "candidates": [
+    "09",
+    "10",
+    "02"
+   ],
+   "topic": "セミジョイン法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q19": {
+   "candidates": [
+    "11",
+    "02",
+    "23"
+   ],
+   "topic": "エクスプロイトコード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "02"
+   ],
+   "topic": "ディジタル証明書の用途",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "04"
+   ],
+   "topic": "マルチベクトル型DDoS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q22": {
+   "candidates": [
+    "06",
+    "08",
+    "03"
+   ],
+   "topic": "電気泳動型電子ペーパ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q23": {
+   "candidates": [
+    "04",
+    "05",
+    "10"
+   ],
+   "topic": "HAクラスタのフェールオーバ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q24": {
+   "candidates": [
+    "12",
+    "18",
+    "17"
+   ],
+   "topic": "BPMNによる業務フロー表記",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:db:am2:q25": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "ユースケース駆動開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q01": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "CAP定理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q02": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "チェックポイント頻度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q03": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "組織階層モデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q04": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "プロパティグラフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q05": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "E-R図と関連",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q06": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "履修の多対多関係",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q07": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "正規化分解の性質",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "第3正規形の関数従属",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "隔離性水準",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "ロック待ちグラフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "自己外部結合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q12": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係代数の共通集合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q13": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "射影の個数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q14": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "集約関数による最新値選択",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q15": {
+   "candidates": [
+    "09",
+    "04",
+    "15"
+   ],
+   "topic": "二相コミット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q16": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "入れ子ループ結合の計算量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q17": {
+   "candidates": [
+    "09",
+    "10",
+    "02"
+   ],
+   "topic": "セミジョイン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q18": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "MVCC",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q19": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "複合イベント処理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "08"
+   ],
+   "topic": "S/MIME",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q21": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "ベイジアンフィルタ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q22": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "キャッシュの実効速度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q23": {
+   "candidates": [
+    "04",
+    "10",
+    "15"
+   ],
+   "topic": "ロードバランサのヘルスチェック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q24": {
+   "candidates": [
+    "05",
+    "12",
+    "10"
+   ],
+   "topic": "ESB",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:db:am2:q25": {
+   "candidates": [
+    "11",
+    "08",
+    "10"
+   ],
+   "topic": "DTCP-IP",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q01": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "BLOB型の用途",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q02": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "表間の対応実装",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q03": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "関数従属と候補キー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q04": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "第3正規形の条件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q05": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "NOT EXISTSによる副問い合わせ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q06": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "カーソル行の更新",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q07": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "複合一意制約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "10"
+   ],
+   "topic": "外部結合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係代数の等結合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "性別ごとの最年長者抽出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q11": {
+   "candidates": [
+    "09",
+    "05",
+    "12"
+   ],
+   "topic": "トランザクションの直列化可能性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q12": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "導出表とビュー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q13": {
+   "candidates": [
+    "09",
+    "04",
+    "10"
+   ],
+   "topic": "分散トランザクションの2相コミット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q14": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "厳格2相ロックと隔離性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q15": {
+   "candidates": [
+    "09",
+    "03",
+    "02"
+   ],
+   "topic": "インデックス方式の特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q16": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "待ちグラフによる検出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q17": {
+   "candidates": [
+    "09",
+    "04",
+    "05"
+   ],
+   "topic": "隔離性と処理性能",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q18": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "トランザクションの原子性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q19": {
+   "candidates": [
+    "09",
+    "19",
+    "01"
+   ],
+   "topic": "OLAPの軸切替",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "04"
+   ],
+   "topic": "DNS水責め攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q21": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "公開鍵暗号の鍵数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q22": {
+   "candidates": [
+    "03",
+    "01",
+    "04"
+   ],
+   "topic": "実効メモリアクセス時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q23": {
+   "candidates": [
+    "04",
+    "10",
+    "05"
+   ],
+   "topic": "障害透明性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q24": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "探索的テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:db:am2:q25": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "テスト駆動開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q01": {
+   "candidates": [
+    "09",
+    "02",
+    "05"
+   ],
+   "topic": "3層スキーマ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q02": {
+   "candidates": [
+    "09",
+    "02",
+    "18"
+   ],
+   "topic": "残高集計SQL",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q03": {
+   "candidates": [
+    "09",
+    "18",
+    "12"
+   ],
+   "topic": "検査データモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q04": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "候補キー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q05": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "弱実体",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q06": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "DBログと障害回復",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q07": {
+   "candidates": [
+    "09",
+    "02",
+    "18"
+   ],
+   "topic": "第2・第3正規形",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "18"
+   ],
+   "topic": "条件付き集計SQL",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q09": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "SQLの3値論理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "18"
+   ],
+   "topic": "外部結合と集計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "主キーと一意制約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q12": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係代数の集合演算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q13": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係の射影",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q14": {
+   "candidates": [
+    "09",
+    "10",
+    "04"
+   ],
+   "topic": "2相コミット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q15": {
+   "candidates": [
+    "09",
+    "04",
+    "05"
+   ],
+   "topic": "2相ロック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q16": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "ACID特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q17": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "ファントムリード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q18": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "ロックの粒度と互換性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q19": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "入れ子ループ結合の計算量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q20": {
+   "candidates": [
+    "11",
+    "15",
+    "16"
+   ],
+   "topic": "CSIRT",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "SSH",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q22": {
+   "candidates": [
+    "03",
+    "06",
+    "01"
+   ],
+   "topic": "誤り訂正符号ECC",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q23": {
+   "candidates": [
+    "04",
+    "05",
+    "10"
+   ],
+   "topic": "HAクラスタのフェールオーバ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q24": {
+   "candidates": [
+    "12",
+    "05",
+    "13"
+   ],
+   "topic": "ソフトウェア品質特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:db:am2:q25": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "リファクタリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q01": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "UML多重度と関連",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q02": {
+   "candidates": [
+    "09",
+    "02",
+    "03"
+   ],
+   "topic": "B木の最大格納数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q03": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "関数従属の推論",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q04": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "組織階層のデータモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q05": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "関係の外部キー設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q06": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "E-R図と外部キー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q07": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "候補キーの性質",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q08": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "正規化と分解",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q09": {
+   "candidates": [
+    "09",
+    "02",
+    "10"
+   ],
+   "topic": "SQLの同値検索",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q10": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "更新可能ビューの条件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q11": {
+   "candidates": [
+    "09",
+    "02",
+    "03"
+   ],
+   "topic": "ハッシュ結合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q12": {
+   "candidates": [
+    "09",
+    "02",
+    "01"
+   ],
+   "topic": "関係代数の直積",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q13": {
+   "candidates": [
+    "09",
+    "05",
+    "02"
+   ],
+   "topic": "待ちグラフによる検出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q14": {
+   "candidates": [
+    "09",
+    "05",
+    "10"
+   ],
+   "topic": "二相コミット手順",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q15": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "和集合の適合条件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q16": {
+   "candidates": [
+    "09",
+    "05",
+    "04"
+   ],
+   "topic": "WALと障害回復",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q17": {
+   "candidates": [
+    "09",
+    "05",
+    "01"
+   ],
+   "topic": "トランザクション原子性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q18": {
+   "candidates": [
+    "09",
+    "10",
+    "04"
+   ],
+   "topic": "データ移動の透過性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q19": {
+   "candidates": [
+    "09",
+    "01",
+    "02"
+   ],
+   "topic": "再現率と精度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "17"
+   ],
+   "topic": "クラウドEDoS攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q21": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "DNSゾーン転送制限",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q22": {
+   "candidates": [
+    "03",
+    "06",
+    "05"
+   ],
+   "topic": "RAID 5の分散パリティ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q23": {
+   "candidates": [
+    "04",
+    "01",
+    "03"
+   ],
+   "topic": "システム稼働不能確率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q24": {
+   "candidates": [
+    "04",
+    "06",
+    "03"
+   ],
+   "topic": "フェールセーフ設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:db:am2:q25": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "XPのペアプログラミング",
+   "method": "luna-batch-v1"
+  }
+ },
+ "taxonomy": "ipa-ccsf",
+ "provenance": "estimated",
+ "method": "codex:gpt-6-luna low 冊子単位で概念と中分類top-3（候補1位）",
+ "items": {
+  "ipa:2025r07a:db:am2:q01": {
+   "field": "09",
+   "topic": "プロパティグラフ"
+  },
+  "ipa:2025r07a:db:am2:q02": {
+   "field": "09",
+   "topic": "概念データモデル"
+  },
+  "ipa:2025r07a:db:am2:q03": {
+   "field": "09",
+   "topic": "UML多重度"
+  },
+  "ipa:2025r07a:db:am2:q04": {
+   "field": "09",
+   "topic": "多対多関係の中間表"
+  },
+  "ipa:2025r07a:db:am2:q05": {
+   "field": "09",
+   "topic": "関数従属の推移律"
+  },
+  "ipa:2025r07a:db:am2:q06": {
+   "field": "09",
+   "topic": "第3正規形"
+  },
+  "ipa:2025r07a:db:am2:q07": {
+   "field": "09",
+   "topic": "SQLの3値論理"
+  },
+  "ipa:2025r07a:db:am2:q08": {
+   "field": "09",
+   "topic": "遅延制約検査"
+  },
+  "ipa:2025r07a:db:am2:q09": {
+   "field": "09",
+   "topic": "集合演算による同値判定"
+  },
+  "ipa:2025r07a:db:am2:q10": {
+   "field": "09",
+   "topic": "関係代数の商演算"
+  },
+  "ipa:2025r07a:db:am2:q11": {
+   "field": "09",
+   "topic": "外部キーの削除規則"
+  },
+  "ipa:2025r07a:db:am2:q12": {
+   "field": "09",
+   "topic": "障害回復とログ処理"
+  },
+  "ipa:2025r07a:db:am2:q13": {
+   "field": "09",
+   "topic": "クラスタ化インデックス"
+  },
+  "ipa:2025r07a:db:am2:q14": {
+   "field": "09",
+   "topic": "REDOのべき等性"
+  },
+  "ipa:2025r07a:db:am2:q15": {
+   "field": "09",
+   "topic": "トランザクション隔離水準"
+  },
+  "ipa:2025r07a:db:am2:q16": {
+   "field": "09",
+   "topic": "直列化可能性"
+  },
+  "ipa:2025r07a:db:am2:q17": {
+   "field": "09",
+   "topic": "デッドロック検出"
+  },
+  "ipa:2025r07a:db:am2:q18": {
+   "field": "11",
+   "topic": "ブロックチェーン"
+  },
+  "ipa:2025r07a:db:am2:q19": {
+   "field": "11",
+   "topic": "サイドチャネル攻撃"
+  },
+  "ipa:2025r07a:db:am2:q20": {
+   "field": "11",
+   "topic": "RSAデジタル署名"
+  },
+  "ipa:2025r07a:db:am2:q21": {
+   "field": "11",
+   "topic": "前方秘匿性"
+  },
+  "ipa:2025r07a:db:am2:q22": {
+   "field": "03",
+   "topic": "キャッシュ平均アクセス時間"
+  },
+  "ipa:2025r07a:db:am2:q23": {
+   "field": "03",
+   "topic": "RAID6のデータ復元"
+  },
+  "ipa:2025r07a:db:am2:q24": {
+   "field": "02",
+   "topic": "抽象クラス"
+  },
+  "ipa:2025r07a:db:am2:q25": {
+   "field": "13",
+   "topic": "XPのプラクティス"
+  },
+  "ipa:2024r06a:db:am2:q01": {
+   "field": "09",
+   "topic": "シーケンス"
+  },
+  "ipa:2024r06a:db:am2:q02": {
+   "field": "09",
+   "topic": "ストアドプロシージャ"
+  },
+  "ipa:2024r06a:db:am2:q03": {
+   "field": "09",
+   "topic": "B+木インデックス"
+  },
+  "ipa:2024r06a:db:am2:q04": {
+   "field": "09",
+   "topic": "転置インデックス"
+  },
+  "ipa:2024r06a:db:am2:q05": {
+   "field": "09",
+   "topic": "代理キー"
+  },
+  "ipa:2024r06a:db:am2:q06": {
+   "field": "12",
+   "topic": "UML多重度"
+  },
+  "ipa:2024r06a:db:am2:q07": {
+   "field": "09",
+   "topic": "外部結合と集計"
+  },
+  "ipa:2024r06a:db:am2:q08": {
+   "field": "09",
+   "topic": "集合演算による葉抽出"
+  },
+  "ipa:2024r06a:db:am2:q09": {
+   "field": "09",
+   "topic": "等結合"
+  },
+  "ipa:2024r06a:db:am2:q10": {
+   "field": "09",
+   "topic": "相関副問合せ"
+  },
+  "ipa:2024r06a:db:am2:q11": {
+   "field": "09",
+   "topic": "関係代数の和両立性"
+  },
+  "ipa:2024r06a:db:am2:q12": {
+   "field": "09",
+   "topic": "ダーティリード"
+  },
+  "ipa:2024r06a:db:am2:q13": {
+   "field": "09",
+   "topic": "待ちグラフの永久待ち"
+  },
+  "ipa:2024r06a:db:am2:q14": {
+   "field": "09",
+   "topic": "分離レベルとMVCC"
+  },
+  "ipa:2024r06a:db:am2:q15": {
+   "field": "09",
+   "topic": "不整合検索異状"
+  },
+  "ipa:2024r06a:db:am2:q16": {
+   "field": "09",
+   "topic": "複合イベント処理"
+  },
+  "ipa:2024r06a:db:am2:q17": {
+   "field": "09",
+   "topic": "ファクトテーブル"
+  },
+  "ipa:2024r06a:db:am2:q18": {
+   "field": "09",
+   "topic": "データリネージ"
+  },
+  "ipa:2024r06a:db:am2:q19": {
+   "field": "11",
+   "topic": "パスワード空間"
+  },
+  "ipa:2024r06a:db:am2:q20": {
+   "field": "11",
+   "topic": "ベイジアンフィルター"
+  },
+  "ipa:2024r06a:db:am2:q21": {
+   "field": "11",
+   "topic": "ブロックチェーンの改ざん検出"
+  },
+  "ipa:2024r06a:db:am2:q22": {
+   "field": "03",
+   "topic": "RAID性能と耐障害性"
+  },
+  "ipa:2024r06a:db:am2:q23": {
+   "field": "04",
+   "topic": "セッション共有型負荷分散"
+  },
+  "ipa:2024r06a:db:am2:q24": {
+   "field": "06",
+   "topic": "組込みプラットフォーム開発"
+  },
+  "ipa:2024r06a:db:am2:q25": {
+   "field": "13",
+   "topic": "テスト駆動開発"
+  },
+  "ipa:2023r05a:db:am2:q01": {
+   "field": "09",
+   "topic": "CAP定理"
+  },
+  "ipa:2023r05a:db:am2:q02": {
+   "field": "09",
+   "topic": "データシャーディング"
+  },
+  "ipa:2023r05a:db:am2:q03": {
+   "field": "09",
+   "topic": "概念データモデル"
+  },
+  "ipa:2023r05a:db:am2:q04": {
+   "field": "09",
+   "topic": "B+木検索計算量"
+  },
+  "ipa:2023r05a:db:am2:q05": {
+   "field": "09",
+   "topic": "多対多の関連表"
+  },
+  "ipa:2023r05a:db:am2:q06": {
+   "field": "09",
+   "topic": "第3正規形への分解"
+  },
+  "ipa:2023r05a:db:am2:q07": {
+   "field": "09",
+   "topic": "関数従属性と正規形"
+  },
+  "ipa:2023r05a:db:am2:q08": {
+   "field": "09",
+   "topic": "受注データの正規化"
+  },
+  "ipa:2023r05a:db:am2:q09": {
+   "field": "09",
+   "topic": "順位関数"
+  },
+  "ipa:2023r05a:db:am2:q10": {
+   "field": "09",
+   "topic": "FULL OUTER JOIN"
+  },
+  "ipa:2023r05a:db:am2:q11": {
+   "field": "09",
+   "topic": "関係の商演算"
+  },
+  "ipa:2023r05a:db:am2:q12": {
+   "field": "09",
+   "topic": "2相ロック方式"
+  },
+  "ipa:2023r05a:db:am2:q13": {
+   "field": "09",
+   "topic": "B+木インデックス検索"
+  },
+  "ipa:2023r05a:db:am2:q14": {
+   "field": "09",
+   "topic": "REDOのべき等性"
+  },
+  "ipa:2023r05a:db:am2:q15": {
+   "field": "09",
+   "topic": "障害時のDB回復"
+  },
+  "ipa:2023r05a:db:am2:q16": {
+   "field": "09",
+   "topic": "隔離性水準と処理性能"
+  },
+  "ipa:2023r05a:db:am2:q17": {
+   "field": "09",
+   "topic": "直列化可能性"
+  },
+  "ipa:2023r05a:db:am2:q18": {
+   "field": "09",
+   "topic": "ブロックチェーンのハッシュ"
+  },
+  "ipa:2023r05a:db:am2:q19": {
+   "field": "11",
+   "topic": "DRDoS攻撃"
+  },
+  "ipa:2023r05a:db:am2:q20": {
+   "field": "15",
+   "topic": "インシデント対応手順"
+  },
+  "ipa:2023r05a:db:am2:q21": {
+   "field": "11",
+   "topic": "エクスプロイトコード"
+  },
+  "ipa:2023r05a:db:am2:q22": {
+   "field": "04",
+   "topic": "RAID6"
+  },
+  "ipa:2023r05a:db:am2:q23": {
+   "field": "15",
+   "topic": "キャパシティプランニング"
+  },
+  "ipa:2023r05a:db:am2:q24": {
+   "field": "12",
+   "topic": "データ中心アプローチ"
+  },
+  "ipa:2023r05a:db:am2:q25": {
+   "field": "12",
+   "topic": "ステージング環境"
+  },
+  "ipa:2022r04a:db:am2:q01": {
+   "field": "09",
+   "topic": "BASE特性と結果整合性"
+  },
+  "ipa:2022r04a:db:am2:q02": {
+   "field": "12",
+   "topic": "UML関連の多重度"
+  },
+  "ipa:2022r04a:db:am2:q03": {
+   "field": "09",
+   "topic": "関数従属性の属性閉包"
+  },
+  "ipa:2022r04a:db:am2:q04": {
+   "field": "09",
+   "topic": "関数従属性の最小被覆"
+  },
+  "ipa:2022r04a:db:am2:q05": {
+   "field": "09",
+   "topic": "第3正規形の条件"
+  },
+  "ipa:2022r04a:db:am2:q06": {
+   "field": "09",
+   "topic": "外部結合とNULL補完"
+  },
+  "ipa:2022r04a:db:am2:q07": {
+   "field": "09",
+   "topic": "外部結合後の平均集計"
+  },
+  "ipa:2022r04a:db:am2:q08": {
+   "field": "09",
+   "topic": "NOT EXISTSによる上司参照判定"
+  },
+  "ipa:2022r04a:db:am2:q09": {
+   "field": "09",
+   "topic": "UNIONの重複排除"
+  },
+  "ipa:2022r04a:db:am2:q10": {
+   "field": "09",
+   "topic": "関係代数の共通集合演算"
+  },
+  "ipa:2022r04a:db:am2:q11": {
+   "field": "09",
+   "topic": "等結合の関係代数表現"
+  },
+  "ipa:2022r04a:db:am2:q12": {
+   "field": "09",
+   "topic": "相関副問合せによる最年長除外"
+  },
+  "ipa:2022r04a:db:am2:q13": {
+   "field": "09",
+   "topic": "ロック順序とデッドロック回避"
+  },
+  "ipa:2022r04a:db:am2:q14": {
+   "field": "09",
+   "topic": "隔離性水準と反復読取り"
+  },
+  "ipa:2022r04a:db:am2:q15": {
+   "field": "09",
+   "topic": "ACID特性の原子性"
+  },
+  "ipa:2022r04a:db:am2:q16": {
+   "field": "09",
+   "topic": "CEPによるイベント処理"
+  },
+  "ipa:2022r04a:db:am2:q17": {
+   "field": "09",
+   "topic": "Jupyter Labの対話型環境"
+  },
+  "ipa:2022r04a:db:am2:q18": {
+   "field": "09",
+   "topic": "データレイク"
+  },
+  "ipa:2022r04a:db:am2:q19": {
+   "field": "11",
+   "topic": "AESの鍵長"
+  },
+  "ipa:2022r04a:db:am2:q20": {
+   "field": "11",
+   "topic": "DLPによる情報持出し防止"
+  },
+  "ipa:2022r04a:db:am2:q21": {
+   "field": "10",
+   "topic": "IPsecによるネットワーク層暗号化"
+  },
+  "ipa:2022r04a:db:am2:q22": {
+   "field": "04",
+   "topic": "シンプロビジョニング"
+  },
+  "ipa:2022r04a:db:am2:q23": {
+   "field": "04",
+   "topic": "分散処理のアクセス透過性"
+  },
+  "ipa:2022r04a:db:am2:q24": {
+   "field": "05",
+   "topic": "保守性の定量評価指標"
+  },
+  "ipa:2022r04a:db:am2:q25": {
+   "field": "05",
+   "topic": "ソースからの文書自動生成"
+  },
+  "ipa:2021r03a:db:am2:q01": {
+   "field": "09",
+   "topic": "CAP定理"
+  },
+  "ipa:2021r03a:db:am2:q02": {
+   "field": "09",
+   "topic": "組織階層モデル"
+  },
+  "ipa:2021r03a:db:am2:q03": {
+   "field": "09",
+   "topic": "関数従属性と正規形"
+  },
+  "ipa:2021r03a:db:am2:q04": {
+   "field": "09",
+   "topic": "ER図と表間の関係"
+  },
+  "ipa:2021r03a:db:am2:q05": {
+   "field": "09",
+   "topic": "正規化分解の性質"
+  },
+  "ipa:2021r03a:db:am2:q06": {
+   "field": "09",
+   "topic": "SQLの差集合"
+  },
+  "ipa:2021r03a:db:am2:q07": {
+   "field": "09",
+   "topic": "トランザクション隔離性"
+  },
+  "ipa:2021r03a:db:am2:q08": {
+   "field": "09",
+   "topic": "自己結合と外部結合"
+  },
+  "ipa:2021r03a:db:am2:q09": {
+   "field": "09",
+   "topic": "関係の射影数"
+  },
+  "ipa:2021r03a:db:am2:q10": {
+   "field": "09",
+   "topic": "集約と条件付き集計"
+  },
+  "ipa:2021r03a:db:am2:q11": {
+   "field": "09",
+   "topic": "関係代数の和両立性"
+  },
+  "ipa:2021r03a:db:am2:q12": {
+   "field": "09",
+   "topic": "分散コミット制御"
+  },
+  "ipa:2021r03a:db:am2:q13": {
+   "field": "09",
+   "topic": "二相ロック方式"
+  },
+  "ipa:2021r03a:db:am2:q14": {
+   "field": "09",
+   "topic": "データベースロック"
+  },
+  "ipa:2021r03a:db:am2:q15": {
+   "field": "09",
+   "topic": "入れ子ループ結合計算量"
+  },
+  "ipa:2021r03a:db:am2:q16": {
+   "field": "09",
+   "topic": "多版同時実行制御"
+  },
+  "ipa:2021r03a:db:am2:q17": {
+   "field": "09",
+   "topic": "IndexedDB API"
+  },
+  "ipa:2021r03a:db:am2:q18": {
+   "field": "09",
+   "topic": "Apache SparkとRDD"
+  },
+  "ipa:2021r03a:db:am2:q19": {
+   "field": "15",
+   "topic": "インシデント対応手順"
+  },
+  "ipa:2021r03a:db:am2:q20": {
+   "field": "11",
+   "topic": "ベイジアンフィルタ"
+  },
+  "ipa:2021r03a:db:am2:q21": {
+   "field": "11",
+   "topic": "パケットフィルタリング"
+  },
+  "ipa:2021r03a:db:am2:q22": {
+   "field": "03",
+   "topic": "ECCメモリの誤り訂正"
+  },
+  "ipa:2021r03a:db:am2:q23": {
+   "field": "04",
+   "topic": "サーバ冗長化の容量設計"
+  },
+  "ipa:2021r03a:db:am2:q24": {
+   "field": "07",
+   "topic": "使用性とユーザビリティ"
+  },
+  "ipa:2021r03a:db:am2:q25": {
+   "field": "17",
+   "topic": "マッシュアップ"
+  },
+  "ipa:2020r02o:db:am2:q01": {
+   "field": "09",
+   "topic": "CAP定理の可用性と一貫性"
+  },
+  "ipa:2020r02o:db:am2:q02": {
+   "field": "09",
+   "topic": "結果整合性"
+  },
+  "ipa:2020r02o:db:am2:q03": {
+   "field": "09",
+   "topic": "関数従属と候補キー"
+  },
+  "ipa:2020r02o:db:am2:q04": {
+   "field": "09",
+   "topic": "ログとロールフォワード"
+  },
+  "ipa:2020r02o:db:am2:q05": {
+   "field": "09",
+   "topic": "第2・第3正規形"
+  },
+  "ipa:2020r02o:db:am2:q06": {
+   "field": "09",
+   "topic": "表間の対応関係と外部キー"
+  },
+  "ipa:2020r02o:db:am2:q07": {
+   "field": "09",
+   "topic": "NULL値の補完"
+  },
+  "ipa:2020r02o:db:am2:q08": {
+   "field": "09",
+   "topic": "NOT EXISTSによる副問い合わせ"
+  },
+  "ipa:2020r02o:db:am2:q09": {
+   "field": "09",
+   "topic": "関係代数の直積"
+  },
+  "ipa:2020r02o:db:am2:q10": {
+   "field": "09",
+   "topic": "性別ごとの最年長者抽出"
+  },
+  "ipa:2020r02o:db:am2:q11": {
+   "field": "09",
+   "topic": "トランザクションの直列化可能性"
+  },
+  "ipa:2020r02o:db:am2:q12": {
+   "field": "09",
+   "topic": "セーブポイント"
+  },
+  "ipa:2020r02o:db:am2:q13": {
+   "field": "09",
+   "topic": "ハッシュ方式の格納"
+  },
+  "ipa:2020r02o:db:am2:q14": {
+   "field": "09",
+   "topic": "楽観的同時実行制御"
+  },
+  "ipa:2020r02o:db:am2:q15": {
+   "field": "09",
+   "topic": "複合イベント処理"
+  },
+  "ipa:2020r02o:db:am2:q16": {
+   "field": "09",
+   "topic": "キーバリューストア"
+  },
+  "ipa:2020r02o:db:am2:q17": {
+   "field": "09",
+   "topic": "OLAPの軸変更"
+  },
+  "ipa:2020r02o:db:am2:q18": {
+   "field": "09",
+   "topic": "セミジョイン法"
+  },
+  "ipa:2020r02o:db:am2:q19": {
+   "field": "11",
+   "topic": "エクスプロイトコード"
+  },
+  "ipa:2020r02o:db:am2:q20": {
+   "field": "11",
+   "topic": "ディジタル証明書の用途"
+  },
+  "ipa:2020r02o:db:am2:q21": {
+   "field": "11",
+   "topic": "マルチベクトル型DDoS"
+  },
+  "ipa:2020r02o:db:am2:q22": {
+   "field": "06",
+   "topic": "電気泳動型電子ペーパ"
+  },
+  "ipa:2020r02o:db:am2:q23": {
+   "field": "04",
+   "topic": "HAクラスタのフェールオーバ"
+  },
+  "ipa:2020r02o:db:am2:q24": {
+   "field": "12",
+   "topic": "BPMNによる業務フロー表記"
+  },
+  "ipa:2020r02o:db:am2:q25": {
+   "field": "12",
+   "topic": "ユースケース駆動開発"
+  },
+  "ipa:2019h31h:db:am2:q01": {
+   "field": "09",
+   "topic": "CAP定理"
+  },
+  "ipa:2019h31h:db:am2:q02": {
+   "field": "09",
+   "topic": "チェックポイント頻度"
+  },
+  "ipa:2019h31h:db:am2:q03": {
+   "field": "09",
+   "topic": "組織階層モデル"
+  },
+  "ipa:2019h31h:db:am2:q04": {
+   "field": "09",
+   "topic": "プロパティグラフ"
+  },
+  "ipa:2019h31h:db:am2:q05": {
+   "field": "09",
+   "topic": "E-R図と関連"
+  },
+  "ipa:2019h31h:db:am2:q06": {
+   "field": "09",
+   "topic": "履修の多対多関係"
+  },
+  "ipa:2019h31h:db:am2:q07": {
+   "field": "09",
+   "topic": "正規化分解の性質"
+  },
+  "ipa:2019h31h:db:am2:q08": {
+   "field": "09",
+   "topic": "第3正規形の関数従属"
+  },
+  "ipa:2019h31h:db:am2:q09": {
+   "field": "09",
+   "topic": "隔離性水準"
+  },
+  "ipa:2019h31h:db:am2:q10": {
+   "field": "09",
+   "topic": "ロック待ちグラフ"
+  },
+  "ipa:2019h31h:db:am2:q11": {
+   "field": "09",
+   "topic": "自己外部結合"
+  },
+  "ipa:2019h31h:db:am2:q12": {
+   "field": "09",
+   "topic": "関係代数の共通集合"
+  },
+  "ipa:2019h31h:db:am2:q13": {
+   "field": "09",
+   "topic": "射影の個数"
+  },
+  "ipa:2019h31h:db:am2:q14": {
+   "field": "09",
+   "topic": "集約関数による最新値選択"
+  },
+  "ipa:2019h31h:db:am2:q15": {
+   "field": "09",
+   "topic": "二相コミット"
+  },
+  "ipa:2019h31h:db:am2:q16": {
+   "field": "09",
+   "topic": "入れ子ループ結合の計算量"
+  },
+  "ipa:2019h31h:db:am2:q17": {
+   "field": "09",
+   "topic": "セミジョイン"
+  },
+  "ipa:2019h31h:db:am2:q18": {
+   "field": "09",
+   "topic": "MVCC"
+  },
+  "ipa:2019h31h:db:am2:q19": {
+   "field": "09",
+   "topic": "複合イベント処理"
+  },
+  "ipa:2019h31h:db:am2:q20": {
+   "field": "11",
+   "topic": "S/MIME"
+  },
+  "ipa:2019h31h:db:am2:q21": {
+   "field": "11",
+   "topic": "ベイジアンフィルタ"
+  },
+  "ipa:2019h31h:db:am2:q22": {
+   "field": "03",
+   "topic": "キャッシュの実効速度"
+  },
+  "ipa:2019h31h:db:am2:q23": {
+   "field": "04",
+   "topic": "ロードバランサのヘルスチェック"
+  },
+  "ipa:2019h31h:db:am2:q24": {
+   "field": "05",
+   "topic": "ESB"
+  },
+  "ipa:2019h31h:db:am2:q25": {
+   "field": "11",
+   "topic": "DTCP-IP"
+  },
+  "ipa:2018h30h:db:am2:q01": {
+   "field": "09",
+   "topic": "BLOB型の用途"
+  },
+  "ipa:2018h30h:db:am2:q02": {
+   "field": "09",
+   "topic": "表間の対応実装"
+  },
+  "ipa:2018h30h:db:am2:q03": {
+   "field": "09",
+   "topic": "関数従属と候補キー"
+  },
+  "ipa:2018h30h:db:am2:q04": {
+   "field": "09",
+   "topic": "第3正規形の条件"
+  },
+  "ipa:2018h30h:db:am2:q05": {
+   "field": "09",
+   "topic": "NOT EXISTSによる副問い合わせ"
+  },
+  "ipa:2018h30h:db:am2:q06": {
+   "field": "09",
+   "topic": "カーソル行の更新"
+  },
+  "ipa:2018h30h:db:am2:q07": {
+   "field": "09",
+   "topic": "複合一意制約"
+  },
+  "ipa:2018h30h:db:am2:q08": {
+   "field": "09",
+   "topic": "外部結合"
+  },
+  "ipa:2018h30h:db:am2:q09": {
+   "field": "09",
+   "topic": "関係代数の等結合"
+  },
+  "ipa:2018h30h:db:am2:q10": {
+   "field": "09",
+   "topic": "性別ごとの最年長者抽出"
+  },
+  "ipa:2018h30h:db:am2:q11": {
+   "field": "09",
+   "topic": "トランザクションの直列化可能性"
+  },
+  "ipa:2018h30h:db:am2:q12": {
+   "field": "09",
+   "topic": "導出表とビュー"
+  },
+  "ipa:2018h30h:db:am2:q13": {
+   "field": "09",
+   "topic": "分散トランザクションの2相コミット"
+  },
+  "ipa:2018h30h:db:am2:q14": {
+   "field": "09",
+   "topic": "厳格2相ロックと隔離性"
+  },
+  "ipa:2018h30h:db:am2:q15": {
+   "field": "09",
+   "topic": "インデックス方式の特性"
+  },
+  "ipa:2018h30h:db:am2:q16": {
+   "field": "09",
+   "topic": "待ちグラフによる検出"
+  },
+  "ipa:2018h30h:db:am2:q17": {
+   "field": "09",
+   "topic": "隔離性と処理性能"
+  },
+  "ipa:2018h30h:db:am2:q18": {
+   "field": "09",
+   "topic": "トランザクションの原子性"
+  },
+  "ipa:2018h30h:db:am2:q19": {
+   "field": "09",
+   "topic": "OLAPの軸切替"
+  },
+  "ipa:2018h30h:db:am2:q20": {
+   "field": "11",
+   "topic": "DNS水責め攻撃"
+  },
+  "ipa:2018h30h:db:am2:q21": {
+   "field": "11",
+   "topic": "公開鍵暗号の鍵数"
+  },
+  "ipa:2018h30h:db:am2:q22": {
+   "field": "03",
+   "topic": "実効メモリアクセス時間"
+  },
+  "ipa:2018h30h:db:am2:q23": {
+   "field": "04",
+   "topic": "障害透明性"
+  },
+  "ipa:2018h30h:db:am2:q24": {
+   "field": "12",
+   "topic": "探索的テスト"
+  },
+  "ipa:2018h30h:db:am2:q25": {
+   "field": "13",
+   "topic": "テスト駆動開発"
+  },
+  "ipa:2017h29h:db:am2:q01": {
+   "field": "09",
+   "topic": "3層スキーマ"
+  },
+  "ipa:2017h29h:db:am2:q02": {
+   "field": "09",
+   "topic": "残高集計SQL"
+  },
+  "ipa:2017h29h:db:am2:q03": {
+   "field": "09",
+   "topic": "検査データモデル"
+  },
+  "ipa:2017h29h:db:am2:q04": {
+   "field": "09",
+   "topic": "候補キー"
+  },
+  "ipa:2017h29h:db:am2:q05": {
+   "field": "09",
+   "topic": "弱実体"
+  },
+  "ipa:2017h29h:db:am2:q06": {
+   "field": "09",
+   "topic": "DBログと障害回復"
+  },
+  "ipa:2017h29h:db:am2:q07": {
+   "field": "09",
+   "topic": "第2・第3正規形"
+  },
+  "ipa:2017h29h:db:am2:q08": {
+   "field": "09",
+   "topic": "条件付き集計SQL"
+  },
+  "ipa:2017h29h:db:am2:q09": {
+   "field": "09",
+   "topic": "SQLの3値論理"
+  },
+  "ipa:2017h29h:db:am2:q10": {
+   "field": "09",
+   "topic": "外部結合と集計"
+  },
+  "ipa:2017h29h:db:am2:q11": {
+   "field": "09",
+   "topic": "主キーと一意制約"
+  },
+  "ipa:2017h29h:db:am2:q12": {
+   "field": "09",
+   "topic": "関係代数の集合演算"
+  },
+  "ipa:2017h29h:db:am2:q13": {
+   "field": "09",
+   "topic": "関係の射影"
+  },
+  "ipa:2017h29h:db:am2:q14": {
+   "field": "09",
+   "topic": "2相コミット"
+  },
+  "ipa:2017h29h:db:am2:q15": {
+   "field": "09",
+   "topic": "2相ロック"
+  },
+  "ipa:2017h29h:db:am2:q16": {
+   "field": "09",
+   "topic": "ACID特性"
+  },
+  "ipa:2017h29h:db:am2:q17": {
+   "field": "09",
+   "topic": "ファントムリード"
+  },
+  "ipa:2017h29h:db:am2:q18": {
+   "field": "09",
+   "topic": "ロックの粒度と互換性"
+  },
+  "ipa:2017h29h:db:am2:q19": {
+   "field": "09",
+   "topic": "入れ子ループ結合の計算量"
+  },
+  "ipa:2017h29h:db:am2:q20": {
+   "field": "11",
+   "topic": "CSIRT"
+  },
+  "ipa:2017h29h:db:am2:q21": {
+   "field": "11",
+   "topic": "SSH"
+  },
+  "ipa:2017h29h:db:am2:q22": {
+   "field": "03",
+   "topic": "誤り訂正符号ECC"
+  },
+  "ipa:2017h29h:db:am2:q23": {
+   "field": "04",
+   "topic": "HAクラスタのフェールオーバ"
+  },
+  "ipa:2017h29h:db:am2:q24": {
+   "field": "12",
+   "topic": "ソフトウェア品質特性"
+  },
+  "ipa:2017h29h:db:am2:q25": {
+   "field": "12",
+   "topic": "リファクタリング"
+  },
+  "ipa:2016h28h:db:am2:q01": {
+   "field": "09",
+   "topic": "UML多重度と関連"
+  },
+  "ipa:2016h28h:db:am2:q02": {
+   "field": "09",
+   "topic": "B木の最大格納数"
+  },
+  "ipa:2016h28h:db:am2:q03": {
+   "field": "09",
+   "topic": "関数従属の推論"
+  },
+  "ipa:2016h28h:db:am2:q04": {
+   "field": "09",
+   "topic": "組織階層のデータモデル"
+  },
+  "ipa:2016h28h:db:am2:q05": {
+   "field": "09",
+   "topic": "関係の外部キー設計"
+  },
+  "ipa:2016h28h:db:am2:q06": {
+   "field": "09",
+   "topic": "E-R図と外部キー"
+  },
+  "ipa:2016h28h:db:am2:q07": {
+   "field": "09",
+   "topic": "候補キーの性質"
+  },
+  "ipa:2016h28h:db:am2:q08": {
+   "field": "09",
+   "topic": "正規化と分解"
+  },
+  "ipa:2016h28h:db:am2:q09": {
+   "field": "09",
+   "topic": "SQLの同値検索"
+  },
+  "ipa:2016h28h:db:am2:q10": {
+   "field": "09",
+   "topic": "更新可能ビューの条件"
+  },
+  "ipa:2016h28h:db:am2:q11": {
+   "field": "09",
+   "topic": "ハッシュ結合"
+  },
+  "ipa:2016h28h:db:am2:q12": {
+   "field": "09",
+   "topic": "関係代数の直積"
+  },
+  "ipa:2016h28h:db:am2:q13": {
+   "field": "09",
+   "topic": "待ちグラフによる検出"
+  },
+  "ipa:2016h28h:db:am2:q14": {
+   "field": "09",
+   "topic": "二相コミット手順"
+  },
+  "ipa:2016h28h:db:am2:q15": {
+   "field": "09",
+   "topic": "和集合の適合条件"
+  },
+  "ipa:2016h28h:db:am2:q16": {
+   "field": "09",
+   "topic": "WALと障害回復"
+  },
+  "ipa:2016h28h:db:am2:q17": {
+   "field": "09",
+   "topic": "トランザクション原子性"
+  },
+  "ipa:2016h28h:db:am2:q18": {
+   "field": "09",
+   "topic": "データ移動の透過性"
+  },
+  "ipa:2016h28h:db:am2:q19": {
+   "field": "09",
+   "topic": "再現率と精度"
+  },
+  "ipa:2016h28h:db:am2:q20": {
+   "field": "11",
+   "topic": "クラウドEDoS攻撃"
+  },
+  "ipa:2016h28h:db:am2:q21": {
+   "field": "10",
+   "topic": "DNSゾーン転送制限"
+  },
+  "ipa:2016h28h:db:am2:q22": {
+   "field": "03",
+   "topic": "RAID 5の分散パリティ"
+  },
+  "ipa:2016h28h:db:am2:q23": {
+   "field": "04",
+   "topic": "システム稼働不能確率"
+  },
+  "ipa:2016h28h:db:am2:q24": {
+   "field": "04",
+   "topic": "フェールセーフ設計"
+  },
+  "ipa:2016h28h:db:am2:q25": {
+   "field": "13",
+   "topic": "XPのペアプログラミング"
+  }
+ }
+}

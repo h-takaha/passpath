@@ -23,8 +23,35 @@ PM_PARTS = {
     "sc_pm1": ("ipa-sc-pm1", "午後Ⅰ", "written"),   # 令和5年度春期まで
     "sc_pm2": ("ipa-sc-pm2", "午後Ⅱ", "written"),   # 令和5年度春期まで（STと違い記述式）
     "sc_pm": ("ipa-sc-pm", "午後", "written"),       # 令和5年度秋期から（4問中2問）
+    # 高度試験の他の区分（2026-12-06 追加）。午後Ⅱは SA・PM・SM・AU が論述式、NW・DB・ES が記述式
+    **{f"{k}_pm1": (f"ipa-{k}-pm1", "午後Ⅰ", "written") for k in ("sa", "pm", "nw", "es", "sm", "au", "db")},
+    **{f"{k}_pm2": (f"ipa-{k}-pm2", "午後Ⅱ", "essay") for k in ("sa", "pm", "sm", "au")},
+    **{f"{k}_pm2": (f"ipa-{k}-pm2", "午後Ⅱ", "written") for k in ("nw", "es", "db")},
+    "ap_pm": ("ipa-ap-pm", "午後", "written"),       # 応用情報 午後（11問中5問。問1は必須）
 }
-EXAM_NAMES = {"st": "ITストラテジスト試験", "sc": "情報処理安全確保支援士試験", "koudo": "高度試験共通"}
+EXAM_NAMES = {"st": "ITストラテジスト試験", "sc": "情報処理安全確保支援士試験", "koudo": "高度試験共通",
+              "sa": "システムアーキテクト試験", "pm": "プロジェクトマネージャ試験", "nw": "ネットワークスペシャリスト試験",
+              "es": "エンベデッドシステムスペシャリスト試験", "sm": "ITサービスマネージャ試験",
+              "au": "システム監査技術者試験", "db": "データベーススペシャリスト試験", "ap": "応用情報技術者試験"}
+
+# 形式が途中で変わった区分: 区分 → (この回以降, (プール, 区分ラベル, 形式))。
+# ES の午後Ⅱは令和5年度秋期から論述式（3問中1問）。それより前は記述式（2問中1問）
+PM_CHANGES = {"es_pm2": ("2023r05a", ("ipa-es-pm2-essay", "午後Ⅱ", "essay"))}
+
+
+def pm_spec(part: str, exam: str) -> tuple[str, str, str]:
+    """その回の午後の区分の (プール, 区分ラベル, 形式)。"""
+    change = PM_CHANGES.get(part)
+    return change[1] if change and exam >= change[0] else PM_PARTS[part]
+
+
+def pm_pool_names() -> list[str]:
+    return [v[0] for v in PM_PARTS.values()] + [c[1][0] for c in PM_CHANGES.values()]
+
+
+def max_question(part: str) -> int:
+    """午後の問番号の最大値。応用情報の午後は問11まで、高度試験・支援士は問4まで。"""
+    return 11 if part == "ap_pm" else 4
 
 
 def exam_label(exam: str) -> str:

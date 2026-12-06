@@ -1,0 +1,2934 @@
+{
+ "raw": {
+  "ipa:2025r07h:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "04",
+    "22"
+   ],
+   "topic": "呼量・アーラン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q02": {
+   "candidates": [
+    "10",
+    "06",
+    "03"
+   ],
+   "topic": "イーサネットフレーム長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q03": {
+   "candidates": [
+    "10",
+    "01",
+    "03"
+   ],
+   "topic": "ビット誤り率と誤り電文数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "06",
+    "03"
+   ],
+   "topic": "10GBASE-Tケーブル長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "CoAPの特徴",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q06": {
+   "candidates": [
+    "10",
+    "02",
+    "05"
+   ],
+   "topic": "HTTPリクエスト構造",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q07": {
+   "candidates": [
+    "10",
+    "03",
+    "11"
+   ],
+   "topic": "IPv4プロトコル番号",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "可変長サブネット設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q09": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "PPPの認証手順",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "RIPの経路交換",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "02",
+    "05"
+   ],
+   "topic": "TCP接続状態遷移",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "IPv6近隣探索",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "OpenFlowメッセージ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "02",
+    "05"
+   ],
+   "topic": "FTPパッシブモード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q15": {
+   "candidates": [
+    "10",
+    "06",
+    "03"
+   ],
+   "topic": "無線LAN周波数帯",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "TLSとクライアント証明書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "06",
+    "10"
+   ],
+   "topic": "テンペスト攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "DRDoS攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "WPA3 Enterprise認証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "01"
+   ],
+   "topic": "DNSSECの完全性検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q21": {
+   "candidates": [
+    "10",
+    "11",
+    "15"
+   ],
+   "topic": "OP25Bによる送信制限",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q22": {
+   "candidates": [
+    "03",
+    "05",
+    "04"
+   ],
+   "topic": "キャッシュ書込み方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q23": {
+   "candidates": [
+    "04",
+    "05",
+    "03"
+   ],
+   "topic": "MTTR短縮策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q24": {
+   "candidates": [
+    "12",
+    "02",
+    "10"
+   ],
+   "topic": "ブローカーアーキテクチャ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07h:nw:am2:q25": {
+   "candidates": [
+    "12",
+    "05",
+    "15"
+   ],
+   "topic": "ステージング環境",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "17",
+    "04"
+   ],
+   "topic": "自律システムの定義",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q02": {
+   "candidates": [
+    "08",
+    "10",
+    "03"
+   ],
+   "topic": "音声ペイロード量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q03": {
+   "candidates": [
+    "04",
+    "10",
+    "22"
+   ],
+   "topic": "呼量と必要回線数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "04",
+    "05"
+   ],
+   "topic": "OSPFの特徴",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "02",
+    "04"
+   ],
+   "topic": "最小コスト木",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q06": {
+   "candidates": [
+    "10",
+    "06",
+    "05"
+   ],
+   "topic": "IPv6近隣探索",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q07": {
+   "candidates": [
+    "10",
+    "03",
+    "11"
+   ],
+   "topic": "IPv4マルチキャスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "11",
+    "15"
+   ],
+   "topic": "RADIUS認証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q09": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "TCPシーケンス番号",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "TCPとUDPの共通項目",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "02",
+    "03"
+   ],
+   "topic": "ホストアドレスの算出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "CIDR集約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "利用可能なIPアドレス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "05",
+    "04"
+   ],
+   "topic": "IPv6対応ルーティング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q15": {
+   "candidates": [
+    "08",
+    "10",
+    "04"
+   ],
+   "topic": "音声品質のR値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "17"
+   ],
+   "topic": "CDNによるDDoS緩和",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "05",
+    "23"
+   ],
+   "topic": "RLOによる拡張子偽装",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "06",
+    "03"
+   ],
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "23"
+   ],
+   "topic": "SPFによる送信元検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q20": {
+   "candidates": [
+    "11",
+    "05",
+    "06"
+   ],
+   "topic": "振る舞い検知",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q21": {
+   "candidates": [
+    "10",
+    "11",
+    "03"
+   ],
+   "topic": "IPsecトンネルモード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q22": {
+   "candidates": [
+    "03",
+    "06",
+    "10"
+   ],
+   "topic": "PCIe転送速度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q23": {
+   "candidates": [
+    "05",
+    "04",
+    "14"
+   ],
+   "topic": "ターンアラウンドタイム",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q24": {
+   "candidates": [
+    "06",
+    "12",
+    "11"
+   ],
+   "topic": "フールプルーフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06h:nw:am2:q25": {
+   "candidates": [
+    "13",
+    "12",
+    "05"
+   ],
+   "topic": "バグ修正履歴管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "11",
+    "03"
+   ],
+   "topic": "IPv6近隣探索",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q02": {
+   "candidates": [
+    "10",
+    "06",
+    "03"
+   ],
+   "topic": "OFDM",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q03": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "OSPF",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "TCP輻輳制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "IPv4のMTUとTCPデータ長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q06": {
+   "candidates": [
+    "01",
+    "10",
+    "04"
+   ],
+   "topic": "ビット誤り率と電文誤り",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q07": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "BGP-4",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "21",
+    "05"
+   ],
+   "topic": "CoAP",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q09": {
+   "candidates": [
+    "11",
+    "10",
+    "03"
+   ],
+   "topic": "IPsec ESPトンネル暗号化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "MSTP",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "IEEE 802.1Q VLANタグ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "03",
+    "01"
+   ],
+   "topic": "CIDR経路集約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "WebDAV",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "21",
+    "17"
+   ],
+   "topic": "ローカル5G",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q15": {
+   "candidates": [
+    "10",
+    "06",
+    "03"
+   ],
+   "topic": "無線LAN周波数帯",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "05",
+    "10"
+   ],
+   "topic": "ポリモーフィック型マルウェア",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "15"
+   ],
+   "topic": "NTP増幅攻撃対策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "インラインIPS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "03"
+   ],
+   "topic": "EAP-TLS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q20": {
+   "candidates": [
+    "10",
+    "11",
+    "15"
+   ],
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "03"
+   ],
+   "topic": "IEEE 802.1X認証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q22": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "メモリインタリーブ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q23": {
+   "candidates": [
+    "17",
+    "04",
+    "05"
+   ],
+   "topic": "FaaS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q24": {
+   "candidates": [
+    "12",
+    "02",
+    "06"
+   ],
+   "topic": "SysML",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:nw:am2:q25": {
+   "candidates": [
+    "21",
+    "17",
+    "07"
+   ],
+   "topic": "マッシュアップ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "04",
+    "22"
+   ],
+   "topic": "呼量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q02": {
+   "candidates": [
+    "10",
+    "06",
+    "03"
+   ],
+   "topic": "光ファイバの伝送特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q03": {
+   "candidates": [
+    "10",
+    "04",
+    "05"
+   ],
+   "topic": "AS間経路制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "スパニングツリー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "05",
+    "09"
+   ],
+   "topic": "DNSのMXレコード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q06": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "ICMPメッセージ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q07": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "IGMP",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "SMTPコマンド",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q09": {
+   "candidates": [
+    "10",
+    "02",
+    "03"
+   ],
+   "topic": "経路集約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "EthernetのIPv4/IPv6差異",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "RIP-1の経路情報",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "IPv4ホストアドレス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "IPv4マルチキャスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "15",
+    "05"
+   ],
+   "topic": "RMON",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q15": {
+   "candidates": [
+    "10",
+    "08",
+    "01"
+   ],
+   "topic": "音声品質のR値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "02",
+    "23"
+   ],
+   "topic": "RLOによる拡張子偽装",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "06",
+    "01"
+   ],
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "DNSゾーン転送制限",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "VLANの分割効果",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q20": {
+   "candidates": [
+    "11",
+    "16",
+    "05"
+   ],
+   "topic": "デジタルフォレンジックス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "DNSリフレクタ対策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q22": {
+   "candidates": [
+    "01",
+    "06",
+    "20"
+   ],
+   "topic": "量子アニーリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q23": {
+   "candidates": [
+    "04",
+    "10",
+    "01"
+   ],
+   "topic": "回線二重化の稼働率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q24": {
+   "candidates": [
+    "12",
+    "04",
+    "07"
+   ],
+   "topic": "フールプルーフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:nw:am2:q25": {
+   "candidates": [
+    "12",
+    "05",
+    "15"
+   ],
+   "topic": "ステージング環境",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "Auto MDI/MDI-X",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q02": {
+   "candidates": [
+    "10",
+    "05",
+    "09"
+   ],
+   "topic": "DNS MXレコード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q03": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "OFDM",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "論理回線の最大多重度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "CSMA方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q06": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "QoSトラフィック制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q07": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "TCPの最大データ長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "BGP-4",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q09": {
+   "candidates": [
+    "10",
+    "05",
+    "09"
+   ],
+   "topic": "DNS名前解決",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "可変長サブネット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "MPLS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "21",
+    "06"
+   ],
+   "topic": "MQTT",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "02",
+    "03"
+   ],
+   "topic": "TCP・UDP共通ヘッダ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "IPv4ブロードキャスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q15": {
+   "candidates": [
+    "10",
+    "06",
+    "03"
+   ],
+   "topic": "無線LAN周波数帯",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "05",
+    "10"
+   ],
+   "topic": "ポリモーフィック型マルウェア",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "リフレクタ攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "01"
+   ],
+   "topic": "前方秘匿性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "IEEE 802.1X認証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "15"
+   ],
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q21": {
+   "candidates": [
+    "11",
+    "12",
+    "05"
+   ],
+   "topic": "OSコマンドインジェクション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q22": {
+   "candidates": [
+    "03",
+    "01",
+    "02"
+   ],
+   "topic": "CPIによる実行時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q23": {
+   "candidates": [
+    "01",
+    "04",
+    "22"
+   ],
+   "topic": "M/M/1待ち行列",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q24": {
+   "candidates": [
+    "04",
+    "12",
+    "16"
+   ],
+   "topic": "FTA",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:nw:am2:q25": {
+   "candidates": [
+    "12",
+    "05",
+    "02"
+   ],
+   "topic": "リバースエンジニアリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "11",
+    "04"
+   ],
+   "topic": "IPsecトンネリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q02": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "OSPF経路コスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q03": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "OSPFリンク状態方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "スパニングツリー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "04",
+    "17"
+   ],
+   "topic": "BGPパスベクトル方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q06": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "CIDRアドレス割当て",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q07": {
+   "candidates": [
+    "10",
+    "04",
+    "05"
+   ],
+   "topic": "DHCPリレー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "05",
+    "09"
+   ],
+   "topic": "DNSのNSレコード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q09": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "SMTPセッション開始",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "04",
+    "05"
+   ],
+   "topic": "VRRP冗長化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "フロー制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "OpenFlow通信の信頼性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "FTPのPORTコマンド",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "05",
+    "12"
+   ],
+   "topic": "WebDAV",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q15": {
+   "candidates": [
+    "10",
+    "21",
+    "06"
+   ],
+   "topic": "Wi-SUNマルチホップ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "TLSダウングレード攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "Cookie Secure属性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "04"
+   ],
+   "topic": "ダークネット観測",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "04"
+   ],
+   "topic": "UDPポートスキャン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q20": {
+   "candidates": [
+    "11",
+    "05",
+    "10"
+   ],
+   "topic": "ルートキット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "DNSリフレクタ対策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q22": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "命令レジスタ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q23": {
+   "candidates": [
+    "04",
+    "10",
+    "05"
+   ],
+   "topic": "ピアツーピアシステム",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q24": {
+   "candidates": [
+    "12",
+    "02",
+    "07"
+   ],
+   "topic": "ユースケース図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019r01a:nw:am2:q25": {
+   "candidates": [
+    "11",
+    "08",
+    "23"
+   ],
+   "topic": "CPRM",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "03",
+    "08"
+   ],
+   "topic": "OFDM多重化方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q02": {
+   "candidates": [
+    "10",
+    "06",
+    "03"
+   ],
+   "topic": "CSMA方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q03": {
+   "candidates": [
+    "10",
+    "04",
+    "15"
+   ],
+   "topic": "QoSトラフィック制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "イーサネットMTU",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "AS間経路制御BGP",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q06": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "ARPによるIP-MAC対応",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q07": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "DNS名前解決",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "IGMPグループ管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q09": {
+   "candidates": [
+    "10",
+    "05",
+    "09"
+   ],
+   "topic": "LDAPディレクトリ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "サブネットのホスト数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "IPv4マルチキャスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "無線LAN周波数帯",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "SDNとOpenFlow",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "05",
+    "11"
+   ],
+   "topic": "HTTPSのTCPポート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q15": {
+   "candidates": [
+    "10",
+    "05",
+    "12"
+   ],
+   "topic": "WebSocket通信",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "ICMP Flood攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "EAP-TLS証明書認証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "HSTSレスポンスヘッダ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "IPsec通信方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "TLSとクライアント証明書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "802.1XとRADIUS認証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q22": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "NICチーミング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q23": {
+   "candidates": [
+    "04",
+    "03",
+    "02"
+   ],
+   "topic": "マルチプロセッサ性能上限",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q24": {
+   "candidates": [
+    "04",
+    "15",
+    "03"
+   ],
+   "topic": "MTTRと保守体制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30a:nw:am2:q25": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "リファクタリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "06",
+    "21"
+   ],
+   "topic": "ZigBeeの通信特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q02": {
+   "candidates": [
+    "10",
+    "04",
+    "22"
+   ],
+   "topic": "電話トラフィック呼量",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q03": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "OSPFのリンク状態方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "VLAN識別子のビット長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "スパニングツリーのルート選出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q06": {
+   "candidates": [
+    "10",
+    "05",
+    "11"
+   ],
+   "topic": "DNSのMXレコード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q07": {
+   "candidates": [
+    "10",
+    "05",
+    "11"
+   ],
+   "topic": "ICMPリダイレクト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "IPv6の自動アドレス設定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q09": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "SMTPのポート分離",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "DHCPのUDP利用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "02",
+    "03"
+   ],
+   "topic": "ウィンドウ式フロー制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "01",
+    "03"
+   ],
+   "topic": "サブネットのブロードキャスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "05",
+    "04"
+   ],
+   "topic": "OpenFlowの制御方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "FTPパッシブ接続",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q15": {
+   "candidates": [
+    "10",
+    "08",
+    "01"
+   ],
+   "topic": "音声品質のR値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "05",
+    "06"
+   ],
+   "topic": "ウイルスの振る舞い検知",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "04"
+   ],
+   "topic": "ダークネット観測とDoS攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "16",
+    "23"
+   ],
+   "topic": "ディジタルフォレンジックス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "23"
+   ],
+   "topic": "DNSSECの署名検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "VDIによる侵入・流出防止",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q21": {
+   "candidates": [
+    "11",
+    "10",
+    "15"
+   ],
+   "topic": "DNS増幅攻撃の踏み台対策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q22": {
+   "candidates": [
+    "06",
+    "03",
+    "01"
+   ],
+   "topic": "MLCの記憶方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q23": {
+   "candidates": [
+    "01",
+    "22",
+    "10"
+   ],
+   "topic": "待ち行列の平均応答時間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q24": {
+   "candidates": [
+    "07",
+    "12",
+    "05"
+   ],
+   "topic": "ソフトウェア使用性向上策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:nw:am2:q25": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "XPのペアプログラミング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q01": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "Auto MDI/MDI-X",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q02": {
+   "candidates": [
+    "10",
+    "08",
+    "03"
+   ],
+   "topic": "OFDM",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q03": {
+   "candidates": [
+    "10",
+    "02",
+    "04"
+   ],
+   "topic": "最大フロー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q04": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "OSPFコスト設定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q05": {
+   "candidates": [
+    "10",
+    "04",
+    "15"
+   ],
+   "topic": "QoSトラフィック制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q06": {
+   "candidates": [
+    "10",
+    "11",
+    "03"
+   ],
+   "topic": "Gratuitous ARP",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q07": {
+   "candidates": [
+    "11",
+    "10",
+    "08"
+   ],
+   "topic": "IPsec ESP暗号化範囲",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q08": {
+   "candidates": [
+    "10",
+    "03",
+    "11"
+   ],
+   "topic": "クラスDアドレス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q09": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "MPLS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q10": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "TCP・UDP共通ヘッダ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q11": {
+   "candidates": [
+    "10",
+    "02",
+    "03"
+   ],
+   "topic": "経路集約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q12": {
+   "candidates": [
+    "10",
+    "03",
+    "04"
+   ],
+   "topic": "TCPウィンドウ制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q13": {
+   "candidates": [
+    "10",
+    "03",
+    "02"
+   ],
+   "topic": "最長一致ルーティング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q14": {
+   "candidates": [
+    "10",
+    "05",
+    "02"
+   ],
+   "topic": "WebDAV",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q15": {
+   "candidates": [
+    "10",
+    "02",
+    "05"
+   ],
+   "topic": "WebSocket",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q16": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "SAML",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "IEEE 802.1X認証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "NTP増幅攻撃対策",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q19": {
+   "candidates": [
+    "11",
+    "06",
+    "03"
+   ],
+   "topic": "テンペスト技術",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q20": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "SMTP通信のポート制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q21": {
+   "candidates": [
+    "10",
+    "11",
+    "06"
+   ],
+   "topic": "無線LAN端末間分離",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q22": {
+   "candidates": [
+    "03",
+    "05",
+    "02"
+   ],
+   "topic": "割込み処理手順",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q23": {
+   "candidates": [
+    "04",
+    "10",
+    "09"
+   ],
+   "topic": "サーバ処理タイムアウト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q24": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "テスト要求事項とテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28a:nw:am2:q25": {
+   "candidates": [
+    "17",
+    "12",
+    "05"
+   ],
+   "topic": "SOA",
+   "method": "luna-batch-v1"
+  }
+ },
+ "taxonomy": "ipa-ccsf",
+ "provenance": "estimated",
+ "method": "codex:gpt-6-luna low 冊子単位で概念と中分類top-3（候補1位）",
+ "items": {
+  "ipa:2025r07h:nw:am2:q01": {
+   "field": "10",
+   "topic": "呼量・アーラン"
+  },
+  "ipa:2025r07h:nw:am2:q02": {
+   "field": "10",
+   "topic": "イーサネットフレーム長"
+  },
+  "ipa:2025r07h:nw:am2:q03": {
+   "field": "10",
+   "topic": "ビット誤り率と誤り電文数"
+  },
+  "ipa:2025r07h:nw:am2:q04": {
+   "field": "10",
+   "topic": "10GBASE-Tケーブル長"
+  },
+  "ipa:2025r07h:nw:am2:q05": {
+   "field": "10",
+   "topic": "CoAPの特徴"
+  },
+  "ipa:2025r07h:nw:am2:q06": {
+   "field": "10",
+   "topic": "HTTPリクエスト構造"
+  },
+  "ipa:2025r07h:nw:am2:q07": {
+   "field": "10",
+   "topic": "IPv4プロトコル番号"
+  },
+  "ipa:2025r07h:nw:am2:q08": {
+   "field": "10",
+   "topic": "可変長サブネット設計"
+  },
+  "ipa:2025r07h:nw:am2:q09": {
+   "field": "10",
+   "topic": "PPPの認証手順"
+  },
+  "ipa:2025r07h:nw:am2:q10": {
+   "field": "10",
+   "topic": "RIPの経路交換"
+  },
+  "ipa:2025r07h:nw:am2:q11": {
+   "field": "10",
+   "topic": "TCP接続状態遷移"
+  },
+  "ipa:2025r07h:nw:am2:q12": {
+   "field": "10",
+   "topic": "IPv6近隣探索"
+  },
+  "ipa:2025r07h:nw:am2:q13": {
+   "field": "10",
+   "topic": "OpenFlowメッセージ"
+  },
+  "ipa:2025r07h:nw:am2:q14": {
+   "field": "10",
+   "topic": "FTPパッシブモード"
+  },
+  "ipa:2025r07h:nw:am2:q15": {
+   "field": "10",
+   "topic": "無線LAN周波数帯"
+  },
+  "ipa:2025r07h:nw:am2:q16": {
+   "field": "11",
+   "topic": "TLSとクライアント証明書"
+  },
+  "ipa:2025r07h:nw:am2:q17": {
+   "field": "11",
+   "topic": "テンペスト攻撃"
+  },
+  "ipa:2025r07h:nw:am2:q18": {
+   "field": "11",
+   "topic": "DRDoS攻撃"
+  },
+  "ipa:2025r07h:nw:am2:q19": {
+   "field": "11",
+   "topic": "WPA3 Enterprise認証"
+  },
+  "ipa:2025r07h:nw:am2:q20": {
+   "field": "11",
+   "topic": "DNSSECの完全性検証"
+  },
+  "ipa:2025r07h:nw:am2:q21": {
+   "field": "10",
+   "topic": "OP25Bによる送信制限"
+  },
+  "ipa:2025r07h:nw:am2:q22": {
+   "field": "03",
+   "topic": "キャッシュ書込み方式"
+  },
+  "ipa:2025r07h:nw:am2:q23": {
+   "field": "04",
+   "topic": "MTTR短縮策"
+  },
+  "ipa:2025r07h:nw:am2:q24": {
+   "field": "12",
+   "topic": "ブローカーアーキテクチャ"
+  },
+  "ipa:2025r07h:nw:am2:q25": {
+   "field": "12",
+   "topic": "ステージング環境"
+  },
+  "ipa:2024r06h:nw:am2:q01": {
+   "field": "10",
+   "topic": "自律システムの定義"
+  },
+  "ipa:2024r06h:nw:am2:q02": {
+   "field": "08",
+   "topic": "音声ペイロード量"
+  },
+  "ipa:2024r06h:nw:am2:q03": {
+   "field": "04",
+   "topic": "呼量と必要回線数"
+  },
+  "ipa:2024r06h:nw:am2:q04": {
+   "field": "10",
+   "topic": "OSPFの特徴"
+  },
+  "ipa:2024r06h:nw:am2:q05": {
+   "field": "10",
+   "topic": "最小コスト木"
+  },
+  "ipa:2024r06h:nw:am2:q06": {
+   "field": "10",
+   "topic": "IPv6近隣探索"
+  },
+  "ipa:2024r06h:nw:am2:q07": {
+   "field": "10",
+   "topic": "IPv4マルチキャスト"
+  },
+  "ipa:2024r06h:nw:am2:q08": {
+   "field": "10",
+   "topic": "RADIUS認証"
+  },
+  "ipa:2024r06h:nw:am2:q09": {
+   "field": "10",
+   "topic": "TCPシーケンス番号"
+  },
+  "ipa:2024r06h:nw:am2:q10": {
+   "field": "10",
+   "topic": "TCPとUDPの共通項目"
+  },
+  "ipa:2024r06h:nw:am2:q11": {
+   "field": "10",
+   "topic": "ホストアドレスの算出"
+  },
+  "ipa:2024r06h:nw:am2:q12": {
+   "field": "10",
+   "topic": "CIDR集約"
+  },
+  "ipa:2024r06h:nw:am2:q13": {
+   "field": "10",
+   "topic": "利用可能なIPアドレス"
+  },
+  "ipa:2024r06h:nw:am2:q14": {
+   "field": "10",
+   "topic": "IPv6対応ルーティング"
+  },
+  "ipa:2024r06h:nw:am2:q15": {
+   "field": "08",
+   "topic": "音声品質のR値"
+  },
+  "ipa:2024r06h:nw:am2:q16": {
+   "field": "11",
+   "topic": "CDNによるDDoS緩和"
+  },
+  "ipa:2024r06h:nw:am2:q17": {
+   "field": "11",
+   "topic": "RLOによる拡張子偽装"
+  },
+  "ipa:2024r06h:nw:am2:q18": {
+   "field": "11",
+   "topic": "サイドチャネル攻撃"
+  },
+  "ipa:2024r06h:nw:am2:q19": {
+   "field": "11",
+   "topic": "SPFによる送信元検証"
+  },
+  "ipa:2024r06h:nw:am2:q20": {
+   "field": "11",
+   "topic": "振る舞い検知"
+  },
+  "ipa:2024r06h:nw:am2:q21": {
+   "field": "10",
+   "topic": "IPsecトンネルモード"
+  },
+  "ipa:2024r06h:nw:am2:q22": {
+   "field": "03",
+   "topic": "PCIe転送速度"
+  },
+  "ipa:2024r06h:nw:am2:q23": {
+   "field": "05",
+   "topic": "ターンアラウンドタイム"
+  },
+  "ipa:2024r06h:nw:am2:q24": {
+   "field": "06",
+   "topic": "フールプルーフ"
+  },
+  "ipa:2024r06h:nw:am2:q25": {
+   "field": "13",
+   "topic": "バグ修正履歴管理"
+  },
+  "ipa:2023r05h:nw:am2:q01": {
+   "field": "10",
+   "topic": "IPv6近隣探索"
+  },
+  "ipa:2023r05h:nw:am2:q02": {
+   "field": "10",
+   "topic": "OFDM"
+  },
+  "ipa:2023r05h:nw:am2:q03": {
+   "field": "10",
+   "topic": "OSPF"
+  },
+  "ipa:2023r05h:nw:am2:q04": {
+   "field": "10",
+   "topic": "TCP輻輳制御"
+  },
+  "ipa:2023r05h:nw:am2:q05": {
+   "field": "10",
+   "topic": "IPv4のMTUとTCPデータ長"
+  },
+  "ipa:2023r05h:nw:am2:q06": {
+   "field": "01",
+   "topic": "ビット誤り率と電文誤り"
+  },
+  "ipa:2023r05h:nw:am2:q07": {
+   "field": "10",
+   "topic": "BGP-4"
+  },
+  "ipa:2023r05h:nw:am2:q08": {
+   "field": "10",
+   "topic": "CoAP"
+  },
+  "ipa:2023r05h:nw:am2:q09": {
+   "field": "11",
+   "topic": "IPsec ESPトンネル暗号化"
+  },
+  "ipa:2023r05h:nw:am2:q10": {
+   "field": "10",
+   "topic": "MSTP"
+  },
+  "ipa:2023r05h:nw:am2:q11": {
+   "field": "10",
+   "topic": "IEEE 802.1Q VLANタグ"
+  },
+  "ipa:2023r05h:nw:am2:q12": {
+   "field": "10",
+   "topic": "CIDR経路集約"
+  },
+  "ipa:2023r05h:nw:am2:q13": {
+   "field": "10",
+   "topic": "WebDAV"
+  },
+  "ipa:2023r05h:nw:am2:q14": {
+   "field": "10",
+   "topic": "ローカル5G"
+  },
+  "ipa:2023r05h:nw:am2:q15": {
+   "field": "10",
+   "topic": "無線LAN周波数帯"
+  },
+  "ipa:2023r05h:nw:am2:q16": {
+   "field": "11",
+   "topic": "ポリモーフィック型マルウェア"
+  },
+  "ipa:2023r05h:nw:am2:q17": {
+   "field": "11",
+   "topic": "NTP増幅攻撃対策"
+  },
+  "ipa:2023r05h:nw:am2:q18": {
+   "field": "11",
+   "topic": "インラインIPS"
+  },
+  "ipa:2023r05h:nw:am2:q19": {
+   "field": "11",
+   "topic": "EAP-TLS"
+  },
+  "ipa:2023r05h:nw:am2:q20": {
+   "field": "10",
+   "topic": "OP25B"
+  },
+  "ipa:2023r05h:nw:am2:q21": {
+   "field": "11",
+   "topic": "IEEE 802.1X認証"
+  },
+  "ipa:2023r05h:nw:am2:q22": {
+   "field": "03",
+   "topic": "メモリインタリーブ"
+  },
+  "ipa:2023r05h:nw:am2:q23": {
+   "field": "17",
+   "topic": "FaaS"
+  },
+  "ipa:2023r05h:nw:am2:q24": {
+   "field": "12",
+   "topic": "SysML"
+  },
+  "ipa:2023r05h:nw:am2:q25": {
+   "field": "21",
+   "topic": "マッシュアップ"
+  },
+  "ipa:2022r04h:nw:am2:q01": {
+   "field": "10",
+   "topic": "呼量"
+  },
+  "ipa:2022r04h:nw:am2:q02": {
+   "field": "10",
+   "topic": "光ファイバの伝送特性"
+  },
+  "ipa:2022r04h:nw:am2:q03": {
+   "field": "10",
+   "topic": "AS間経路制御"
+  },
+  "ipa:2022r04h:nw:am2:q04": {
+   "field": "10",
+   "topic": "スパニングツリー"
+  },
+  "ipa:2022r04h:nw:am2:q05": {
+   "field": "10",
+   "topic": "DNSのMXレコード"
+  },
+  "ipa:2022r04h:nw:am2:q06": {
+   "field": "10",
+   "topic": "ICMPメッセージ"
+  },
+  "ipa:2022r04h:nw:am2:q07": {
+   "field": "10",
+   "topic": "IGMP"
+  },
+  "ipa:2022r04h:nw:am2:q08": {
+   "field": "10",
+   "topic": "SMTPコマンド"
+  },
+  "ipa:2022r04h:nw:am2:q09": {
+   "field": "10",
+   "topic": "経路集約"
+  },
+  "ipa:2022r04h:nw:am2:q10": {
+   "field": "10",
+   "topic": "EthernetのIPv4/IPv6差異"
+  },
+  "ipa:2022r04h:nw:am2:q11": {
+   "field": "10",
+   "topic": "RIP-1の経路情報"
+  },
+  "ipa:2022r04h:nw:am2:q12": {
+   "field": "10",
+   "topic": "IPv4ホストアドレス"
+  },
+  "ipa:2022r04h:nw:am2:q13": {
+   "field": "10",
+   "topic": "IPv4マルチキャスト"
+  },
+  "ipa:2022r04h:nw:am2:q14": {
+   "field": "10",
+   "topic": "RMON"
+  },
+  "ipa:2022r04h:nw:am2:q15": {
+   "field": "10",
+   "topic": "音声品質のR値"
+  },
+  "ipa:2022r04h:nw:am2:q16": {
+   "field": "11",
+   "topic": "RLOによる拡張子偽装"
+  },
+  "ipa:2022r04h:nw:am2:q17": {
+   "field": "11",
+   "topic": "サイドチャネル攻撃"
+  },
+  "ipa:2022r04h:nw:am2:q18": {
+   "field": "11",
+   "topic": "DNSゾーン転送制限"
+  },
+  "ipa:2022r04h:nw:am2:q19": {
+   "field": "11",
+   "topic": "VLANの分割効果"
+  },
+  "ipa:2022r04h:nw:am2:q20": {
+   "field": "11",
+   "topic": "デジタルフォレンジックス"
+  },
+  "ipa:2022r04h:nw:am2:q21": {
+   "field": "11",
+   "topic": "DNSリフレクタ対策"
+  },
+  "ipa:2022r04h:nw:am2:q22": {
+   "field": "01",
+   "topic": "量子アニーリング"
+  },
+  "ipa:2022r04h:nw:am2:q23": {
+   "field": "04",
+   "topic": "回線二重化の稼働率"
+  },
+  "ipa:2022r04h:nw:am2:q24": {
+   "field": "12",
+   "topic": "フールプルーフ"
+  },
+  "ipa:2022r04h:nw:am2:q25": {
+   "field": "12",
+   "topic": "ステージング環境"
+  },
+  "ipa:2021r03h:nw:am2:q01": {
+   "field": "10",
+   "topic": "Auto MDI/MDI-X"
+  },
+  "ipa:2021r03h:nw:am2:q02": {
+   "field": "10",
+   "topic": "DNS MXレコード"
+  },
+  "ipa:2021r03h:nw:am2:q03": {
+   "field": "10",
+   "topic": "OFDM"
+  },
+  "ipa:2021r03h:nw:am2:q04": {
+   "field": "10",
+   "topic": "論理回線の最大多重度"
+  },
+  "ipa:2021r03h:nw:am2:q05": {
+   "field": "10",
+   "topic": "CSMA方式"
+  },
+  "ipa:2021r03h:nw:am2:q06": {
+   "field": "10",
+   "topic": "QoSトラフィック制御"
+  },
+  "ipa:2021r03h:nw:am2:q07": {
+   "field": "10",
+   "topic": "TCPの最大データ長"
+  },
+  "ipa:2021r03h:nw:am2:q08": {
+   "field": "10",
+   "topic": "BGP-4"
+  },
+  "ipa:2021r03h:nw:am2:q09": {
+   "field": "10",
+   "topic": "DNS名前解決"
+  },
+  "ipa:2021r03h:nw:am2:q10": {
+   "field": "10",
+   "topic": "可変長サブネット"
+  },
+  "ipa:2021r03h:nw:am2:q11": {
+   "field": "10",
+   "topic": "MPLS"
+  },
+  "ipa:2021r03h:nw:am2:q12": {
+   "field": "10",
+   "topic": "MQTT"
+  },
+  "ipa:2021r03h:nw:am2:q13": {
+   "field": "10",
+   "topic": "TCP・UDP共通ヘッダ"
+  },
+  "ipa:2021r03h:nw:am2:q14": {
+   "field": "10",
+   "topic": "IPv4ブロードキャスト"
+  },
+  "ipa:2021r03h:nw:am2:q15": {
+   "field": "10",
+   "topic": "無線LAN周波数帯"
+  },
+  "ipa:2021r03h:nw:am2:q16": {
+   "field": "11",
+   "topic": "ポリモーフィック型マルウェア"
+  },
+  "ipa:2021r03h:nw:am2:q17": {
+   "field": "11",
+   "topic": "リフレクタ攻撃"
+  },
+  "ipa:2021r03h:nw:am2:q18": {
+   "field": "11",
+   "topic": "前方秘匿性"
+  },
+  "ipa:2021r03h:nw:am2:q19": {
+   "field": "11",
+   "topic": "IEEE 802.1X認証"
+  },
+  "ipa:2021r03h:nw:am2:q20": {
+   "field": "11",
+   "topic": "OP25B"
+  },
+  "ipa:2021r03h:nw:am2:q21": {
+   "field": "11",
+   "topic": "OSコマンドインジェクション"
+  },
+  "ipa:2021r03h:nw:am2:q22": {
+   "field": "03",
+   "topic": "CPIによる実行時間"
+  },
+  "ipa:2021r03h:nw:am2:q23": {
+   "field": "01",
+   "topic": "M/M/1待ち行列"
+  },
+  "ipa:2021r03h:nw:am2:q24": {
+   "field": "04",
+   "topic": "FTA"
+  },
+  "ipa:2021r03h:nw:am2:q25": {
+   "field": "12",
+   "topic": "リバースエンジニアリング"
+  },
+  "ipa:2019r01a:nw:am2:q01": {
+   "field": "10",
+   "topic": "IPsecトンネリング"
+  },
+  "ipa:2019r01a:nw:am2:q02": {
+   "field": "10",
+   "topic": "OSPF経路コスト"
+  },
+  "ipa:2019r01a:nw:am2:q03": {
+   "field": "10",
+   "topic": "OSPFリンク状態方式"
+  },
+  "ipa:2019r01a:nw:am2:q04": {
+   "field": "10",
+   "topic": "スパニングツリー"
+  },
+  "ipa:2019r01a:nw:am2:q05": {
+   "field": "10",
+   "topic": "BGPパスベクトル方式"
+  },
+  "ipa:2019r01a:nw:am2:q06": {
+   "field": "10",
+   "topic": "CIDRアドレス割当て"
+  },
+  "ipa:2019r01a:nw:am2:q07": {
+   "field": "10",
+   "topic": "DHCPリレー"
+  },
+  "ipa:2019r01a:nw:am2:q08": {
+   "field": "10",
+   "topic": "DNSのNSレコード"
+  },
+  "ipa:2019r01a:nw:am2:q09": {
+   "field": "10",
+   "topic": "SMTPセッション開始"
+  },
+  "ipa:2019r01a:nw:am2:q10": {
+   "field": "10",
+   "topic": "VRRP冗長化"
+  },
+  "ipa:2019r01a:nw:am2:q11": {
+   "field": "10",
+   "topic": "フロー制御"
+  },
+  "ipa:2019r01a:nw:am2:q12": {
+   "field": "10",
+   "topic": "OpenFlow通信の信頼性"
+  },
+  "ipa:2019r01a:nw:am2:q13": {
+   "field": "10",
+   "topic": "FTPのPORTコマンド"
+  },
+  "ipa:2019r01a:nw:am2:q14": {
+   "field": "10",
+   "topic": "WebDAV"
+  },
+  "ipa:2019r01a:nw:am2:q15": {
+   "field": "10",
+   "topic": "Wi-SUNマルチホップ"
+  },
+  "ipa:2019r01a:nw:am2:q16": {
+   "field": "11",
+   "topic": "TLSダウングレード攻撃"
+  },
+  "ipa:2019r01a:nw:am2:q17": {
+   "field": "11",
+   "topic": "Cookie Secure属性"
+  },
+  "ipa:2019r01a:nw:am2:q18": {
+   "field": "11",
+   "topic": "ダークネット観測"
+  },
+  "ipa:2019r01a:nw:am2:q19": {
+   "field": "11",
+   "topic": "UDPポートスキャン"
+  },
+  "ipa:2019r01a:nw:am2:q20": {
+   "field": "11",
+   "topic": "ルートキット"
+  },
+  "ipa:2019r01a:nw:am2:q21": {
+   "field": "11",
+   "topic": "DNSリフレクタ対策"
+  },
+  "ipa:2019r01a:nw:am2:q22": {
+   "field": "03",
+   "topic": "命令レジスタ"
+  },
+  "ipa:2019r01a:nw:am2:q23": {
+   "field": "04",
+   "topic": "ピアツーピアシステム"
+  },
+  "ipa:2019r01a:nw:am2:q24": {
+   "field": "12",
+   "topic": "ユースケース図"
+  },
+  "ipa:2019r01a:nw:am2:q25": {
+   "field": "11",
+   "topic": "CPRM"
+  },
+  "ipa:2018h30a:nw:am2:q01": {
+   "field": "10",
+   "topic": "OFDM多重化方式"
+  },
+  "ipa:2018h30a:nw:am2:q02": {
+   "field": "10",
+   "topic": "CSMA方式"
+  },
+  "ipa:2018h30a:nw:am2:q03": {
+   "field": "10",
+   "topic": "QoSトラフィック制御"
+  },
+  "ipa:2018h30a:nw:am2:q04": {
+   "field": "10",
+   "topic": "イーサネットMTU"
+  },
+  "ipa:2018h30a:nw:am2:q05": {
+   "field": "10",
+   "topic": "AS間経路制御BGP"
+  },
+  "ipa:2018h30a:nw:am2:q06": {
+   "field": "10",
+   "topic": "ARPによるIP-MAC対応"
+  },
+  "ipa:2018h30a:nw:am2:q07": {
+   "field": "10",
+   "topic": "DNS名前解決"
+  },
+  "ipa:2018h30a:nw:am2:q08": {
+   "field": "10",
+   "topic": "IGMPグループ管理"
+  },
+  "ipa:2018h30a:nw:am2:q09": {
+   "field": "10",
+   "topic": "LDAPディレクトリ"
+  },
+  "ipa:2018h30a:nw:am2:q10": {
+   "field": "10",
+   "topic": "サブネットのホスト数"
+  },
+  "ipa:2018h30a:nw:am2:q11": {
+   "field": "10",
+   "topic": "IPv4マルチキャスト"
+  },
+  "ipa:2018h30a:nw:am2:q12": {
+   "field": "10",
+   "topic": "無線LAN周波数帯"
+  },
+  "ipa:2018h30a:nw:am2:q13": {
+   "field": "10",
+   "topic": "SDNとOpenFlow"
+  },
+  "ipa:2018h30a:nw:am2:q14": {
+   "field": "10",
+   "topic": "HTTPSのTCPポート"
+  },
+  "ipa:2018h30a:nw:am2:q15": {
+   "field": "10",
+   "topic": "WebSocket通信"
+  },
+  "ipa:2018h30a:nw:am2:q16": {
+   "field": "11",
+   "topic": "ICMP Flood攻撃"
+  },
+  "ipa:2018h30a:nw:am2:q17": {
+   "field": "11",
+   "topic": "EAP-TLS証明書認証"
+  },
+  "ipa:2018h30a:nw:am2:q18": {
+   "field": "11",
+   "topic": "HSTSレスポンスヘッダ"
+  },
+  "ipa:2018h30a:nw:am2:q19": {
+   "field": "11",
+   "topic": "IPsec通信方式"
+  },
+  "ipa:2018h30a:nw:am2:q20": {
+   "field": "11",
+   "topic": "TLSとクライアント証明書"
+  },
+  "ipa:2018h30a:nw:am2:q21": {
+   "field": "11",
+   "topic": "802.1XとRADIUS認証"
+  },
+  "ipa:2018h30a:nw:am2:q22": {
+   "field": "10",
+   "topic": "NICチーミング"
+  },
+  "ipa:2018h30a:nw:am2:q23": {
+   "field": "04",
+   "topic": "マルチプロセッサ性能上限"
+  },
+  "ipa:2018h30a:nw:am2:q24": {
+   "field": "04",
+   "topic": "MTTRと保守体制"
+  },
+  "ipa:2018h30a:nw:am2:q25": {
+   "field": "12",
+   "topic": "リファクタリング"
+  },
+  "ipa:2017h29a:nw:am2:q01": {
+   "field": "10",
+   "topic": "ZigBeeの通信特性"
+  },
+  "ipa:2017h29a:nw:am2:q02": {
+   "field": "10",
+   "topic": "電話トラフィック呼量"
+  },
+  "ipa:2017h29a:nw:am2:q03": {
+   "field": "10",
+   "topic": "OSPFのリンク状態方式"
+  },
+  "ipa:2017h29a:nw:am2:q04": {
+   "field": "10",
+   "topic": "VLAN識別子のビット長"
+  },
+  "ipa:2017h29a:nw:am2:q05": {
+   "field": "10",
+   "topic": "スパニングツリーのルート選出"
+  },
+  "ipa:2017h29a:nw:am2:q06": {
+   "field": "10",
+   "topic": "DNSのMXレコード"
+  },
+  "ipa:2017h29a:nw:am2:q07": {
+   "field": "10",
+   "topic": "ICMPリダイレクト"
+  },
+  "ipa:2017h29a:nw:am2:q08": {
+   "field": "10",
+   "topic": "IPv6の自動アドレス設定"
+  },
+  "ipa:2017h29a:nw:am2:q09": {
+   "field": "10",
+   "topic": "SMTPのポート分離"
+  },
+  "ipa:2017h29a:nw:am2:q10": {
+   "field": "10",
+   "topic": "DHCPのUDP利用"
+  },
+  "ipa:2017h29a:nw:am2:q11": {
+   "field": "10",
+   "topic": "ウィンドウ式フロー制御"
+  },
+  "ipa:2017h29a:nw:am2:q12": {
+   "field": "10",
+   "topic": "サブネットのブロードキャスト"
+  },
+  "ipa:2017h29a:nw:am2:q13": {
+   "field": "10",
+   "topic": "OpenFlowの制御方式"
+  },
+  "ipa:2017h29a:nw:am2:q14": {
+   "field": "10",
+   "topic": "FTPパッシブ接続"
+  },
+  "ipa:2017h29a:nw:am2:q15": {
+   "field": "10",
+   "topic": "音声品質のR値"
+  },
+  "ipa:2017h29a:nw:am2:q16": {
+   "field": "11",
+   "topic": "ウイルスの振る舞い検知"
+  },
+  "ipa:2017h29a:nw:am2:q17": {
+   "field": "11",
+   "topic": "ダークネット観測とDoS攻撃"
+  },
+  "ipa:2017h29a:nw:am2:q18": {
+   "field": "11",
+   "topic": "ディジタルフォレンジックス"
+  },
+  "ipa:2017h29a:nw:am2:q19": {
+   "field": "11",
+   "topic": "DNSSECの署名検証"
+  },
+  "ipa:2017h29a:nw:am2:q20": {
+   "field": "11",
+   "topic": "VDIによる侵入・流出防止"
+  },
+  "ipa:2017h29a:nw:am2:q21": {
+   "field": "11",
+   "topic": "DNS増幅攻撃の踏み台対策"
+  },
+  "ipa:2017h29a:nw:am2:q22": {
+   "field": "06",
+   "topic": "MLCの記憶方式"
+  },
+  "ipa:2017h29a:nw:am2:q23": {
+   "field": "01",
+   "topic": "待ち行列の平均応答時間"
+  },
+  "ipa:2017h29a:nw:am2:q24": {
+   "field": "07",
+   "topic": "ソフトウェア使用性向上策"
+  },
+  "ipa:2017h29a:nw:am2:q25": {
+   "field": "13",
+   "topic": "XPのペアプログラミング"
+  },
+  "ipa:2016h28a:nw:am2:q01": {
+   "field": "10",
+   "topic": "Auto MDI/MDI-X"
+  },
+  "ipa:2016h28a:nw:am2:q02": {
+   "field": "10",
+   "topic": "OFDM"
+  },
+  "ipa:2016h28a:nw:am2:q03": {
+   "field": "10",
+   "topic": "最大フロー"
+  },
+  "ipa:2016h28a:nw:am2:q04": {
+   "field": "10",
+   "topic": "OSPFコスト設定"
+  },
+  "ipa:2016h28a:nw:am2:q05": {
+   "field": "10",
+   "topic": "QoSトラフィック制御"
+  },
+  "ipa:2016h28a:nw:am2:q06": {
+   "field": "10",
+   "topic": "Gratuitous ARP"
+  },
+  "ipa:2016h28a:nw:am2:q07": {
+   "field": "11",
+   "topic": "IPsec ESP暗号化範囲"
+  },
+  "ipa:2016h28a:nw:am2:q08": {
+   "field": "10",
+   "topic": "クラスDアドレス"
+  },
+  "ipa:2016h28a:nw:am2:q09": {
+   "field": "10",
+   "topic": "MPLS"
+  },
+  "ipa:2016h28a:nw:am2:q10": {
+   "field": "10",
+   "topic": "TCP・UDP共通ヘッダ"
+  },
+  "ipa:2016h28a:nw:am2:q11": {
+   "field": "10",
+   "topic": "経路集約"
+  },
+  "ipa:2016h28a:nw:am2:q12": {
+   "field": "10",
+   "topic": "TCPウィンドウ制御"
+  },
+  "ipa:2016h28a:nw:am2:q13": {
+   "field": "10",
+   "topic": "最長一致ルーティング"
+  },
+  "ipa:2016h28a:nw:am2:q14": {
+   "field": "10",
+   "topic": "WebDAV"
+  },
+  "ipa:2016h28a:nw:am2:q15": {
+   "field": "10",
+   "topic": "WebSocket"
+  },
+  "ipa:2016h28a:nw:am2:q16": {
+   "field": "11",
+   "topic": "SAML"
+  },
+  "ipa:2016h28a:nw:am2:q17": {
+   "field": "11",
+   "topic": "IEEE 802.1X認証"
+  },
+  "ipa:2016h28a:nw:am2:q18": {
+   "field": "11",
+   "topic": "NTP増幅攻撃対策"
+  },
+  "ipa:2016h28a:nw:am2:q19": {
+   "field": "11",
+   "topic": "テンペスト技術"
+  },
+  "ipa:2016h28a:nw:am2:q20": {
+   "field": "10",
+   "topic": "SMTP通信のポート制御"
+  },
+  "ipa:2016h28a:nw:am2:q21": {
+   "field": "10",
+   "topic": "無線LAN端末間分離"
+  },
+  "ipa:2016h28a:nw:am2:q22": {
+   "field": "03",
+   "topic": "割込み処理手順"
+  },
+  "ipa:2016h28a:nw:am2:q23": {
+   "field": "04",
+   "topic": "サーバ処理タイムアウト"
+  },
+  "ipa:2016h28a:nw:am2:q24": {
+   "field": "12",
+   "topic": "テスト要求事項とテスト"
+  },
+  "ipa:2016h28a:nw:am2:q25": {
+   "field": "17",
+   "topic": "SOA"
+  }
+ }
+}

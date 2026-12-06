@@ -36,91 +36,330 @@ regions_sha256:
   2015h27a_st_am2: 35b24d35ac574878
   2015h27a_st_pm1: d2523cdd0f3306fc
   2015h27a_st_pm2: 36f0af7bbba7e0a8
+  2016h28a_ap_am: 1c44430b4cf3ca0b
+  2016h28a_ap_pm: ac3347afbbb720c8
   2016h28a_koudo_am1: 938c9a8fc7599970
+  2016h28a_nw_am2: eb00fcbd2baa55cd
+  2016h28a_nw_pm1: cbd4e1717c295a27
+  2016h28a_nw_pm2: bfac7e8bf4a5d48c
+  2016h28a_sa_am2: 3ead34564d9d9f6c
+  2016h28a_sa_pm1: c75cc82b8b01ea00
+  2016h28a_sa_pm2: 36f0af7bbba7e0a8
   2016h28a_sc_am2: 1d54224653b6ab43
   2016h28a_sc_pm1: 67af118d9fe7c9cc
   2016h28a_sc_pm2: 2f45b5d20b05160e
+  2016h28a_sm_am2: 16f288e61e83329c
+  2016h28a_sm_pm1: 7cfa6ed9042ae02e
+  2016h28a_sm_pm2: 1fc4cb6bc7307ee3
   2016h28a_st_am2: 3385b28be08da46c
   2016h28a_st_pm1: a25c741743097ad4
   2016h28a_st_pm2: 36f0af7bbba7e0a8
+  2016h28h_ap_am: c9546f9c104acf87
+  2016h28h_ap_pm: f73fb549ded8a674
+  2016h28h_au_am2: 567351c4b0320763
+  2016h28h_au_pm1: dea60f747e4406f6
+  2016h28h_au_pm2: 1fc4cb6bc7307ee3
+  2016h28h_db_am2: 939aff52ddf506b9
+  2016h28h_db_pm1: b307ba0b0dd4e782
+  2016h28h_db_pm2: 91f93cd05d3f7be7
+  2016h28h_es_am2: 750abdcc0b369045
+  2016h28h_es_pm1: 181720e4903b8ac0
+  2016h28h_es_pm2: cf2cf83e46701e6a
+  2016h28h_pm_am2: d64af600c32811a2
+  2016h28h_pm_pm1: 143cf9165b3ad558
+  2016h28h_pm_pm2: 1fc4cb6bc7307ee3
   2016h28h_sc_am2: 091895156ab343f6
   2016h28h_sc_pm1: 6b30f1b8eb60348d
   2016h28h_sc_pm2: 68de6dca656dcad6
+  2017h29a_ap_am: 250d934c4d368b46
+  2017h29a_ap_pm: 3e71f15546881a21
   2017h29a_koudo_am1: 9d7e47d1cf3aca30
+  2017h29a_nw_am2: a13664041fb46308
+  2017h29a_nw_pm1: eecebb5115bb7f3e
+  2017h29a_nw_pm2: 45f980e9f0b84886
+  2017h29a_sa_am2: 586d60aa55747b49
+  2017h29a_sa_pm1: c18ec9448c08149e
+  2017h29a_sa_pm2: 36f0af7bbba7e0a8
   2017h29a_sc_am2: e2b0dd65b47cfe51
   2017h29a_sc_pm1: d51ea620188c3c19
   2017h29a_sc_pm2: fa025d49a5678098
+  2017h29a_sm_am2: caaf75acde9cd3d6
+  2017h29a_sm_pm1: a861f6c604bf09ad
+  2017h29a_sm_pm2: 1fc4cb6bc7307ee3
   2017h29a_st_am2: 36b5dcb1bb787d71
   2017h29a_st_pm1: 9f599c69d4f01858
   2017h29a_st_pm2: 36f0af7bbba7e0a8
+  2017h29h_ap_am: 20e553863dcbad67
+  2017h29h_ap_pm: fc79e5f5e0b188f1
+  2017h29h_au_am2: 0b6b02728108e73e
+  2017h29h_au_pm1: d34f3e64b160cc8f
+  2017h29h_au_pm2: 1fc4cb6bc7307ee3
+  2017h29h_db_am2: b33669b3a7fa10d1
+  2017h29h_db_pm1: b307ba0b0dd4e782
+  2017h29h_db_pm2: ebd56b56c1c86ac1
+  2017h29h_es_am2: e3eb6c50ba53b6b8
+  2017h29h_es_pm1: 5f17fac2faa3537f
+  2017h29h_es_pm2: cf2cf83e46701e6a
+  2017h29h_pm_am2: 96d422a3d69e8ad8
+  2017h29h_pm_pm1: baa1b6106e1f5fe8
+  2017h29h_pm_pm2: 1fc4cb6bc7307ee3
   2017h29h_sc_am2: 53e7e49f294bb5f0
   2017h29h_sc_pm1: eecebb5115bb7f3e
   2017h29h_sc_pm2: 1672fb8ffb7188a0
+  2018h30a_ap_am: d34c757ec5fb71fa
+  2018h30a_ap_pm: d6cf90c55fa1c872
   2018h30a_koudo_am1: 7ed6cb7d8cb84f12
+  2018h30a_nw_am2: 3fda1216f8908362
+  2018h30a_nw_pm1: f3e7d3574476eaec
+  2018h30a_nw_pm2: 365d4674c03df6d1
+  2018h30a_sa_am2: a2fee1a2f21b689f
+  2018h30a_sa_pm1: acfb943dacfe5a27
+  2018h30a_sa_pm2: 36f0af7bbba7e0a8
   2018h30a_sc_am2: 18a14c19500dc0cc
   2018h30a_sc_pm1: 6a785c1121902510
   2018h30a_sc_pm2: 12c1b60fc7e66f8a
+  2018h30a_sm_am2: 65723b1a53990be9
+  2018h30a_sm_pm1: a861f6c604bf09ad
+  2018h30a_sm_pm2: 1fc4cb6bc7307ee3
   2018h30a_st_am2: 7e62760fcc8877b3
   2018h30a_st_pm1: 0f4be99716a9a6ab
   2018h30a_st_pm2: 36f0af7bbba7e0a8
+  2018h30h_ap_am: 55b562639c60a30f
+  2018h30h_ap_pm: c897838acf60ae90
+  2018h30h_au_am2: c5799da4c07eb808
+  2018h30h_au_pm1: bb816a6e80cda136
+  2018h30h_au_pm2: 1fc4cb6bc7307ee3
+  2018h30h_db_am2: 6db78fcad3412969
+  2018h30h_db_pm1: b307ba0b0dd4e782
+  2018h30h_db_pm2: 5406ba5982dfabb2
+  2018h30h_es_am2: 558efc7bc9841b70
+  2018h30h_es_pm1: 82bb1a0c837b31a3
+  2018h30h_es_pm2: 12c1b60fc7e66f8a
+  2018h30h_pm_am2: 43d8f1421cea5c26
+  2018h30h_pm_pm1: 224d1c80bdfd0185
+  2018h30h_pm_pm2: 1fc4cb6bc7307ee3
   2018h30h_sc_am2: da1c8f387c41db1c
   2018h30h_sc_pm1: 0600fc9c28232f92
   2018h30h_sc_pm2: 1c1e7407bd6d0e3a
+  2019h31h_ap_am: 889d8b0bbf591167
+  2019h31h_ap_pm: 3d1218719ddc959a
+  2019h31h_au_am2: 146f0ff1aa83c9e9
+  2019h31h_au_pm1: bb816a6e80cda136
+  2019h31h_au_pm2: 1fc4cb6bc7307ee3
+  2019h31h_db_am2: 44121996c04dee67
+  2019h31h_db_pm1: 16e9653797b8a0d3
+  2019h31h_db_pm2: f69877ff4ffe1ac8
+  2019h31h_es_am2: d4fd783557a3c7e7
+  2019h31h_es_pm1: dab2db2d6aa67bd5
+  2019h31h_es_pm2: feb5052774e27b72
+  2019h31h_pm_am2: 1853bcb424f0b305
+  2019h31h_pm_pm1: 8831114cdf4fe5ec
+  2019h31h_pm_pm2: 1fc4cb6bc7307ee3
   2019h31h_sc_am2: d8a875f9c0e83cd0
   2019h31h_sc_pm1: 3f33154725922b4f
   2019h31h_sc_pm2: feb5052774e27b72
+  2019r01a_ap_am: 5870e80334240e9d
+  2019r01a_ap_pm: 7df1d935e321b7e3
   2019r01a_koudo_am1: 854789e6ecdc98e0
+  2019r01a_nw_am2: 5e3401e5add873ea
+  2019r01a_nw_pm1: de5102f6fa21e35a
+  2019r01a_nw_pm2: bfac7e8bf4a5d48c
+  2019r01a_sa_am2: f255f08be568c9c0
+  2019r01a_sa_pm1: 5b78f16b37e5546e
+  2019r01a_sa_pm2: 36f0af7bbba7e0a8
   2019r01a_sc_am2: c7f545938de535b4
   2019r01a_sc_pm1: 5f17fac2faa3537f
   2019r01a_sc_pm2: 8b487e9a7918f389
+  2019r01a_sm_am2: fe711a0c96d17765
+  2019r01a_sm_pm1: 7cfa6ed9042ae02e
+  2019r01a_sm_pm2: 1fc4cb6bc7307ee3
   2019r01a_st_am2: a05c2cab6df32d64
   2019r01a_st_pm1: 96d47bcb8ba0e4e3
   2019r01a_st_pm2: 36f0af7bbba7e0a8
+  2020r02o_ap_am: 84c924270e500b20
+  2020r02o_ap_pm: 4b773a96531b79a2
+  2020r02o_au_am2: 2204024c9fa1541d
+  2020r02o_au_pm1: bb816a6e80cda136
+  2020r02o_au_pm2: 1fc4cb6bc7307ee3
+  2020r02o_db_am2: 955c4c20aa9864da
+  2020r02o_db_pm1: 25363ce7273023b9
+  2020r02o_db_pm2: c930a23dd220dccb
+  2020r02o_es_am2: 48050f262bbb856c
+  2020r02o_es_pm1: d51ea620188c3c19
+  2020r02o_es_pm2: 11ea1de1e91e8a8b
+  2020r02o_pm_am2: 623bbd12ef96f467
+  2020r02o_pm_pm1: f3e7d3574476eaec
+  2020r02o_pm_pm2: 1fc4cb6bc7307ee3
   2020r02o_sc_am2: c3bfaad2dd0071ab
   2020r02o_sc_pm1: 5f17fac2faa3537f
   2020r02o_sc_pm2: 365d4674c03df6d1
+  2021r03a_ap_am: 5c8249f3a6c15086
+  2021r03a_ap_pm: 033b7cfee4656513
+  2021r03a_au_am2: 8a7a4065bb563e68
+  2021r03a_au_pm1: bb816a6e80cda136
+  2021r03a_au_pm2: 1fc4cb6bc7307ee3
+  2021r03a_db_am2: 5258c1ede414326b
+  2021r03a_db_pm1: 9bb0b58c8f7a1741
+  2021r03a_db_pm2: 0be4eb2d24210836
+  2021r03a_es_am2: 56731e9189a67815
+  2021r03a_es_pm1: 3050bafc4dde8253
+  2021r03a_es_pm2: cf2cf83e46701e6a
+  2021r03a_pm_am2: 87d8ad273ef8174e
+  2021r03a_pm_pm1: cbd4e1717c295a27
+  2021r03a_pm_pm2: 1fc4cb6bc7307ee3
   2021r03a_sc_am2: 1da3511982e3264e
   2021r03a_sc_pm1: a861f6c604bf09ad
   2021r03a_sc_pm2: cf2cf83e46701e6a
+  2021r03h_ap_am: 61ff011853d17017
+  2021r03h_ap_pm: 7c8f7d8d02cc6256
   2021r03h_koudo_am1: e903fbc7501fa9ef
+  2021r03h_nw_am2: 3f570436c5317eaf
+  2021r03h_nw_pm1: eecebb5115bb7f3e
+  2021r03h_nw_pm2: cf2cf83e46701e6a
+  2021r03h_sa_am2: 33aaa9ae5b235419
+  2021r03h_sa_pm1: 5b78f16b37e5546e
+  2021r03h_sa_pm2: 36f0af7bbba7e0a8
   2021r03h_sc_am2: 63d20aa945e355a7
   2021r03h_sc_pm1: 94a7b7bd11253478
   2021r03h_sc_pm2: 70678fffbe26014f
+  2021r03h_sm_am2: d56276dc8efa7ed3
+  2021r03h_sm_pm1: a861f6c604bf09ad
+  2021r03h_sm_pm2: 1fc4cb6bc7307ee3
   2021r03h_st_am2: d72ecda80769cb9c
   2021r03h_st_pm1: 1fbfbb64bc7c0701
   2021r03h_st_pm2: 36f0af7bbba7e0a8
+  2022r04a_ap_am: f973db3cb3d8b9d7
+  2022r04a_ap_pm: 4a6a5328ba02b615
+  2022r04a_au_am2: 28b38f6080b708c3
+  2022r04a_au_pm1: d34f3e64b160cc8f
+  2022r04a_au_pm2: 1fc4cb6bc7307ee3
+  2022r04a_db_am2: 01ec3d74a08c8ce0
+  2022r04a_db_pm1: 25363ce7273023b9
+  2022r04a_db_pm2: 74cf52f0bcf7b5f3
+  2022r04a_es_am2: 7df6cef3a9c83030
+  2022r04a_es_pm1: db9d4a83975c061a
+  2022r04a_es_pm2: bfac7e8bf4a5d48c
+  2022r04a_pm_am2: b3f83f9a4366ed0f
+  2022r04a_pm_pm1: d7ad81635fa8fa66
+  2022r04a_pm_pm2: 1fc4cb6bc7307ee3
   2022r04a_sc_am2: 9fb144fcacc234fd
   2022r04a_sc_pm1: 5f17fac2faa3537f
   2022r04a_sc_pm2: 1c3f9ea120d2568a
+  2022r04h_ap_am: 3b8a1c90aaf98737
+  2022r04h_ap_pm: 280eb1de2b85575b
   2022r04h_koudo_am1: 8cac1cd6ca4d2c23
+  2022r04h_nw_am2: 566f94b505f28c7a
+  2022r04h_nw_pm1: a861f6c604bf09ad
+  2022r04h_nw_pm2: 5f5972caf7c77763
+  2022r04h_sa_am2: 014969d60b90273b
+  2022r04h_sa_pm1: 596fe784900fac4a
+  2022r04h_sa_pm2: 36f0af7bbba7e0a8
   2022r04h_sc_am2: c65d0e1a3b974ea6
   2022r04h_sc_pm1: eecebb5115bb7f3e
   2022r04h_sc_pm2: 8c3bca3c943ec5b5
+  2022r04h_sm_am2: d853b662beca93d1
+  2022r04h_sm_pm1: e18fc128f32423b9
+  2022r04h_sm_pm2: 1fc4cb6bc7307ee3
   2022r04h_st_am2: 960b1507cd5cf882
   2022r04h_st_pm1: 0e1dc6b0b21be1c4
   2022r04h_st_pm2: 36f0af7bbba7e0a8
+  2023r05a_ap_am: a47154c3d16bff1d
+  2023r05a_ap_pm: 9823c9bd2d1b9e0b
+  2023r05a_au_am2: 418f8a2a9d17fd25
+  2023r05a_au_pm1: 5d9fc06125290f2d
+  2023r05a_au_pm2: 1fc4cb6bc7307ee3
+  2023r05a_db_am2: 47e5e57892d58394
+  2023r05a_db_pm1: a00e52852f7c7829
+  2023r05a_db_pm2: 564830ddc17fc388
+  2023r05a_es_am2: 1902b13b58a7ef93
+  2023r05a_es_pm1: e15bc60ae256a9c3
+  2023r05a_es_pm2: f4de0c068e1c759f
+  2023r05a_pm_am2: d35a2cd964cc31db
+  2023r05a_pm_pm1: 363e81c707f96641
+  2023r05a_pm_pm2: 1fc4cb6bc7307ee3
   2023r05a_sc_am2: 5eb7743baa522ded
   2023r05a_sc_pm: c274a9c354a9bdf4
+  2023r05h_ap_am: b1992494b289b7a9
+  2023r05h_ap_pm: eb045a14bd1d0146
   2023r05h_koudo_am1: 3b39b971a61d6186
+  2023r05h_nw_am2: aabf5c41f04b238d
+  2023r05h_nw_pm1: 5f17fac2faa3537f
+  2023r05h_nw_pm2: cd0ca84c3897af41
+  2023r05h_sa_am2: 0d7a2daf00caab19
+  2023r05h_sa_pm1: 5acbab5ae16eb662
+  2023r05h_sa_pm2: 36f0af7bbba7e0a8
   2023r05h_sc_am2: 3ec7887adc69377b
   2023r05h_sc_pm1: 310ccabef5d95a5b
   2023r05h_sc_pm2: 5f5972caf7c77763
+  2023r05h_sm_am2: 4654da73604a93e5
+  2023r05h_sm_pm1: 3072b01b107708f3
+  2023r05h_sm_pm2: 1fc4cb6bc7307ee3
   2023r05h_st_am2: ae7cb4f336116bef
   2023r05h_st_pm1: a5f6493105683eec
   2023r05h_st_pm2: 36f0af7bbba7e0a8
+  2024r06a_ap_am: 37b3e847cbfb7df3
+  2024r06a_ap_pm: ee2e4a618de120c4
+  2024r06a_au_am2: ac40034ff801d2d1
+  2024r06a_au_pm1: bb816a6e80cda136
+  2024r06a_au_pm2: 940a527a971bd27c
+  2024r06a_db_am2: 0110b65e32dd2379
+  2024r06a_db_pm1: 5d37881bbabafef1
+  2024r06a_db_pm2: c371bd8f18ce2c8c
+  2024r06a_es_am2: b602723435800a3a
+  2024r06a_es_pm1: e193f11d7728e4af
+  2024r06a_es_pm2: f4de0c068e1c759f
+  2024r06a_pm_am2: b93dc9b55353ad08
+  2024r06a_pm_pm1: 41ccb5f7f439fc29
+  2024r06a_pm_pm2: 940a527a971bd27c
   2024r06a_sc_am2: b5621560b4cbc12f
   2024r06a_sc_pm: 67b9aeaa1d5a01e6
+  2024r06h_ap_am: 413756a80c919252
+  2024r06h_ap_pm: f71b164ea4158ea5
   2024r06h_koudo_am1: 660d7430b56ba3a9
+  2024r06h_nw_am2: 48a0248ec1446deb
+  2024r06h_nw_pm1: a4133459aca90a05
+  2024r06h_nw_pm2: c48d7276ea133c6f
+  2024r06h_sa_am2: bc9bfa73a87854d0
+  2024r06h_sa_pm1: eecebb5115bb7f3e
+  2024r06h_sa_pm2: 1fc4cb6bc7307ee3
   2024r06h_sc_am2: 584b4bb80661deaa
   2024r06h_sc_pm: c48b74066bec757f
+  2024r06h_sm_am2: be29294e994fbf6a
+  2024r06h_sm_pm1: b5cf14b4d5ba1923
+  2024r06h_sm_pm2: 1fc4cb6bc7307ee3
   2024r06h_st_am2: ad8e762b030b6f07
   2024r06h_st_pm1: f3e7d3574476eaec
   2024r06h_st_pm2: 1fc4cb6bc7307ee3
+  2025r07a_ap_am: 2508c3f35c6efe01
+  2025r07a_ap_pm: 0071ca72fd63f5a3
+  2025r07a_au_am2: 6c52b946630b38dd
+  2025r07a_au_pm1: bb816a6e80cda136
+  2025r07a_au_pm2: 940a527a971bd27c
+  2025r07a_db_am2: 3a418d2cce91db8b
+  2025r07a_db_pm1: b5c63c7052875ff7
+  2025r07a_db_pm2: 288bc021cfb1c381
+  2025r07a_es_am2: 5cb5f8023825d2ab
+  2025r07a_es_pm1: 458dd0e161d9e1dd
+  2025r07a_es_pm2: f4de0c068e1c759f
+  2025r07a_pm_am2: 1f0ab74b820fa2e8
+  2025r07a_pm_pm1: 363e81c707f96641
+  2025r07a_pm_pm2: 940a527a971bd27c
   2025r07a_sc_am2: 2cf4b7ab51aa4085
   2025r07a_sc_pm: 0929b2d1ecf846b3
+  2025r07h_ap_am: 926b357c8af5a64d
+  2025r07h_ap_pm: 88271a75870a6829
   2025r07h_koudo_am1: 853712d84f246ec0
+  2025r07h_nw_am2: 34f04c341ae8ec3c
+  2025r07h_nw_pm1: 37b0074f79be139b
+  2025r07h_nw_pm2: 98b40611fbbf9771
+  2025r07h_sa_am2: a7a4b1522b7b1648
+  2025r07h_sa_pm1: e4a103a71b663a27
+  2025r07h_sa_pm2: 940a527a971bd27c
   2025r07h_sc_am2: 2a2f10d1596c6fae
   2025r07h_sc_pm: 7f005a1ea83f12c9
+  2025r07h_sm_am2: 99ab194c7dad2e16
+  2025r07h_sm_pm1: b5cf14b4d5ba1923
+  2025r07h_sm_pm2: 940a527a971bd27c
   2025r07h_st_am2: 4a2e1a7e6b7d0881
   2025r07h_st_pm1: f3e7d3574476eaec
   2025r07h_st_pm2: 940a527a971bd27c

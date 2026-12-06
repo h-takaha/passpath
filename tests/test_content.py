@@ -10,12 +10,26 @@ from app.content.catalog import Catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 POOLS = ROOT / "content" / "pools"
-EXPECTED = {"ipa-st-am2": 25, "ipa-koudo-am1": 30, "ipa-sc-am2": 25}
-# 回数: ST は H21〜R7（R2はST未実施）。SC は H28〜R7 の春秋（R2は春中止・10月実施）
-EXAMS = {"ipa-st-am2": 16, "ipa-koudo-am1": 16, "ipa-sc-am2": 19}
-# 記述のプール: (回数, 1回の問数)。SC の午後Ⅰ・Ⅱは R5春まで、午後は R5秋から
-WRITTEN = {"ipa-st-pm1": (16, (3, 4)), "ipa-sc-pm1": (14, (3, 3)), "ipa-sc-pm2": (14, (2, 2)), "ipa-sc-pm": (5, (4, 4))}
-SETSUMON_POOLS = ("ipa-st-pm1", "ipa-st-pm2", "ipa-sc-pm1", "ipa-sc-pm2", "ipa-sc-pm")
+KOUDO = ("sa", "pm", "nw", "es", "sm", "au", "db")
+EXPECTED = {"ipa-st-am2": 25, "ipa-koudo-am1": 30, "ipa-sc-am2": 25, "ipa-ap-am": 80,
+            **{f"ipa-{k}-am2": 25 for k in KOUDO}}
+# 回数: ST は H21〜R7（R2はST未実施）。SC・AP は H28〜R7 の春秋（R2は春中止・10月実施）。
+# 高度は年1回の H28〜R7。春期の区分（SA・NW・SM）は R2 が中止で9回、秋期・10月実施の区分は10回
+EXAMS = {"ipa-st-am2": 16, "ipa-koudo-am1": 16, "ipa-sc-am2": 19, "ipa-ap-am": 19,
+         "ipa-sa-am2": 9, "ipa-nw-am2": 9, "ipa-sm-am2": 9,
+         "ipa-pm-am2": 10, "ipa-es-am2": 10, "ipa-au-am2": 10, "ipa-db-am2": 10}
+# 記述のプール: (回数, 1回の問数)。SC の午後Ⅰ・Ⅱは R5春まで、午後は R5秋から。ES の午後Ⅱは R4秋まで記述
+WRITTEN = {"ipa-st-pm1": (16, (3, 4)), "ipa-sc-pm1": (14, (3, 3)), "ipa-sc-pm2": (14, (2, 2)), "ipa-sc-pm": (5, (4, 4)),
+           "ipa-ap-pm": (19, (11, 11)),
+           "ipa-sa-pm1": (9, (3, 4)), "ipa-pm-pm1": (10, (3, 3)), "ipa-nw-pm1": (9, (3, 3)), "ipa-es-pm1": (10, (2, 3)),
+           "ipa-sm-pm1": (9, (3, 3)), "ipa-au-pm1": (10, (3, 3)), "ipa-db-pm1": (10, (3, 3)),
+           "ipa-nw-pm2": (9, (2, 2)), "ipa-db-pm2": (10, (2, 2)), "ipa-es-pm2": (7, (2, 2))}
+# 論述のプール: (回数, 1回の問数)
+ESSAY = {"ipa-st-pm2": (16, (2, 3)), "ipa-sa-pm2": (9, (2, 3)), "ipa-pm-pm2": (10, (2, 2)), "ipa-sm-pm2": (9, (2, 2)),
+         "ipa-au-pm2": (10, (2, 2)), "ipa-es-pm2-essay": (3, (3, 3))}
+SETSUMON_POOLS = (*WRITTEN, *ESSAY)
+# IPAが「問題として成立しない」と注記し正解の無い問（出題しない）
+NO_ANSWER = {"ipa:2016h28h:pm:am2:q02"}
 
 
 def pool_files(pool):
@@ -30,8 +44,11 @@ def test_mcq_pools_complete_and_verified(pool, count):
         d = json.loads(f.read_text("utf-8"))
         assert [i["no"] for i in d["items"]] == list(range(1, count + 1)), f.name
         for it in d["items"]:
-            assert it["answer"] in "アイウエ" and len(it["answer"]) == 1
             assert it["regions"] and all(r["rect"][3] - r["rect"][1] > 12 for r in it["regions"])
+            if it["id"] in NO_ANSWER:
+                assert it["answer"] is None and not it["verified"] and any("出題しない" in m for m in it["issues"])
+                continue
+            assert it["answer"] in "アイウエ" and len(it["answer"]) == 1
             assert it["verified"], (it["id"], it["issues"])
         assert d["segmentation_review"], f"{f.name}: 切り抜き範囲の目視確認記録とハッシュが一致しない"
 
@@ -56,12 +73,22 @@ def test_written_and_essay_pools():
             for it in d["items"]:
                 assert it["verified"], (it["id"], it["issues"])
                 assert it["pages"] and it["intent"] and it["fields"] and it["answer_regions"], it["id"]
-    for f in pool_files("ipa-st-pm2"):
-        d = json.loads(f.read_text("utf-8"))
-        assert 2 <= len(d["items"]) <= 3
-        assert set(d["limits"]) == {"ア", "イ", "ウ"}
-        for it in d["items"]:
-            assert it["pages"] and it["intent"], it["id"]
+    for pool, (n_exams, (lo, hi)) in ESSAY.items():
+        files = pool_files(pool)
+        assert len(files) == n_exams, pool
+        for f in files:
+            d = json.loads(f.read_text("utf-8"))
+            assert lo <= len(d["items"]) <= hi, f
+            assert set(d["limits"]) == {"ア", "イ", "ウ"}, f
+            assert all(d["limits"][k]["max"] for k in "アイウ"), f
+            for it in d["items"]:
+                assert it["pages"] and it["intent"], it["id"]
+
+
+def test_no_answer_items_are_not_served():
+    cat = Catalog()
+    for iid in NO_ANSWER:
+        assert iid not in cat.items or not cat.items[iid].get("verified")
 
 
 def test_manifest_matches_cached_pdfs():
@@ -99,6 +126,30 @@ def test_course_definition_references_valid_pools():
     assert cat.citation(sc, cat.item("ipa:2020r02o:sc:am2:q01")) == "出典：令和2年度 10月 情報処理安全確保支援士試験 午前Ⅱ 問1"
     # 平成28年度は前身の情報セキュリティスペシャリスト試験
     assert cat.citation(sc, cat.item("ipa:2016h28a:sc:pm1:q1")) == "出典：平成28年度 秋期 情報セキュリティスペシャリスト試験 午後Ⅰ 問1"
+
+
+@pytest.mark.parametrize("course,b2", [("ipa-sa", "essay"), ("ipa-pm", "essay"), ("ipa-sm", "essay"), ("ipa-au", "essay"),
+                                       ("ipa-es", "essay"), ("ipa-nw", "written"), ("ipa-db", "written")])
+def test_koudo_courses(course, b2):
+    cat = Catalog()
+    c = cat.courses[course]
+    assert [s.id for s in c.subjects] == ["A1", "A2", "B1", "B2"]
+    assert [s.module for s in c.subjects] == ["mcq", "mcq", "written", b2]
+    assert c.subjects[0].pools == ["ipa-koudo-am1"]
+    for s in c.subjects:
+        assert cat.subject_items(c, s.id), (course, s.id)
+    if b2 == "essay":
+        assert c.essay_guide["role"] and c.essay_guide["flow"]
+
+
+def test_ap_course_and_citations():
+    cat = Catalog()
+    ap = cat.courses["ipa-ap"]
+    assert [(s.id, s.module) for s in ap.subjects] == [("A", "mcq"), ("B", "written")]
+    assert cat.citation(ap, cat.item("ipa:2025r07h:ap:am:q01")) == "出典：令和7年度 春期 応用情報技術者試験 午前 問1"
+    assert cat.citation(ap, cat.item("ipa:2020r02o:ap:pm:q11")) == "出典：令和2年度 10月 応用情報技術者試験 午後 問11"
+    sa = cat.courses["ipa-sa"]
+    assert cat.citation(sa, cat.item("ipa:2025r07h:sa:pm2:q1")) == "出典：令和7年度 春期 システムアーキテクト試験 午後Ⅱ 問1"
 
 
 def test_setsumon_regions_cover_every_question_and_are_reviewed():

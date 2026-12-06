@@ -38,3 +38,178 @@ exams:
   2011h23a: *id001
   2010h22a: *id001
   2009h21a: *id001
+
+# 高度（SA/PM/SM/AU/ES）の午後Ⅱ論述。問題冊子裏表紙の「解答字数」から読み取った値（2026-12-06）。
+# 根拠: 全回の裏表紙をOCRし下表と整合（0の脱落・囲などの誤読あり）。OCRが行を落とした回
+#       （PM H28春, SM H30秋, AU H29春・H30春・R3〜R5秋, ES R5秋, SA H28秋, AU R7秋）は原本画像を目視で確認。
+# 令和7年度から設問アに下限400字。AUは設問イ・ウが700〜1,400字。ESはページ数指定（字数相当）を字数で持つ。
+parts:
+  sa_pm2:
+    2016h28a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2017h29a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2018h30a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2019r01a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2021r03h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2022r04h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2023r05h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2024r06h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2025r07h:
+      ア: {min: 400, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+  pm_pm2:
+    2016h28h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2017h29h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2018h30h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2019h31h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2020r02o:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2021r03a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2022r04a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2023r05a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2024r06a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2025r07a:
+      ア: {min: 400, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+  sm_pm2:
+    2016h28a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2017h29a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2018h30a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2019r01a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2021r03h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2022r04h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2023r05h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2024r06h:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2025r07h:
+      ア: {min: 400, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+  au_pm2:
+    2016h28h:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2017h29h:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2018h30h:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2019h31h:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2020r02o:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2021r03a:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2022r04a:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2023r05a:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2024r06a:
+      ア: {min: null, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+    2025r07a:
+      ア: {min: 400, max: 800}
+      イ: {min: 700, max: 1400}
+      ウ: {min: 700, max: 1400}
+  es_pm2:
+    2023r05a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2024r06a:
+      ア: {min: null, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}
+    2025r07a:
+      ア: {min: 400, max: 800}
+      イ: {min: 800, max: 1600}
+      ウ: {min: 600, max: 1200}

@@ -37,6 +37,7 @@ export async function essayListView(main, [cid]) {
 
 export async function essayView(main, [cid, eid]) {
   const course = await api(`/api/courses/${cid}`);
+  const guide = course.course.essay;  // 資格ごとの論述の観点（立場・つながり・流れ）
   let data = await api(`/api/essays/${eid}`);
   const it = data.item;
   const e = data.essay;
@@ -110,7 +111,7 @@ export async function essayView(main, [cid, eid]) {
     panels.push(p);
     return h('div', { class: 'stack' },
       h('p', { class: 'small muted' }, '各設問が「何を」「どの観点で」求めているかを、自分の言葉で箇条書きにします。書き落としがあると、どれだけ書いても評価されません。'),
-      KEYS.map(k => [setsumonFigure(it, k), area(`設問${k}が求めていること`, e.analysis, k, 4, '例: 背景にある経営上の課題／○○の必要性／経営層への説明 …')]),
+      KEYS.map(k => [setsumonFigure(it, k), area(`設問${k}が求めていること`, e.analysis, k, 4, guide.analysis_example)]),
       h('button', { class: 'btn', onclick: () => feedbackReq('analysis', p) }, 'AIに分析の漏れを確認してもらう'), p);
   }
 
@@ -173,7 +174,7 @@ export async function essayView(main, [cid, eid]) {
     const p = aiPanel({ course: cid, itemId: it.id, kind: 'essay', thread: data.thread, essayId: Number(eid) });
     panels.push(p);
     return h('div', { class: 'stack' },
-      h('p', { class: 'small muted' }, '段落ごとの見出しと要点を書き、各設問の字数配分を決めます。経営課題 → 自分の判断 → 施策 → 成果 のつながりを意識してください。'),
+      h('p', { class: 'small muted' }, `段落ごとの見出しと要点を書き、各設問の字数配分を決めます。${guide.flow} のつながりを意識してください。`),
       KEYS.map(k => [setsumonFigure(it, k), area(`設問${k}の構成（${limText(k)}）`, e.outline, k, 6, '1. 見出し：要点\n2. 見出し：要点')]),
       h('button', { class: 'btn', onclick: () => feedbackReq('outline', p) }, 'AIに構成を確認してもらう'), p);
   }
@@ -229,7 +230,7 @@ export async function essayView(main, [cid, eid]) {
     panels.push(p);
     const chars = KEYS.reduce((a, k) => a + count(e.body[k]), 0);
     return h('div', { class: 'stack' },
-      h('p', { class: 'small muted' }, '観点: 設問要求への回答／ITストラテジストの視点／経営課題とIT施策のつながり／課題・判断・施策・成果の因果／具体性／本人の判断と行動／設問間の整合／字数。',
+      h('p', { class: 'small muted' }, `観点: 設問要求への回答／${guide.role}の視点／${guide.link}／課題・判断・施策・成果の因果／具体性／本人の判断と行動／設問間の整合／字数。`,
         '出題趣旨と採点講評（IPA公式）を評価の拠り所にします。'),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', disabled: !chars, onclick: () => feedbackReq('write', p) }, `論文（${chars}字）を評価してもらう`), providerSwitch()),
       p);

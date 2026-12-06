@@ -14,8 +14,8 @@ from dataclasses import dataclass
 
 import yaml
 
-from .common import (OVERRIDES, POOLS, citation_name, doc_text_lines, exam_label, exams, manifest, open_doc,
-                     parts, write_json)
+from .common import (EXAM_NAMES, OVERRIDES, POOLS, citation_name, doc_text_lines, exam_label, exams, manifest, open_doc,
+                     parts, targets, write_json)
 from .ocr import Line, ocr_page
 
 PARTS = {
@@ -23,13 +23,15 @@ PARTS = {
     "st_am2": ("ipa-st-am2", 25, "午前Ⅱ", "ITストラテジスト試験"),
     "koudo_am1": ("ipa-koudo-am1", 30, "午前Ⅰ", "高度試験共通"),
     "sc_am2": ("ipa-sc-am2", 25, "午前Ⅱ", "情報処理安全確保支援士試験"),
+    **{f"{k}_am2": (f"ipa-{k}-am2", 25, "午前Ⅱ", EXAM_NAMES[k]) for k in ("sa", "pm", "nw", "es", "sm", "au", "db")},
+    "ap_am": ("ipa-ap-am", 80, "午前", "応用情報技術者試験"),
 }
 
 
-def mcq_parts(exam: str) -> list[str]:
-    """その回で台帳にある四択の区分（PARTS の順）。"""
+def mcq_parts(exam: str, only: set[str] | None = None) -> list[str]:
+    """その回で台帳にある四択の区分（PARTS の順）。only を渡すとその区分だけ。"""
     have = set(parts(exam))
-    return [p for p in PARTS if p in have]
+    return [p for p in PARTS if p in have and (not only or p in only)]
 CHOICES = "アイウエ"
 _DIGIT_FIX = str.maketrans({"O": "0", "o": "0", "l": "1", "I": "1", "|": "1", "１": "1", "２": "2", "３": "3",
                             "４": "4", "５": "5", "６": "6", "７": "7", "８": "8", "９": "9", "０": "0"})
@@ -58,13 +60,41 @@ def reviewed_hash(exam: str, part: str) -> str | None:
     return (yaml.safe_load(REVIEW.read_text("utf-8")).get("regions_sha256") or {}).get(f"{exam}_{part}")
 
 
-def parse_answers(doc_id: str, expected: int) -> tuple[list[str], str]:
+HEADS = OVERRIDES / "mcq_heads.yaml"
+
+
+def _manual(exam: str, part: str) -> dict:
+    if not HEADS.exists():
+        return {}
+    return (yaml.safe_load(HEADS.read_text("utf-8")).get("heads") or {}).get(f"{exam}_{part}") or {}
+
+
+def manual_heads(exam: str, part: str) -> list[tuple]:
+    """OCRが見出しを読めない問の位置（原本を目視して記録）を、見出しの候補と同じ形で返す。"""
+    return [(v["page"], float(v["y"]), {int(n)}, f"問{n}（目視）") for n, v in _manual(exam, part).items()]
+
+
+def manual_heads_nos(exam: str, part: str) -> list[int]:
+    return [int(n) for n in _manual(exam, part)]
+
+
+def answer_note(doc_id: str) -> str:
+    """正答表の末尾の注記（「（注） 誤りにより問題として成立しない。」）。"""
+    notes = [s for s in doc_text_lines(doc_id) if s.startswith("（注）") and len(s) > 4]
+    return notes[-1].removeprefix("（注）").strip().rstrip("。") if notes else "正解の欄に注記あり"
+
+
+def parse_answers(doc_id: str, expected: int) -> tuple[list[str | None], str]:
     ov = OVERRIDES / f"{doc_id}.yaml"
     if ov.exists():
         return list(yaml.safe_load(ov.read_text("utf-8"))["answers"]), "manual-transcription"
     text = "\n".join(doc_text_lines(doc_id))
     pairs = re.findall(r"問\s*(\d+)\s*\n?\s*([アイウエ])", text)
-    answers: dict[int, str] = {}
+    answers: dict[int, str | None] = {}
+    # 正解の欄が「（注）」の問は、IPAが正解なしとした問（例: 平成28年度春期 PM 午前Ⅱ 問2「誤りにより問題として
+    # 成立しない」）。正答を None にして取り込み、出題しない
+    for no in re.findall(r"問\s*(\d+)\s*\n\s*（注）", text):
+        answers[int(no)] = None
     for no, ans in pairs:
         n = int(no)
         if n in answers and answers[n] != ans:
@@ -182,10 +212,12 @@ def ingest(exam: str, part: str) -> dict:
     pages = [ocr_page(p) for p in doc]
     heads, issues = find_heads(collect_candidates(pages, width), expected)
     if len(heads) < expected:
-        # 取りこぼしがあれば高解像度で読み直し、候補を合わせて再判定する
-        pages_hi = [ocr_page(p, dpi=300) for p in doc]
+        # 取りこぼしがあれば高解像度（300・400dpi）で読み直し、候補を合わせて再判定する。
+        # それでも読めない見出しは、原本を目視して記録した位置（overrides/mcq_heads.yaml）を候補に足す
         merged = collect_candidates(pages, width)
-        for c in collect_candidates(pages_hi, width):
+        extra = [collect_candidates([ocr_page(p, dpi=dpi) for p in doc], width) for dpi in (300, 400)]
+        extra.append(manual_heads(exam, part))
+        for c in (c for cands in extra for c in cands):
             if not any(m[0] == c[0] and abs(m[1] - c[1]) < 6 for m in merged):
                 merged.append(c)
             else:  # 同じ行なら番号候補を合わせる
@@ -193,6 +225,8 @@ def ingest(exam: str, part: str) -> dict:
                           for m in merged]
         merged.sort(key=lambda c: (c[0], c[1]))
         heads, issues = find_heads(merged, expected)
+        issues += [f"問{n}: 見出しをOCRが読めないため、原本を目視して記録した位置を使用" for n in manual_heads_nos(exam, part)
+                   if any(h.no == n for h in heads)]
     if heads and heads[0].no == 2:
         # 先頭ページの「問1」だけをOCRが落とす場合がある。問2より上に本文があれば、それが問1
         h2 = heads[0]
@@ -208,6 +242,8 @@ def ingest(exam: str, part: str) -> dict:
         item_issues = [s for s in issues if s.startswith(f"問{h.no}:")]
         if not regs:
             item_issues.append("切り抜き範囲が空")
+        if answers[h.no - 1] is None:
+            item_issues.append(f"IPAの注記: {answer_note(ans_id)}（正解なし）。出題しない")
         items.append({
             "id": f"ipa:{exam}:{part.replace('_', ':')}:q{h.no:02d}",
             "no": h.no,
@@ -252,15 +288,15 @@ def apply_review(data: dict, expected: int) -> None:
     if reviewed_hash(data["exam"], data["part"]) == h:
         data["segmentation_review"] = {"method": "visual-contact-sheet", "regions_sha256": h}
         for it in items:
-            it["verified"] = True
+            it["verified"] = it["answer"] is not None  # IPAが正解なしとした問は出題しない
 
 
-def record_review(exams_: list[str]) -> None:
+def record_review(exams_: list[str], only: set[str] | None = None) -> None:
     """目視確認した試験の切り抜き範囲ハッシュを記録する（tools.ingest.sheet で確認した後に実行）。"""
     data = yaml.safe_load(REVIEW.read_text("utf-8"))
     hashes = data.get("regions_sha256") or {}
     for exam in exams_:
-        for part in mcq_parts(exam):
+        for part in mcq_parts(exam, only):
             pool = PARTS[part][0]
             d = json.loads((POOLS / pool / f"{exam}.json").read_text("utf-8"))
             hashes[f"{exam}_{part}"] = regions_hash(d["items"])
@@ -269,7 +305,7 @@ def record_review(exams_: list[str]) -> None:
     REVIEW.write_text(head + "\n" + yaml.safe_dump({"regions_sha256": data["regions_sha256"]}, allow_unicode=True), "utf-8")
     # 記録した範囲をプールへ反映する（OCRをやり直さない）
     for exam in exams_:
-        for part in mcq_parts(exam):
+        for part in mcq_parts(exam, only):
             path = POOLS / PARTS[part][0] / f"{exam}.json"
             d = json.loads(path.read_text("utf-8"))
             apply_review(d, PARTS[part][1])
@@ -278,13 +314,18 @@ def record_review(exams_: list[str]) -> None:
 
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--record-review"]:
-        record_review(argv[1:] or exams())
+        record_review(*targets(argv[1:], PARTS))
         return 0
-    targets = [e for e in exams() if not argv or e in argv]
     bad = 0
-    for exam in targets:
-        for part in mcq_parts(exam):
-            d = ingest(exam, part)
+    exams_, only = targets(argv, PARTS)
+    for exam in exams_:
+        for part in mcq_parts(exam, only):
+            try:
+                d = ingest(exam, part)
+            except (ValueError, FileNotFoundError) as e:  # 1つの回の失敗で残りを止めない
+                bad += 1
+                print(f"ERROR {exam} {part:9} {e}")
+                continue
             nv = sum(1 for i in d["items"] if not i["verified"])
             status = "OK" if d["verified"] and not nv else "CHECK"
             bad += status != "OK"

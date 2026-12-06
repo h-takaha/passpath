@@ -4,73 +4,73 @@
    "candidates": [
     "11",
     "10",
-    "12"
+    "15"
    ],
-   "topic": "SYN Flood 攻撃",
-   "method": "topic-v2"
+   "topic": "ゼロデイ攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q02": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "IdP が認証しアサーションを発行する",
-   "method": "topic-v2"
+   "topic": "SAML認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q03": {
    "candidates": [
     "11",
     "01",
-    "12"
+    "03"
    ],
-   "topic": "SHA-512/256の定義",
-   "method": "topic-v2"
+   "topic": "SHA-512/256",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q04": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "05"
    ],
-   "topic": "DNS 問い合わせのポート番号ランダム化",
-   "method": "topic-v2"
+   "topic": "DNSキャッシュポイズニング対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q05": {
    "candidates": [
-    "06",
     "11",
-    "04"
+    "05",
+    "10"
    ],
-   "topic": "PC リソースを使ったマイニング",
-   "method": "topic-v2"
+   "topic": "クリプトジャッキング",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q06": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "10",
+    "01"
    ],
-   "topic": "デジタル証明書の仕組みと用途",
-   "method": "topic-v2"
+   "topic": "デジタル証明書",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q07": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "10",
+    "06"
    ],
-   "topic": "トロイの木馬の動作",
-   "method": "topic-v2"
+   "topic": "マルウェアMirai",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q08": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "被害者から攻撃者への接続",
-   "method": "topic-v2"
+   "topic": "コネクトバック",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q09": {
    "candidates": [
@@ -78,8 +78,8 @@
     "16",
     "23"
    ],
-   "topic": "認証局の運用規定",
-   "method": "topic-v2"
+   "topic": "CPS",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q10": {
    "candidates": [
@@ -87,367 +87,368 @@
     "16",
     "17"
    ],
-   "topic": "情報セキュリティマネジメント用語",
-   "method": "topic-v2"
+   "topic": "脅威・脆弱性・リスク定義",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q11": {
    "candidates": [
-    "16",
     "11",
-    "17"
+    "17",
+    "18"
    ],
-   "topic": "政府クラウド調達向けセキュリティ評価",
-   "method": "topic-v2"
+   "topic": "ISMAP",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q12": {
    "candidates": [
     "11",
-    "16",
-    "17"
+    "17",
+    "15"
    ],
-   "topic": "NIST CSF 2.0 の機能",
-   "method": "topic-v2"
+   "topic": "NIST CSF 2.0",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q13": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "10",
+    "15"
    ],
-   "topic": "マルウェア感染の兆候",
-   "method": "topic-v2"
+   "topic": "侵害指標IoC",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q14": {
    "candidates": [
-    "02",
-    "04",
-    "13"
+    "11",
+    "03",
+    "06"
    ],
-   "topic": "演算時間の差異をなくす",
-   "method": "topic-v2"
+   "topic": "タイミング攻撃対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q15": {
    "candidates": [
-    "03",
+    "11",
     "05",
-    "12"
+    "10"
    ],
-   "topic": "揮発性メモリ上の情報",
-   "method": "topic-v2"
+   "topic": "揮発性証拠の保全",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q16": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "10",
+    "17"
    ],
-   "topic": "OAuth 2.0 の概念",
-   "method": "topic-v2"
+   "topic": "OAuth 2.0",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q17": {
    "candidates": [
+    "10",
     "11",
-    "12",
-    "10"
+    "15"
    ],
-   "topic": "DDoS 攻撃の遮断とスパム制限",
-   "method": "topic-v2"
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q18": {
    "candidates": [
     "10",
     "03",
-    "01"
+    "06"
    ],
-   "topic": "イーサネットのコリジョンとブロードキャスト",
-   "method": "topic-v2"
+   "topic": "ルータの中継範囲",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q19": {
    "candidates": [
-    "04",
     "10",
-    "06"
+    "03",
+    "04"
    ],
-   "topic": "ループ防止と障害時迂回",
-   "method": "topic-v2"
+   "topic": "スパニングツリープロトコル",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q20": {
    "candidates": [
-    "03",
     "10",
+    "02",
     "12"
    ],
-   "topic": "HTTP メソッドのデータ格納場所",
-   "method": "topic-v2"
+   "topic": "HTTPフォームデータ送信",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q21": {
    "candidates": [
+    "09",
     "02",
-    "01",
-    "12"
+    "01"
    ],
-   "topic": "階層クエリ（自己結合）",
-   "method": "topic-v2"
+   "topic": "NOT EXISTSと上司参照",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q22": {
    "candidates": [
     "13",
-    "16",
+    "12",
     "11"
    ],
-   "topic": "静的コード分析ツールの例",
-   "method": "topic-v2"
+   "topic": "静的解析ツール",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q23": {
    "candidates": [
     "13",
-    "12",
-    "14"
+    "14",
+    "12"
    ],
-   "topic": "KPT手法の3要素",
-   "method": "topic-v2"
+   "topic": "KPTレトロスペクティブ",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q24": {
    "candidates": [
     "04",
-    "16",
-    "12"
+    "15",
+    "14"
    ],
-   "topic": "サービス可用性の計算",
-   "method": "topic-v2"
+   "topic": "サービス可用性計算",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:sc:am2:q25": {
    "candidates": [
-    "01",
-    "09",
-    "11"
+    "16",
+    "11",
+    "17"
    ],
-   "topic": "情報の完全性と正確性",
-   "method": "topic-v2"
+   "topic": "IT統制目標の信頼性",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q01": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "23",
+    "10"
    ],
-   "topic": "CRYPTREC 暗号リストの構成",
-   "method": "topic-v2"
+   "topic": "CRYPTREC暗号リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q02": {
    "candidates": [
     "11",
-    "12",
+    "10",
     "05"
    ],
-   "topic": "パスワードハッシュ値のみで認証",
-   "method": "topic-v2"
+   "topic": "Pass the Hash攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q03": {
    "candidates": [
     "11",
     "01",
-    "17"
+    "20"
    ],
-   "topic": "量子コンピュータ耐性暗号",
-   "method": "topic-v2"
+   "topic": "耐量子暗号",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q04": {
-   "candidates": [
-    "11",
-    "16",
-    "18"
-   ],
-   "topic": "認証局の役割は本人確認",
-   "method": "topic-v2"
-  },
-  "ipa:2025r07a:sc:am2:q05": {
-   "candidates": [
-    "11",
-    "12",
-    "16"
-   ],
-   "topic": "学習データの推測攻撃",
-   "method": "topic-v2"
-  },
-  "ipa:2025r07a:sc:am2:q06": {
-   "candidates": [
-    "11",
-    "05",
-    "10"
-   ],
-   "topic": "XML デジタル署名の特徴",
-   "method": "topic-v2"
-  },
-  "ipa:2025r07a:sc:am2:q07": {
    "candidates": [
     "11",
     "10",
     "12"
    ],
-   "topic": "SYN Flood 攻撃",
-   "method": "topic-v2"
+   "topic": "RAの本人確認と承認",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:sc:am2:q05": {
+   "candidates": [
+    "11",
+    "01",
+    "02"
+   ],
+   "topic": "モデルインバージョン攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:sc:am2:q06": {
+   "candidates": [
+    "11",
+    "02",
+    "12"
+   ],
+   "topic": "XMLデジタル署名",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:sc:am2:q07": {
+   "candidates": [
+    "10",
+    "11",
+    "04"
+   ],
+   "topic": "SYN/ACK反射攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q08": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
    "topic": "ドメインフロンティング",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q09": {
    "candidates": [
     "11",
-    "01"
+    "01",
+    "02"
    ],
    "topic": "ワンタイムパッド",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q10": {
    "candidates": [
     "11",
     "06",
-    "04"
+    "10"
    ],
-   "topic": "認証デバイスに関する知識",
-   "method": "topic-v2"
+   "topic": "虹彩認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q11": {
    "candidates": [
-    "16",
     "11",
-    "12"
+    "12",
+    "15"
    ],
-   "topic": "登録時の本人確認プロセス",
-   "method": "topic-v2"
+   "topic": "Identity Proofing",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q12": {
    "candidates": [
-    "16",
     "11",
-    "17"
+    "20",
+    "23"
    ],
-   "topic": "MITRE の役割と機能",
-   "method": "topic-v2"
+   "topic": "MITREとCVE・ATT&CK",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q13": {
    "candidates": [
     "11",
-    "16",
-    "12"
+    "15",
+    "21"
    ],
-   "topic": "製品脆弱性対応組織",
-   "method": "topic-v2"
+   "topic": "PSIRTの役割",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q14": {
    "candidates": [
     "11",
-    "16",
-    "01"
+    "15",
+    "05"
    ],
-   "topic": "異常な振る舞いの検知",
-   "method": "topic-v2"
+   "topic": "UEBA",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q15": {
    "candidates": [
-    "15",
-    "12",
-    "17"
+    "11",
+    "17",
+    "15"
    ],
-   "topic": "クラウド設定の継続的監視",
-   "method": "topic-v2"
+   "topic": "CSPM",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q16": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "02",
+    "12"
    ],
-   "topic": "XSS 対策",
-   "method": "topic-v2"
+   "topic": "CSRF対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q17": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "05"
    ],
-   "topic": "WPA2 認証フレームワーク",
-   "method": "topic-v2"
+   "topic": "IEEE 802.1X認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q18": {
    "candidates": [
-    "10",
-    "04",
-    "05"
+    "02",
+    "07",
+    "10"
    ],
-   "topic": "非同期通信技術",
-   "method": "topic-v2"
+   "topic": "Ajax",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q19": {
    "candidates": [
     "10",
-    "01",
-    "04"
+    "04",
+    "02"
    ],
-   "topic": "RIP-2 と OSPF の特徴の違い",
-   "method": "topic-v2"
+   "topic": "OSPFの特徴",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q20": {
    "candidates": [
     "10",
-    "12",
-    "11"
+    "02",
+    "05"
    ],
-   "topic": "HTTP ステータスコードの分類",
-   "method": "topic-v2"
+   "topic": "HTTPステータスコード",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "04"
+    "05",
+    "02"
    ],
-   "topic": "ACID 特性の耐久性",
-   "method": "topic-v2"
+   "topic": "コミット完了条件",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q22": {
    "candidates": [
-    "01",
     "12",
-    "02"
+    "02",
+    "13"
    ],
-   "topic": "ボトムアップテスト",
-   "method": "topic-v2"
+   "topic": "サンドイッチテスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q23": {
    "candidates": [
     "23",
-    "18",
+    "12",
     "13"
    ],
-   "topic": "受託開発の著作権帰属",
-   "method": "topic-v2"
+   "topic": "請負開発の著作権帰属",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q24": {
    "candidates": [
-    "04",
     "15",
-    "12"
+    "04",
+    "22"
    ],
-   "topic": "ITサービスのサービス可用性",
-   "method": "topic-v2"
+   "topic": "サービス可用性の計算",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07a:sc:am2:q25": {
    "candidates": [
     "16",
     "14",
-    "18"
+    "17"
    ],
-   "topic": "リスク評価に基づく監査計画",
-   "method": "topic-v2"
+   "topic": "リスクに基づく監査計画",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q01": {
    "candidates": [
@@ -455,295 +456,296 @@
     "12",
     "10"
    ],
-   "topic": "XSS 対策の誤り",
-   "method": "topic-v2"
+   "topic": "CSRF対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q02": {
    "candidates": [
     "11",
     "01",
-    "12"
+    "10"
    ],
-   "topic": "共通鍵暗号方式の MAC 生成",
-   "method": "topic-v2"
+   "topic": "メッセージ認証符号",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q03": {
    "candidates": [
-    "16",
     "11",
-    "23"
+    "10",
+    "16"
    ],
-   "topic": "本人確認と証明書発行申請の審査",
-   "method": "topic-v2"
+   "topic": "RAの役割",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q04": {
    "candidates": [
-    "05",
+    "11",
     "10",
-    "11"
+    "12"
    ],
-   "topic": "シングルサインオン規格",
-   "method": "topic-v2"
+   "topic": "SAML",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q05": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "04"
    ],
-   "topic": "SYN Flood 攻撃",
-   "method": "topic-v2"
+   "topic": "SYN/ACK反射攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q06": {
    "candidates": [
     "11",
-    "16",
+    "10",
     "12"
    ],
-   "topic": "デジタル証明書の失効管理",
-   "method": "topic-v2"
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q07": {
    "candidates": [
-    "17",
+    "11",
     "15",
-    "18"
+    "16"
    ],
-   "topic": "クラウドサービス認証基準",
-   "method": "topic-v2"
+   "topic": "ISMAP-LIU",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q08": {
    "candidates": [
+    "11",
     "16",
-    "17",
-    "11"
+    "13"
    ],
-   "topic": "CSIRT 成熟度評価モデル",
-   "method": "topic-v2"
+   "topic": "CSIRT成熟度評価",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q09": {
    "candidates": [
     "11",
     "12",
-    "18"
+    "20"
    ],
-   "topic": "共通弱性パターン",
-   "method": "topic-v2"
+   "topic": "CWE",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q10": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "06",
+    "23"
    ],
-   "topic": "暗号モジュールのセキュリティ要件",
-   "method": "topic-v2"
+   "topic": "暗号モジュール要件",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q11": {
    "candidates": [
+    "11",
     "17",
-    "15",
-    "18"
+    "15"
    ],
-   "topic": "従業員利用クラウドの可視化",
-   "method": "topic-v2"
+   "topic": "CASB",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q12": {
    "candidates": [
     "11",
     "10",
-    "04"
+    "05"
    ],
-   "topic": "WPA3-SAE認証方式",
-   "method": "topic-v2"
+   "topic": "Enhanced Open",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q13": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "HTTP Strict Transport Security",
-   "method": "topic-v2"
+   "topic": "HSTS",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q14": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "05"
    ],
-   "topic": "RADIUS サーバー",
-   "method": "topic-v2"
+   "topic": "IEEE 802.1X認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q15": {
    "candidates": [
     "11",
-    "16",
+    "10",
     "23"
    ],
-   "topic": "不正な証明書発行防止",
-   "method": "topic-v2"
+   "topic": "DNS CAAレコード",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q16": {
    "candidates": [
     "11",
-    "01",
-    "08"
+    "10",
+    "05"
    ],
-   "topic": "暗号化対象の単位",
-   "method": "topic-v2"
+   "topic": "メール暗号化プロトコル",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q17": {
    "candidates": [
-    "05",
-    "04",
-    "06"
+    "11",
+    "13",
+    "05"
    ],
-   "topic": "ソフトウェアの構成要素一覧",
-   "method": "topic-v2"
+   "topic": "SBOM",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q18": {
    "candidates": [
     "10",
     "03",
-    "01"
+    "05"
    ],
-   "topic": "TCP ヘッダーの構成要素",
-   "method": "topic-v2"
+   "topic": "TCPヘッダー",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q19": {
    "candidates": [
     "10",
     "11",
-    "12"
+    "15"
    ],
-   "topic": "SMTPのサブミッションポート",
-   "method": "topic-v2"
+   "topic": "SMTPサブミッション",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q20": {
    "candidates": [
-    "03",
+    "10",
     "05",
-    "12"
+    "07"
    ],
-   "topic": "キャッシュ制御ヘッダ",
-   "method": "topic-v2"
+   "topic": "HTTPキャッシュ制御",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q21": {
    "candidates": [
     "09",
     "02",
-    "01"
+    "12"
    ],
-   "topic": "SQLの条件演算子の優先順位",
-   "method": "topic-v2"
+   "topic": "SQLの条件検索",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q22": {
    "candidates": [
     "12",
     "13",
-    "18"
+    "14"
    ],
    "topic": "ウォークスルー",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q23": {
    "candidates": [
-    "01",
     "12",
-    "02"
+    "02",
+    "01"
    ],
-   "topic": "形式手法による論理的検証",
-   "method": "topic-v2"
+   "topic": "形式手法",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q24": {
    "candidates": [
+    "15",
     "17",
-    "18",
-    "21"
+    "22"
    ],
-   "topic": "逓減課金のグラフ形状",
-   "method": "topic-v2"
+   "topic": "逓減課金方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:sc:am2:q25": {
    "candidates": [
     "16",
     "12",
-    "18"
+    "05"
    ],
-   "topic": "IT全般統制の具体例",
-   "method": "topic-v2"
+   "topic": "IT全般統制",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q01": {
    "candidates": [
-    "19",
-    "22"
+    "11",
+    "10",
+    "05"
    ],
-   "topic": "アカウント管理 (Accounting)",
-   "method": "topic-v2"
+   "topic": "AAAの構成要素",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q02": {
    "candidates": [
     "11",
     "01",
-    "12"
+    "02"
    ],
    "topic": "敵対的サンプル攻撃",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q03": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "13",
+    "10"
    ],
-   "topic": "サイバー攻撃手法の分類",
-   "method": "topic-v2"
+   "topic": "サイバー攻撃ナレッジベース",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q04": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "04"
    ],
-   "topic": "NTP リフレクション攻撃の特徴",
-   "method": "topic-v2"
+   "topic": "NTPリフレクション攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q05": {
    "candidates": [
     "11",
-    "10",
-    "01"
+    "01",
+    "20"
    ],
-   "topic": "耐量子暗号方式",
-   "method": "topic-v2"
+   "topic": "耐量子暗号",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q06": {
    "candidates": [
-    "10",
     "11",
+    "10",
     "04"
    ],
-   "topic": "ICMP エコー要求のブロードキャスト利用",
-   "method": "topic-v2"
+   "topic": "Smurf攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q07": {
    "candidates": [
     "11",
-    "08",
-    "06"
+    "10",
+    "05"
    ],
-   "topic": "FIDO認証の生体情報伝送",
-   "method": "topic-v2"
+   "topic": "パスキーの生体情報",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q08": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "10",
+    "05"
    ],
    "topic": "シングルサインオン方式",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q09": {
    "candidates": [
@@ -751,26 +753,26 @@
     "10",
     "01"
    ],
-   "topic": "量子もつれと観測による盗聴検知",
-   "method": "topic-v2"
+   "topic": "量子鍵配送",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q10": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "電子メールの送信ドメイン認証",
-   "method": "topic-v2"
+   "topic": "DMARC",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q11": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "15",
+    "10"
    ],
-   "topic": "セキュリティ運用自動化技術",
-   "method": "topic-v2"
+   "topic": "SOAR",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q12": {
    "candidates": [
@@ -778,26 +780,26 @@
     "10",
     "12"
    ],
-   "topic": "WAFの誤検知（フォールスポジティブ）",
-   "method": "topic-v2"
+   "topic": "WAFの誤検知",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q13": {
    "candidates": [
-    "03",
-    "06",
+    "11",
+    "10",
     "04"
    ],
-   "topic": "インラインモードの動作原理",
-   "method": "topic-v2"
+   "topic": "アノマリ型IPS",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q14": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "10",
+    "12"
    ],
    "topic": "クリックジャッキング対策",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q15": {
    "candidates": [
@@ -805,8 +807,8 @@
     "11",
     "05"
    ],
-   "topic": "UDP 接続での TLS 暗号化",
-   "method": "topic-v2"
+   "topic": "DTLS",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q16": {
    "candidates": [
@@ -814,132 +816,134 @@
     "10",
     "12"
    ],
-   "topic": "OAuth2.0 の認可フロー",
-   "method": "topic-v2"
+   "topic": "OAuthのトークン発行",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q17": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "05"
    ],
-   "topic": "802.1XとRADIUSの構成",
-   "method": "topic-v2"
+   "topic": "IEEE 802.1XとRADIUS",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q18": {
    "candidates": [
     "10",
-    "03",
-    "04"
+    "11",
+    "05"
    ],
-   "topic": "IP バケットのトンネリング",
-   "method": "topic-v2"
+   "topic": "IPsecトンネリング",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q19": {
    "candidates": [
     "10",
-    "01",
-    "04"
+    "04",
+    "03"
    ],
-   "topic": "ICMP メッセージの種類と用途",
-   "method": "topic-v2"
+   "topic": "ICMPメッセージ",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q20": {
    "candidates": [
-    "03",
     "10",
-    "12"
+    "11",
+    "06"
    ],
-   "topic": "ネットワークタップ",
-   "method": "topic-v2"
+   "topic": "光ネットワークタップ",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "02"
+    "02",
+    "12"
    ],
-   "topic": "外部キー制約の定義",
-   "method": "topic-v2"
+   "topic": "外部キー制約",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q22": {
    "candidates": [
-    "05",
     "12",
-    "02"
+    "02",
+    "13"
    ],
-   "topic": "GoF デザインパターンの分類",
-   "method": "topic-v2"
+   "topic": "GoFデザインパターン",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q23": {
    "candidates": [
+    "13",
     "12",
-    "13"
+    "02"
    ],
-   "topic": "実装前テストコード作成",
-   "method": "topic-v2"
+   "topic": "テスト駆動開発",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q24": {
    "candidates": [
+    "15",
     "12",
-    "13",
-    "14"
+    "13"
    ],
-   "topic": "パフォーマンス向上のための反復的活動",
-   "method": "topic-v2"
+   "topic": "継続的改善",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06a:sc:am2:q25": {
    "candidates": [
+    "16",
     "11",
-    "12",
-    "18"
+    "12"
    ],
-   "topic": "多要素認証の実施",
-   "method": "topic-v2"
+   "topic": "IT業務処理統制",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q01": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "23",
+    "17"
    ],
-   "topic": "CRYPTREC 暗号リストの定義",
-   "method": "topic-v2"
+   "topic": "CRYPTREC暗号リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q02": {
-   "candidates": [
-    "11",
-    "10",
-    "12"
-   ],
-   "topic": "NTLM ハッシュ値の再利用攻撃",
-   "method": "topic-v2"
-  },
-  "ipa:2023r05h:sc:am2:q03": {
    "candidates": [
     "11",
     "05",
     "10"
    ],
-   "topic": "SAML 認証フロー",
-   "method": "topic-v2"
+   "topic": "Pass the Hash攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05h:sc:am2:q03": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "SAML認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q04": {
    "candidates": [
+    "11",
     "01",
-    "11"
+    "02"
    ],
-   "topic": "ハッシュ関数の衝突発見困難性",
-   "method": "topic-v2"
+   "topic": "ハッシュの衝突困難性",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q05": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "05"
    ],
-   "topic": "DNSクエリポート番号のランダム化",
-   "method": "topic-v2"
+   "topic": "カミンスキー攻撃対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q06": {
    "candidates": [
@@ -947,375 +951,377 @@
     "10",
     "12"
    ],
-   "topic": "デジタル証明書の仕組み",
-   "method": "topic-v2"
+   "topic": "デジタル証明書",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q07": {
    "candidates": [
-    "02",
-    "03",
-    "12"
+    "11",
+    "01",
+    "03"
    ],
-   "topic": "CTR モードは並列処理可能",
-   "method": "topic-v2"
+   "topic": "CTRモード",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q08": {
    "candidates": [
-    "16",
-    "17",
-    "18"
+    "11",
+    "15",
+    "16"
    ],
-   "topic": "政府情報システム評価制度の基礎",
-   "method": "topic-v2"
+   "topic": "ISMAP管理基準",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q09": {
    "candidates": [
-    "16",
-    "17",
-    "15"
+    "11",
+    "15",
+    "16"
    ],
-   "topic": "NIST CSF 1.1 の機能",
-   "method": "topic-v2"
+   "topic": "サイバーセキュリティ機能",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q10": {
    "candidates": [
     "11",
-    "16",
-    "23"
+    "12",
+    "10"
    ],
-   "topic": "正規のデータで誤検知すること",
-   "method": "topic-v2"
+   "topic": "WAFの誤検知",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q11": {
    "candidates": [
-    "01",
-    "04"
+    "11",
+    "06",
+    "03"
    ],
-   "topic": "定数化による処理時間差異の排除",
-   "method": "topic-v2"
+   "topic": "タイミング攻撃対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q12": {
    "candidates": [
-    "03",
-    "06",
-    "04"
+    "11",
+    "10",
+    "15"
    ],
-   "topic": "インラインモードの動作原理",
-   "method": "topic-v2"
+   "topic": "インラインIPS",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q13": {
    "candidates": [
-    "03",
+    "11",
     "05",
-    "04"
+    "16"
    ],
-   "topic": "揮発性メモリ上のプロセス情報",
-   "method": "topic-v2"
+   "topic": "揮発性証拠の保全",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q14": {
    "candidates": [
-    "11",
     "10",
-    "08"
+    "11",
+    "06"
    ],
-   "topic": "無線LAN暗号化規格",
-   "method": "topic-v2"
+   "topic": "無線LANの認証と暗号化",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q15": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "15"
    ],
-   "topic": "送信元ドメイン認証技術",
-   "method": "topic-v2"
+   "topic": "DKIM",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q16": {
    "candidates": [
+    "10",
     "11",
-    "12",
-    "10"
+    "15"
    ],
-   "topic": "DDoS 攻撃の防止",
-   "method": "topic-v2"
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q17": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "09",
+    "12"
    ],
    "topic": "SQLインジェクション対策",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q18": {
    "candidates": [
-    "03",
     "10",
-    "02"
+    "04",
+    "01"
    ],
-   "topic": "帯域幅と転送速度の計算",
-   "method": "topic-v2"
+   "topic": "LAN転送容量計算",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q19": {
    "candidates": [
     "10",
     "03",
-    "04"
+    "06"
    ],
-   "topic": "スパニングツリープロトコル",
-   "method": "topic-v2"
+   "topic": "STPの代表ポート",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q20": {
    "candidates": [
     "10",
     "03",
-    "02"
+    "01"
    ],
-   "topic": "サブネットマスクの役割",
-   "method": "topic-v2"
+   "topic": "サブネットのブロードキャスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q21": {
    "candidates": [
     "09",
-    "05",
-    "12"
+    "02",
+    "11"
    ],
-   "topic": "GRANT文のWITH GRANT OPTION",
-   "method": "topic-v2"
+   "topic": "GRANT権限付与",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q22": {
    "candidates": [
     "11",
-    "16",
-    "12"
+    "06",
+    "21"
    ],
-   "topic": "システムの脆弱性を確認する",
-   "method": "topic-v2"
+   "topic": "IoT機器の侵入試験",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q23": {
    "candidates": [
     "23",
-    "18",
-    "19"
+    "13",
+    "12"
    ],
-   "topic": "著作権法における権利制限",
-   "method": "topic-v2"
+   "topic": "プログラム著作権",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q24": {
    "candidates": [
+    "15",
     "12",
-    "16",
-    "13"
+    "04"
    ],
-   "topic": "問題管理の活動",
-   "method": "topic-v2"
+   "topic": "問題管理",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:sc:am2:q25": {
    "candidates": [
     "16",
-    "17",
-    "18"
+    "11",
+    "14"
    ],
-   "topic": "情報システムリスクの変化",
-   "method": "topic-v2"
+   "topic": "リスクベース監査計画",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q01": {
    "candidates": [
-    "05",
     "11",
-    "02"
+    "10",
+    "05"
    ],
-   "topic": "OS コマンドインジェクション",
-   "method": "topic-v2"
+   "topic": "OSコマンドインジェクション",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q02": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "03"
    ],
-   "topic": "AEAD とハッシュの組み合わせ",
-   "method": "topic-v2"
+   "topic": "TLS暗号スイート",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q03": {
    "candidates": [
     "11",
-    "16",
+    "10",
     "23"
    ],
-   "topic": "本人確認と証明書発行指示",
-   "method": "topic-v2"
+   "topic": "VAの失効確認応答",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q04": {
    "candidates": [
     "11",
-    "05",
-    "10"
+    "02",
+    "12"
    ],
-   "topic": "XML デジタル署名の特徴",
-   "method": "topic-v2"
+   "topic": "XML署名形式",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q05": {
    "candidates": [
-    "06",
     "11",
-    "04"
+    "21",
+    "23"
    ],
-   "topic": "PC リソースを使ったマイニング",
-   "method": "topic-v2"
+   "topic": "クリプトジャッキング",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q06": {
    "candidates": [
-    "06",
-    "03"
+    "11",
+    "10",
+    "21"
    ],
-   "topic": "ミラーの動作",
-   "method": "topic-v2"
+   "topic": "Miraiの感染とDDoS",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q07": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "10",
+    "09"
    ],
-   "topic": "別端末での入力による認証",
-   "method": "topic-v2"
+   "topic": "トランザクション署名",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q08": {
    "candidates": [
-    "10",
     "11",
-    "12"
+    "10",
+    "02"
    ],
-   "topic": "異なるドメイン間でのシングルサインオン規格",
-   "method": "topic-v2"
+   "topic": "SAML認証連携",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q09": {
    "candidates": [
     "11",
-    "16",
+    "10",
     "23"
    ],
-   "topic": "認証局の運用規定",
-   "method": "topic-v2"
+   "topic": "CPS",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q10": {
    "candidates": [
     "11",
-    "06",
-    "13"
+    "10",
+    "23"
    ],
-   "topic": "ダークネット観測網によるマルウェア分析",
-   "method": "topic-v2"
+   "topic": "NOTICEの脆弱機器調査",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q11": {
    "candidates": [
     "11",
     "16",
-    "17"
+    "23"
    ],
-   "topic": "情報セキュリティマネジメント用語",
-   "method": "topic-v2"
+   "topic": "ISMSリスク用語",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q12": {
    "candidates": [
     "11",
-    "16",
-    "12"
+    "05",
+    "10"
    ],
-   "topic": "脆弱性管理の自動化基準",
-   "method": "topic-v2"
+   "topic": "SCAP",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q13": {
    "candidates": [
     "10",
     "11",
-    "12"
+    "02"
    ],
-   "topic": "DNSSEC の認証機能",
-   "method": "topic-v2"
+   "topic": "DNSSECの署名検証",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q14": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "10",
+    "02"
    ],
-   "topic": "OAuth2.0 の認証と認可の違い",
-   "method": "topic-v2"
+   "topic": "OAuth 2.0の認可",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q15": {
    "candidates": [
-    "02",
-    "06",
-    "13"
+    "10",
+    "11",
+    "05"
    ],
    "topic": "SSH",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q16": {
    "candidates": [
-    "11",
     "10",
-    "01"
+    "11",
+    "05"
    ],
-   "topic": "TLS/SSL による暗号化",
-   "method": "topic-v2"
+   "topic": "IMAPS",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q17": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "06"
    ],
-   "topic": "通信経路の特定と許可",
-   "method": "topic-v2"
+   "topic": "FWの通信許可ルール",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q18": {
    "candidates": [
     "10",
-    "03",
-    "02"
+    "01",
+    "03"
    ],
-   "topic": "サブネットマスクの計算",
-   "method": "topic-v2"
+   "topic": "IPv4サブネット分割",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q19": {
    "candidates": [
     "10",
     "03",
-    "12"
+    "01"
    ],
-   "topic": "マルチキャストIPアドレス",
-   "method": "topic-v2"
+   "topic": "マルチキャストIP",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q20": {
    "candidates": [
     "10",
-    "11",
-    "04"
+    "03",
+    "05"
    ],
-   "topic": "アドレス重複検出",
-   "method": "topic-v2"
+   "topic": "ARPアドレス重複確認",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "05"
+    "05",
+    "02"
    ],
-   "topic": "データベース管理システム",
-   "method": "topic-v2"
+   "topic": "データディクショナリ",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q22": {
    "candidates": [
-    "12",
-    "17",
-    "18"
+    "13",
+    "04",
+    "15"
    ],
    "topic": "カオスエンジニアリング",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q23": {
    "candidates": [
@@ -1323,8 +1329,8 @@
     "12",
     "14"
    ],
-   "topic": "スクラムの定義",
-   "method": "topic-v2"
+   "topic": "スクラム",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q24": {
    "candidates": [
@@ -1332,491 +1338,494 @@
     "16",
     "12"
    ],
-   "topic": "サービスマネジメントシステムの適合性確認",
-   "method": "topic-v2"
+   "topic": "SMS内部監査",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05a:sc:am2:q25": {
    "candidates": [
-    "11",
-    "12",
-    "16"
+    "16",
+    "09",
+    "11"
    ],
-   "topic": "特権ID使用後の無効化",
-   "method": "topic-v2"
+   "topic": "DB直接修正の監査",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q01": {
    "candidates": [
-    "05",
     "11",
-    "02"
+    "10",
+    "05"
    ],
-   "topic": "OS コマンドインジェクション",
-   "method": "topic-v2"
+   "topic": "OSコマンドインジェクション",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q02": {
    "candidates": [
-    "10",
     "11",
-    "12"
+    "10",
+    "17"
    ],
-   "topic": "シングルサインオンプロトコル",
-   "method": "topic-v2"
+   "topic": "SAMLによる認証情報連携",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q03": {
    "candidates": [
     "11",
-    "03",
-    "10"
+    "06",
+    "01"
    ],
    "topic": "サイドチャネル攻撃",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q04": {
    "candidates": [
+    "11",
     "01",
-    "02"
+    "22"
    ],
-   "topic": "組み合わせと重複を許す場合",
-   "method": "topic-v2"
+   "topic": "パスワード総数の組合せ",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q05": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "17",
+    "23"
    ],
-   "topic": "標的型攻撃の偵察段階",
-   "method": "topic-v2"
+   "topic": "標的型攻撃の偵察",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q06": {
    "candidates": [
     "11",
     "01",
-    "12"
+    "10"
    ],
-   "topic": "一方向性で鍵を共有する",
-   "method": "topic-v2"
+   "topic": "量子鍵配送",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q07": {
    "candidates": [
-    "16",
+    "11",
     "17",
-    "18"
+    "23"
    ],
-   "topic": "ISMS適合性評価制度",
-   "method": "topic-v2"
+   "topic": "SECURITY ACTION",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q08": {
    "candidates": [
     "11",
-    "06",
-    "12"
+    "10",
+    "21"
    ],
-   "topic": "IoT 機器の脆弱性対策",
-   "method": "topic-v2"
+   "topic": "NOTICEのIoT機器調査",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q09": {
    "candidates": [
+    "17",
     "11",
-    "16",
-    "17"
+    "16"
    ],
-   "topic": "サイバーセキュリティ経営ガイドライン",
-   "method": "topic-v2"
+   "topic": "サイバーセキュリティ経営",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q10": {
    "candidates": [
     "11",
-    "17",
-    "20"
+    "20",
+    "17"
    ],
-   "topic": "暗号技術の検討と国際競争力向上",
-   "method": "topic-v2"
+   "topic": "CRYPTRECの活動",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q11": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "10",
+    "05"
    ],
-   "topic": "MITB 攻撃への対策",
-   "method": "topic-v2"
+   "topic": "MITB対策の取引署名",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q12": {
    "candidates": [
+    "11",
     "17",
-    "04",
-    "18"
+    "04"
    ],
-   "topic": "クラウドサービスモデルの区分",
-   "method": "topic-v2"
+   "topic": "クラウド責任分担",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q13": {
    "candidates": [
     "10",
     "11",
-    "16"
+    "05"
    ],
-   "topic": "DNS レコード改ざんの検証",
-   "method": "topic-v2"
+   "topic": "DNSSECの応答検証",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q14": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "05"
    ],
-   "topic": "ブラウザが HTTPS 強制を記憶する",
-   "method": "topic-v2"
+   "topic": "HSTSのHTTPS強制",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q15": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "03"
    ],
-   "topic": "デジタル証明書とIPアドレスの紐付け",
-   "method": "topic-v2"
+   "topic": "TLSクライアント証明書",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q16": {
    "candidates": [
-    "11",
     "10",
-    "01"
+    "11",
+    "05"
    ],
-   "topic": "TLS/SSL による暗号化",
-   "method": "topic-v2"
+   "topic": "IMAPSによるメール暗号化",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q17": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "05"
    ],
-   "topic": "IEEE 802.1XとRADIUSの構成",
-   "method": "topic-v2"
+   "topic": "IEEE 802.1XとRADIUS",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q18": {
    "candidates": [
     "10",
-    "06",
-    "04"
+    "03",
+    "06"
    ],
-   "topic": "IEEE 802.11 のアクセス制御方式",
-   "method": "topic-v2"
+   "topic": "無線LANのCSMA/CA",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q19": {
    "candidates": [
     "10",
-    "03",
-    "04"
+    "05",
+    "03"
    ],
-   "topic": "ネットワーク時間同期プロトコル",
-   "method": "topic-v2"
+   "topic": "SNTPによる時刻同期",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q20": {
    "candidates": [
     "10",
     "03",
-    "04"
+    "05"
    ],
    "topic": "スパニングツリープロトコル",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q21": {
    "candidates": [
-    "08",
     "09",
-    "06"
+    "17",
+    "05"
    ],
-   "topic": "データの発生元と変換経路",
-   "method": "topic-v2"
+   "topic": "データリネージ",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q22": {
    "candidates": [
-    "12",
-    "13",
-    "11"
+    "04",
+    "06",
+    "07"
    ],
-   "topic": "誤入力防止機能",
-   "method": "topic-v2"
+   "topic": "フールプルーフ",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q23": {
    "candidates": [
     "12",
-    "18",
-    "16"
+    "13",
+    "05"
    ],
    "topic": "ライフサイクルの修整",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q24": {
    "candidates": [
-    "04",
     "15",
-    "12"
+    "04",
+    "22"
    ],
-   "topic": "ITサービスのサービス可用性",
-   "method": "topic-v2"
+   "topic": "サービス可用性の算出",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:sc:am2:q25": {
    "candidates": [
-    "11",
     "16",
-    "12"
+    "11",
+    "05"
    ],
-   "topic": "IT 統制におけるアクセス管理",
-   "method": "topic-v2"
+   "topic": "IT業務処理統制",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q01": {
    "candidates": [
     "11",
-    "04",
-    "05"
+    "10",
+    "03"
    ],
-   "topic": "MAC の鍵種類と認証機能",
-   "method": "topic-v2"
+   "topic": "メッセージ認証符号",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q02": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "15",
+    "16"
    ],
-   "topic": "認証局の登録者確認と証明書発行",
-   "method": "topic-v2"
+   "topic": "RAの本人確認と申請承認",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q03": {
    "candidates": [
-    "05",
+    "11",
     "10",
-    "11"
+    "05"
    ],
-   "topic": "シングルサインオン規格",
-   "method": "topic-v2"
+   "topic": "SAMLによる認証情報交換",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q04": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "06"
    ],
-   "topic": "ICMP エコ攻撃による増幅",
-   "method": "topic-v2"
+   "topic": "Smurf攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q05": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "04"
    ],
-   "topic": "SYN Flood 攻撃",
-   "method": "topic-v2"
+   "topic": "SYN/ACK反射攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q06": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "辞書攻撃",
-   "method": "topic-v2"
+   "topic": "パスワードスプレー攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q07": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "10",
+    "05"
    ],
-   "topic": "シングルサインオン方式の仕組み",
-   "method": "topic-v2"
+   "topic": "SSOの方式と特徴",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q08": {
    "candidates": [
     "11",
     "10",
-    "01"
+    "03"
    ],
-   "topic": "過去の通信を将来の鍵漏洩から守る",
-   "method": "topic-v2"
+   "topic": "前方秘匿性",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q09": {
    "candidates": [
-    "16",
     "11",
-    "12"
+    "23",
+    "16"
    ],
-   "topic": "セキュリティ評価基準の規格",
-   "method": "topic-v2"
+   "topic": "ISO/IEC 15408",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q10": {
    "candidates": [
-    "15",
-    "16"
+    "11",
+    "17",
+    "15"
    ],
-   "topic": "シャドーITの特定と管理",
-   "method": "topic-v2"
+   "topic": "CASBによる利用状況可視化",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q11": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "05",
+    "12"
    ],
    "topic": "クリックジャッキング対策",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q12": {
    "candidates": [
     "11",
-    "10",
-    "12"
+    "09",
+    "10"
    ],
-   "topic": "ブロックチェーンの仕組み",
-   "method": "topic-v2"
+   "topic": "ブロックチェーンの改ざん検出",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q13": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "05"
    ],
-   "topic": "IPv6 暗号化プロトコル",
-   "method": "topic-v2"
+   "topic": "IPsecによるネットワーク層暗号化",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q14": {
    "candidates": [
     "10",
     "11",
-    "12"
+    "15"
    ],
-   "topic": "SMTP 送信時の利用者認証",
-   "method": "topic-v2"
+   "topic": "SMTP-AUTH",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q15": {
    "candidates": [
     "10",
-    "03",
-    "12"
+    "11",
+    "05"
    ],
-   "topic": "SPFレコードをDNSに登録する",
-   "method": "topic-v2"
+   "topic": "SPFレコードのDNS登録",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q16": {
    "candidates": [
-    "11",
     "10",
-    "12"
+    "11",
+    "05"
    ],
-   "topic": "暗号化プロトコルの公開鍵単位",
-   "method": "topic-v2"
+   "topic": "メール暗号化の鍵管理単位",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q17": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "06"
    ],
-   "topic": "同一AP内での通信遮断",
-   "method": "topic-v2"
+   "topic": "無線端末間通信の遮断",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q18": {
    "candidates": [
     "10",
-    "01",
-    "04"
+    "03",
+    "06"
    ],
-   "topic": "IPv6 ヘッダー構造の特徴",
-   "method": "topic-v2"
+   "topic": "IPv6ヘッダーの構造",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q19": {
    "candidates": [
     "10",
-    "01",
-    "04"
+    "03",
+    "06"
    ],
-   "topic": "クラスD IP アドレスの用途",
-   "method": "topic-v2"
+   "topic": "クラスDマルチキャスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q20": {
    "candidates": [
-    "04",
     "10",
-    "11"
+    "04",
+    "05"
    ],
-   "topic": "仮想ルーティング冗長化プロトコル",
-   "method": "topic-v2"
+   "topic": "VRRPによるゲートウェイ冗長化",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q21": {
    "candidates": [
     "09",
     "02",
-    "12"
+    "05"
    ],
-   "topic": "LEFT OUTER JOIN の結合結果",
-   "method": "topic-v2"
+   "topic": "LEFT OUTER JOINの結果",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q22": {
    "candidates": [
-    "05",
     "12",
-    "02"
+    "02",
+    "13"
    ],
-   "topic": "判定条件網羅のテストケース",
-   "method": "topic-v2"
+   "topic": "判定条件網羅",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q23": {
    "candidates": [
-    "05",
     "08",
-    "11"
+    "11",
+    "23"
    ],
-   "topic": "SD メモリカードの著作権保護技術",
-   "method": "topic-v2"
+   "topic": "CPRMによる著作権保護",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q24": {
    "candidates": [
-    "22",
     "17",
+    "22",
     "14"
    ],
-   "topic": "投資利益率の計算",
-   "method": "topic-v2"
+   "topic": "投資利益率の比較",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04a:sc:am2:q25": {
    "candidates": [
     "16",
-    "12",
-    "18"
+    "11",
+    "15"
    ],
-   "topic": "SaaS 環境での監査権限",
-   "method": "topic-v2"
+   "topic": "SaaS利用者IDのアクセス制御監査",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q01": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "06"
    ],
-   "topic": "リフレクタ攻撃に悪用されるサービス",
-   "method": "topic-v2"
+   "topic": "リフレクタ攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q02": {
    "candidates": [
     "11",
-    "16",
-    "23"
+    "10",
+    "05"
    ],
-   "topic": "デジタル証明書の失効情報確認",
-   "method": "topic-v2"
+   "topic": "証明書失効確認",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q03": {
    "candidates": [
+    "11",
     "01",
-    "11"
+    "02"
    ],
-   "topic": "ハッシュ関数の衝突発見困難性",
-   "method": "topic-v2"
+   "topic": "ハッシュ衝突発見困難性",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q04": {
    "candidates": [
@@ -1824,70 +1833,71 @@
     "11",
     "04"
    ],
-   "topic": "ICMP エコー要求の反射",
-   "method": "topic-v2"
+   "topic": "Smurf攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q05": {
    "candidates": [
-    "01",
+    "11",
     "06",
-    "04"
+    "01"
    ],
-   "topic": "暗号化処理時の物理量測定による推定",
-   "method": "topic-v2"
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q06": {
    "candidates": [
-    "06",
-    "04",
+    "11",
+    "10",
     "05"
    ],
-   "topic": "ステートフルバケットインスペクション",
-   "method": "topic-v2"
+   "topic": "ステートフル検査",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q07": {
    "candidates": [
     "11",
-    "01"
+    "01",
+    "06"
    ],
-   "topic": "AES の鍵長条件",
-   "method": "topic-v2"
+   "topic": "AES鍵長",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q08": {
    "candidates": [
     "11",
-    "12",
-    "06"
+    "10",
+    "23"
    ],
-   "topic": "製品固有の脆弱性識別",
-   "method": "topic-v2"
+   "topic": "CVE識別子",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q09": {
    "candidates": [
     "11",
-    "16",
-    "17"
+    "15",
+    "16"
    ],
-   "topic": "標的型攻撃情報の共有",
-   "method": "topic-v2"
+   "topic": "サイバー攻撃情報共有",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q10": {
    "candidates": [
     "11",
-    "16",
+    "10",
     "23"
    ],
-   "topic": "不正な証明書の発行防止",
-   "method": "topic-v2"
+   "topic": "CAAレコード",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q11": {
    "candidates": [
+    "11",
     "17",
-    "18",
-    "04"
+    "10"
    ],
-   "topic": "クラウド利用状況の可視化",
-   "method": "topic-v2"
+   "topic": "CASB",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q12": {
    "candidates": [
@@ -1895,645 +1905,647 @@
     "12",
     "10"
    ],
-   "topic": "Web 攻撃と対策の組合せ",
-   "method": "topic-v2"
+   "topic": "Web脆弱性対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q13": {
    "candidates": [
+    "11",
     "05",
-    "12",
-    "11"
+    "02"
    ],
-   "topic": "実行時の振る舞いに基づく検出",
-   "method": "topic-v2"
+   "topic": "ビヘイビア法",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q14": {
    "candidates": [
     "10",
-    "08",
-    "04"
+    "11",
+    "15"
    ],
-   "topic": "BGPフローマルチキャスト",
-   "method": "topic-v2"
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q15": {
    "candidates": [
-    "10",
     "11",
-    "12"
+    "10",
+    "07"
    ],
-   "topic": "HTTP を HTTPS に強制する",
-   "method": "topic-v2"
+   "topic": "HSTS",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q16": {
    "candidates": [
-    "04",
-    "10",
-    "05"
+    "11",
+    "05",
+    "10"
    ],
-   "topic": "VDI サーバのプロキシ機能",
-   "method": "topic-v2"
+   "topic": "VDIによる分離",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q17": {
    "candidates": [
-    "11",
     "10",
-    "12"
+    "11",
+    "23"
    ],
-   "topic": "WPA 認証方式の名称",
-   "method": "topic-v2"
+   "topic": "Enhanced Open",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q18": {
    "candidates": [
-    "04",
     "10",
-    "05"
+    "04",
+    "03"
    ],
-   "topic": "ネットワーク機能の仮想化",
-   "method": "topic-v2"
+   "topic": "NFV",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q19": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "10",
+    "03",
+    "04"
    ],
    "topic": "リンクアグリゲーション",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q20": {
    "candidates": [
-    "03",
     "10",
-    "06"
+    "03",
+    "05"
    ],
    "topic": "ループバックアドレス",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "05"
+    "05",
+    "02"
    ],
-   "topic": "ロック順序の統一",
-   "method": "topic-v2"
+   "topic": "デッドロック回避",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q22": {
    "candidates": [
     "12",
     "05",
-    "01"
+    "04"
    ],
-   "topic": "JIS X 25010 の品質特性定義",
-   "method": "topic-v2"
+   "topic": "ソフトウェア品質特性",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q23": {
    "candidates": [
-    "12",
     "13",
-    "14"
+    "12",
+    "02"
    ],
-   "topic": "実装前のテスト記述",
-   "method": "topic-v2"
+   "topic": "テスト駆動開発",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q24": {
    "candidates": [
     "09",
-    "04",
-    "12"
+    "05",
+    "04"
    ],
-   "topic": "データベースの障害復旧手法",
-   "method": "topic-v2"
+   "topic": "ロールフォワード",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:sc:am2:q25": {
    "candidates": [
-    "12",
-    "13",
-    "14"
+    "16",
+    "11",
+    "12"
    ],
-   "topic": "開発後の試験実施が不適切",
-   "method": "topic-v2"
+   "topic": "開発時のセキュリティ監査",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q01": {
    "candidates": [
     "11",
     "01",
-    "12"
+    "20"
    ],
    "topic": "敵対的サンプル攻撃",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q02": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "NTLM ハッシュ値の再利用",
-   "method": "topic-v2"
+   "topic": "Pass the Hash",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q03": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "20",
+    "01"
    ],
-   "topic": "量子計算攻撃への耐性を持つ暗号",
-   "method": "topic-v2"
+   "topic": "耐量子計算機暗号",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q04": {
    "candidates": [
-    "05",
+    "11",
     "10",
-    "11"
+    "05"
    ],
-   "topic": "IdP が SP の要求で認証を行う",
-   "method": "topic-v2"
+   "topic": "SAML認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q05": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "20",
+    "17"
    ],
-   "topic": "サイバー攻撃の段階的プロセス",
-   "method": "topic-v2"
+   "topic": "サイバーキルチェーン",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q06": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "05"
    ],
-   "topic": "通信状態の保持によるフィルタリング",
-   "method": "topic-v2"
+   "topic": "ステートフル検査",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q07": {
    "candidates": [
     "11",
-    "12",
+    "23",
     "16"
    ],
-   "topic": "暗号モジュールのセキュリティ要件",
-   "method": "topic-v2"
+   "topic": "FIPS 140-3",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q08": {
    "candidates": [
-    "16",
-    "18",
+    "11",
+    "10",
     "23"
    ],
-   "topic": "失効証明書情報の公開",
-   "method": "topic-v2"
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q09": {
    "candidates": [
-    "04",
+    "11",
     "17",
     "15"
    ],
-   "topic": "クラウドサービス固有の管理策",
-   "method": "topic-v2"
+   "topic": "クラウド情報セキュリティ管理策",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q10": {
    "candidates": [
-    "10",
     "11",
-    "05"
+    "12",
+    "10"
    ],
-   "topic": "HTTPS 接続時の Cookie 送信制限",
-   "method": "topic-v2"
+   "topic": "CookieのSecure属性",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q11": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "21"
    ],
-   "topic": "Telnet 初期パスワードの脆弱性",
-   "method": "topic-v2"
+   "topic": "Telnetと初期パスワード",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q12": {
    "candidates": [
-    "04",
-    "05",
-    "12"
+    "11",
+    "16",
+    "05"
    ],
-   "topic": "揮発性データの保全優先度",
-   "method": "topic-v2"
+   "topic": "デジタル証拠の保全順序",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q13": {
    "candidates": [
     "11",
     "03",
-    "10"
+    "06"
    ],
-   "topic": "サイドチャネル攻撃",
-   "method": "topic-v2"
+   "topic": "故障利用攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q14": {
    "candidates": [
     "11",
-    "16",
-    "23"
+    "05",
+    "10"
    ],
-   "topic": "不正ツールを隠す機能",
-   "method": "topic-v2"
+   "topic": "ルートキット",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q15": {
    "candidates": [
-    "11",
     "10",
-    "08"
+    "11",
+    "06"
    ],
-   "topic": "無線LAN暗号化規格",
-   "method": "topic-v2"
+   "topic": "WPA3-Enterprise",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q16": {
    "candidates": [
-    "11",
     "10",
-    "12"
+    "11",
+    "23"
    ],
-   "topic": "デジタル証明書による相互認証",
-   "method": "topic-v2"
+   "topic": "EAP-TLS相互認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q17": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "03"
    ],
-   "topic": "TLS 1.3 の暗号スイート仕様",
-   "method": "topic-v2"
+   "topic": "TLS 1.3暗号スイート",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q18": {
    "candidates": [
     "10",
-    "04",
-    "11"
+    "03",
+    "06"
    ],
    "topic": "VXLAN",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q19": {
    "candidates": [
     "10",
     "03",
-    "01"
+    "06"
    ],
-   "topic": "イーサネットのコリジョンとブロードキャスト",
-   "method": "topic-v2"
+   "topic": "ルータの境界制御",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q20": {
    "candidates": [
     "10",
-    "03",
-    "02"
+    "01",
+    "03"
    ],
-   "topic": "サブネット化後のホスト数",
-   "method": "topic-v2"
+   "topic": "サブネットのホスト数",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "01"
+    "02",
+    "12"
    ],
-   "topic": "参照制約による行削除拒否",
-   "method": "topic-v2"
+   "topic": "外部キーの参照制約",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q22": {
    "candidates": [
     "12",
     "13",
-    "16"
+    "14"
    ],
-   "topic": "適応型ソフトウェアテスト",
-   "method": "topic-v2"
+   "topic": "探索的テスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q23": {
    "candidates": [
     "08",
     "11",
-    "01"
+    "23"
    ],
-   "topic": "Blu-ray Disc の暗号化規格",
-   "method": "topic-v2"
+   "topic": "Blu-rayのAACS",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q24": {
    "candidates": [
     "04",
-    "12",
-    "16"
+    "03",
+    "05"
    ],
-   "topic": "障害発生時の安全な停止",
-   "method": "topic-v2"
+   "topic": "フェールソフト",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03a:sc:am2:q25": {
    "candidates": [
-    "15",
+    "16",
     "17",
-    "14"
+    "15"
    ],
-   "topic": "事業継続計画（BCP）",
-   "method": "topic-v2"
+   "topic": "クラウド事業者の継続性監査",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q01": {
    "candidates": [
-    "05",
     "11",
-    "12"
+    "10",
+    "05"
    ],
-   "topic": "OS コマンドインジェクション",
-   "method": "topic-v2"
+   "topic": "OSコマンドインジェクション",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q02": {
    "candidates": [
     "11",
-    "12",
+    "10",
     "05"
    ],
-   "topic": "シングルサインオンおよび属性共有",
-   "method": "topic-v2"
+   "topic": "SAMLによる属性連携",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q03": {
    "candidates": [
     "11",
-    "12",
-    "06"
+    "05",
+    "12"
    ],
-   "topic": "脆弱性を悪用する攻撃コード",
-   "method": "topic-v2"
+   "topic": "エクスプロイトコード",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q04": {
    "candidates": [
     "11",
     "06",
-    "01"
+    "03"
    ],
-   "topic": "物理量から秘密情報を得る攻撃",
-   "method": "topic-v2"
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q05": {
    "candidates": [
     "11",
-    "10",
-    "12"
+    "01",
+    "10"
    ],
-   "topic": "ブロックチェーンの仕組み",
-   "method": "topic-v2"
+   "topic": "ブロックチェーンとハッシュ",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q06": {
    "candidates": [
     "11",
-    "06",
-    "12"
+    "10",
+    "21"
    ],
-   "topic": "IoT 機器の脆弱性対策",
-   "method": "topic-v2"
+   "topic": "NOTICEのIoT調査",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q07": {
    "candidates": [
+    "11",
     "17",
-    "18",
-    "19"
+    "21"
    ],
-   "topic": "産業社会のリスク対応モデル構築",
-   "method": "topic-v2"
+   "topic": "サイバー・フィジカル対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q08": {
    "candidates": [
     "11",
-    "17",
-    "20"
+    "20",
+    "17"
    ],
-   "topic": "暗号技術の検討と国際競争力向上",
-   "method": "topic-v2"
+   "topic": "CRYPTRECの活動",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q09": {
    "candidates": [
     "11",
-    "16",
-    "23"
+    "21",
+    "10"
    ],
-   "topic": "本人確認情報の入力と検証",
-   "method": "topic-v2"
+   "topic": "3Dセキュア認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q10": {
    "candidates": [
     "11",
-    "09",
-    "12"
+    "10",
+    "09"
    ],
    "topic": "トランザクション署名",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q11": {
    "candidates": [
     "17",
-    "04",
-    "12"
+    "11",
+    "05"
    ],
-   "topic": "クラウドサービスモデルの責任分界点",
-   "method": "topic-v2"
+   "topic": "クラウド責任分界",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q12": {
    "candidates": [
-    "10",
     "11",
-    "06"
+    "10",
+    "05"
    ],
-   "topic": "Cookie の Secure 属性の意味",
-   "method": "topic-v2"
+   "topic": "CookieのSecure属性",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q13": {
    "candidates": [
     "11",
     "16",
-    "12"
+    "05"
    ],
-   "topic": "デジタルフォレンジックの定義",
-   "method": "topic-v2"
+   "topic": "ディジタルフォレンジックス",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q14": {
    "candidates": [
     "10",
-    "12",
-    "06"
+    "11",
+    "04"
    ],
-   "topic": "通信経路の再定義",
-   "method": "topic-v2"
+   "topic": "FWフィルタリングルール",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q15": {
    "candidates": [
     "10",
     "11",
-    "16"
+    "01"
    ],
-   "topic": "DNS レコード改ざんの検証",
-   "method": "topic-v2"
+   "topic": "DNSSECによる応答検証",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q16": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "15"
    ],
-   "topic": "SMTP 送信時のユーザー認証",
-   "method": "topic-v2"
+   "topic": "SMTP-AUTH",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q17": {
    "candidates": [
+    "10",
     "11",
-    "05",
-    "10"
+    "15"
    ],
-   "topic": "スパムフィルタリング",
-   "method": "topic-v2"
+   "topic": "Outbound Port 25 Blocking",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q18": {
    "candidates": [
     "10",
     "03",
-    "04"
+    "05"
    ],
-   "topic": "DHCP初期ブロードキャスト宛先",
-   "method": "topic-v2"
+   "topic": "DHCP初回問合せ",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q19": {
    "candidates": [
-    "11",
     "10",
-    "12"
+    "11",
+    "15"
    ],
-   "topic": "認証・課信情報のリモートアクセス",
-   "method": "topic-v2"
+   "topic": "RADIUS",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q20": {
    "candidates": [
     "10",
     "03",
-    "04"
+    "05"
    ],
-   "topic": "スパニングツリープロトコル",
-   "method": "topic-v2"
+   "topic": "スパニングツリー",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "05"
+    "05",
+    "12"
    ],
-   "topic": "ACID 特性の耐久性",
-   "method": "topic-v2"
+   "topic": "コミット完了条件",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q22": {
    "candidates": [
-    "17",
-    "18",
-    "21"
+    "12",
+    "07",
+    "19"
    ],
-   "topic": "ベールソナ",
-   "method": "topic-v2"
+   "topic": "ペルソナ",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q23": {
    "candidates": [
     "13",
-    "12",
-    "14"
+    "14",
+    "12"
    ],
-   "topic": "イテレーション終了時",
-   "method": "topic-v2"
+   "topic": "ふりかえりの時期",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q24": {
    "candidates": [
     "17",
+    "18",
     "14"
    ],
-   "topic": "総所有費用の比較",
-   "method": "topic-v2"
+   "topic": "TCO比較",
+   "method": "luna-batch-v1"
   },
   "ipa:2020r02o:sc:am2:q25": {
    "candidates": [
     "16",
-    "18"
+    "11",
+    "23"
    ],
-   "topic": "個人情報管理台帳の見直し頻度",
-   "method": "topic-v2"
+   "topic": "個人情報台帳の監査",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q01": {
    "candidates": [
     "11",
-    "06",
+    "10",
     "05"
    ],
-   "topic": "FIDO UAF における生体認証と秘密鍵",
-   "method": "topic-v2"
+   "topic": "FIDO UAF認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q02": {
    "candidates": [
     "11",
     "06",
-    "10"
+    "03"
    ],
-   "topic": "電磁波測定による攻撃",
-   "method": "topic-v2"
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q03": {
    "candidates": [
     "11",
-    "16",
-    "23"
+    "09",
+    "16"
    ],
-   "topic": "本人確認と証明書発行指示",
-   "method": "topic-v2"
+   "topic": "VAの役割",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q04": {
    "candidates": [
     "11",
-    "05",
+    "02",
     "12"
    ],
-   "topic": "XML デジタル署名の特徴",
-   "method": "topic-v2"
+   "topic": "XMLディジタル署名",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q05": {
    "candidates": [
-    "12",
-    "13",
-    "18"
+    "11",
+    "10",
+    "05"
    ],
-   "topic": "過去の通信履歴に基づくフィルタリング",
-   "method": "topic-v2"
+   "topic": "動的パケットフィルタリング",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q06": {
    "candidates": [
-    "16",
-    "18",
-    "23"
+    "11",
+    "10",
+    "05"
    ],
-   "topic": "失効証明書情報の公開",
-   "method": "topic-v2"
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q07": {
    "candidates": [
-    "17",
-    "19",
-    "20"
+    "11",
+    "16",
+    "17"
    ],
-   "topic": "戦略目的達成の評価",
-   "method": "topic-v2"
+   "topic": "情報セキュリティガバナンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q08": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "17",
+    "23"
    ],
-   "topic": "CRYPTREC 暗号リストの構成",
-   "method": "topic-v2"
+   "topic": "CRYPTREC暗号リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q09": {
    "candidates": [
@@ -2541,44 +2553,44 @@
     "16",
     "12"
    ],
-   "topic": "脆弱性深刻度評価基準",
-   "method": "topic-v2"
+   "topic": "CVSS",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q10": {
    "candidates": [
     "11",
-    "10",
-    "06"
+    "06",
+    "10"
    ],
-   "topic": "Bluetooth 脆弱性悪用の総称",
-   "method": "topic-v2"
+   "topic": "BlueBorne",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q11": {
    "candidates": [
     "11",
-    "10",
-    "12"
+    "02",
+    "10"
    ],
-   "topic": "secure 属性の有効範囲",
-   "method": "topic-v2"
+   "topic": "CookieのSecure属性",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q12": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "10",
+    "15"
    ],
-   "topic": "電子メールの改ざん防止",
-   "method": "topic-v2"
+   "topic": "DKIM",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q13": {
    "candidates": [
-    "10",
     "11",
-    "12"
+    "10",
+    "05"
    ],
-   "topic": "SYN Flood と HTTP POST Flood",
-   "method": "topic-v2"
+   "topic": "マルチベクトル型DDoS攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q14": {
    "candidates": [
@@ -2586,690 +2598,692 @@
     "10",
     "12"
    ],
-   "topic": "通信データの機密性と完全性の保護",
-   "method": "topic-v2"
+   "topic": "常時TLSの効果",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q15": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "05",
+    "12"
    ],
-   "topic": "脆弱性悪用の自動化ツール",
-   "method": "topic-v2"
+   "topic": "Exploit Kit",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q16": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "03"
    ],
-   "topic": "デジタル証明書による相互認証",
-   "method": "topic-v2"
+   "topic": "EAP-TLS相互認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q17": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "09",
+    "12"
    ],
-   "topic": "SQL インジェクション対策",
-   "method": "topic-v2"
+   "topic": "SQLインジェクション対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q18": {
    "candidates": [
     "10",
     "11",
-    "12"
+    "05"
    ],
-   "topic": "DNS応答の正当性確認",
-   "method": "topic-v2"
+   "topic": "DNSSEC",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q19": {
    "candidates": [
-    "03",
     "10",
-    "02"
+    "03",
+    "05"
    ],
-   "topic": "IP フラグメントの再構築",
-   "method": "topic-v2"
+   "topic": "IPパケットの分割と再構築",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q20": {
    "candidates": [
     "10",
-    "04",
+    "03",
     "05"
    ],
-   "topic": "TCP の機能と特徴",
-   "method": "topic-v2"
+   "topic": "TCPの再送制御",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q21": {
    "candidates": [
     "09",
-    "05",
-    "12"
+    "02",
+    "10"
    ],
-   "topic": "ドキュメント型データベース",
-   "method": "topic-v2"
+   "topic": "ドキュメント型DB",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q22": {
    "candidates": [
-    "02",
     "12",
-    "01"
+    "02",
+    "06"
    ],
-   "topic": "状態遷移図の欠落部分",
-   "method": "topic-v2"
+   "topic": "状態遷移図",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q23": {
    "candidates": [
-    "17",
-    "18",
-    "21"
+    "08",
+    "10",
+    "17"
    ],
-   "topic": "他社サービスを活用した統合",
-   "method": "topic-v2"
+   "topic": "Webマッシュアップ",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q24": {
    "candidates": [
-    "01",
-    "06",
-    "04"
+    "04",
+    "03",
+    "05"
    ],
-   "topic": "制御プログラムの障害時の安全停止",
-   "method": "topic-v2"
+   "topic": "フェールソフト",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:sc:am2:q25": {
    "candidates": [
+    "16",
     "12",
-    "18",
-    "14"
+    "15"
    ],
-   "topic": "本番移行計画の策定",
-   "method": "topic-v2"
+   "topic": "本番移行リスクの監査",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q01": {
    "candidates": [
     "11",
-    "16",
+    "10",
     "23"
    ],
-   "topic": "失効した証明書のシリアル番号",
-   "method": "topic-v2"
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q02": {
    "candidates": [
     "11",
-    "16",
-    "23"
+    "10",
+    "05"
    ],
-   "topic": "デジタル証明書の失効情報確認",
-   "method": "topic-v2"
+   "topic": "OCSPによる失効確認",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q03": {
    "candidates": [
-    "05",
+    "11",
     "10",
-    "11"
+    "17"
    ],
-   "topic": "シングルサインオン規格",
-   "method": "topic-v2"
+   "topic": "SAML",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q04": {
    "candidates": [
+    "11",
     "01",
-    "11"
+    "02"
    ],
-   "topic": "ハッシュ関数の衝突発見困難性",
-   "method": "topic-v2"
+   "topic": "ハッシュ衝突発見困難性",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q05": {
    "candidates": [
     "11",
-    "16",
-    "12"
+    "21",
+    "05"
    ],
-   "topic": "計算資源の不正利用",
-   "method": "topic-v2"
+   "topic": "クリプトジャッキング",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q06": {
    "candidates": [
-    "10",
     "11",
+    "10",
     "04"
    ],
-   "topic": "ICMP エコー要求の増幅",
-   "method": "topic-v2"
+   "topic": "Smurf攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q07": {
    "candidates": [
-    "01",
-    "06"
+    "11",
+    "06",
+    "01"
    ],
-   "topic": "暗号化処理時の消費電力測定による推定",
-   "method": "topic-v2"
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q08": {
    "candidates": [
     "11",
     "09",
-    "12"
+    "10"
    ],
-   "topic": "データの改ざん検知",
-   "method": "topic-v2"
+   "topic": "トランザクション署名",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q09": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "23",
+    "17"
    ],
-   "topic": "CRYPTREC 暗号リストの構成",
-   "method": "topic-v2"
+   "topic": "CRYPTREC暗号リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q10": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "10",
+    "12"
    ],
-   "topic": "クロスサイトリクエストフォージェリ",
-   "method": "topic-v2"
+   "topic": "CSRF対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q11": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "05"
    ],
-   "topic": "DNS ID のランダム化",
-   "method": "topic-v2"
+   "topic": "DNSキャッシュポイズニング",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q12": {
    "candidates": [
     "10",
-    "03",
-    "04"
+    "11",
+    "06"
    ],
-   "topic": "ブロードキャストドメインの分割",
-   "method": "topic-v2"
+   "topic": "VLANによる分割",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q13": {
    "candidates": [
-    "10",
     "11",
-    "12"
+    "10",
+    "05"
    ],
-   "topic": "無線 LAN のセキュリティ規格",
-   "method": "topic-v2"
+   "topic": "WPA2-Enterprise認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q14": {
    "candidates": [
     "10",
-    "08",
-    "04"
+    "11",
+    "15"
    ],
-   "topic": "BGPフローマルチキャスト",
-   "method": "topic-v2"
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q15": {
    "candidates": [
+    "11",
     "10",
-    "03",
-    "12"
+    "15"
    ],
-   "topic": "SPFレコードのDNS登録",
-   "method": "topic-v2"
+   "topic": "SPFレコード",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q16": {
    "candidates": [
-    "04",
+    "11",
     "10",
     "05"
    ],
-   "topic": "VDI サーバのプロキシ機能",
-   "method": "topic-v2"
+   "topic": "VDIによる分離",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q17": {
    "candidates": [
-    "05",
-    "12",
-    "10"
+    "11",
+    "10",
+    "04"
    ],
-   "topic": "ステートフルインスペクション",
-   "method": "topic-v2"
+   "topic": "ステートフル検査",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q18": {
    "candidates": [
-    "01",
-    "02",
-    "12"
+    "10",
+    "06",
+    "04"
    ],
-   "topic": "キャリア検出不能による衝突",
-   "method": "topic-v2"
+   "topic": "隠れ端末問題",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q19": {
    "candidates": [
     "10",
-    "04",
-    "11"
+    "03",
+    "05"
    ],
    "topic": "PPPoE",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q20": {
    "candidates": [
     "10",
-    "11",
-    "04"
+    "04",
+    "05"
    ],
-   "topic": "SNMPv3 Trap PDU",
-   "method": "topic-v2"
+   "topic": "SNMPトラップ",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "01"
+    "02",
+    "12"
    ],
-   "topic": "参照制約による行削除拒否",
-   "method": "topic-v2"
+   "topic": "参照制約",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q22": {
    "candidates": [
-    "04",
-    "13",
-    "16"
+    "12",
+    "11",
+    "02"
    ],
-   "topic": "負荷テスト",
-   "method": "topic-v2"
+   "topic": "ファジング",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q23": {
    "candidates": [
+    "02",
     "17",
-    "18",
-    "12"
+    "21"
    ],
-   "topic": "公開サービスの組み合わせ開発",
-   "method": "topic-v2"
+   "topic": "マッシュアップ",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q24": {
    "candidates": [
-    "04",
     "09",
-    "12"
+    "15",
+    "04"
    ],
-   "topic": "フルバックアップ時間",
-   "method": "topic-v2"
+   "topic": "バックアップ間隔と復旧",
+   "method": "luna-batch-v1"
   },
   "ipa:2019h31h:sc:am2:q25": {
    "candidates": [
     "16",
-    "12",
-    "18"
+    "15",
+    "12"
    ],
-   "topic": "監査プロセスの記録",
-   "method": "topic-v2"
+   "topic": "監査調書",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q01": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "16",
+    "15"
    ],
-   "topic": "CVSS v3 基本評価基準",
-   "method": "topic-v2"
+   "topic": "CVSS基本評価基準",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q02": {
    "candidates": [
-    "05",
     "11",
-    "12"
+    "10",
+    "23"
    ],
-   "topic": "OS コマンドインジェクション",
-   "method": "topic-v2"
+   "topic": "OSコマンドインジェクション",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q03": {
    "candidates": [
     "11",
-    "12",
-    "23"
+    "02",
+    "12"
    ],
-   "topic": "デジタル署名の特徴",
-   "method": "topic-v2"
+   "topic": "XMLディジタル署名",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q04": {
    "candidates": [
     "11",
-    "12",
-    "06"
+    "02",
+    "20"
    ],
-   "topic": "脆弱性を悪用する攻撃コード",
-   "method": "topic-v2"
+   "topic": "エクスプロイトコード",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q05": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "10",
+    "05"
    ],
    "topic": "シングルサインオン方式",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q06": {
    "candidates": [
-    "12",
-    "13",
-    "18"
+    "10",
+    "11",
+    "05"
    ],
-   "topic": "過去の通信履歴に基づくフィルタリング",
-   "method": "topic-v2"
+   "topic": "ダイナミックパケットフィルタリング",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q07": {
    "candidates": [
     "11",
-    "12",
-    "23"
+    "01",
+    "10"
    ],
-   "topic": "デジタル署名の鍵",
-   "method": "topic-v2"
+   "topic": "ディジタル署名の秘密鍵",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q08": {
    "candidates": [
-    "16",
-    "18",
-    "12"
+    "11",
+    "10",
+    "23"
    ],
-   "topic": "失効証明書情報の登録",
-   "method": "topic-v2"
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q09": {
    "candidates": [
     "11",
     "06",
-    "12"
+    "03"
    ],
-   "topic": "虹彩認証のパターン更新不要",
-   "method": "topic-v2"
+   "topic": "認証デバイス",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q10": {
    "candidates": [
     "11",
-    "16",
+    "15",
     "17"
    ],
-   "topic": "標的型攻撃情報の共有",
-   "method": "topic-v2"
+   "topic": "サイバー攻撃情報共有",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q11": {
    "candidates": [
     "11",
     "10",
-    "05"
+    "07"
    ],
-   "topic": "HTTPS 時の Cookie 送信制限",
-   "method": "topic-v2"
+   "topic": "CookieのSecure属性",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q12": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "10",
+    "15"
    ],
-   "topic": "電子メールの改ざん防止",
-   "method": "topic-v2"
+   "topic": "DKIM",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q13": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "06",
+    "03"
    ],
-   "topic": "タイミング攻撃の原理",
-   "method": "topic-v2"
+   "topic": "テンペスト攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q14": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "10",
+    "15"
    ],
-   "topic": "マルウェア感染拡大防止策",
-   "method": "topic-v2"
+   "topic": "ダウンローダ感染対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q15": {
    "candidates": [
     "11",
-    "06",
-    "12"
+    "05",
+    "02"
    ],
-   "topic": "ルートキットの機能",
-   "method": "topic-v2"
+   "topic": "ルートキット",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q16": {
    "candidates": [
     "10",
     "11",
-    "16"
+    "01"
    ],
-   "topic": "DNS レコード改ざんの検証",
-   "method": "topic-v2"
+   "topic": "DNSSEC",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q17": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "09",
+    "12"
    ],
    "topic": "SQLインジェクション対策",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q18": {
    "candidates": [
     "10",
-    "11",
-    "04"
+    "03",
+    "06"
    ],
-   "topic": "ICMP メッセージ識別方法",
-   "method": "topic-v2"
+   "topic": "ICMP識別情報",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q19": {
    "candidates": [
-    "03",
     "10",
+    "03",
     "06"
    ],
-   "topic": "トランクポート",
-   "method": "topic-v2"
+   "topic": "802.1Qトランクポート",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q20": {
    "candidates": [
-    "05",
     "10",
+    "05",
     "12"
    ],
-   "topic": "HTTP 拡張によるファイル管理",
-   "method": "topic-v2"
+   "topic": "WebDAV",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "05"
+    "05",
+    "12"
    ],
-   "topic": "ACID 特性の原子性",
-   "method": "topic-v2"
+   "topic": "トランザクションのコミット",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q22": {
    "candidates": [
-    "01",
     "12",
-    "05"
+    "02",
+    "07"
    ],
-   "topic": "オブジェクト間の時間的相互作用",
-   "method": "topic-v2"
+   "topic": "UMLシーケンス図",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q23": {
    "candidates": [
-    "12",
     "13",
-    "14"
+    "12",
+    "02"
    ],
-   "topic": "実装前のテスト作成",
-   "method": "topic-v2"
+   "topic": "テスト駆動開発",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q24": {
    "candidates": [
+    "15",
     "04",
-    "16",
-    "12"
+    "14"
    ],
-   "topic": "ITサービスの可用性の計算",
-   "method": "topic-v2"
+   "topic": "ITサービス可用性計算",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30h:sc:am2:q25": {
    "candidates": [
-    "11",
-    "12",
-    "05"
+    "16",
+    "09",
+    "15"
    ],
-   "topic": "特権IDによる直接修正",
-   "method": "topic-v2"
+   "topic": "データベース直接修正監査",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q01": {
    "candidates": [
-    "06",
     "11",
-    "01"
+    "01",
+    "03"
    ],
-   "topic": "AES の鍵長と段数の関係",
-   "method": "topic-v2"
+   "topic": "AESの鍵長と段数",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q02": {
    "candidates": [
     "11",
-    "12",
-    "06"
+    "10",
+    "23"
    ],
-   "topic": "製品固有の脆弱性識別",
-   "method": "topic-v2"
+   "topic": "CVE識別子",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q03": {
    "candidates": [
     "11",
-    "10",
-    "12"
+    "01",
+    "10"
    ],
-   "topic": "ブロックチェーンの仕組み",
-   "method": "topic-v2"
+   "topic": "ブロックチェーンのハッシュ",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q04": {
    "candidates": [
+    "11",
     "10",
-    "08",
     "04"
    ],
-   "topic": "DNSリクエストによる帯域消費",
-   "method": "topic-v2"
+   "topic": "マルチベクトル型DDoS",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q05": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "23",
+    "05"
    ],
-   "topic": "暗号モジュールのセキュリティ要件",
-   "method": "topic-v2"
+   "topic": "FIPS PUB 140-2",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q06": {
    "candidates": [
+    "17",
     "11",
-    "16",
-    "17"
+    "16"
    ],
-   "topic": "サイバー攻撃から企業を守る 3 原則",
-   "method": "topic-v2"
+   "topic": "サイバー経営ガイドライン",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q07": {
    "candidates": [
-    "10",
     "11",
+    "10",
     "04"
    ],
-   "topic": "UDP リフレクタ攻撃",
-   "method": "topic-v2"
+   "topic": "DNSリフレクタ攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q08": {
    "candidates": [
-    "16",
-    "12",
-    "18"
+    "11",
+    "06",
+    "16"
    ],
-   "topic": "EDSA認証の適用範囲と評価項目",
-   "method": "topic-v2"
+   "topic": "EDSA認証の評価対象",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q09": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "10",
+    "07"
    ],
-   "topic": "ワンタイムパスワードの採用",
-   "method": "topic-v2"
+   "topic": "MITB対策と取引署名",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q10": {
    "candidates": [
     "17",
-    "04",
-    "12"
+    "11",
+    "05"
    ],
-   "topic": "クラウドサービスモデルの責任分界点",
-   "method": "topic-v2"
+   "topic": "クラウド責任分界",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q11": {
    "candidates": [
     "11",
-    "10",
-    "06"
+    "06",
+    "10"
    ],
-   "topic": "Mirai の動作と感染経路",
-   "method": "topic-v2"
+   "topic": "Miraiの感染・攻撃動作",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q12": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "HTTP Strict Transport Security",
-   "method": "topic-v2"
+   "topic": "HSTSのHTTPS強制",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q13": {
    "candidates": [
-    "05",
     "11",
-    "12"
+    "10",
+    "05"
    ],
-   "topic": "OS コマンドインジェクション",
-   "method": "topic-v2"
+   "topic": "OSコマンドインジェクション",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q14": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "05"
    ],
-   "topic": "SMTP 送信時のユーザー認証",
-   "method": "topic-v2"
+   "topic": "SMTP-AUTH認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q15": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "TLS におけるディジタル証明書の用途",
-   "method": "topic-v2"
+   "topic": "TLSクライアント証明書",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q16": {
    "candidates": [
@@ -3277,133 +3291,134 @@
     "10",
     "05"
    ],
-   "topic": "S/MIME の公開鍵単位",
-   "method": "topic-v2"
+   "topic": "メール暗号化の鍵単位",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q17": {
    "candidates": [
     "10",
     "11",
-    "06"
+    "05"
    ],
-   "topic": "アクセスポイントの認証機能",
-   "method": "topic-v2"
+   "topic": "IEEE 802.1XとRADIUS",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q18": {
    "candidates": [
     "10",
     "03",
-    "12"
+    "01"
    ],
    "topic": "TCP 3ウェイハンドシェイク",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q19": {
    "candidates": [
     "10",
-    "03",
-    "12"
+    "01",
+    "03"
    ],
-   "topic": "マルチキャストIPアドレス",
-   "method": "topic-v2"
+   "topic": "クラスDマルチキャスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q20": {
    "candidates": [
     "10",
-    "08",
-    "06"
+    "06",
+    "03"
    ],
-   "topic": "IEEE 802.11n/ac の周波数帯",
-   "method": "topic-v2"
+   "topic": "無線LANの周波数帯",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q21": {
    "candidates": [
-    "05",
     "09",
+    "11",
     "12"
    ],
-   "topic": "ビューとGRANTによる権限付与",
-   "method": "topic-v2"
+   "topic": "ビューとSELECT権限",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q22": {
    "candidates": [
-    "01",
     "12",
-    "02"
+    "02",
+    "05"
    ],
-   "topic": "ボトムアップテスト",
-   "method": "topic-v2"
+   "topic": "結合テスト方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q23": {
    "candidates": [
-    "05",
     "12",
-    "04"
+    "17",
+    "13"
    ],
-   "topic": "SOA における疎結合の重要性",
-   "method": "topic-v2"
+   "topic": "SOAの疎結合設計",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q24": {
    "candidates": [
-    "12",
-    "16",
-    "14"
+    "15",
+    "11",
+    "12"
    ],
-   "topic": "変更要求の影響評価",
-   "method": "topic-v2"
+   "topic": "サービスの変更影響評価",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:sc:am2:q25": {
    "candidates": [
     "16",
-    "18"
+    "11",
+    "17"
    ],
-   "topic": "IT 保証業務の三当事者",
-   "method": "topic-v2"
+   "topic": "保証業務の三当事者",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q01": {
    "candidates": [
-    "06",
     "11",
-    "01"
+    "01",
+    "03"
    ],
-   "topic": "AES の鍵長と段数の関係",
-   "method": "topic-v2"
+   "topic": "AESの鍵長と段数",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q02": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "SSL/TLS のダウングレード",
-   "method": "topic-v2"
+   "topic": "SSL/TLSダウングレード攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q03": {
    "candidates": [
     "11",
     "06",
-    "04"
+    "01"
    ],
-   "topic": "物理量から機密情報を得る攻撃",
-   "method": "topic-v2"
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q04": {
    "candidates": [
+    "11",
     "06",
-    "01",
-    "04"
+    "03"
    ],
-   "topic": "ハードウェアランダム数値発生",
-   "method": "topic-v2"
+   "topic": "TPMの鍵ペア生成",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q05": {
    "candidates": [
-    "10",
     "11",
-    "05"
+    "05",
+    "10"
    ],
-   "topic": "Cookieのsecure属性がない",
-   "method": "topic-v2"
+   "topic": "セッションID固定化",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q06": {
    "candidates": [
@@ -3411,257 +3426,260 @@
     "11",
     "04"
    ],
-   "topic": "DNSキャッシュポイズニング",
-   "method": "topic-v2"
+   "topic": "DNS水責め攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q07": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "23",
+    "10"
    ],
-   "topic": "暗号モジュールのセキュリティ要件",
-   "method": "topic-v2"
+   "topic": "FIPS 140-2",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q08": {
    "candidates": [
-    "04",
+    "11",
     "17",
-    "15"
+    "10"
    ],
-   "topic": "クラウドサービスモデルの責任共有",
-   "method": "topic-v2"
+   "topic": "クラウドの責任分界",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q09": {
    "candidates": [
-    "12",
-    "14",
-    "16"
+    "11",
+    "16",
+    "17"
    ],
-   "topic": "リスク回避の具体例",
-   "method": "topic-v2"
+   "topic": "リスク回避",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q10": {
    "candidates": [
     "11",
-    "06",
-    "05"
+    "23",
+    "10"
    ],
-   "topic": "製品固有の脆弱性を識別するID",
-   "method": "topic-v2"
+   "topic": "CVE識別子",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q11": {
    "candidates": [
     "11",
-    "09",
-    "12"
+    "10",
+    "05"
    ],
-   "topic": "トランザクション署名",
-   "method": "topic-v2"
+   "topic": "MITB対策と取引署名",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q12": {
    "candidates": [
-    "05",
     "11",
-    "12"
+    "02",
+    "05"
    ],
-   "topic": "OS コマンドインジェクション",
-   "method": "topic-v2"
+   "topic": "OSコマンドインジェクション",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q13": {
    "candidates": [
+    "11",
     "01",
-    "02",
-    "12"
+    "05"
    ],
    "topic": "フォールスネガティブ",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q14": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "OAuth2.0のトークン授受フロー",
-   "method": "topic-v2"
+   "topic": "OAuthのアクセストークン",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q15": {
    "candidates": [
     "10",
-    "08",
-    "04"
+    "11",
+    "15"
    ],
-   "topic": "BGPフローマルチキャスト",
-   "method": "topic-v2"
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q16": {
    "candidates": [
-    "03",
-    "12",
-    "05"
+    "11",
+    "05",
+    "03"
    ],
-   "topic": "実行環境のリソース制限",
-   "method": "topic-v2"
+   "topic": "サンドボックス",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q17": {
    "candidates": [
     "10",
-    "04",
-    "11"
+    "11",
+    "05"
    ],
-   "topic": "アクセスポイントにサプリカントとRADIUSクライアント",
-   "method": "topic-v2"
+   "topic": "IEEE 802.1XとRADIUS",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q18": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "04"
    ],
-   "topic": "SYN Flood 攻撃",
-   "method": "topic-v2"
+   "topic": "ICMP Flood攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q19": {
    "candidates": [
+    "10",
     "06",
     "03"
    ],
-   "topic": "ケーブル接続端子の自動切り替え",
-   "method": "topic-v2"
+   "topic": "Auto MDI/MDI-X",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q20": {
    "candidates": [
     "10",
-    "03",
-    "04"
+    "06",
+    "11"
    ],
-   "topic": "CSMA/CA",
-   "method": "topic-v2"
+   "topic": "無線LANのアクセス制御",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q21": {
    "candidates": [
     "09",
-    "02",
-    "12"
+    "11",
+    "05"
    ],
-   "topic": "GRANT OPTION の意味",
-   "method": "topic-v2"
+   "topic": "GRANTと権限付与",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q22": {
    "candidates": [
-    "01",
     "12",
-    "05"
+    "05",
+    "04"
    ],
-   "topic": "JIS X 25010:2013 の品質特性",
-   "method": "topic-v2"
+   "topic": "ソフトウェア品質特性",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q23": {
    "candidates": [
     "08",
-    "06",
+    "11",
     "10"
    ],
-   "topic": "HDMI 経由の複製防止規格",
-   "method": "topic-v2"
+   "topic": "DTCP-IP",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q24": {
    "candidates": [
-    "04",
-    "12",
-    "18"
+    "09",
+    "05",
+    "15"
    ],
-   "topic": "フルバックアップ時間の増加",
-   "method": "topic-v2"
+   "topic": "フルバックアップ間隔と復旧",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29h:sc:am2:q25": {
    "candidates": [
     "16",
-    "18"
+    "15",
+    "17"
    ],
-   "topic": "IT 保証業務の三当事者",
-   "method": "topic-v2"
+   "topic": "IT保証業務の三当事者",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q01": {
    "candidates": [
     "11",
-    "16",
-    "23"
+    "10",
+    "05"
    ],
-   "topic": "失効した証明書のシリアル番号",
-   "method": "topic-v2"
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q02": {
    "candidates": [
     "11",
-    "16",
-    "10"
+    "10",
+    "05"
    ],
-   "topic": "デジタル証明書の失効情報確認",
-   "method": "topic-v2"
+   "topic": "証明書失効確認",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q03": {
    "candidates": [
-    "05",
+    "11",
     "10",
-    "11"
+    "12"
    ],
-   "topic": "シングルサインオン規格",
-   "method": "topic-v2"
+   "topic": "認証情報交換標準",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q04": {
    "candidates": [
+    "11",
     "01",
-    "11"
+    "02"
    ],
-   "topic": "ハッシュ関数の衝突発見困難性",
-   "method": "topic-v2"
+   "topic": "ハッシュ衝突困難性",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q05": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "02",
+    "05"
    ],
-   "topic": "脆弱性を悪用するコード",
-   "method": "topic-v2"
+   "topic": "エクスプロイトコード",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q06": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "05"
    ],
-   "topic": "DNS 問い合わせポート番号のランダム化",
-   "method": "topic-v2"
+   "topic": "DNSキャッシュ汚染対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q07": {
    "candidates": [
-    "10",
     "11",
+    "10",
     "04"
    ],
-   "topic": "ICMP エコーリクエスト",
-   "method": "topic-v2"
+   "topic": "Smurf攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q08": {
    "candidates": [
     "11",
     "06",
-    "04"
+    "03"
    ],
    "topic": "サイドチャネル攻撃",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q09": {
    "candidates": [
-    "05",
-    "12",
-    "10"
+    "11",
+    "10",
+    "05"
    ],
-   "topic": "ステートフルインスペクション",
-   "method": "topic-v2"
+   "topic": "ステートフル検査",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q10": {
    "candidates": [
@@ -3669,70 +3687,71 @@
     "10",
     "12"
    ],
-   "topic": "デジタル証明書の内容",
-   "method": "topic-v2"
+   "topic": "ディジタル証明書",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q11": {
    "candidates": [
-    "16",
-    "12"
+    "11",
+    "15",
+    "16"
    ],
-   "topic": "不適合原因の除去と再発防止",
-   "method": "topic-v2"
+   "topic": "是正処置",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q12": {
    "candidates": [
+    "11",
     "16",
-    "17",
-    "18"
+    "14"
    ],
-   "topic": "JIS Q 27000:2014 の用語定義",
-   "method": "topic-v2"
+   "topic": "情報セキュリティリスク",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q13": {
-   "candidates": [
-    "11",
-    "16",
-    "12"
-   ],
-   "topic": "脆弱性の深刻度評価基準",
-   "method": "topic-v2"
-  },
-  "ipa:2017h29a:sc:am2:q14": {
-   "candidates": [
-    "11",
-    "12",
-    "16"
-   ],
-   "topic": "セッション固定化攻撃対策",
-   "method": "topic-v2"
-  },
-  "ipa:2017h29a:sc:am2:q15": {
-   "candidates": [
-    "11",
-    "16",
-    "12"
-   ],
-   "topic": "スパムメール対策",
-   "method": "topic-v2"
-  },
-  "ipa:2017h29a:sc:am2:q16": {
-   "candidates": [
-    "16",
-    "12",
-    "11"
-   ],
-   "topic": "フォレンジックでの証拠保全順序",
-   "method": "topic-v2"
-  },
-  "ipa:2017h29a:sc:am2:q17": {
    "candidates": [
     "11",
     "10",
     "12"
    ],
-   "topic": "無線LAN のセキュリティ対策",
-   "method": "topic-v2"
+   "topic": "脆弱性深刻度評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sc:am2:q14": {
+   "candidates": [
+    "11",
+    "10",
+    "12"
+   ],
+   "topic": "再認証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sc:am2:q15": {
+   "candidates": [
+    "11",
+    "10",
+    "15"
+   ],
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sc:am2:q16": {
+   "candidates": [
+    "11",
+    "16",
+    "15"
+   ],
+   "topic": "証拠保全の順序",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29a:sc:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "03"
+   ],
+   "topic": "無線LAN認証と暗号化",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q18": {
    "candidates": [
@@ -3740,185 +3759,188 @@
     "03",
     "04"
    ],
-   "topic": "ルータとハブの機能の違い",
-   "method": "topic-v2"
+   "topic": "ルータの中継特性",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q19": {
    "candidates": [
     "10",
-    "03",
+    "01",
     "04"
    ],
-   "topic": "ネットワークの伝送効率",
-   "method": "topic-v2"
+   "topic": "LAN同時利用台数",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q20": {
    "candidates": [
     "10",
-    "03",
-    "02"
+    "01",
+    "03"
    ],
-   "topic": "サブネットマスクによるホスト部分",
-   "method": "topic-v2"
+   "topic": "サブネットのホスト部",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q21": {
    "candidates": [
     "01",
-    "08"
+    "02",
+    "21"
    ],
-   "topic": "深層学習のモデル構造",
-   "method": "topic-v2"
+   "topic": "深層学習",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q22": {
    "candidates": [
-    "05",
+    "07",
     "12",
-    "18"
+    "05"
    ],
-   "topic": "実用性の品質副特性の説明",
-   "method": "topic-v2"
+   "topic": "利用時品質の実用性",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q23": {
    "candidates": [
     "23",
-    "18",
+    "12",
     "13"
    ],
-   "topic": "著作権の帰属（開発請負）",
-   "method": "topic-v2"
+   "topic": "請負開発の著作権",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q24": {
    "candidates": [
     "04",
-    "12",
-    "16"
+    "03",
+    "05"
    ],
-   "topic": "障害発生時の安全な停止",
-   "method": "topic-v2"
+   "topic": "フェールソフト",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:sc:am2:q25": {
    "candidates": [
     "16",
-    "18"
+    "15",
+    "17"
    ],
-   "topic": "システム監査基準の倫理規定",
-   "method": "topic-v2"
+   "topic": "システム監査の独立性",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q01": {
    "candidates": [
     "11",
-    "16",
+    "10",
     "23"
    ],
-   "topic": "失効した証明書のシリアル番号",
-   "method": "topic-v2"
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q02": {
    "candidates": [
+    "11",
     "10",
-    "04",
-    "06"
+    "04"
    ],
-   "topic": "A 社ドメインの権威 DNS サーバ",
-   "method": "topic-v2"
+   "topic": "DNSランダムサブドメイン攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q03": {
    "candidates": [
     "11",
-    "16",
-    "10"
+    "10",
+    "03"
    ],
-   "topic": "デジタル証明書の失効情報確認",
-   "method": "topic-v2"
+   "topic": "OCSPによる失効確認",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q04": {
    "candidates": [
-    "05",
+    "11",
     "10",
-    "11"
+    "12"
    ],
-   "topic": "シングルサインオン規格",
-   "method": "topic-v2"
+   "topic": "SAML認証連携",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q05": {
    "candidates": [
+    "11",
     "01",
-    "11"
+    "02"
    ],
-   "topic": "ハッシュ関数の衝突発見困難性",
-   "method": "topic-v2"
+   "topic": "ハッシュ衝突発見困難性",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q06": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "02",
+    "05"
    ],
-   "topic": "脆弱性を悪用するコード",
-   "method": "topic-v2"
+   "topic": "エクスプロイトコード",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q07": {
    "candidates": [
-    "10",
     "11",
+    "10",
     "04"
    ],
-   "topic": "ICMP エコーリクエスト",
-   "method": "topic-v2"
+   "topic": "Smurf攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q08": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "10",
+    "03"
    ],
-   "topic": "デジタル署名と公開鍵暗号方式",
-   "method": "topic-v2"
+   "topic": "ディジタル証明書",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q09": {
    "candidates": [
     "11",
     "01",
-    "12"
+    "02"
    ],
-   "topic": "CTR モードの暗号化処理",
-   "method": "topic-v2"
+   "topic": "擬似乱数生成",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q10": {
    "candidates": [
     "11",
-    "16",
-    "17"
+    "15",
+    "16"
    ],
-   "topic": "サイバー攻撃情報共有の取り組み",
-   "method": "topic-v2"
+   "topic": "サイバー情報共有",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q11": {
    "candidates": [
-    "14",
+    "11",
     "16",
-    "17"
+    "23"
    ],
-   "topic": "JIS Q 27000 リスク定義",
-   "method": "topic-v2"
+   "topic": "情報セキュリティリスク用語",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q12": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "05"
    ],
-   "topic": "DNS ID のランダム化",
-   "method": "topic-v2"
+   "topic": "DNSキャッシュポイズニング対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q13": {
    "candidates": [
     "11",
-    "05",
-    "10"
+    "10",
+    "15"
    ],
-   "topic": "スパムフィルタリング",
-   "method": "topic-v2"
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q14": {
    "candidates": [
@@ -3926,134 +3948,134 @@
     "16",
     "12"
    ],
-   "topic": "デジタルフォレンジックの定義",
-   "method": "topic-v2"
+   "topic": "ディジタルフォレンジックス",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q15": {
    "candidates": [
-    "10",
     "11",
-    "04"
+    "10",
+    "06"
    ],
-   "topic": "ICMP エコーリクエスト",
-   "method": "topic-v2"
+   "topic": "ICMP通信の遮断",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q16": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "03"
    ],
-   "topic": "拡張認証プロトコルの種類",
-   "method": "topic-v2"
+   "topic": "EAP-TLSクライアント認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q17": {
    "candidates": [
     "11",
-    "12",
-    "18"
+    "10",
+    "08"
    ],
-   "topic": "公開鍵の管理単位",
-   "method": "topic-v2"
+   "topic": "電子メール暗号化の鍵単位",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q18": {
    "candidates": [
     "10",
-    "04",
-    "06"
+    "06",
+    "03"
    ],
-   "topic": "無線 LAN のネットワーク識別子",
-   "method": "topic-v2"
+   "topic": "無線LANのSSID",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q19": {
    "candidates": [
     "10",
     "04",
-    "01"
+    "05"
    ],
-   "topic": "DHCP 通信手順の順序",
-   "method": "topic-v2"
+   "topic": "DHCPメッセージ順序",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q20": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "15"
    ],
-   "topic": "SMTPの送信用暗号化ポート",
-   "method": "topic-v2"
+   "topic": "SMTPサブミッションポート",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q21": {
    "candidates": [
+    "11",
     "09",
-    "02",
-    "12"
+    "02"
    ],
-   "topic": "SQL の論理演算子 OR",
-   "method": "topic-v2"
+   "topic": "SQLインジェクション",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q22": {
    "candidates": [
-    "16",
-    "12",
-    "04"
+    "04",
+    "06",
+    "11"
    ],
-   "topic": "障害発生時の安全確保",
-   "method": "topic-v2"
+   "topic": "フェールセーフ設計",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q23": {
    "candidates": [
-    "12",
     "13",
-    "16"
+    "12",
+    "02"
    ],
-   "topic": "コードレビューと知識共有",
-   "method": "topic-v2"
+   "topic": "ペアプログラミング",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q24": {
    "candidates": [
-    "12",
-    "14",
-    "18"
+    "15",
+    "11",
+    "12"
    ],
-   "topic": "変更要求の影響評価",
-   "method": "topic-v2"
+   "topic": "情報セキュリティ管理プロセス",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28h:sc:am2:q25": {
    "candidates": [
-    "11",
     "16",
-    "12"
+    "17",
+    "11"
    ],
-   "topic": "情報システムの安全な機能",
-   "method": "topic-v2"
+   "topic": "システム管理基準の目的",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q01": {
    "candidates": [
-    "22",
-    "16",
-    "23"
+    "11",
+    "10",
+    "15"
    ],
-   "topic": "監査（Accounting）",
-   "method": "topic-v2"
+   "topic": "AAAの課金記録",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q02": {
    "candidates": [
-    "10",
     "11",
+    "10",
     "04"
    ],
-   "topic": "送信元偽装と巨大レスポンス",
-   "method": "topic-v2"
+   "topic": "NTP反射増幅攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q03": {
    "candidates": [
     "11",
     "10",
-    "04"
+    "03"
    ],
-   "topic": "SSL 3.0 の CBC モードの脆弱性",
-   "method": "topic-v2"
+   "topic": "POODLE攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q04": {
    "candidates": [
@@ -4061,161 +4083,161 @@
     "12",
     "23"
    ],
-   "topic": "デジタル署名の特徴",
-   "method": "topic-v2"
+   "topic": "ディジタル署名形式",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q05": {
    "candidates": [
-    "12",
-    "13",
-    "11"
+    "11",
+    "10",
+    "05"
    ],
-   "topic": "過去通信履歴に基づくフィルタリング",
-   "method": "topic-v2"
+   "topic": "動的パケットフィルタ",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q06": {
    "candidates": [
     "11",
-    "16",
-    "12"
+    "10",
+    "07"
    ],
    "topic": "リスクベース認証",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q07": {
    "candidates": [
-    "16",
-    "23",
-    "11"
+    "11",
+    "10",
+    "16"
    ],
-   "topic": "失効証明書のみを登録",
-   "method": "topic-v2"
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q08": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "20",
+    "23"
    ],
-   "topic": "暗号技術の評価・検討",
-   "method": "topic-v2"
+   "topic": "暗号技術の評価",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q09": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "07"
    ],
-   "topic": "HTTPS 時のみ送信される",
-   "method": "topic-v2"
+   "topic": "CookieのSecure属性",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q10": {
    "candidates": [
-    "02",
-    "01",
-    "12"
+    "11",
+    "03",
+    "06"
    ],
-   "topic": "定数時間アルゴリズムの実装",
-   "method": "topic-v2"
+   "topic": "タイミング攻撃対策",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q11": {
    "candidates": [
     "11",
     "10",
-    "16"
+    "04"
    ],
-   "topic": "ダークネットの定義",
-   "method": "topic-v2"
+   "topic": "ダークネット観測",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q12": {
    "candidates": [
     "11",
-    "06",
-    "12"
+    "05",
+    "10"
    ],
-   "topic": "ルートキットの機能",
-   "method": "topic-v2"
+   "topic": "ルートキット",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q13": {
    "candidates": [
     "10",
     "11",
-    "16"
+    "23"
    ],
-   "topic": "DNS レコード改ざんの検証",
-   "method": "topic-v2"
+   "topic": "DNSSECの完全性検証",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q14": {
    "candidates": [
-    "11",
     "10",
-    "12"
+    "11",
+    "05"
    ],
-   "topic": "デジタル証明書による相互認証",
-   "method": "topic-v2"
+   "topic": "EAP-TLS相互認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q15": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "03"
    ],
-   "topic": "IPsec の構成要素と機能",
-   "method": "topic-v2"
+   "topic": "IPsecトンネルモード",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q16": {
    "candidates": [
     "10",
     "11",
-    "04"
+    "15"
    ],
-   "topic": "SMTP 送信時のユーザー認証",
-   "method": "topic-v2"
+   "topic": "SMTP-AUTH認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q17": {
    "candidates": [
     "11",
-    "12",
-    "10"
+    "09",
+    "12"
    ],
    "topic": "SQLインジェクション対策",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q18": {
    "candidates": [
     "10",
-    "04",
-    "11"
+    "05",
+    "02"
    ],
-   "topic": "DNS の用語と仕組み",
-   "method": "topic-v2"
+   "topic": "DNSリゾルバ",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q19": {
    "candidates": [
     "10",
-    "03",
-    "12"
+    "02",
+    "03"
    ],
-   "topic": "TCP 3ウェイハンドシェイク",
-   "method": "topic-v2"
+   "topic": "TCP三者間接続",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q20": {
    "candidates": [
     "10",
-    "04",
-    "05"
+    "03",
+    "04"
    ],
-   "topic": "TCP の機能と特徴",
-   "method": "topic-v2"
+   "topic": "TCP再送制御",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q21": {
    "candidates": [
     "09",
-    "12",
-    "05"
+    "05",
+    "04"
    ],
-   "topic": "ACID 特性の原子性",
-   "method": "topic-v2"
+   "topic": "コミット時のログ永続化",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q22": {
    "candidates": [
@@ -4223,168 +4245,168 @@
     "13",
     "14"
    ],
-   "topic": "テストの種類と設計段階",
-   "method": "topic-v2"
+   "topic": "テスト要求事項の定義",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q23": {
    "candidates": [
     "12",
     "13",
-    "14"
+    "18"
    ],
-   "topic": "開発モデルと開発方針の対応",
-   "method": "topic-v2"
+   "topic": "開発モデルの選択",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q24": {
    "candidates": [
     "15",
-    "16",
-    "12"
+    "05",
+    "04"
    ],
-   "topic": "インシデントの定義",
-   "method": "topic-v2"
+   "topic": "サービスインシデント",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:sc:am2:q25": {
    "candidates": [
-    "11",
     "16",
-    "23"
+    "11",
+    "09"
    ],
-   "topic": "不正アクセスの防止・発見",
-   "method": "topic-v2"
+   "topic": "アクセス記録の監査",
+   "method": "luna-batch-v1"
   }
  },
  "taxonomy": "ipa-ccsf",
  "provenance": "estimated",
- "method": "local-llm:qwen3.5:9b 概念抽出→中分類top-3 + 冊子内の出題順制約",
+ "method": "codex:gpt-6-luna low 冊子単位で概念と中分類top-3 + 冊子内の出題順制約",
  "items": {
   "ipa:2025r07h:sc:am2:q01": {
    "field": "11",
-   "topic": "SYN Flood 攻撃"
+   "topic": "ゼロデイ攻撃"
   },
   "ipa:2025r07h:sc:am2:q02": {
    "field": "11",
-   "topic": "IdP が認証しアサーションを発行する"
+   "topic": "SAML認証"
   },
   "ipa:2025r07h:sc:am2:q03": {
    "field": "11",
-   "topic": "SHA-512/256の定義"
+   "topic": "SHA-512/256"
   },
   "ipa:2025r07h:sc:am2:q04": {
    "field": "11",
-   "topic": "DNS 問い合わせのポート番号ランダム化"
+   "topic": "DNSキャッシュポイズニング対策"
   },
   "ipa:2025r07h:sc:am2:q05": {
    "field": "11",
-   "topic": "PC リソースを使ったマイニング"
+   "topic": "クリプトジャッキング"
   },
   "ipa:2025r07h:sc:am2:q06": {
    "field": "11",
-   "topic": "デジタル証明書の仕組みと用途"
+   "topic": "デジタル証明書"
   },
   "ipa:2025r07h:sc:am2:q07": {
    "field": "11",
-   "topic": "トロイの木馬の動作"
+   "topic": "マルウェアMirai"
   },
   "ipa:2025r07h:sc:am2:q08": {
    "field": "11",
-   "topic": "被害者から攻撃者への接続"
+   "topic": "コネクトバック"
   },
   "ipa:2025r07h:sc:am2:q09": {
    "field": "11",
-   "topic": "認証局の運用規定"
+   "topic": "CPS"
   },
   "ipa:2025r07h:sc:am2:q10": {
    "field": "11",
-   "topic": "情報セキュリティマネジメント用語"
+   "topic": "脅威・脆弱性・リスク定義"
   },
   "ipa:2025r07h:sc:am2:q11": {
    "field": "11",
-   "topic": "政府クラウド調達向けセキュリティ評価"
+   "topic": "ISMAP"
   },
   "ipa:2025r07h:sc:am2:q12": {
    "field": "11",
-   "topic": "NIST CSF 2.0 の機能"
+   "topic": "NIST CSF 2.0"
   },
   "ipa:2025r07h:sc:am2:q13": {
    "field": "11",
-   "topic": "マルウェア感染の兆候"
+   "topic": "侵害指標IoC"
   },
   "ipa:2025r07h:sc:am2:q14": {
    "field": "11",
-   "topic": "演算時間の差異をなくす"
+   "topic": "タイミング攻撃対策"
   },
   "ipa:2025r07h:sc:am2:q15": {
    "field": "11",
-   "topic": "揮発性メモリ上の情報"
+   "topic": "揮発性証拠の保全"
   },
   "ipa:2025r07h:sc:am2:q16": {
    "field": "11",
-   "topic": "OAuth 2.0 の概念"
+   "topic": "OAuth 2.0"
   },
   "ipa:2025r07h:sc:am2:q17": {
-   "field": "11",
-   "topic": "DDoS 攻撃の遮断とスパム制限"
+   "field": "10",
+   "topic": "OP25B"
   },
   "ipa:2025r07h:sc:am2:q18": {
    "field": "10",
-   "topic": "イーサネットのコリジョンとブロードキャスト"
+   "topic": "ルータの中継範囲"
   },
   "ipa:2025r07h:sc:am2:q19": {
    "field": "10",
-   "topic": "ループ防止と障害時迂回"
+   "topic": "スパニングツリープロトコル"
   },
   "ipa:2025r07h:sc:am2:q20": {
    "field": "10",
-   "topic": "HTTP メソッドのデータ格納場所"
+   "topic": "HTTPフォームデータ送信"
   },
   "ipa:2025r07h:sc:am2:q21": {
-   "field": "02",
-   "topic": "階層クエリ（自己結合）"
+   "field": "09",
+   "topic": "NOT EXISTSと上司参照"
   },
   "ipa:2025r07h:sc:am2:q22": {
    "field": "13",
-   "topic": "静的コード分析ツールの例"
+   "topic": "静的解析ツール"
   },
   "ipa:2025r07h:sc:am2:q23": {
    "field": "13",
-   "topic": "KPT手法の3要素"
+   "topic": "KPTレトロスペクティブ"
   },
   "ipa:2025r07h:sc:am2:q24": {
-   "field": "16",
-   "topic": "サービス可用性の計算"
+   "field": "15",
+   "topic": "サービス可用性計算"
   },
   "ipa:2025r07h:sc:am2:q25": {
    "field": "16",
-   "topic": "情報の完全性と正確性"
+   "topic": "IT統制目標の信頼性"
   },
   "ipa:2025r07a:sc:am2:q01": {
    "field": "11",
-   "topic": "CRYPTREC 暗号リストの構成"
+   "topic": "CRYPTREC暗号リスト"
   },
   "ipa:2025r07a:sc:am2:q02": {
    "field": "11",
-   "topic": "パスワードハッシュ値のみで認証"
+   "topic": "Pass the Hash攻撃"
   },
   "ipa:2025r07a:sc:am2:q03": {
    "field": "11",
-   "topic": "量子コンピュータ耐性暗号"
+   "topic": "耐量子暗号"
   },
   "ipa:2025r07a:sc:am2:q04": {
    "field": "11",
-   "topic": "認証局の役割は本人確認"
+   "topic": "RAの本人確認と承認"
   },
   "ipa:2025r07a:sc:am2:q05": {
    "field": "11",
-   "topic": "学習データの推測攻撃"
+   "topic": "モデルインバージョン攻撃"
   },
   "ipa:2025r07a:sc:am2:q06": {
    "field": "11",
-   "topic": "XML デジタル署名の特徴"
+   "topic": "XMLデジタル署名"
   },
   "ipa:2025r07a:sc:am2:q07": {
    "field": "11",
-   "topic": "SYN Flood 攻撃"
+   "topic": "SYN/ACK反射攻撃"
   },
   "ipa:2025r07a:sc:am2:q08": {
    "field": "11",
@@ -4396,151 +4418,151 @@
   },
   "ipa:2025r07a:sc:am2:q10": {
    "field": "11",
-   "topic": "認証デバイスに関する知識"
+   "topic": "虹彩認証"
   },
   "ipa:2025r07a:sc:am2:q11": {
    "field": "11",
-   "topic": "登録時の本人確認プロセス"
+   "topic": "Identity Proofing"
   },
   "ipa:2025r07a:sc:am2:q12": {
    "field": "11",
-   "topic": "MITRE の役割と機能"
+   "topic": "MITREとCVE・ATT&CK"
   },
   "ipa:2025r07a:sc:am2:q13": {
    "field": "11",
-   "topic": "製品脆弱性対応組織"
+   "topic": "PSIRTの役割"
   },
   "ipa:2025r07a:sc:am2:q14": {
    "field": "11",
-   "topic": "異常な振る舞いの検知"
+   "topic": "UEBA"
   },
   "ipa:2025r07a:sc:am2:q15": {
    "field": "11",
-   "topic": "クラウド設定の継続的監視"
+   "topic": "CSPM"
   },
   "ipa:2025r07a:sc:am2:q16": {
    "field": "11",
-   "topic": "XSS 対策"
+   "topic": "CSRF対策"
   },
   "ipa:2025r07a:sc:am2:q17": {
    "field": "10",
-   "topic": "WPA2 認証フレームワーク"
+   "topic": "IEEE 802.1X認証"
   },
   "ipa:2025r07a:sc:am2:q18": {
    "field": "10",
-   "topic": "非同期通信技術"
+   "topic": "Ajax"
   },
   "ipa:2025r07a:sc:am2:q19": {
    "field": "10",
-   "topic": "RIP-2 と OSPF の特徴の違い"
+   "topic": "OSPFの特徴"
   },
   "ipa:2025r07a:sc:am2:q20": {
    "field": "10",
-   "topic": "HTTP ステータスコードの分類"
+   "topic": "HTTPステータスコード"
   },
   "ipa:2025r07a:sc:am2:q21": {
    "field": "09",
-   "topic": "ACID 特性の耐久性"
+   "topic": "コミット完了条件"
   },
   "ipa:2025r07a:sc:am2:q22": {
    "field": "12",
-   "topic": "ボトムアップテスト"
+   "topic": "サンドイッチテスト"
   },
   "ipa:2025r07a:sc:am2:q23": {
-   "field": "13",
-   "topic": "受託開発の著作権帰属"
+   "field": "12",
+   "topic": "請負開発の著作権帰属"
   },
   "ipa:2025r07a:sc:am2:q24": {
    "field": "15",
-   "topic": "ITサービスのサービス可用性"
+   "topic": "サービス可用性の計算"
   },
   "ipa:2025r07a:sc:am2:q25": {
    "field": "16",
-   "topic": "リスク評価に基づく監査計画"
+   "topic": "リスクに基づく監査計画"
   },
   "ipa:2024r06h:sc:am2:q01": {
    "field": "11",
-   "topic": "XSS 対策の誤り"
+   "topic": "CSRF対策"
   },
   "ipa:2024r06h:sc:am2:q02": {
    "field": "11",
-   "topic": "共通鍵暗号方式の MAC 生成"
+   "topic": "メッセージ認証符号"
   },
   "ipa:2024r06h:sc:am2:q03": {
    "field": "11",
-   "topic": "本人確認と証明書発行申請の審査"
+   "topic": "RAの役割"
   },
   "ipa:2024r06h:sc:am2:q04": {
    "field": "11",
-   "topic": "シングルサインオン規格"
+   "topic": "SAML"
   },
   "ipa:2024r06h:sc:am2:q05": {
    "field": "11",
-   "topic": "SYN Flood 攻撃"
+   "topic": "SYN/ACK反射攻撃"
   },
   "ipa:2024r06h:sc:am2:q06": {
    "field": "11",
-   "topic": "デジタル証明書の失効管理"
+   "topic": "証明書失効リスト"
   },
   "ipa:2024r06h:sc:am2:q07": {
    "field": "11",
-   "topic": "クラウドサービス認証基準"
+   "topic": "ISMAP-LIU"
   },
   "ipa:2024r06h:sc:am2:q08": {
    "field": "11",
-   "topic": "CSIRT 成熟度評価モデル"
+   "topic": "CSIRT成熟度評価"
   },
   "ipa:2024r06h:sc:am2:q09": {
    "field": "11",
-   "topic": "共通弱性パターン"
+   "topic": "CWE"
   },
   "ipa:2024r06h:sc:am2:q10": {
    "field": "11",
-   "topic": "暗号モジュールのセキュリティ要件"
+   "topic": "暗号モジュール要件"
   },
   "ipa:2024r06h:sc:am2:q11": {
    "field": "11",
-   "topic": "従業員利用クラウドの可視化"
+   "topic": "CASB"
   },
   "ipa:2024r06h:sc:am2:q12": {
    "field": "11",
-   "topic": "WPA3-SAE認証方式"
+   "topic": "Enhanced Open"
   },
   "ipa:2024r06h:sc:am2:q13": {
    "field": "11",
-   "topic": "HTTP Strict Transport Security"
+   "topic": "HSTS"
   },
   "ipa:2024r06h:sc:am2:q14": {
    "field": "11",
-   "topic": "RADIUS サーバー"
+   "topic": "IEEE 802.1X認証"
   },
   "ipa:2024r06h:sc:am2:q15": {
    "field": "11",
-   "topic": "不正な証明書発行防止"
+   "topic": "DNS CAAレコード"
   },
   "ipa:2024r06h:sc:am2:q16": {
    "field": "11",
-   "topic": "暗号化対象の単位"
+   "topic": "メール暗号化プロトコル"
   },
   "ipa:2024r06h:sc:am2:q17": {
    "field": "11",
-   "topic": "ソフトウェアの構成要素一覧"
+   "topic": "SBOM"
   },
   "ipa:2024r06h:sc:am2:q18": {
    "field": "10",
-   "topic": "TCP ヘッダーの構成要素"
+   "topic": "TCPヘッダー"
   },
   "ipa:2024r06h:sc:am2:q19": {
    "field": "10",
-   "topic": "SMTPのサブミッションポート"
+   "topic": "SMTPサブミッション"
   },
   "ipa:2024r06h:sc:am2:q20": {
-   "field": "03",
-   "topic": "キャッシュ制御ヘッダ"
+   "field": "10",
+   "topic": "HTTPキャッシュ制御"
   },
   "ipa:2024r06h:sc:am2:q21": {
    "field": "09",
-   "topic": "SQLの条件演算子の優先順位"
+   "topic": "SQLの条件検索"
   },
   "ipa:2024r06h:sc:am2:q22": {
    "field": "12",
@@ -4548,19 +4570,19 @@
   },
   "ipa:2024r06h:sc:am2:q23": {
    "field": "12",
-   "topic": "形式手法による論理的検証"
+   "topic": "形式手法"
   },
   "ipa:2024r06h:sc:am2:q24": {
-   "field": "17",
-   "topic": "逓減課金のグラフ形状"
+   "field": "15",
+   "topic": "逓減課金方式"
   },
   "ipa:2024r06h:sc:am2:q25": {
-   "field": "18",
-   "topic": "IT全般統制の具体例"
+   "field": "16",
+   "topic": "IT全般統制"
   },
   "ipa:2024r06a:sc:am2:q01": {
    "field": "11",
-   "topic": "アカウント管理 (Accounting)"
+   "topic": "AAAの構成要素"
   },
   "ipa:2024r06a:sc:am2:q02": {
    "field": "11",
@@ -4568,23 +4590,23 @@
   },
   "ipa:2024r06a:sc:am2:q03": {
    "field": "11",
-   "topic": "サイバー攻撃手法の分類"
+   "topic": "サイバー攻撃ナレッジベース"
   },
   "ipa:2024r06a:sc:am2:q04": {
    "field": "11",
-   "topic": "NTP リフレクション攻撃の特徴"
+   "topic": "NTPリフレクション攻撃"
   },
   "ipa:2024r06a:sc:am2:q05": {
    "field": "11",
-   "topic": "耐量子暗号方式"
+   "topic": "耐量子暗号"
   },
   "ipa:2024r06a:sc:am2:q06": {
    "field": "11",
-   "topic": "ICMP エコー要求のブロードキャスト利用"
+   "topic": "Smurf攻撃"
   },
   "ipa:2024r06a:sc:am2:q07": {
    "field": "11",
-   "topic": "FIDO認証の生体情報伝送"
+   "topic": "パスキーの生体情報"
   },
   "ipa:2024r06a:sc:am2:q08": {
    "field": "11",
@@ -4592,23 +4614,23 @@
   },
   "ipa:2024r06a:sc:am2:q09": {
    "field": "11",
-   "topic": "量子もつれと観測による盗聴検知"
+   "topic": "量子鍵配送"
   },
   "ipa:2024r06a:sc:am2:q10": {
    "field": "11",
-   "topic": "電子メールの送信ドメイン認証"
+   "topic": "DMARC"
   },
   "ipa:2024r06a:sc:am2:q11": {
    "field": "11",
-   "topic": "セキュリティ運用自動化技術"
+   "topic": "SOAR"
   },
   "ipa:2024r06a:sc:am2:q12": {
    "field": "11",
-   "topic": "WAFの誤検知（フォールスポジティブ）"
+   "topic": "WAFの誤検知"
   },
   "ipa:2024r06a:sc:am2:q13": {
    "field": "11",
-   "topic": "インラインモードの動作原理"
+   "topic": "アノマリ型IPS"
   },
   "ipa:2024r06a:sc:am2:q14": {
    "field": "11",
@@ -4616,111 +4638,111 @@
   },
   "ipa:2024r06a:sc:am2:q15": {
    "field": "11",
-   "topic": "UDP 接続での TLS 暗号化"
+   "topic": "DTLS"
   },
   "ipa:2024r06a:sc:am2:q16": {
    "field": "11",
-   "topic": "OAuth2.0 の認可フロー"
+   "topic": "OAuthのトークン発行"
   },
   "ipa:2024r06a:sc:am2:q17": {
    "field": "10",
-   "topic": "802.1XとRADIUSの構成"
+   "topic": "IEEE 802.1XとRADIUS"
   },
   "ipa:2024r06a:sc:am2:q18": {
    "field": "10",
-   "topic": "IP バケットのトンネリング"
+   "topic": "IPsecトンネリング"
   },
   "ipa:2024r06a:sc:am2:q19": {
    "field": "10",
-   "topic": "ICMP メッセージの種類と用途"
+   "topic": "ICMPメッセージ"
   },
   "ipa:2024r06a:sc:am2:q20": {
-   "field": "03",
-   "topic": "ネットワークタップ"
+   "field": "10",
+   "topic": "光ネットワークタップ"
   },
   "ipa:2024r06a:sc:am2:q21": {
    "field": "09",
-   "topic": "外部キー制約の定義"
+   "topic": "外部キー制約"
   },
   "ipa:2024r06a:sc:am2:q22": {
    "field": "12",
-   "topic": "GoF デザインパターンの分類"
+   "topic": "GoFデザインパターン"
   },
   "ipa:2024r06a:sc:am2:q23": {
-   "field": "12",
-   "topic": "実装前テストコード作成"
+   "field": "13",
+   "topic": "テスト駆動開発"
   },
   "ipa:2024r06a:sc:am2:q24": {
-   "field": "12",
-   "topic": "パフォーマンス向上のための反復的活動"
+   "field": "15",
+   "topic": "継続的改善"
   },
   "ipa:2024r06a:sc:am2:q25": {
-   "field": "12",
-   "topic": "多要素認証の実施"
+   "field": "16",
+   "topic": "IT業務処理統制"
   },
   "ipa:2023r05h:sc:am2:q01": {
    "field": "11",
-   "topic": "CRYPTREC 暗号リストの定義"
+   "topic": "CRYPTREC暗号リスト"
   },
   "ipa:2023r05h:sc:am2:q02": {
    "field": "11",
-   "topic": "NTLM ハッシュ値の再利用攻撃"
+   "topic": "Pass the Hash攻撃"
   },
   "ipa:2023r05h:sc:am2:q03": {
    "field": "11",
-   "topic": "SAML 認証フロー"
+   "topic": "SAML認証"
   },
   "ipa:2023r05h:sc:am2:q04": {
    "field": "11",
-   "topic": "ハッシュ関数の衝突発見困難性"
+   "topic": "ハッシュの衝突困難性"
   },
   "ipa:2023r05h:sc:am2:q05": {
    "field": "11",
-   "topic": "DNSクエリポート番号のランダム化"
+   "topic": "カミンスキー攻撃対策"
   },
   "ipa:2023r05h:sc:am2:q06": {
    "field": "11",
-   "topic": "デジタル証明書の仕組み"
+   "topic": "デジタル証明書"
   },
   "ipa:2023r05h:sc:am2:q07": {
    "field": "11",
-   "topic": "CTR モードは並列処理可能"
+   "topic": "CTRモード"
   },
   "ipa:2023r05h:sc:am2:q08": {
    "field": "11",
-   "topic": "政府情報システム評価制度の基礎"
+   "topic": "ISMAP管理基準"
   },
   "ipa:2023r05h:sc:am2:q09": {
    "field": "11",
-   "topic": "NIST CSF 1.1 の機能"
+   "topic": "サイバーセキュリティ機能"
   },
   "ipa:2023r05h:sc:am2:q10": {
    "field": "11",
-   "topic": "正規のデータで誤検知すること"
+   "topic": "WAFの誤検知"
   },
   "ipa:2023r05h:sc:am2:q11": {
    "field": "11",
-   "topic": "定数化による処理時間差異の排除"
+   "topic": "タイミング攻撃対策"
   },
   "ipa:2023r05h:sc:am2:q12": {
    "field": "11",
-   "topic": "インラインモードの動作原理"
+   "topic": "インラインIPS"
   },
   "ipa:2023r05h:sc:am2:q13": {
    "field": "11",
-   "topic": "揮発性メモリ上のプロセス情報"
+   "topic": "揮発性証拠の保全"
   },
   "ipa:2023r05h:sc:am2:q14": {
    "field": "11",
-   "topic": "無線LAN暗号化規格"
+   "topic": "無線LANの認証と暗号化"
   },
   "ipa:2023r05h:sc:am2:q15": {
    "field": "11",
-   "topic": "送信元ドメイン認証技術"
+   "topic": "DKIM"
   },
   "ipa:2023r05h:sc:am2:q16": {
    "field": "11",
-   "topic": "DDoS 攻撃の防止"
+   "topic": "OP25B"
   },
   "ipa:2023r05h:sc:am2:q17": {
    "field": "11",
@@ -4728,143 +4750,143 @@
   },
   "ipa:2023r05h:sc:am2:q18": {
    "field": "10",
-   "topic": "帯域幅と転送速度の計算"
+   "topic": "LAN転送容量計算"
   },
   "ipa:2023r05h:sc:am2:q19": {
    "field": "10",
-   "topic": "スパニングツリープロトコル"
+   "topic": "STPの代表ポート"
   },
   "ipa:2023r05h:sc:am2:q20": {
    "field": "10",
-   "topic": "サブネットマスクの役割"
+   "topic": "サブネットのブロードキャスト"
   },
   "ipa:2023r05h:sc:am2:q21": {
-   "field": "09",
-   "topic": "GRANT文のWITH GRANT OPTION"
+   "field": "02",
+   "topic": "GRANT権限付与"
   },
   "ipa:2023r05h:sc:am2:q22": {
-   "field": "12",
-   "topic": "システムの脆弱性を確認する"
+   "field": "06",
+   "topic": "IoT機器の侵入試験"
   },
   "ipa:2023r05h:sc:am2:q23": {
-   "field": "12",
-   "topic": "著作権法における権利制限"
+   "field": "13",
+   "topic": "プログラム著作権"
   },
   "ipa:2023r05h:sc:am2:q24": {
-   "field": "12",
-   "topic": "問題管理の活動"
+   "field": "15",
+   "topic": "問題管理"
   },
   "ipa:2023r05h:sc:am2:q25": {
    "field": "16",
-   "topic": "情報システムリスクの変化"
+   "topic": "リスクベース監査計画"
   },
   "ipa:2023r05a:sc:am2:q01": {
    "field": "11",
-   "topic": "OS コマンドインジェクション"
+   "topic": "OSコマンドインジェクション"
   },
   "ipa:2023r05a:sc:am2:q02": {
    "field": "11",
-   "topic": "AEAD とハッシュの組み合わせ"
+   "topic": "TLS暗号スイート"
   },
   "ipa:2023r05a:sc:am2:q03": {
    "field": "11",
-   "topic": "本人確認と証明書発行指示"
+   "topic": "VAの失効確認応答"
   },
   "ipa:2023r05a:sc:am2:q04": {
    "field": "11",
-   "topic": "XML デジタル署名の特徴"
+   "topic": "XML署名形式"
   },
   "ipa:2023r05a:sc:am2:q05": {
    "field": "11",
-   "topic": "PC リソースを使ったマイニング"
+   "topic": "クリプトジャッキング"
   },
   "ipa:2023r05a:sc:am2:q06": {
    "field": "11",
-   "topic": "ミラーの動作"
+   "topic": "Miraiの感染とDDoS"
   },
   "ipa:2023r05a:sc:am2:q07": {
    "field": "11",
-   "topic": "別端末での入力による認証"
+   "topic": "トランザクション署名"
   },
   "ipa:2023r05a:sc:am2:q08": {
    "field": "11",
-   "topic": "異なるドメイン間でのシングルサインオン規格"
+   "topic": "SAML認証連携"
   },
   "ipa:2023r05a:sc:am2:q09": {
    "field": "11",
-   "topic": "認証局の運用規定"
+   "topic": "CPS"
   },
   "ipa:2023r05a:sc:am2:q10": {
    "field": "11",
-   "topic": "ダークネット観測網によるマルウェア分析"
+   "topic": "NOTICEの脆弱機器調査"
   },
   "ipa:2023r05a:sc:am2:q11": {
    "field": "11",
-   "topic": "情報セキュリティマネジメント用語"
+   "topic": "ISMSリスク用語"
   },
   "ipa:2023r05a:sc:am2:q12": {
    "field": "11",
-   "topic": "脆弱性管理の自動化基準"
+   "topic": "SCAP"
   },
   "ipa:2023r05a:sc:am2:q13": {
    "field": "11",
-   "topic": "DNSSEC の認証機能"
+   "topic": "DNSSECの署名検証"
   },
   "ipa:2023r05a:sc:am2:q14": {
    "field": "11",
-   "topic": "OAuth2.0 の認証と認可の違い"
+   "topic": "OAuth 2.0の認可"
   },
   "ipa:2023r05a:sc:am2:q15": {
-   "field": "11",
+   "field": "10",
    "topic": "SSH"
   },
   "ipa:2023r05a:sc:am2:q16": {
-   "field": "11",
-   "topic": "TLS/SSL による暗号化"
+   "field": "10",
+   "topic": "IMAPS"
   },
   "ipa:2023r05a:sc:am2:q17": {
    "field": "10",
-   "topic": "通信経路の特定と許可"
+   "topic": "FWの通信許可ルール"
   },
   "ipa:2023r05a:sc:am2:q18": {
    "field": "10",
-   "topic": "サブネットマスクの計算"
+   "topic": "IPv4サブネット分割"
   },
   "ipa:2023r05a:sc:am2:q19": {
    "field": "10",
-   "topic": "マルチキャストIPアドレス"
+   "topic": "マルチキャストIP"
   },
   "ipa:2023r05a:sc:am2:q20": {
    "field": "10",
-   "topic": "アドレス重複検出"
+   "topic": "ARPアドレス重複確認"
   },
   "ipa:2023r05a:sc:am2:q21": {
    "field": "09",
-   "topic": "データベース管理システム"
+   "topic": "データディクショナリ"
   },
   "ipa:2023r05a:sc:am2:q22": {
-   "field": "12",
+   "field": "13",
    "topic": "カオスエンジニアリング"
   },
   "ipa:2023r05a:sc:am2:q23": {
    "field": "13",
-   "topic": "スクラムの定義"
+   "topic": "スクラム"
   },
   "ipa:2023r05a:sc:am2:q24": {
    "field": "15",
-   "topic": "サービスマネジメントシステムの適合性確認"
+   "topic": "SMS内部監査"
   },
   "ipa:2023r05a:sc:am2:q25": {
    "field": "16",
-   "topic": "特権ID使用後の無効化"
+   "topic": "DB直接修正の監査"
   },
   "ipa:2022r04h:sc:am2:q01": {
    "field": "11",
-   "topic": "OS コマンドインジェクション"
+   "topic": "OSコマンドインジェクション"
   },
   "ipa:2022r04h:sc:am2:q02": {
    "field": "11",
-   "topic": "シングルサインオンプロトコル"
+   "topic": "SAMLによる認証情報連携"
   },
   "ipa:2022r04h:sc:am2:q03": {
    "field": "11",
@@ -4872,79 +4894,79 @@
   },
   "ipa:2022r04h:sc:am2:q04": {
    "field": "11",
-   "topic": "組み合わせと重複を許す場合"
+   "topic": "パスワード総数の組合せ"
   },
   "ipa:2022r04h:sc:am2:q05": {
    "field": "11",
-   "topic": "標的型攻撃の偵察段階"
+   "topic": "標的型攻撃の偵察"
   },
   "ipa:2022r04h:sc:am2:q06": {
    "field": "11",
-   "topic": "一方向性で鍵を共有する"
+   "topic": "量子鍵配送"
   },
   "ipa:2022r04h:sc:am2:q07": {
    "field": "11",
-   "topic": "ISMS適合性評価制度"
+   "topic": "SECURITY ACTION"
   },
   "ipa:2022r04h:sc:am2:q08": {
    "field": "11",
-   "topic": "IoT 機器の脆弱性対策"
+   "topic": "NOTICEのIoT機器調査"
   },
   "ipa:2022r04h:sc:am2:q09": {
    "field": "11",
-   "topic": "サイバーセキュリティ経営ガイドライン"
+   "topic": "サイバーセキュリティ経営"
   },
   "ipa:2022r04h:sc:am2:q10": {
    "field": "11",
-   "topic": "暗号技術の検討と国際競争力向上"
+   "topic": "CRYPTRECの活動"
   },
   "ipa:2022r04h:sc:am2:q11": {
    "field": "11",
-   "topic": "MITB 攻撃への対策"
+   "topic": "MITB対策の取引署名"
   },
   "ipa:2022r04h:sc:am2:q12": {
    "field": "11",
-   "topic": "クラウドサービスモデルの区分"
+   "topic": "クラウド責任分担"
   },
   "ipa:2022r04h:sc:am2:q13": {
    "field": "10",
-   "topic": "DNS レコード改ざんの検証"
+   "topic": "DNSSECの応答検証"
   },
   "ipa:2022r04h:sc:am2:q14": {
    "field": "10",
-   "topic": "ブラウザが HTTPS 強制を記憶する"
+   "topic": "HSTSのHTTPS強制"
   },
   "ipa:2022r04h:sc:am2:q15": {
    "field": "10",
-   "topic": "デジタル証明書とIPアドレスの紐付け"
+   "topic": "TLSクライアント証明書"
   },
   "ipa:2022r04h:sc:am2:q16": {
    "field": "10",
-   "topic": "TLS/SSL による暗号化"
+   "topic": "IMAPSによるメール暗号化"
   },
   "ipa:2022r04h:sc:am2:q17": {
    "field": "10",
-   "topic": "IEEE 802.1XとRADIUSの構成"
+   "topic": "IEEE 802.1XとRADIUS"
   },
   "ipa:2022r04h:sc:am2:q18": {
    "field": "10",
-   "topic": "IEEE 802.11 のアクセス制御方式"
+   "topic": "無線LANのCSMA/CA"
   },
   "ipa:2022r04h:sc:am2:q19": {
    "field": "10",
-   "topic": "ネットワーク時間同期プロトコル"
+   "topic": "SNTPによる時刻同期"
   },
   "ipa:2022r04h:sc:am2:q20": {
    "field": "10",
    "topic": "スパニングツリープロトコル"
   },
   "ipa:2022r04h:sc:am2:q21": {
-   "field": "08",
-   "topic": "データの発生元と変換経路"
+   "field": "10",
+   "topic": "データリネージ"
   },
   "ipa:2022r04h:sc:am2:q22": {
-   "field": "12",
-   "topic": "誤入力防止機能"
+   "field": "04",
+   "topic": "フールプルーフ"
   },
   "ipa:2022r04h:sc:am2:q23": {
    "field": "12",
@@ -4952,51 +4974,51 @@
   },
   "ipa:2022r04h:sc:am2:q24": {
    "field": "15",
-   "topic": "ITサービスのサービス可用性"
+   "topic": "サービス可用性の算出"
   },
   "ipa:2022r04h:sc:am2:q25": {
    "field": "16",
-   "topic": "IT 統制におけるアクセス管理"
+   "topic": "IT業務処理統制"
   },
   "ipa:2022r04a:sc:am2:q01": {
    "field": "11",
-   "topic": "MAC の鍵種類と認証機能"
+   "topic": "メッセージ認証符号"
   },
   "ipa:2022r04a:sc:am2:q02": {
    "field": "11",
-   "topic": "認証局の登録者確認と証明書発行"
+   "topic": "RAの本人確認と申請承認"
   },
   "ipa:2022r04a:sc:am2:q03": {
    "field": "11",
-   "topic": "シングルサインオン規格"
+   "topic": "SAMLによる認証情報交換"
   },
   "ipa:2022r04a:sc:am2:q04": {
    "field": "11",
-   "topic": "ICMP エコ攻撃による増幅"
+   "topic": "Smurf攻撃"
   },
   "ipa:2022r04a:sc:am2:q05": {
    "field": "11",
-   "topic": "SYN Flood 攻撃"
+   "topic": "SYN/ACK反射攻撃"
   },
   "ipa:2022r04a:sc:am2:q06": {
    "field": "11",
-   "topic": "辞書攻撃"
+   "topic": "パスワードスプレー攻撃"
   },
   "ipa:2022r04a:sc:am2:q07": {
    "field": "11",
-   "topic": "シングルサインオン方式の仕組み"
+   "topic": "SSOの方式と特徴"
   },
   "ipa:2022r04a:sc:am2:q08": {
    "field": "11",
-   "topic": "過去の通信を将来の鍵漏洩から守る"
+   "topic": "前方秘匿性"
   },
   "ipa:2022r04a:sc:am2:q09": {
    "field": "11",
-   "topic": "セキュリティ評価基準の規格"
+   "topic": "ISO/IEC 15408"
   },
   "ipa:2022r04a:sc:am2:q10": {
    "field": "11",
-   "topic": "シャドーITの特定と管理"
+   "topic": "CASBによる利用状況可視化"
   },
   "ipa:2022r04a:sc:am2:q11": {
    "field": "11",
@@ -5004,159 +5026,159 @@
   },
   "ipa:2022r04a:sc:am2:q12": {
    "field": "11",
-   "topic": "ブロックチェーンの仕組み"
+   "topic": "ブロックチェーンの改ざん検出"
   },
   "ipa:2022r04a:sc:am2:q13": {
    "field": "10",
-   "topic": "IPv6 暗号化プロトコル"
+   "topic": "IPsecによるネットワーク層暗号化"
   },
   "ipa:2022r04a:sc:am2:q14": {
    "field": "10",
-   "topic": "SMTP 送信時の利用者認証"
+   "topic": "SMTP-AUTH"
   },
   "ipa:2022r04a:sc:am2:q15": {
    "field": "10",
-   "topic": "SPFレコードをDNSに登録する"
+   "topic": "SPFレコードのDNS登録"
   },
   "ipa:2022r04a:sc:am2:q16": {
    "field": "10",
-   "topic": "暗号化プロトコルの公開鍵単位"
+   "topic": "メール暗号化の鍵管理単位"
   },
   "ipa:2022r04a:sc:am2:q17": {
    "field": "10",
-   "topic": "同一AP内での通信遮断"
+   "topic": "無線端末間通信の遮断"
   },
   "ipa:2022r04a:sc:am2:q18": {
    "field": "10",
-   "topic": "IPv6 ヘッダー構造の特徴"
+   "topic": "IPv6ヘッダーの構造"
   },
   "ipa:2022r04a:sc:am2:q19": {
    "field": "10",
-   "topic": "クラスD IP アドレスの用途"
+   "topic": "クラスDマルチキャスト"
   },
   "ipa:2022r04a:sc:am2:q20": {
    "field": "10",
-   "topic": "仮想ルーティング冗長化プロトコル"
+   "topic": "VRRPによるゲートウェイ冗長化"
   },
   "ipa:2022r04a:sc:am2:q21": {
    "field": "02",
-   "topic": "LEFT OUTER JOIN の結合結果"
+   "topic": "LEFT OUTER JOINの結果"
   },
   "ipa:2022r04a:sc:am2:q22": {
-   "field": "05",
-   "topic": "判定条件網羅のテストケース"
+   "field": "02",
+   "topic": "判定条件網羅"
   },
   "ipa:2022r04a:sc:am2:q23": {
-   "field": "05",
-   "topic": "SD メモリカードの著作権保護技術"
+   "field": "08",
+   "topic": "CPRMによる著作権保護"
   },
   "ipa:2022r04a:sc:am2:q24": {
    "field": "14",
-   "topic": "投資利益率の計算"
+   "topic": "投資利益率の比較"
   },
   "ipa:2022r04a:sc:am2:q25": {
    "field": "16",
-   "topic": "SaaS 環境での監査権限"
+   "topic": "SaaS利用者IDのアクセス制御監査"
   },
   "ipa:2021r03h:sc:am2:q01": {
    "field": "11",
-   "topic": "リフレクタ攻撃に悪用されるサービス"
+   "topic": "リフレクタ攻撃"
   },
   "ipa:2021r03h:sc:am2:q02": {
    "field": "11",
-   "topic": "デジタル証明書の失効情報確認"
+   "topic": "証明書失効確認"
   },
   "ipa:2021r03h:sc:am2:q03": {
    "field": "11",
-   "topic": "ハッシュ関数の衝突発見困難性"
+   "topic": "ハッシュ衝突発見困難性"
   },
   "ipa:2021r03h:sc:am2:q04": {
    "field": "11",
-   "topic": "ICMP エコー要求の反射"
+   "topic": "Smurf攻撃"
   },
   "ipa:2021r03h:sc:am2:q05": {
    "field": "11",
-   "topic": "暗号化処理時の物理量測定による推定"
+   "topic": "サイドチャネル攻撃"
   },
   "ipa:2021r03h:sc:am2:q06": {
    "field": "11",
-   "topic": "ステートフルバケットインスペクション"
+   "topic": "ステートフル検査"
   },
   "ipa:2021r03h:sc:am2:q07": {
    "field": "11",
-   "topic": "AES の鍵長条件"
+   "topic": "AES鍵長"
   },
   "ipa:2021r03h:sc:am2:q08": {
    "field": "11",
-   "topic": "製品固有の脆弱性識別"
+   "topic": "CVE識別子"
   },
   "ipa:2021r03h:sc:am2:q09": {
    "field": "11",
-   "topic": "標的型攻撃情報の共有"
+   "topic": "サイバー攻撃情報共有"
   },
   "ipa:2021r03h:sc:am2:q10": {
    "field": "11",
-   "topic": "不正な証明書の発行防止"
+   "topic": "CAAレコード"
   },
   "ipa:2021r03h:sc:am2:q11": {
    "field": "11",
-   "topic": "クラウド利用状況の可視化"
+   "topic": "CASB"
   },
   "ipa:2021r03h:sc:am2:q12": {
    "field": "11",
-   "topic": "Web 攻撃と対策の組合せ"
+   "topic": "Web脆弱性対策"
   },
   "ipa:2021r03h:sc:am2:q13": {
    "field": "11",
-   "topic": "実行時の振る舞いに基づく検出"
+   "topic": "ビヘイビア法"
   },
   "ipa:2021r03h:sc:am2:q14": {
-   "field": "10",
-   "topic": "BGPフローマルチキャスト"
+   "field": "11",
+   "topic": "OP25B"
   },
   "ipa:2021r03h:sc:am2:q15": {
-   "field": "10",
-   "topic": "HTTP を HTTPS に強制する"
+   "field": "11",
+   "topic": "HSTS"
   },
   "ipa:2021r03h:sc:am2:q16": {
-   "field": "10",
-   "topic": "VDI サーバのプロキシ機能"
+   "field": "11",
+   "topic": "VDIによる分離"
   },
   "ipa:2021r03h:sc:am2:q17": {
    "field": "10",
-   "topic": "WPA 認証方式の名称"
+   "topic": "Enhanced Open"
   },
   "ipa:2021r03h:sc:am2:q18": {
    "field": "10",
-   "topic": "ネットワーク機能の仮想化"
+   "topic": "NFV"
   },
   "ipa:2021r03h:sc:am2:q19": {
    "field": "10",
    "topic": "リンクアグリゲーション"
   },
   "ipa:2021r03h:sc:am2:q20": {
-   "field": "03",
+   "field": "10",
    "topic": "ループバックアドレス"
   },
   "ipa:2021r03h:sc:am2:q21": {
    "field": "09",
-   "topic": "ロック順序の統一"
+   "topic": "デッドロック回避"
   },
   "ipa:2021r03h:sc:am2:q22": {
    "field": "12",
-   "topic": "JIS X 25010 の品質特性定義"
+   "topic": "ソフトウェア品質特性"
   },
   "ipa:2021r03h:sc:am2:q23": {
-   "field": "12",
-   "topic": "実装前のテスト記述"
+   "field": "13",
+   "topic": "テスト駆動開発"
   },
   "ipa:2021r03h:sc:am2:q24": {
-   "field": "12",
-   "topic": "データベースの障害復旧手法"
+   "field": "13",
+   "topic": "ロールフォワード"
   },
   "ipa:2021r03h:sc:am2:q25": {
-   "field": "12",
-   "topic": "開発後の試験実施が不適切"
+   "field": "16",
+   "topic": "開発時のセキュリティ監査"
   },
   "ipa:2021r03a:sc:am2:q01": {
    "field": "11",
@@ -5164,67 +5186,67 @@
   },
   "ipa:2021r03a:sc:am2:q02": {
    "field": "11",
-   "topic": "NTLM ハッシュ値の再利用"
+   "topic": "Pass the Hash"
   },
   "ipa:2021r03a:sc:am2:q03": {
    "field": "11",
-   "topic": "量子計算攻撃への耐性を持つ暗号"
+   "topic": "耐量子計算機暗号"
   },
   "ipa:2021r03a:sc:am2:q04": {
    "field": "11",
-   "topic": "IdP が SP の要求で認証を行う"
+   "topic": "SAML認証"
   },
   "ipa:2021r03a:sc:am2:q05": {
    "field": "11",
-   "topic": "サイバー攻撃の段階的プロセス"
+   "topic": "サイバーキルチェーン"
   },
   "ipa:2021r03a:sc:am2:q06": {
    "field": "11",
-   "topic": "通信状態の保持によるフィルタリング"
+   "topic": "ステートフル検査"
   },
   "ipa:2021r03a:sc:am2:q07": {
    "field": "11",
-   "topic": "暗号モジュールのセキュリティ要件"
+   "topic": "FIPS 140-3"
   },
   "ipa:2021r03a:sc:am2:q08": {
    "field": "11",
-   "topic": "失効証明書情報の公開"
+   "topic": "証明書失効リスト"
   },
   "ipa:2021r03a:sc:am2:q09": {
    "field": "11",
-   "topic": "クラウドサービス固有の管理策"
+   "topic": "クラウド情報セキュリティ管理策"
   },
   "ipa:2021r03a:sc:am2:q10": {
    "field": "11",
-   "topic": "HTTPS 接続時の Cookie 送信制限"
+   "topic": "CookieのSecure属性"
   },
   "ipa:2021r03a:sc:am2:q11": {
    "field": "11",
-   "topic": "Telnet 初期パスワードの脆弱性"
+   "topic": "Telnetと初期パスワード"
   },
   "ipa:2021r03a:sc:am2:q12": {
    "field": "11",
-   "topic": "揮発性データの保全優先度"
+   "topic": "デジタル証拠の保全順序"
   },
   "ipa:2021r03a:sc:am2:q13": {
    "field": "11",
-   "topic": "サイドチャネル攻撃"
+   "topic": "故障利用攻撃"
   },
   "ipa:2021r03a:sc:am2:q14": {
    "field": "11",
-   "topic": "不正ツールを隠す機能"
+   "topic": "ルートキット"
   },
   "ipa:2021r03a:sc:am2:q15": {
-   "field": "11",
-   "topic": "無線LAN暗号化規格"
+   "field": "10",
+   "topic": "WPA3-Enterprise"
   },
   "ipa:2021r03a:sc:am2:q16": {
-   "field": "11",
-   "topic": "デジタル証明書による相互認証"
+   "field": "10",
+   "topic": "EAP-TLS相互認証"
   },
   "ipa:2021r03a:sc:am2:q17": {
    "field": "10",
-   "topic": "TLS 1.3 の暗号スイート仕様"
+   "topic": "TLS 1.3暗号スイート"
   },
   "ipa:2021r03a:sc:am2:q18": {
    "field": "10",
@@ -5232,67 +5254,67 @@
   },
   "ipa:2021r03a:sc:am2:q19": {
    "field": "10",
-   "topic": "イーサネットのコリジョンとブロードキャスト"
+   "topic": "ルータの境界制御"
   },
   "ipa:2021r03a:sc:am2:q20": {
    "field": "10",
-   "topic": "サブネット化後のホスト数"
+   "topic": "サブネットのホスト数"
   },
   "ipa:2021r03a:sc:am2:q21": {
    "field": "09",
-   "topic": "参照制約による行削除拒否"
+   "topic": "外部キーの参照制約"
   },
   "ipa:2021r03a:sc:am2:q22": {
    "field": "12",
-   "topic": "適応型ソフトウェアテスト"
+   "topic": "探索的テスト"
   },
   "ipa:2021r03a:sc:am2:q23": {
    "field": "12",
-   "topic": "Blu-ray Disc の暗号化規格"
+   "topic": "Blu-rayのAACS"
   },
   "ipa:2021r03a:sc:am2:q24": {
    "field": "12",
-   "topic": "障害発生時の安全な停止"
+   "topic": "フェールソフト"
   },
   "ipa:2021r03a:sc:am2:q25": {
-   "field": "15",
-   "topic": "事業継続計画（BCP）"
+   "field": "16",
+   "topic": "クラウド事業者の継続性監査"
   },
   "ipa:2020r02o:sc:am2:q01": {
    "field": "11",
-   "topic": "OS コマンドインジェクション"
+   "topic": "OSコマンドインジェクション"
   },
   "ipa:2020r02o:sc:am2:q02": {
    "field": "11",
-   "topic": "シングルサインオンおよび属性共有"
+   "topic": "SAMLによる属性連携"
   },
   "ipa:2020r02o:sc:am2:q03": {
    "field": "11",
-   "topic": "脆弱性を悪用する攻撃コード"
+   "topic": "エクスプロイトコード"
   },
   "ipa:2020r02o:sc:am2:q04": {
    "field": "11",
-   "topic": "物理量から秘密情報を得る攻撃"
+   "topic": "サイドチャネル攻撃"
   },
   "ipa:2020r02o:sc:am2:q05": {
    "field": "11",
-   "topic": "ブロックチェーンの仕組み"
+   "topic": "ブロックチェーンとハッシュ"
   },
   "ipa:2020r02o:sc:am2:q06": {
    "field": "11",
-   "topic": "IoT 機器の脆弱性対策"
+   "topic": "NOTICEのIoT調査"
   },
   "ipa:2020r02o:sc:am2:q07": {
    "field": "11",
-   "topic": "産業社会のリスク対応モデル構築"
+   "topic": "サイバー・フィジカル対策"
   },
   "ipa:2020r02o:sc:am2:q08": {
    "field": "11",
-   "topic": "暗号技術の検討と国際競争力向上"
+   "topic": "CRYPTRECの活動"
   },
   "ipa:2020r02o:sc:am2:q09": {
    "field": "11",
-   "topic": "本人確認情報の入力と検証"
+   "topic": "3Dセキュア認証"
   },
   "ipa:2020r02o:sc:am2:q10": {
    "field": "11",
@@ -5300,235 +5322,235 @@
   },
   "ipa:2020r02o:sc:am2:q11": {
    "field": "11",
-   "topic": "クラウドサービスモデルの責任分界点"
+   "topic": "クラウド責任分界"
   },
   "ipa:2020r02o:sc:am2:q12": {
    "field": "11",
-   "topic": "Cookie の Secure 属性の意味"
+   "topic": "CookieのSecure属性"
   },
   "ipa:2020r02o:sc:am2:q13": {
    "field": "11",
-   "topic": "デジタルフォレンジックの定義"
+   "topic": "ディジタルフォレンジックス"
   },
   "ipa:2020r02o:sc:am2:q14": {
    "field": "10",
-   "topic": "通信経路の再定義"
+   "topic": "FWフィルタリングルール"
   },
   "ipa:2020r02o:sc:am2:q15": {
    "field": "10",
-   "topic": "DNS レコード改ざんの検証"
+   "topic": "DNSSECによる応答検証"
   },
   "ipa:2020r02o:sc:am2:q16": {
    "field": "10",
-   "topic": "SMTP 送信時のユーザー認証"
+   "topic": "SMTP-AUTH"
   },
   "ipa:2020r02o:sc:am2:q17": {
    "field": "10",
-   "topic": "スパムフィルタリング"
+   "topic": "Outbound Port 25 Blocking"
   },
   "ipa:2020r02o:sc:am2:q18": {
    "field": "10",
-   "topic": "DHCP初期ブロードキャスト宛先"
+   "topic": "DHCP初回問合せ"
   },
   "ipa:2020r02o:sc:am2:q19": {
    "field": "10",
-   "topic": "認証・課信情報のリモートアクセス"
+   "topic": "RADIUS"
   },
   "ipa:2020r02o:sc:am2:q20": {
    "field": "10",
-   "topic": "スパニングツリープロトコル"
+   "topic": "スパニングツリー"
   },
   "ipa:2020r02o:sc:am2:q21": {
    "field": "09",
-   "topic": "ACID 特性の耐久性"
+   "topic": "コミット完了条件"
   },
   "ipa:2020r02o:sc:am2:q22": {
-   "field": "09",
-   "topic": "ベールソナ"
+   "field": "12",
+   "topic": "ペルソナ"
   },
   "ipa:2020r02o:sc:am2:q23": {
    "field": "13",
-   "topic": "イテレーション終了時"
+   "topic": "ふりかえりの時期"
   },
   "ipa:2020r02o:sc:am2:q24": {
    "field": "14",
-   "topic": "総所有費用の比較"
+   "topic": "TCO比較"
   },
   "ipa:2020r02o:sc:am2:q25": {
    "field": "16",
-   "topic": "個人情報管理台帳の見直し頻度"
+   "topic": "個人情報台帳の監査"
   },
   "ipa:2019r01a:sc:am2:q01": {
    "field": "11",
-   "topic": "FIDO UAF における生体認証と秘密鍵"
+   "topic": "FIDO UAF認証"
   },
   "ipa:2019r01a:sc:am2:q02": {
    "field": "11",
-   "topic": "電磁波測定による攻撃"
+   "topic": "サイドチャネル攻撃"
   },
   "ipa:2019r01a:sc:am2:q03": {
    "field": "11",
-   "topic": "本人確認と証明書発行指示"
+   "topic": "VAの役割"
   },
   "ipa:2019r01a:sc:am2:q04": {
    "field": "11",
-   "topic": "XML デジタル署名の特徴"
+   "topic": "XMLディジタル署名"
   },
   "ipa:2019r01a:sc:am2:q05": {
    "field": "11",
-   "topic": "過去の通信履歴に基づくフィルタリング"
+   "topic": "動的パケットフィルタリング"
   },
   "ipa:2019r01a:sc:am2:q06": {
    "field": "11",
-   "topic": "失効証明書情報の公開"
+   "topic": "証明書失効リスト"
   },
   "ipa:2019r01a:sc:am2:q07": {
    "field": "11",
-   "topic": "戦略目的達成の評価"
+   "topic": "情報セキュリティガバナンス"
   },
   "ipa:2019r01a:sc:am2:q08": {
    "field": "11",
-   "topic": "CRYPTREC 暗号リストの構成"
+   "topic": "CRYPTREC暗号リスト"
   },
   "ipa:2019r01a:sc:am2:q09": {
    "field": "11",
-   "topic": "脆弱性深刻度評価基準"
+   "topic": "CVSS"
   },
   "ipa:2019r01a:sc:am2:q10": {
    "field": "11",
-   "topic": "Bluetooth 脆弱性悪用の総称"
+   "topic": "BlueBorne"
   },
   "ipa:2019r01a:sc:am2:q11": {
    "field": "11",
-   "topic": "secure 属性の有効範囲"
+   "topic": "CookieのSecure属性"
   },
   "ipa:2019r01a:sc:am2:q12": {
    "field": "11",
-   "topic": "電子メールの改ざん防止"
+   "topic": "DKIM"
   },
   "ipa:2019r01a:sc:am2:q13": {
    "field": "11",
-   "topic": "SYN Flood と HTTP POST Flood"
+   "topic": "マルチベクトル型DDoS攻撃"
   },
   "ipa:2019r01a:sc:am2:q14": {
    "field": "11",
-   "topic": "通信データの機密性と完全性の保護"
+   "topic": "常時TLSの効果"
   },
   "ipa:2019r01a:sc:am2:q15": {
    "field": "11",
-   "topic": "脆弱性悪用の自動化ツール"
+   "topic": "Exploit Kit"
   },
   "ipa:2019r01a:sc:am2:q16": {
    "field": "11",
-   "topic": "デジタル証明書による相互認証"
+   "topic": "EAP-TLS相互認証"
   },
   "ipa:2019r01a:sc:am2:q17": {
    "field": "11",
-   "topic": "SQL インジェクション対策"
+   "topic": "SQLインジェクション対策"
   },
   "ipa:2019r01a:sc:am2:q18": {
    "field": "10",
-   "topic": "DNS応答の正当性確認"
+   "topic": "DNSSEC"
   },
   "ipa:2019r01a:sc:am2:q19": {
    "field": "10",
-   "topic": "IP フラグメントの再構築"
+   "topic": "IPパケットの分割と再構築"
   },
   "ipa:2019r01a:sc:am2:q20": {
    "field": "10",
-   "topic": "TCP の機能と特徴"
+   "topic": "TCPの再送制御"
   },
   "ipa:2019r01a:sc:am2:q21": {
-   "field": "09",
-   "topic": "ドキュメント型データベース"
+   "field": "02",
+   "topic": "ドキュメント型DB"
   },
   "ipa:2019r01a:sc:am2:q22": {
-   "field": "12",
-   "topic": "状態遷移図の欠落部分"
+   "field": "02",
+   "topic": "状態遷移図"
   },
   "ipa:2019r01a:sc:am2:q23": {
-   "field": "17",
-   "topic": "他社サービスを活用した統合"
+   "field": "02",
+   "topic": "Webマッシュアップ"
   },
   "ipa:2019r01a:sc:am2:q24": {
-   "field": "17",
-   "topic": "制御プログラムの障害時の安全停止"
+   "field": "04",
+   "topic": "フェールソフト"
   },
   "ipa:2019r01a:sc:am2:q25": {
-   "field": "18",
-   "topic": "本番移行計画の策定"
+   "field": "16",
+   "topic": "本番移行リスクの監査"
   },
   "ipa:2019h31h:sc:am2:q01": {
    "field": "11",
-   "topic": "失効した証明書のシリアル番号"
+   "topic": "証明書失効リスト"
   },
   "ipa:2019h31h:sc:am2:q02": {
    "field": "11",
-   "topic": "デジタル証明書の失効情報確認"
+   "topic": "OCSPによる失効確認"
   },
   "ipa:2019h31h:sc:am2:q03": {
    "field": "11",
-   "topic": "シングルサインオン規格"
+   "topic": "SAML"
   },
   "ipa:2019h31h:sc:am2:q04": {
    "field": "11",
-   "topic": "ハッシュ関数の衝突発見困難性"
+   "topic": "ハッシュ衝突発見困難性"
   },
   "ipa:2019h31h:sc:am2:q05": {
    "field": "11",
-   "topic": "計算資源の不正利用"
+   "topic": "クリプトジャッキング"
   },
   "ipa:2019h31h:sc:am2:q06": {
    "field": "11",
-   "topic": "ICMP エコー要求の増幅"
+   "topic": "Smurf攻撃"
   },
   "ipa:2019h31h:sc:am2:q07": {
    "field": "11",
-   "topic": "暗号化処理時の消費電力測定による推定"
+   "topic": "サイドチャネル攻撃"
   },
   "ipa:2019h31h:sc:am2:q08": {
    "field": "11",
-   "topic": "データの改ざん検知"
+   "topic": "トランザクション署名"
   },
   "ipa:2019h31h:sc:am2:q09": {
    "field": "11",
-   "topic": "CRYPTREC 暗号リストの構成"
+   "topic": "CRYPTREC暗号リスト"
   },
   "ipa:2019h31h:sc:am2:q10": {
    "field": "11",
-   "topic": "クロスサイトリクエストフォージェリ"
+   "topic": "CSRF対策"
   },
   "ipa:2019h31h:sc:am2:q11": {
-   "field": "10",
-   "topic": "DNS ID のランダム化"
+   "field": "11",
+   "topic": "DNSキャッシュポイズニング"
   },
   "ipa:2019h31h:sc:am2:q12": {
-   "field": "10",
-   "topic": "ブロードキャストドメインの分割"
+   "field": "11",
+   "topic": "VLANによる分割"
   },
   "ipa:2019h31h:sc:am2:q13": {
-   "field": "10",
-   "topic": "無線 LAN のセキュリティ規格"
+   "field": "11",
+   "topic": "WPA2-Enterprise認証"
   },
   "ipa:2019h31h:sc:am2:q14": {
-   "field": "10",
-   "topic": "BGPフローマルチキャスト"
+   "field": "11",
+   "topic": "OP25B"
   },
   "ipa:2019h31h:sc:am2:q15": {
-   "field": "10",
-   "topic": "SPFレコードのDNS登録"
+   "field": "11",
+   "topic": "SPFレコード"
   },
   "ipa:2019h31h:sc:am2:q16": {
-   "field": "10",
-   "topic": "VDI サーバのプロキシ機能"
+   "field": "11",
+   "topic": "VDIによる分離"
   },
   "ipa:2019h31h:sc:am2:q17": {
-   "field": "10",
-   "topic": "ステートフルインスペクション"
+   "field": "11",
+   "topic": "ステートフル検査"
   },
   "ipa:2019h31h:sc:am2:q18": {
    "field": "10",
-   "topic": "キャリア検出不能による衝突"
+   "topic": "隠れ端末問題"
   },
   "ipa:2019h31h:sc:am2:q19": {
    "field": "10",
@@ -5536,43 +5558,43 @@
   },
   "ipa:2019h31h:sc:am2:q20": {
    "field": "10",
-   "topic": "SNMPv3 Trap PDU"
+   "topic": "SNMPトラップ"
   },
   "ipa:2019h31h:sc:am2:q21": {
-   "field": "01",
-   "topic": "参照制約による行削除拒否"
+   "field": "02",
+   "topic": "参照制約"
   },
   "ipa:2019h31h:sc:am2:q22": {
-   "field": "04",
-   "topic": "負荷テスト"
+   "field": "02",
+   "topic": "ファジング"
   },
   "ipa:2019h31h:sc:am2:q23": {
-   "field": "04",
-   "topic": "公開サービスの組み合わせ開発"
+   "field": "02",
+   "topic": "マッシュアップ"
   },
   "ipa:2019h31h:sc:am2:q24": {
-   "field": "04",
-   "topic": "フルバックアップ時間"
+   "field": "09",
+   "topic": "バックアップ間隔と復旧"
   },
   "ipa:2019h31h:sc:am2:q25": {
    "field": "16",
-   "topic": "監査プロセスの記録"
+   "topic": "監査調書"
   },
   "ipa:2018h30h:sc:am2:q01": {
    "field": "11",
-   "topic": "CVSS v3 基本評価基準"
+   "topic": "CVSS基本評価基準"
   },
   "ipa:2018h30h:sc:am2:q02": {
    "field": "11",
-   "topic": "OS コマンドインジェクション"
+   "topic": "OSコマンドインジェクション"
   },
   "ipa:2018h30h:sc:am2:q03": {
    "field": "11",
-   "topic": "デジタル署名の特徴"
+   "topic": "XMLディジタル署名"
   },
   "ipa:2018h30h:sc:am2:q04": {
    "field": "11",
-   "topic": "脆弱性を悪用する攻撃コード"
+   "topic": "エクスプロイトコード"
   },
   "ipa:2018h30h:sc:am2:q05": {
    "field": "11",
@@ -5580,47 +5602,47 @@
   },
   "ipa:2018h30h:sc:am2:q06": {
    "field": "11",
-   "topic": "過去の通信履歴に基づくフィルタリング"
+   "topic": "ダイナミックパケットフィルタリング"
   },
   "ipa:2018h30h:sc:am2:q07": {
    "field": "11",
-   "topic": "デジタル署名の鍵"
+   "topic": "ディジタル署名の秘密鍵"
   },
   "ipa:2018h30h:sc:am2:q08": {
    "field": "11",
-   "topic": "失効証明書情報の登録"
+   "topic": "証明書失効リスト"
   },
   "ipa:2018h30h:sc:am2:q09": {
    "field": "11",
-   "topic": "虹彩認証のパターン更新不要"
+   "topic": "認証デバイス"
   },
   "ipa:2018h30h:sc:am2:q10": {
    "field": "11",
-   "topic": "標的型攻撃情報の共有"
+   "topic": "サイバー攻撃情報共有"
   },
   "ipa:2018h30h:sc:am2:q11": {
    "field": "11",
-   "topic": "HTTPS 時の Cookie 送信制限"
+   "topic": "CookieのSecure属性"
   },
   "ipa:2018h30h:sc:am2:q12": {
    "field": "11",
-   "topic": "電子メールの改ざん防止"
+   "topic": "DKIM"
   },
   "ipa:2018h30h:sc:am2:q13": {
    "field": "11",
-   "topic": "タイミング攻撃の原理"
+   "topic": "テンペスト攻撃"
   },
   "ipa:2018h30h:sc:am2:q14": {
    "field": "11",
-   "topic": "マルウェア感染拡大防止策"
+   "topic": "ダウンローダ感染対策"
   },
   "ipa:2018h30h:sc:am2:q15": {
    "field": "11",
-   "topic": "ルートキットの機能"
+   "topic": "ルートキット"
   },
   "ipa:2018h30h:sc:am2:q16": {
    "field": "11",
-   "topic": "DNS レコード改ざんの検証"
+   "topic": "DNSSEC"
   },
   "ipa:2018h30h:sc:am2:q17": {
    "field": "11",
@@ -5628,103 +5650,103 @@
   },
   "ipa:2018h30h:sc:am2:q18": {
    "field": "10",
-   "topic": "ICMP メッセージ識別方法"
+   "topic": "ICMP識別情報"
   },
   "ipa:2018h30h:sc:am2:q19": {
-   "field": "03",
-   "topic": "トランクポート"
+   "field": "10",
+   "topic": "802.1Qトランクポート"
   },
   "ipa:2018h30h:sc:am2:q20": {
-   "field": "05",
-   "topic": "HTTP 拡張によるファイル管理"
+   "field": "10",
+   "topic": "WebDAV"
   },
   "ipa:2018h30h:sc:am2:q21": {
    "field": "09",
-   "topic": "ACID 特性の原子性"
+   "topic": "トランザクションのコミット"
   },
   "ipa:2018h30h:sc:am2:q22": {
    "field": "12",
-   "topic": "オブジェクト間の時間的相互作用"
+   "topic": "UMLシーケンス図"
   },
   "ipa:2018h30h:sc:am2:q23": {
-   "field": "12",
-   "topic": "実装前のテスト作成"
+   "field": "13",
+   "topic": "テスト駆動開発"
   },
   "ipa:2018h30h:sc:am2:q24": {
-   "field": "12",
-   "topic": "ITサービスの可用性の計算"
+   "field": "15",
+   "topic": "ITサービス可用性計算"
   },
   "ipa:2018h30h:sc:am2:q25": {
-   "field": "12",
-   "topic": "特権IDによる直接修正"
+   "field": "16",
+   "topic": "データベース直接修正監査"
   },
   "ipa:2018h30a:sc:am2:q01": {
    "field": "11",
-   "topic": "AES の鍵長と段数の関係"
+   "topic": "AESの鍵長と段数"
   },
   "ipa:2018h30a:sc:am2:q02": {
    "field": "11",
-   "topic": "製品固有の脆弱性識別"
+   "topic": "CVE識別子"
   },
   "ipa:2018h30a:sc:am2:q03": {
    "field": "11",
-   "topic": "ブロックチェーンの仕組み"
+   "topic": "ブロックチェーンのハッシュ"
   },
   "ipa:2018h30a:sc:am2:q04": {
    "field": "11",
-   "topic": "DNSリクエストによる帯域消費"
+   "topic": "マルチベクトル型DDoS"
   },
   "ipa:2018h30a:sc:am2:q05": {
    "field": "11",
-   "topic": "暗号モジュールのセキュリティ要件"
+   "topic": "FIPS PUB 140-2"
   },
   "ipa:2018h30a:sc:am2:q06": {
    "field": "11",
-   "topic": "サイバー攻撃から企業を守る 3 原則"
+   "topic": "サイバー経営ガイドライン"
   },
   "ipa:2018h30a:sc:am2:q07": {
    "field": "11",
-   "topic": "UDP リフレクタ攻撃"
+   "topic": "DNSリフレクタ攻撃"
   },
   "ipa:2018h30a:sc:am2:q08": {
    "field": "11",
-   "topic": "EDSA認証の適用範囲と評価項目"
+   "topic": "EDSA認証の評価対象"
   },
   "ipa:2018h30a:sc:am2:q09": {
    "field": "11",
-   "topic": "ワンタイムパスワードの採用"
+   "topic": "MITB対策と取引署名"
   },
   "ipa:2018h30a:sc:am2:q10": {
    "field": "11",
-   "topic": "クラウドサービスモデルの責任分界点"
+   "topic": "クラウド責任分界"
   },
   "ipa:2018h30a:sc:am2:q11": {
    "field": "11",
-   "topic": "Mirai の動作と感染経路"
+   "topic": "Miraiの感染・攻撃動作"
   },
   "ipa:2018h30a:sc:am2:q12": {
    "field": "11",
-   "topic": "HTTP Strict Transport Security"
+   "topic": "HSTSのHTTPS強制"
   },
   "ipa:2018h30a:sc:am2:q13": {
    "field": "11",
-   "topic": "OS コマンドインジェクション"
+   "topic": "OSコマンドインジェクション"
   },
   "ipa:2018h30a:sc:am2:q14": {
    "field": "11",
-   "topic": "SMTP 送信時のユーザー認証"
+   "topic": "SMTP-AUTH認証"
   },
   "ipa:2018h30a:sc:am2:q15": {
    "field": "11",
-   "topic": "TLS におけるディジタル証明書の用途"
+   "topic": "TLSクライアント証明書"
   },
   "ipa:2018h30a:sc:am2:q16": {
    "field": "11",
-   "topic": "S/MIME の公開鍵単位"
+   "topic": "メール暗号化の鍵単位"
   },
   "ipa:2018h30a:sc:am2:q17": {
    "field": "10",
-   "topic": "アクセスポイントの認証機能"
+   "topic": "IEEE 802.1XとRADIUS"
   },
   "ipa:2018h30a:sc:am2:q18": {
    "field": "10",
@@ -5732,79 +5754,79 @@
   },
   "ipa:2018h30a:sc:am2:q19": {
    "field": "10",
-   "topic": "マルチキャストIPアドレス"
+   "topic": "クラスDマルチキャスト"
   },
   "ipa:2018h30a:sc:am2:q20": {
    "field": "10",
-   "topic": "IEEE 802.11n/ac の周波数帯"
+   "topic": "無線LANの周波数帯"
   },
   "ipa:2018h30a:sc:am2:q21": {
-   "field": "05",
-   "topic": "ビューとGRANTによる権限付与"
+   "field": "09",
+   "topic": "ビューとSELECT権限"
   },
   "ipa:2018h30a:sc:am2:q22": {
    "field": "12",
-   "topic": "ボトムアップテスト"
+   "topic": "結合テスト方式"
   },
   "ipa:2018h30a:sc:am2:q23": {
    "field": "12",
-   "topic": "SOA における疎結合の重要性"
+   "topic": "SOAの疎結合設計"
   },
   "ipa:2018h30a:sc:am2:q24": {
-   "field": "12",
-   "topic": "変更要求の影響評価"
+   "field": "15",
+   "topic": "サービスの変更影響評価"
   },
   "ipa:2018h30a:sc:am2:q25": {
    "field": "16",
-   "topic": "IT 保証業務の三当事者"
+   "topic": "保証業務の三当事者"
   },
   "ipa:2017h29h:sc:am2:q01": {
    "field": "11",
-   "topic": "AES の鍵長と段数の関係"
+   "topic": "AESの鍵長と段数"
   },
   "ipa:2017h29h:sc:am2:q02": {
    "field": "11",
-   "topic": "SSL/TLS のダウングレード"
+   "topic": "SSL/TLSダウングレード攻撃"
   },
   "ipa:2017h29h:sc:am2:q03": {
    "field": "11",
-   "topic": "物理量から機密情報を得る攻撃"
+   "topic": "サイドチャネル攻撃"
   },
   "ipa:2017h29h:sc:am2:q04": {
    "field": "11",
-   "topic": "ハードウェアランダム数値発生"
+   "topic": "TPMの鍵ペア生成"
   },
   "ipa:2017h29h:sc:am2:q05": {
    "field": "11",
-   "topic": "Cookieのsecure属性がない"
+   "topic": "セッションID固定化"
   },
   "ipa:2017h29h:sc:am2:q06": {
    "field": "11",
-   "topic": "DNSキャッシュポイズニング"
+   "topic": "DNS水責め攻撃"
   },
   "ipa:2017h29h:sc:am2:q07": {
    "field": "11",
-   "topic": "暗号モジュールのセキュリティ要件"
+   "topic": "FIPS 140-2"
   },
   "ipa:2017h29h:sc:am2:q08": {
    "field": "11",
-   "topic": "クラウドサービスモデルの責任共有"
+   "topic": "クラウドの責任分界"
   },
   "ipa:2017h29h:sc:am2:q09": {
    "field": "11",
-   "topic": "リスク回避の具体例"
+   "topic": "リスク回避"
   },
   "ipa:2017h29h:sc:am2:q10": {
    "field": "11",
-   "topic": "製品固有の脆弱性を識別するID"
+   "topic": "CVE識別子"
   },
   "ipa:2017h29h:sc:am2:q11": {
    "field": "11",
-   "topic": "トランザクション署名"
+   "topic": "MITB対策と取引署名"
   },
   "ipa:2017h29h:sc:am2:q12": {
    "field": "11",
-   "topic": "OS コマンドインジェクション"
+   "topic": "OSコマンドインジェクション"
   },
   "ipa:2017h29h:sc:am2:q13": {
    "field": "11",
@@ -5812,79 +5834,79 @@
   },
   "ipa:2017h29h:sc:am2:q14": {
    "field": "11",
-   "topic": "OAuth2.0のトークン授受フロー"
+   "topic": "OAuthのアクセストークン"
   },
   "ipa:2017h29h:sc:am2:q15": {
-   "field": "10",
-   "topic": "BGPフローマルチキャスト"
+   "field": "11",
+   "topic": "OP25B"
   },
   "ipa:2017h29h:sc:am2:q16": {
-   "field": "10",
-   "topic": "実行環境のリソース制限"
+   "field": "11",
+   "topic": "サンドボックス"
   },
   "ipa:2017h29h:sc:am2:q17": {
-   "field": "10",
-   "topic": "アクセスポイントにサプリカントとRADIUSクライアント"
+   "field": "11",
+   "topic": "IEEE 802.1XとRADIUS"
   },
   "ipa:2017h29h:sc:am2:q18": {
-   "field": "10",
-   "topic": "SYN Flood 攻撃"
+   "field": "11",
+   "topic": "ICMP Flood攻撃"
   },
   "ipa:2017h29h:sc:am2:q19": {
    "field": "10",
-   "topic": "ケーブル接続端子の自動切り替え"
+   "topic": "Auto MDI/MDI-X"
   },
   "ipa:2017h29h:sc:am2:q20": {
    "field": "10",
-   "topic": "CSMA/CA"
+   "topic": "無線LANのアクセス制御"
   },
   "ipa:2017h29h:sc:am2:q21": {
-   "field": "10",
-   "topic": "GRANT OPTION の意味"
+   "field": "05",
+   "topic": "GRANTと権限付与"
   },
   "ipa:2017h29h:sc:am2:q22": {
-   "field": "01",
-   "topic": "JIS X 25010:2013 の品質特性"
+   "field": "05",
+   "topic": "ソフトウェア品質特性"
   },
   "ipa:2017h29h:sc:am2:q23": {
    "field": "08",
-   "topic": "HDMI 経由の複製防止規格"
+   "topic": "DTCP-IP"
   },
   "ipa:2017h29h:sc:am2:q24": {
-   "field": "12",
-   "topic": "フルバックアップ時間の増加"
+   "field": "09",
+   "topic": "フルバックアップ間隔と復旧"
   },
   "ipa:2017h29h:sc:am2:q25": {
    "field": "16",
-   "topic": "IT 保証業務の三当事者"
+   "topic": "IT保証業務の三当事者"
   },
   "ipa:2017h29a:sc:am2:q01": {
    "field": "11",
-   "topic": "失効した証明書のシリアル番号"
+   "topic": "証明書失効リスト"
   },
   "ipa:2017h29a:sc:am2:q02": {
    "field": "11",
-   "topic": "デジタル証明書の失効情報確認"
+   "topic": "証明書失効確認"
   },
   "ipa:2017h29a:sc:am2:q03": {
    "field": "11",
-   "topic": "シングルサインオン規格"
+   "topic": "認証情報交換標準"
   },
   "ipa:2017h29a:sc:am2:q04": {
    "field": "11",
-   "topic": "ハッシュ関数の衝突発見困難性"
+   "topic": "ハッシュ衝突困難性"
   },
   "ipa:2017h29a:sc:am2:q05": {
    "field": "11",
-   "topic": "脆弱性を悪用するコード"
+   "topic": "エクスプロイトコード"
   },
   "ipa:2017h29a:sc:am2:q06": {
    "field": "11",
-   "topic": "DNS 問い合わせポート番号のランダム化"
+   "topic": "DNSキャッシュ汚染対策"
   },
   "ipa:2017h29a:sc:am2:q07": {
    "field": "11",
-   "topic": "ICMP エコーリクエスト"
+   "topic": "Smurf攻撃"
   },
   "ipa:2017h29a:sc:am2:q08": {
    "field": "11",
@@ -5892,191 +5914,191 @@
   },
   "ipa:2017h29a:sc:am2:q09": {
    "field": "11",
-   "topic": "ステートフルインスペクション"
+   "topic": "ステートフル検査"
   },
   "ipa:2017h29a:sc:am2:q10": {
    "field": "11",
-   "topic": "デジタル証明書の内容"
+   "topic": "ディジタル証明書"
   },
   "ipa:2017h29a:sc:am2:q11": {
    "field": "11",
-   "topic": "不適合原因の除去と再発防止"
+   "topic": "是正処置"
   },
   "ipa:2017h29a:sc:am2:q12": {
    "field": "11",
-   "topic": "JIS Q 27000:2014 の用語定義"
+   "topic": "情報セキュリティリスク"
   },
   "ipa:2017h29a:sc:am2:q13": {
    "field": "11",
-   "topic": "脆弱性の深刻度評価基準"
+   "topic": "脆弱性深刻度評価"
   },
   "ipa:2017h29a:sc:am2:q14": {
    "field": "11",
-   "topic": "セッション固定化攻撃対策"
+   "topic": "再認証"
   },
   "ipa:2017h29a:sc:am2:q15": {
    "field": "11",
-   "topic": "スパムメール対策"
+   "topic": "OP25B"
   },
   "ipa:2017h29a:sc:am2:q16": {
    "field": "11",
-   "topic": "フォレンジックでの証拠保全順序"
+   "topic": "証拠保全の順序"
   },
   "ipa:2017h29a:sc:am2:q17": {
    "field": "11",
-   "topic": "無線LAN のセキュリティ対策"
+   "topic": "無線LAN認証と暗号化"
   },
   "ipa:2017h29a:sc:am2:q18": {
    "field": "10",
-   "topic": "ルータとハブの機能の違い"
+   "topic": "ルータの中継特性"
   },
   "ipa:2017h29a:sc:am2:q19": {
    "field": "10",
-   "topic": "ネットワークの伝送効率"
+   "topic": "LAN同時利用台数"
   },
   "ipa:2017h29a:sc:am2:q20": {
    "field": "10",
-   "topic": "サブネットマスクによるホスト部分"
+   "topic": "サブネットのホスト部"
   },
   "ipa:2017h29a:sc:am2:q21": {
    "field": "01",
-   "topic": "深層学習のモデル構造"
+   "topic": "深層学習"
   },
   "ipa:2017h29a:sc:am2:q22": {
-   "field": "05",
-   "topic": "実用性の品質副特性の説明"
+   "field": "07",
+   "topic": "利用時品質の実用性"
   },
   "ipa:2017h29a:sc:am2:q23": {
-   "field": "05",
-   "topic": "著作権の帰属（開発請負）"
+   "field": "12",
+   "topic": "請負開発の著作権"
   },
   "ipa:2017h29a:sc:am2:q24": {
    "field": "12",
-   "topic": "障害発生時の安全な停止"
+   "topic": "フェールソフト"
   },
   "ipa:2017h29a:sc:am2:q25": {
    "field": "16",
-   "topic": "システム監査基準の倫理規定"
+   "topic": "システム監査の独立性"
   },
   "ipa:2016h28h:sc:am2:q01": {
    "field": "11",
-   "topic": "失効した証明書のシリアル番号"
+   "topic": "証明書失効リスト"
   },
   "ipa:2016h28h:sc:am2:q02": {
    "field": "11",
-   "topic": "A 社ドメインの権威 DNS サーバ"
+   "topic": "DNSランダムサブドメイン攻撃"
   },
   "ipa:2016h28h:sc:am2:q03": {
    "field": "11",
-   "topic": "デジタル証明書の失効情報確認"
+   "topic": "OCSPによる失効確認"
   },
   "ipa:2016h28h:sc:am2:q04": {
    "field": "11",
-   "topic": "シングルサインオン規格"
+   "topic": "SAML認証連携"
   },
   "ipa:2016h28h:sc:am2:q05": {
    "field": "11",
-   "topic": "ハッシュ関数の衝突発見困難性"
+   "topic": "ハッシュ衝突発見困難性"
   },
   "ipa:2016h28h:sc:am2:q06": {
    "field": "11",
-   "topic": "脆弱性を悪用するコード"
+   "topic": "エクスプロイトコード"
   },
   "ipa:2016h28h:sc:am2:q07": {
    "field": "11",
-   "topic": "ICMP エコーリクエスト"
+   "topic": "Smurf攻撃"
   },
   "ipa:2016h28h:sc:am2:q08": {
    "field": "11",
-   "topic": "デジタル署名と公開鍵暗号方式"
+   "topic": "ディジタル証明書"
   },
   "ipa:2016h28h:sc:am2:q09": {
    "field": "11",
-   "topic": "CTR モードの暗号化処理"
+   "topic": "擬似乱数生成"
   },
   "ipa:2016h28h:sc:am2:q10": {
    "field": "11",
-   "topic": "サイバー攻撃情報共有の取り組み"
+   "topic": "サイバー情報共有"
   },
   "ipa:2016h28h:sc:am2:q11": {
    "field": "11",
-   "topic": "JIS Q 27000 リスク定義"
+   "topic": "情報セキュリティリスク用語"
   },
   "ipa:2016h28h:sc:am2:q12": {
    "field": "11",
-   "topic": "DNS ID のランダム化"
+   "topic": "DNSキャッシュポイズニング対策"
   },
   "ipa:2016h28h:sc:am2:q13": {
    "field": "11",
-   "topic": "スパムフィルタリング"
+   "topic": "OP25B"
   },
   "ipa:2016h28h:sc:am2:q14": {
    "field": "11",
-   "topic": "デジタルフォレンジックの定義"
+   "topic": "ディジタルフォレンジックス"
   },
   "ipa:2016h28h:sc:am2:q15": {
    "field": "11",
-   "topic": "ICMP エコーリクエスト"
+   "topic": "ICMP通信の遮断"
   },
   "ipa:2016h28h:sc:am2:q16": {
    "field": "11",
-   "topic": "拡張認証プロトコルの種類"
+   "topic": "EAP-TLSクライアント認証"
   },
   "ipa:2016h28h:sc:am2:q17": {
    "field": "11",
-   "topic": "公開鍵の管理単位"
+   "topic": "電子メール暗号化の鍵単位"
   },
   "ipa:2016h28h:sc:am2:q18": {
    "field": "10",
-   "topic": "無線 LAN のネットワーク識別子"
+   "topic": "無線LANのSSID"
   },
   "ipa:2016h28h:sc:am2:q19": {
    "field": "10",
-   "topic": "DHCP 通信手順の順序"
+   "topic": "DHCPメッセージ順序"
   },
   "ipa:2016h28h:sc:am2:q20": {
    "field": "10",
-   "topic": "SMTPの送信用暗号化ポート"
+   "topic": "SMTPサブミッションポート"
   },
   "ipa:2016h28h:sc:am2:q21": {
-   "field": "09",
-   "topic": "SQL の論理演算子 OR"
+   "field": "02",
+   "topic": "SQLインジェクション"
   },
   "ipa:2016h28h:sc:am2:q22": {
-   "field": "12",
-   "topic": "障害発生時の安全確保"
+   "field": "04",
+   "topic": "フェールセーフ設計"
   },
   "ipa:2016h28h:sc:am2:q23": {
-   "field": "12",
-   "topic": "コードレビューと知識共有"
+   "field": "13",
+   "topic": "ペアプログラミング"
   },
   "ipa:2016h28h:sc:am2:q24": {
-   "field": "12",
-   "topic": "変更要求の影響評価"
+   "field": "15",
+   "topic": "情報セキュリティ管理プロセス"
   },
   "ipa:2016h28h:sc:am2:q25": {
    "field": "16",
-   "topic": "情報システムの安全な機能"
+   "topic": "システム管理基準の目的"
   },
   "ipa:2016h28a:sc:am2:q01": {
    "field": "11",
-   "topic": "監査（Accounting）"
+   "topic": "AAAの課金記録"
   },
   "ipa:2016h28a:sc:am2:q02": {
    "field": "11",
-   "topic": "送信元偽装と巨大レスポンス"
+   "topic": "NTP反射増幅攻撃"
   },
   "ipa:2016h28a:sc:am2:q03": {
    "field": "11",
-   "topic": "SSL 3.0 の CBC モードの脆弱性"
+   "topic": "POODLE攻撃"
   },
   "ipa:2016h28a:sc:am2:q04": {
    "field": "11",
-   "topic": "デジタル署名の特徴"
+   "topic": "ディジタル署名形式"
   },
   "ipa:2016h28a:sc:am2:q05": {
    "field": "11",
-   "topic": "過去通信履歴に基づくフィルタリング"
+   "topic": "動的パケットフィルタ"
   },
   "ipa:2016h28a:sc:am2:q06": {
    "field": "11",
@@ -6084,79 +6106,79 @@
   },
   "ipa:2016h28a:sc:am2:q07": {
    "field": "11",
-   "topic": "失効証明書のみを登録"
+   "topic": "証明書失効リスト"
   },
   "ipa:2016h28a:sc:am2:q08": {
    "field": "11",
-   "topic": "暗号技術の評価・検討"
+   "topic": "暗号技術の評価"
   },
   "ipa:2016h28a:sc:am2:q09": {
    "field": "11",
-   "topic": "HTTPS 時のみ送信される"
+   "topic": "CookieのSecure属性"
   },
   "ipa:2016h28a:sc:am2:q10": {
    "field": "11",
-   "topic": "定数時間アルゴリズムの実装"
+   "topic": "タイミング攻撃対策"
   },
   "ipa:2016h28a:sc:am2:q11": {
    "field": "11",
-   "topic": "ダークネットの定義"
+   "topic": "ダークネット観測"
   },
   "ipa:2016h28a:sc:am2:q12": {
    "field": "11",
-   "topic": "ルートキットの機能"
+   "topic": "ルートキット"
   },
   "ipa:2016h28a:sc:am2:q13": {
-   "field": "11",
-   "topic": "DNS レコード改ざんの検証"
+   "field": "10",
+   "topic": "DNSSECの完全性検証"
   },
   "ipa:2016h28a:sc:am2:q14": {
-   "field": "11",
-   "topic": "デジタル証明書による相互認証"
+   "field": "10",
+   "topic": "EAP-TLS相互認証"
   },
   "ipa:2016h28a:sc:am2:q15": {
-   "field": "11",
-   "topic": "IPsec の構成要素と機能"
+   "field": "10",
+   "topic": "IPsecトンネルモード"
   },
   "ipa:2016h28a:sc:am2:q16": {
-   "field": "11",
-   "topic": "SMTP 送信時のユーザー認証"
+   "field": "10",
+   "topic": "SMTP-AUTH認証"
   },
   "ipa:2016h28a:sc:am2:q17": {
-   "field": "11",
+   "field": "10",
    "topic": "SQLインジェクション対策"
   },
   "ipa:2016h28a:sc:am2:q18": {
    "field": "10",
-   "topic": "DNS の用語と仕組み"
+   "topic": "DNSリゾルバ"
   },
   "ipa:2016h28a:sc:am2:q19": {
    "field": "10",
-   "topic": "TCP 3ウェイハンドシェイク"
+   "topic": "TCP三者間接続"
   },
   "ipa:2016h28a:sc:am2:q20": {
    "field": "10",
-   "topic": "TCP の機能と特徴"
+   "topic": "TCP再送制御"
   },
   "ipa:2016h28a:sc:am2:q21": {
    "field": "09",
-   "topic": "ACID 特性の原子性"
+   "topic": "コミット時のログ永続化"
   },
   "ipa:2016h28a:sc:am2:q22": {
    "field": "12",
-   "topic": "テストの種類と設計段階"
+   "topic": "テスト要求事項の定義"
   },
   "ipa:2016h28a:sc:am2:q23": {
    "field": "12",
-   "topic": "開発モデルと開発方針の対応"
+   "topic": "開発モデルの選択"
   },
   "ipa:2016h28a:sc:am2:q24": {
    "field": "15",
-   "topic": "インシデントの定義"
+   "topic": "サービスインシデント"
   },
   "ipa:2016h28a:sc:am2:q25": {
    "field": "16",
-   "topic": "不正アクセスの防止・発見"
+   "topic": "アクセス記録の監査"
   }
  }
 }

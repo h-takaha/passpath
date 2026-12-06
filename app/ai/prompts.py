@@ -174,9 +174,11 @@ ESSAY_RULES = """論述（論文）の指導では次を守ってください。
 - 評価はIPAの採点ではなく推定である。観点ごとに根拠（答案の該当箇所の短い引用）を示す。
 - 評価の拠り所として、公式の出題趣旨・採点講評を引用する。"""
 
-ESSAY_VIEWPOINTS = ["設問の要求に答えているか", "ITストラテジストとしての視点（経営・事業の立場）",
-                    "経営課題とIT施策のつながり", "課題→判断→施策→成果の因果関係", "抽象論になっていないか（具体性）",
-                    "本人の判断と行動が明確か", "設問ア・イ・ウの間に矛盾がないか", "字数・構成"]
+def essay_viewpoints(guide: dict) -> list[str]:
+    """論述の評価観点。資格の立場（guide: Course.essay_guide）だけが資格ごとに変わる。"""
+    return ["設問の要求に答えているか", f"{guide['role']}としての視点（{guide['stance']}）",
+            guide["link"], "課題→判断→施策→成果の因果関係", "抽象論になっていないか（具体性）",
+            "本人の判断と行動が明確か", "設問ア・イ・ウの間に矛盾がないか", "字数・構成"]
 
 
 def _essay_context(cat: Catalog, course: Course, item: dict, db: Database, essay: dict | None = None) -> tuple[str, list[bytes]]:
@@ -206,19 +208,19 @@ def _essay_context(cat: Catalog, course: Course, item: dict, db: Database, essay
     return "\n".join(lines), []
 
 
-def essay_feedback_prompt(essay: dict, stage: str) -> str:
+def essay_feedback_prompt(essay: dict, stage: str, guide: dict) -> str:
     body = essay.get("body") or {}
     if stage == "analysis":
         return ("私の設問要求の分析を確認してください。問題文と設問が求めている要素の漏れ・取り違えを指摘し、"
                 "見落としに気付けるよう質問を3つ投げかけてください（答えは書かないでください）。")
     if stage == "outline":
-        return ("私の論文構成（骨子）を確認してください。設問要求の網羅、経営課題とIT施策のつながり、因果関係、"
+        return (f"私の論文構成（骨子）を確認してください。設問要求の網羅、{guide['link']}、因果関係、"
                 "設問間の整合の観点で問題点を指摘し、具体化のための質問を3つ投げかけてください。本文は書かないでください。")
     parts = []
     for k in ("ア", "イ", "ウ"):
         t = (body.get(k) or "").strip()
         parts.append(f"### 設問{k}（{len(t)}字）\n{t or '（未記入）'}")
-    vp = "\n".join(f"- {v}" for v in ESSAY_VIEWPOINTS)
+    vp = "\n".join(f"- {v}" for v in essay_viewpoints(guide))
     return (f"私の論文を評価してください。観点ごとに ◎/○/△/× の推定評価、根拠（答案の短い引用）、改善の方向を書いてください。\n"
             f"観点:\n{vp}\n最後に「合格水準に近づくための優先度の高い改善3つ」と、私に考えてほしい質問を3つ書いてください。"
             f"代筆はしないでください。\n\n【私の論文】\n" + "\n\n".join(parts))
