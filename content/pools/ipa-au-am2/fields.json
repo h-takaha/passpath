@@ -1,0 +1,3259 @@
+{
+ "raw": {
+  "ipa:2025r07a:au:am2:q01": {
+   "candidates": [
+    "16",
+    "23",
+    "15"
+   ],
+   "topic": "監査プログラムの定義",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q02": {
+   "candidates": [
+    "16",
+    "18",
+    "12"
+   ],
+   "topic": "稼働後評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q03": {
+   "candidates": [
+    "16",
+    "11",
+    "14"
+   ],
+   "topic": "リスクアプローチ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q04": {
+   "candidates": [
+    "16",
+    "23",
+    "18"
+   ],
+   "topic": "システム監査基準",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q05": {
+   "candidates": [
+    "16",
+    "15",
+    "23"
+   ],
+   "topic": "監査品質の外部評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q06": {
+   "candidates": [
+    "11",
+    "16",
+    "15"
+   ],
+   "topic": "監査活動の影響最小化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q07": {
+   "candidates": [
+    "16",
+    "12",
+    "14"
+   ],
+   "topic": "監査計画と結論形成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q08": {
+   "candidates": [
+    "16",
+    "11",
+    "17"
+   ],
+   "topic": "三つのラインモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q09": {
+   "candidates": [
+    "16",
+    "11",
+    "05"
+   ],
+   "topic": "IT全般統制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q10": {
+   "candidates": [
+    "16",
+    "09",
+    "05"
+   ],
+   "topic": "IT統制の評価単位",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q11": {
+   "candidates": [
+    "15",
+    "13",
+    "14"
+   ],
+   "topic": "チケット管理ツール",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q12": {
+   "candidates": [
+    "04",
+    "03",
+    "05"
+   ],
+   "topic": "フェールソフト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q13": {
+   "candidates": [
+    "23",
+    "20",
+    "16"
+   ],
+   "topic": "特許権侵害への対応",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q14": {
+   "candidates": [
+    "11",
+    "23",
+    "16"
+   ],
+   "topic": "プライバシー影響評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q15": {
+   "candidates": [
+    "22",
+    "13",
+    "16"
+   ],
+   "topic": "集団思考",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q16": {
+   "candidates": [
+    "22",
+    "19",
+    "13"
+   ],
+   "topic": "SL理論",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "SAML",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "15"
+   ],
+   "topic": "サイバーセキュリティ属性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q19": {
+   "candidates": [
+    "11",
+    "16",
+    "14"
+   ],
+   "topic": "リスク対応",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "17"
+   ],
+   "topic": "CASBによる利用状況可視化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q21": {
+   "candidates": [
+    "12",
+    "09",
+    "02"
+   ],
+   "topic": "UMLオブジェクト図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q22": {
+   "candidates": [
+    "10",
+    "05",
+    "03"
+   ],
+   "topic": "UDP利用プロトコル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q23": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "ソフトウェア妥当性確認",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q24": {
+   "candidates": [
+    "20",
+    "19",
+    "23"
+   ],
+   "topic": "IPランドスケープ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:au:am2:q25": {
+   "candidates": [
+    "19",
+    "17",
+    "20"
+   ],
+   "topic": "PEST分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q01": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "監査チームの構成員",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q02": {
+   "candidates": [
+    "17",
+    "18",
+    "16"
+   ],
+   "topic": "情報システムのデューデリジェンス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q03": {
+   "candidates": [
+    "16",
+    "11",
+    "09"
+   ],
+   "topic": "業務処理統制の監査手続",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q04": {
+   "candidates": [
+    "16",
+    "17",
+    "15"
+   ],
+   "topic": "監査のマネジメント視点",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q05": {
+   "candidates": [
+    "16",
+    "12",
+    "09"
+   ],
+   "topic": "試査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q06": {
+   "candidates": [
+    "16",
+    "17",
+    "15"
+   ],
+   "topic": "統制活動",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q07": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "監査報告書の作成・報告",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q08": {
+   "candidates": [
+    "16",
+    "12",
+    "14"
+   ],
+   "topic": "監査計画の必要性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q09": {
+   "candidates": [
+    "16",
+    "11",
+    "23"
+   ],
+   "topic": "内部統制報告制度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q10": {
+   "candidates": [
+    "16",
+    "22",
+    "13"
+   ],
+   "topic": "統制環境",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q11": {
+   "candidates": [
+    "15",
+    "13",
+    "18"
+   ],
+   "topic": "サービスマネジメント規格",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q12": {
+   "candidates": [
+    "22",
+    "05",
+    "06"
+   ],
+   "topic": "エラープルーフ化の原理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q13": {
+   "candidates": [
+    "23",
+    "12",
+    "13"
+   ],
+   "topic": "プログラムの職務著作",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q14": {
+   "candidates": [
+    "23",
+    "22",
+    "16"
+   ],
+   "topic": "ホイッスルブローイング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q15": {
+   "candidates": [
+    "23",
+    "22",
+    "18"
+   ],
+   "topic": "適格請求書の記載事項",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q16": {
+   "candidates": [
+    "22",
+    "19",
+    "14"
+   ],
+   "topic": "リーダーシップの状況適合理論",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "23"
+   ],
+   "topic": "認証局の運用規定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q18": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "オープンリダイレクト攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q19": {
+   "candidates": [
+    "11",
+    "20",
+    "23"
+   ],
+   "topic": "CRYPTRECの活動",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q20": {
+   "candidates": [
+    "10",
+    "11",
+    "03"
+   ],
+   "topic": "ICMPエコーの遮断",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q21": {
+   "candidates": [
+    "09",
+    "02",
+    "18"
+   ],
+   "topic": "自然結合と同等のSQL",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q22": {
+   "candidates": [
+    "04",
+    "10",
+    "03"
+   ],
+   "topic": "SAN",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q23": {
+   "candidates": [
+    "12",
+    "04",
+    "03"
+   ],
+   "topic": "性能効率性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q24": {
+   "candidates": [
+    "19",
+    "17",
+    "20"
+   ],
+   "topic": "VRIOフレームワーク",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:au:am2:q25": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "アンゾフの成長マトリクス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q01": {
+   "candidates": [
+    "16",
+    "11",
+    "17"
+   ],
+   "topic": "AI学習データの信頼性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q02": {
+   "candidates": [
+    "16",
+    "11",
+    "15"
+   ],
+   "topic": "ISMAP監査対象期間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q03": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "監査プログラム",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q04": {
+   "candidates": [
+    "16",
+    "12",
+    "18"
+   ],
+   "topic": "予備調査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q05": {
+   "candidates": [
+    "16",
+    "12",
+    "15"
+   ],
+   "topic": "監査の結論形成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q06": {
+   "candidates": [
+    "16",
+    "15",
+    "11"
+   ],
+   "topic": "監査調書の管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q07": {
+   "candidates": [
+    "16",
+    "12",
+    "11"
+   ],
+   "topic": "監査証拠の十分性と適切性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q08": {
+   "candidates": [
+    "16",
+    "12",
+    "15"
+   ],
+   "topic": "IT全般統制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q09": {
+   "candidates": [
+    "16",
+    "09",
+    "22"
+   ],
+   "topic": "債権残高の分析的検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q10": {
+   "candidates": [
+    "16",
+    "12",
+    "05"
+   ],
+   "topic": "IT全般統制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q11": {
+   "candidates": [
+    "15",
+    "04",
+    "14"
+   ],
+   "topic": "SLAの検討順序",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q12": {
+   "candidates": [
+    "04",
+    "17",
+    "18"
+   ],
+   "topic": "TCOの比較",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q13": {
+   "candidates": [
+    "23",
+    "17",
+    "21"
+   ],
+   "topic": "フェアユース",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q14": {
+   "candidates": [
+    "23",
+    "17",
+    "15"
+   ],
+   "topic": "特定DP提供者の報告義務",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q15": {
+   "candidates": [
+    "23",
+    "18",
+    "12"
+   ],
+   "topic": "契約不適合責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q16": {
+   "candidates": [
+    "22",
+    "17",
+    "13"
+   ],
+   "topic": "SL理論",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q17": {
+   "candidates": [
+    "11",
+    "10",
+    "16"
+   ],
+   "topic": "CPS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q18": {
+   "candidates": [
+    "11",
+    "15",
+    "17"
+   ],
+   "topic": "サイバー情報共有",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q19": {
+   "candidates": [
+    "11",
+    "16",
+    "14"
+   ],
+   "topic": "リスク評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "クリプトジャッキング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q21": {
+   "candidates": [
+    "09",
+    "12",
+    "02"
+   ],
+   "topic": "UML図の関係DB実装",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q22": {
+   "candidates": [
+    "10",
+    "03",
+    "06"
+   ],
+   "topic": "リンクアグリゲーション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q23": {
+   "candidates": [
+    "12",
+    "13",
+    "16"
+   ],
+   "topic": "レビュー手法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q24": {
+   "candidates": [
+    "19",
+    "17",
+    "22"
+   ],
+   "topic": "ファイブフォース分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:au:am2:q25": {
+   "candidates": [
+    "19",
+    "07",
+    "21"
+   ],
+   "topic": "不協和低減型購買行動",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q01": {
+   "candidates": [
+    "17",
+    "16",
+    "18"
+   ],
+   "topic": "情報システムのデューデリジェンス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q02": {
+   "candidates": [
+    "16",
+    "12",
+    "09"
+   ],
+   "topic": "試査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q03": {
+   "candidates": [
+    "16",
+    "15",
+    "17"
+   ],
+   "topic": "システム管理基準の活用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q04": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "監査フォローアップ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q05": {
+   "candidates": [
+    "16",
+    "12",
+    "14"
+   ],
+   "topic": "監査意見の不一致対応",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q06": {
+   "candidates": [
+    "11",
+    "16",
+    "23"
+   ],
+   "topic": "個人情報台帳の見直し",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q07": {
+   "candidates": [
+    "11",
+    "16",
+    "15"
+   ],
+   "topic": "監査時の読出し専用アクセス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q08": {
+   "candidates": [
+    "16",
+    "17",
+    "15"
+   ],
+   "topic": "ITガバナンス原則",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q09": {
+   "candidates": [
+    "16",
+    "11",
+    "17"
+   ],
+   "topic": "統制活動",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q10": {
+   "candidates": [
+    "16",
+    "11",
+    "12"
+   ],
+   "topic": "ITAC運用状況評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q11": {
+   "candidates": [
+    "23",
+    "11",
+    "18"
+   ],
+   "topic": "前払式支払手段の発行者義務",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q12": {
+   "candidates": [
+    "04",
+    "15",
+    "05"
+   ],
+   "topic": "ウォームスタンバイ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q13": {
+   "candidates": [
+    "04",
+    "05",
+    "03"
+   ],
+   "topic": "バックアップ媒体本数計算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q14": {
+   "candidates": [
+    "11",
+    "23",
+    "16"
+   ],
+   "topic": "プライバシー影響評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q15": {
+   "candidates": [
+    "23",
+    "17",
+    "21"
+   ],
+   "topic": "通信販売の表示義務",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q16": {
+   "candidates": [
+    "22",
+    "19",
+    "17"
+   ],
+   "topic": "コンティンジェンシー理論",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q17": {
+   "candidates": [
+    "11",
+    "01",
+    "03"
+   ],
+   "topic": "AESの暗号化方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q18": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "公開鍵の必要数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q19": {
+   "candidates": [
+    "11",
+    "05",
+    "10"
+   ],
+   "topic": "ビヘイビア法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q20": {
+   "candidates": [
+    "10",
+    "11",
+    "15"
+   ],
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q21": {
+   "candidates": [
+    "09",
+    "05",
+    "12"
+   ],
+   "topic": "異常終了時のロールバック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q22": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "DNSSECの電子署名検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q23": {
+   "candidates": [
+    "07",
+    "12",
+    "05"
+   ],
+   "topic": "参照モード文書の要件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q24": {
+   "candidates": [
+    "19",
+    "21",
+    "20"
+   ],
+   "topic": "バリューチェーンの支援活動",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:au:am2:q25": {
+   "candidates": [
+    "19",
+    "22",
+    "01"
+   ],
+   "topic": "顧客生涯価値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q01": {
+   "candidates": [
+    "16",
+    "17",
+    "15"
+   ],
+   "topic": "ITガバナンスのEDMモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q02": {
+   "candidates": [
+    "16",
+    "15",
+    "11"
+   ],
+   "topic": "第一者監査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q03": {
+   "candidates": [
+    "13",
+    "12",
+    "16"
+   ],
+   "topic": "アジャイル開発のデモ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q04": {
+   "candidates": [
+    "16",
+    "12",
+    "15"
+   ],
+   "topic": "システム監査基準の役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q05": {
+   "candidates": [
+    "16",
+    "12",
+    "09"
+   ],
+   "topic": "ITF法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q06": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "監査結論の形成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q07": {
+   "candidates": [
+    "16",
+    "11",
+    "15"
+   ],
+   "topic": "受託業務保証報告書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q08": {
+   "candidates": [
+    "16",
+    "12",
+    "11"
+   ],
+   "topic": "監査証拠の十分性と適切性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q09": {
+   "candidates": [
+    "16",
+    "11",
+    "15"
+   ],
+   "topic": "IT全般統制の運用管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q10": {
+   "candidates": [
+    "16",
+    "05",
+    "12"
+   ],
+   "topic": "IT全般統制の変更管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q11": {
+   "candidates": [
+    "04",
+    "15",
+    "03"
+   ],
+   "topic": "サービス可用性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q12": {
+   "candidates": [
+    "15",
+    "04",
+    "06"
+   ],
+   "topic": "コールドアイル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q13": {
+   "candidates": [
+    "23",
+    "11",
+    "17"
+   ],
+   "topic": "データポータビリティ権",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q14": {
+   "candidates": [
+    "23",
+    "12",
+    "13"
+   ],
+   "topic": "下請代金の支払期日",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q15": {
+   "candidates": [
+    "23",
+    "12",
+    "18"
+   ],
+   "topic": "契約不適合責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q16": {
+   "candidates": [
+    "22",
+    "19",
+    "14"
+   ],
+   "topic": "営業利益の算出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q17": {
+   "candidates": [
+    "11",
+    "23",
+    "05"
+   ],
+   "topic": "コードサイニング証明書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q18": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "共通鍵の必要数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q19": {
+   "candidates": [
+    "11",
+    "16",
+    "17"
+   ],
+   "topic": "NIST CSFの機能とカテゴリ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q20": {
+   "candidates": [
+    "11",
+    "16",
+    "01"
+   ],
+   "topic": "情報セキュリティ用語",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q21": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "関係DBのビュー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q22": {
+   "candidates": [
+    "10",
+    "06",
+    "21"
+   ],
+   "topic": "ZigBeeの特徴",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q23": {
+   "candidates": [
+    "12",
+    "05",
+    "07"
+   ],
+   "topic": "製品品質特性と保守性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q24": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "ペネトレーション価格戦略",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:au:am2:q25": {
+   "candidates": [
+    "21",
+    "07",
+    "15"
+   ],
+   "topic": "IVR",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q01": {
+   "candidates": [
+    "16",
+    "14",
+    "22"
+   ],
+   "topic": "統計的サンプリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q02": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "監査品質管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q03": {
+   "candidates": [
+    "16",
+    "09",
+    "12"
+   ],
+   "topic": "試査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q04": {
+   "candidates": [
+    "11",
+    "16",
+    "10"
+   ],
+   "topic": "ペネトレーションテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q05": {
+   "candidates": [
+    "16",
+    "22",
+    "14"
+   ],
+   "topic": "リスクアプローチ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q06": {
+   "candidates": [
+    "16",
+    "12",
+    "15"
+   ],
+   "topic": "予備調査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q07": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "改善提案の追跡",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q08": {
+   "candidates": [
+    "16",
+    "18",
+    "23"
+   ],
+   "topic": "RFPの公平性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q09": {
+   "candidates": [
+    "16",
+    "09",
+    "11"
+   ],
+   "topic": "データベース直接修正",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q10": {
+   "candidates": [
+    "11",
+    "09",
+    "16"
+   ],
+   "topic": "IT業務処理統制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q11": {
+   "candidates": [
+    "15",
+    "04",
+    "14"
+   ],
+   "topic": "SLA指標の設定順序",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q12": {
+   "candidates": [
+    "09",
+    "12",
+    "05"
+   ],
+   "topic": "データ管理者の役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q13": {
+   "candidates": [
+    "23",
+    "19",
+    "17"
+   ],
+   "topic": "フェアユース",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q14": {
+   "candidates": [
+    "23",
+    "20",
+    "22"
+   ],
+   "topic": "職務発明",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q15": {
+   "candidates": [
+    "22",
+    "23",
+    "19"
+   ],
+   "topic": "集団思考",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q16": {
+   "candidates": [
+    "22",
+    "19",
+    "13"
+   ],
+   "topic": "コンピテンシーモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q17": {
+   "candidates": [
+    "11",
+    "01",
+    "03"
+   ],
+   "topic": "AESの特徴",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q18": {
+   "candidates": [
+    "11",
+    "17",
+    "16"
+   ],
+   "topic": "NISC",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q19": {
+   "candidates": [
+    "11",
+    "10",
+    "16"
+   ],
+   "topic": "CPS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q20": {
+   "candidates": [
+    "11",
+    "17",
+    "21"
+   ],
+   "topic": "サイバー・フィジカル・セキュリティ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q21": {
+   "candidates": [
+    "09",
+    "11",
+    "05"
+   ],
+   "topic": "ビューのアクセス制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q22": {
+   "candidates": [
+    "10",
+    "03",
+    "11"
+   ],
+   "topic": "ブロードキャストストーム",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q23": {
+   "candidates": [
+    "12",
+    "15",
+    "22"
+   ],
+   "topic": "教育効果の測定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q24": {
+   "candidates": [
+    "19",
+    "17",
+    "20"
+   ],
+   "topic": "VRIO分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:au:am2:q25": {
+   "candidates": [
+    "19",
+    "21",
+    "17"
+   ],
+   "topic": "サプライチェーン管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q01": {
+   "candidates": [
+    "17",
+    "16",
+    "15"
+   ],
+   "topic": "EDMモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q02": {
+   "candidates": [
+    "16",
+    "09",
+    "12"
+   ],
+   "topic": "ITF法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q03": {
+   "candidates": [
+    "17",
+    "16",
+    "13"
+   ],
+   "topic": "ITガバナンス原則",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q04": {
+   "candidates": [
+    "16",
+    "11",
+    "09"
+   ],
+   "topic": "受託業務保証報告書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q05": {
+   "candidates": [
+    "13",
+    "12",
+    "17"
+   ],
+   "topic": "アジャイル開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q06": {
+   "candidates": [
+    "16",
+    "12",
+    "14"
+   ],
+   "topic": "予備調査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q07": {
+   "candidates": [
+    "16",
+    "12",
+    "09"
+   ],
+   "topic": "IT全般統制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q08": {
+   "candidates": [
+    "16",
+    "11",
+    "17"
+   ],
+   "topic": "統制活動",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q09": {
+   "candidates": [
+    "16",
+    "12",
+    "15"
+   ],
+   "topic": "システム監査基準",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q10": {
+   "candidates": [
+    "16",
+    "17",
+    "15"
+   ],
+   "topic": "ITマネジメント監査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q11": {
+   "candidates": [
+    "15",
+    "17",
+    "14"
+   ],
+   "topic": "事業関係管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q12": {
+   "candidates": [
+    "09",
+    "05",
+    "15"
+   ],
+   "topic": "フルバックアップ間隔",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q13": {
+   "candidates": [
+    "23",
+    "11",
+    "17"
+   ],
+   "topic": "営業秘密侵害罪",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q14": {
+   "candidates": [
+    "23",
+    "17",
+    "19"
+   ],
+   "topic": "通信販売の表示義務",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q15": {
+   "candidates": [
+    "23",
+    "21",
+    "22"
+   ],
+   "topic": "製造物責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q16": {
+   "candidates": [
+    "22",
+    "19",
+    "13"
+   ],
+   "topic": "SL理論",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q17": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "参照制約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q18": {
+   "candidates": [
+    "10",
+    "03",
+    "05"
+   ],
+   "topic": "ホップ数制限",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q19": {
+   "candidates": [
+    "11",
+    "06",
+    "03"
+   ],
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q20": {
+   "candidates": [
+    "11",
+    "16",
+    "17"
+   ],
+   "topic": "リスク特定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q21": {
+   "candidates": [
+    "11",
+    "05",
+    "12"
+   ],
+   "topic": "ビヘイビア法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q22": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "静的テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q23": {
+   "candidates": [
+    "12",
+    "13",
+    "15"
+   ],
+   "topic": "ソフトウェア廃棄",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q24": {
+   "candidates": [
+    "19",
+    "17",
+    "21"
+   ],
+   "topic": "バイラルマーケティング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:au:am2:q25": {
+   "candidates": [
+    "19",
+    "17",
+    "20"
+   ],
+   "topic": "PEST分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q01": {
+   "candidates": [
+    "16",
+    "11",
+    "12"
+   ],
+   "topic": "エディットバリデーションチェック",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q02": {
+   "candidates": [
+    "16",
+    "01",
+    "12"
+   ],
+   "topic": "統計的サンプリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q03": {
+   "candidates": [
+    "16",
+    "12",
+    "13"
+   ],
+   "topic": "監査意見の評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q04": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "改善勧告前の協議",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q05": {
+   "candidates": [
+    "16",
+    "12",
+    "15"
+   ],
+   "topic": "監査調書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q06": {
+   "candidates": [
+    "16",
+    "17",
+    "11"
+   ],
+   "topic": "システム管理基準の目的",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q07": {
+   "candidates": [
+    "16",
+    "01",
+    "09"
+   ],
+   "topic": "試査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q08": {
+   "candidates": [
+    "16",
+    "11",
+    "09"
+   ],
+   "topic": "IT業務処理統制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q09": {
+   "candidates": [
+    "16",
+    "22",
+    "09"
+   ],
+   "topic": "債権残高の分析的検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q10": {
+   "candidates": [
+    "16",
+    "12",
+    "17"
+   ],
+   "topic": "内部統制の役割と責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q11": {
+   "candidates": [
+    "15",
+    "13",
+    "12"
+   ],
+   "topic": "資源の力量管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q12": {
+   "candidates": [
+    "15",
+    "06",
+    "03"
+   ],
+   "topic": "コールドアイル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q13": {
+   "candidates": [
+    "23",
+    "06",
+    "21"
+   ],
+   "topic": "CEマーキング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q14": {
+   "candidates": [
+    "23",
+    "22",
+    "16"
+   ],
+   "topic": "心の警備",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q15": {
+   "candidates": [
+    "23",
+    "21",
+    "12"
+   ],
+   "topic": "製造物責任法の免責",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q16": {
+   "candidates": [
+    "22",
+    "19",
+    "17"
+   ],
+   "topic": "投資活動キャッシュフロー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q17": {
+   "candidates": [
+    "09",
+    "05",
+    "15"
+   ],
+   "topic": "ロールフォワード",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q18": {
+   "candidates": [
+    "10",
+    "02",
+    "05"
+   ],
+   "topic": "FTPとHTTPの違い",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q19": {
+   "candidates": [
+    "11",
+    "06",
+    "10"
+   ],
+   "topic": "サイドチャネル攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "02"
+   ],
+   "topic": "SAML",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q21": {
+   "candidates": [
+    "10",
+    "11",
+    "15"
+   ],
+   "topic": "OP25B",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q22": {
+   "candidates": [
+    "02",
+    "12",
+    "05"
+   ],
+   "topic": "Observerパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q23": {
+   "candidates": [
+    "12",
+    "18",
+    "13"
+   ],
+   "topic": "システム適格性確認テスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q24": {
+   "candidates": [
+    "19",
+    "22",
+    "17"
+   ],
+   "topic": "LBO",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:au:am2:q25": {
+   "candidates": [
+    "19",
+    "22",
+    "15"
+   ],
+   "topic": "サービスプロフィットチェーン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q01": {
+   "candidates": [
+    "16",
+    "14",
+    "09"
+   ],
+   "topic": "サンプリング用語",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q02": {
+   "candidates": [
+    "16",
+    "12",
+    "11"
+   ],
+   "topic": "監査証拠",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q03": {
+   "candidates": [
+    "16",
+    "15",
+    "11"
+   ],
+   "topic": "システム監査基準",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q04": {
+   "candidates": [
+    "16",
+    "12",
+    "09"
+   ],
+   "topic": "ITF法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q05": {
+   "candidates": [
+    "16",
+    "12",
+    "15"
+   ],
+   "topic": "監査報告書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q06": {
+   "candidates": [
+    "16",
+    "12",
+    "09"
+   ],
+   "topic": "テストデータ法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q07": {
+   "candidates": [
+    "16",
+    "09",
+    "12"
+   ],
+   "topic": "監査証跡",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q08": {
+   "candidates": [
+    "16",
+    "11",
+    "12"
+   ],
+   "topic": "保証意見の表明",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q09": {
+   "candidates": [
+    "16",
+    "05",
+    "09"
+   ],
+   "topic": "IT全般統制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q10": {
+   "candidates": [
+    "16",
+    "17",
+    "11"
+   ],
+   "topic": "ITへの対応",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q11": {
+   "candidates": [
+    "15",
+    "18",
+    "17"
+   ],
+   "topic": "SLA作成指針",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q12": {
+   "candidates": [
+    "09",
+    "12",
+    "05"
+   ],
+   "topic": "DAの役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q13": {
+   "candidates": [
+    "23",
+    "13",
+    "12"
+   ],
+   "topic": "プログラム著作権",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q14": {
+   "candidates": [
+    "23",
+    "18",
+    "12"
+   ],
+   "topic": "下請代金の起算日",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q15": {
+   "candidates": [
+    "23",
+    "19",
+    "18"
+   ],
+   "topic": "通信販売の広告表示",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q16": {
+   "candidates": [
+    "22",
+    "19",
+    "14"
+   ],
+   "topic": "SL理論",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q17": {
+   "candidates": [
+    "09",
+    "02",
+    "19"
+   ],
+   "topic": "外部結合と平均",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q18": {
+   "candidates": [
+    "10",
+    "03",
+    "01"
+   ],
+   "topic": "サブネットアドレス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q19": {
+   "candidates": [
+    "11",
+    "15",
+    "16"
+   ],
+   "topic": "CSIRT",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q20": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "ブルートフォース攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q21": {
+   "candidates": [
+    "11",
+    "12",
+    "10"
+   ],
+   "topic": "ペネトレーションテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q22": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "ソフトウェア品質特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q23": {
+   "candidates": [
+    "12",
+    "09",
+    "18"
+   ],
+   "topic": "CRUD分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q24": {
+   "candidates": [
+    "19",
+    "21",
+    "22"
+   ],
+   "topic": "マーケットバスケット分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:au:am2:q25": {
+   "candidates": [
+    "19",
+    "17",
+    "20"
+   ],
+   "topic": "ファイブフォース分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q01": {
+   "candidates": [
+    "16",
+    "15",
+    "12"
+   ],
+   "topic": "監査業務の品質管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q02": {
+   "candidates": [
+    "16",
+    "09",
+    "12"
+   ],
+   "topic": "監査の試査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q03": {
+   "candidates": [
+    "16",
+    "11",
+    "23"
+   ],
+   "topic": "リスクアプローチ監査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q04": {
+   "candidates": [
+    "16",
+    "12",
+    "15"
+   ],
+   "topic": "システム監査の手順",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q05": {
+   "candidates": [
+    "16",
+    "11",
+    "12"
+   ],
+   "topic": "コンピュータ支援監査技法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q06": {
+   "candidates": [
+    "16",
+    "11",
+    "15"
+   ],
+   "topic": "受託業務の保証報告",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q07": {
+   "candidates": [
+    "16",
+    "15",
+    "11"
+   ],
+   "topic": "第二者監査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q08": {
+   "candidates": [
+    "16",
+    "01",
+    "22"
+   ],
+   "topic": "統計的サンプリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q09": {
+   "candidates": [
+    "11",
+    "16",
+    "09"
+   ],
+   "topic": "IT業務処理統制",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q10": {
+   "candidates": [
+    "11",
+    "09",
+    "22"
+   ],
+   "topic": "事後的な異常検証",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q11": {
+   "candidates": [
+    "15",
+    "12",
+    "05"
+   ],
+   "topic": "サービストランジション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q12": {
+   "candidates": [
+    "15",
+    "05",
+    "12"
+   ],
+   "topic": "構成ベースライン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q13": {
+   "candidates": [
+    "23",
+    "12",
+    "13"
+   ],
+   "topic": "法人著作権の保護期間",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q14": {
+   "candidates": [
+    "23",
+    "11",
+    "13"
+   ],
+   "topic": "秘密保持と就業規則",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q15": {
+   "candidates": [
+    "23",
+    "06",
+    "21"
+   ],
+   "topic": "製造物責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q16": {
+   "candidates": [
+    "22",
+    "17",
+    "23"
+   ],
+   "topic": "CSRの責任分野",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q17": {
+   "candidates": [
+    "09",
+    "02",
+    "12"
+   ],
+   "topic": "導出表",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q18": {
+   "candidates": [
+    "10",
+    "04",
+    "03"
+   ],
+   "topic": "IPv6の経路制御",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q19": {
+   "candidates": [
+    "11",
+    "23",
+    "17"
+   ],
+   "topic": "CRYPTRECの役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q20": {
+   "candidates": [
+    "11",
+    "05",
+    "10"
+   ],
+   "topic": "ビヘイビア法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q21": {
+   "candidates": [
+    "10",
+    "11",
+    "23"
+   ],
+   "topic": "DNSSEC",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q22": {
+   "candidates": [
+    "12",
+    "13",
+    "07"
+   ],
+   "topic": "デザインレビュー手法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q23": {
+   "candidates": [
+    "12",
+    "05",
+    "13"
+   ],
+   "topic": "適応保守",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q24": {
+   "candidates": [
+    "19",
+    "17",
+    "20"
+   ],
+   "topic": "PPM",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:au:am2:q25": {
+   "candidates": [
+    "19",
+    "17",
+    "13"
+   ],
+   "topic": "SECIモデル",
+   "method": "luna-batch-v1"
+  }
+ },
+ "taxonomy": "ipa-ccsf",
+ "provenance": "estimated",
+ "method": "codex:gpt-6-luna low 冊子単位で概念と中分類top-3（候補1位）",
+ "items": {
+  "ipa:2025r07a:au:am2:q01": {
+   "field": "16",
+   "topic": "監査プログラムの定義"
+  },
+  "ipa:2025r07a:au:am2:q02": {
+   "field": "16",
+   "topic": "稼働後評価"
+  },
+  "ipa:2025r07a:au:am2:q03": {
+   "field": "16",
+   "topic": "リスクアプローチ"
+  },
+  "ipa:2025r07a:au:am2:q04": {
+   "field": "16",
+   "topic": "システム監査基準"
+  },
+  "ipa:2025r07a:au:am2:q05": {
+   "field": "16",
+   "topic": "監査品質の外部評価"
+  },
+  "ipa:2025r07a:au:am2:q06": {
+   "field": "11",
+   "topic": "監査活動の影響最小化"
+  },
+  "ipa:2025r07a:au:am2:q07": {
+   "field": "16",
+   "topic": "監査計画と結論形成"
+  },
+  "ipa:2025r07a:au:am2:q08": {
+   "field": "16",
+   "topic": "三つのラインモデル"
+  },
+  "ipa:2025r07a:au:am2:q09": {
+   "field": "16",
+   "topic": "IT全般統制"
+  },
+  "ipa:2025r07a:au:am2:q10": {
+   "field": "16",
+   "topic": "IT統制の評価単位"
+  },
+  "ipa:2025r07a:au:am2:q11": {
+   "field": "15",
+   "topic": "チケット管理ツール"
+  },
+  "ipa:2025r07a:au:am2:q12": {
+   "field": "04",
+   "topic": "フェールソフト"
+  },
+  "ipa:2025r07a:au:am2:q13": {
+   "field": "23",
+   "topic": "特許権侵害への対応"
+  },
+  "ipa:2025r07a:au:am2:q14": {
+   "field": "11",
+   "topic": "プライバシー影響評価"
+  },
+  "ipa:2025r07a:au:am2:q15": {
+   "field": "22",
+   "topic": "集団思考"
+  },
+  "ipa:2025r07a:au:am2:q16": {
+   "field": "22",
+   "topic": "SL理論"
+  },
+  "ipa:2025r07a:au:am2:q17": {
+   "field": "11",
+   "topic": "SAML"
+  },
+  "ipa:2025r07a:au:am2:q18": {
+   "field": "11",
+   "topic": "サイバーセキュリティ属性"
+  },
+  "ipa:2025r07a:au:am2:q19": {
+   "field": "11",
+   "topic": "リスク対応"
+  },
+  "ipa:2025r07a:au:am2:q20": {
+   "field": "11",
+   "topic": "CASBによる利用状況可視化"
+  },
+  "ipa:2025r07a:au:am2:q21": {
+   "field": "12",
+   "topic": "UMLオブジェクト図"
+  },
+  "ipa:2025r07a:au:am2:q22": {
+   "field": "10",
+   "topic": "UDP利用プロトコル"
+  },
+  "ipa:2025r07a:au:am2:q23": {
+   "field": "12",
+   "topic": "ソフトウェア妥当性確認"
+  },
+  "ipa:2025r07a:au:am2:q24": {
+   "field": "20",
+   "topic": "IPランドスケープ"
+  },
+  "ipa:2025r07a:au:am2:q25": {
+   "field": "19",
+   "topic": "PEST分析"
+  },
+  "ipa:2024r06a:au:am2:q01": {
+   "field": "16",
+   "topic": "監査チームの構成員"
+  },
+  "ipa:2024r06a:au:am2:q02": {
+   "field": "17",
+   "topic": "情報システムのデューデリジェンス"
+  },
+  "ipa:2024r06a:au:am2:q03": {
+   "field": "16",
+   "topic": "業務処理統制の監査手続"
+  },
+  "ipa:2024r06a:au:am2:q04": {
+   "field": "16",
+   "topic": "監査のマネジメント視点"
+  },
+  "ipa:2024r06a:au:am2:q05": {
+   "field": "16",
+   "topic": "試査"
+  },
+  "ipa:2024r06a:au:am2:q06": {
+   "field": "16",
+   "topic": "統制活動"
+  },
+  "ipa:2024r06a:au:am2:q07": {
+   "field": "16",
+   "topic": "監査報告書の作成・報告"
+  },
+  "ipa:2024r06a:au:am2:q08": {
+   "field": "16",
+   "topic": "監査計画の必要性"
+  },
+  "ipa:2024r06a:au:am2:q09": {
+   "field": "16",
+   "topic": "内部統制報告制度"
+  },
+  "ipa:2024r06a:au:am2:q10": {
+   "field": "16",
+   "topic": "統制環境"
+  },
+  "ipa:2024r06a:au:am2:q11": {
+   "field": "15",
+   "topic": "サービスマネジメント規格"
+  },
+  "ipa:2024r06a:au:am2:q12": {
+   "field": "22",
+   "topic": "エラープルーフ化の原理"
+  },
+  "ipa:2024r06a:au:am2:q13": {
+   "field": "23",
+   "topic": "プログラムの職務著作"
+  },
+  "ipa:2024r06a:au:am2:q14": {
+   "field": "23",
+   "topic": "ホイッスルブローイング"
+  },
+  "ipa:2024r06a:au:am2:q15": {
+   "field": "23",
+   "topic": "適格請求書の記載事項"
+  },
+  "ipa:2024r06a:au:am2:q16": {
+   "field": "22",
+   "topic": "リーダーシップの状況適合理論"
+  },
+  "ipa:2024r06a:au:am2:q17": {
+   "field": "11",
+   "topic": "認証局の運用規定"
+  },
+  "ipa:2024r06a:au:am2:q18": {
+   "field": "11",
+   "topic": "オープンリダイレクト攻撃"
+  },
+  "ipa:2024r06a:au:am2:q19": {
+   "field": "11",
+   "topic": "CRYPTRECの活動"
+  },
+  "ipa:2024r06a:au:am2:q20": {
+   "field": "10",
+   "topic": "ICMPエコーの遮断"
+  },
+  "ipa:2024r06a:au:am2:q21": {
+   "field": "09",
+   "topic": "自然結合と同等のSQL"
+  },
+  "ipa:2024r06a:au:am2:q22": {
+   "field": "04",
+   "topic": "SAN"
+  },
+  "ipa:2024r06a:au:am2:q23": {
+   "field": "12",
+   "topic": "性能効率性"
+  },
+  "ipa:2024r06a:au:am2:q24": {
+   "field": "19",
+   "topic": "VRIOフレームワーク"
+  },
+  "ipa:2024r06a:au:am2:q25": {
+   "field": "19",
+   "topic": "アンゾフの成長マトリクス"
+  },
+  "ipa:2023r05a:au:am2:q01": {
+   "field": "16",
+   "topic": "AI学習データの信頼性"
+  },
+  "ipa:2023r05a:au:am2:q02": {
+   "field": "16",
+   "topic": "ISMAP監査対象期間"
+  },
+  "ipa:2023r05a:au:am2:q03": {
+   "field": "16",
+   "topic": "監査プログラム"
+  },
+  "ipa:2023r05a:au:am2:q04": {
+   "field": "16",
+   "topic": "予備調査"
+  },
+  "ipa:2023r05a:au:am2:q05": {
+   "field": "16",
+   "topic": "監査の結論形成"
+  },
+  "ipa:2023r05a:au:am2:q06": {
+   "field": "16",
+   "topic": "監査調書の管理"
+  },
+  "ipa:2023r05a:au:am2:q07": {
+   "field": "16",
+   "topic": "監査証拠の十分性と適切性"
+  },
+  "ipa:2023r05a:au:am2:q08": {
+   "field": "16",
+   "topic": "IT全般統制"
+  },
+  "ipa:2023r05a:au:am2:q09": {
+   "field": "16",
+   "topic": "債権残高の分析的検証"
+  },
+  "ipa:2023r05a:au:am2:q10": {
+   "field": "16",
+   "topic": "IT全般統制"
+  },
+  "ipa:2023r05a:au:am2:q11": {
+   "field": "15",
+   "topic": "SLAの検討順序"
+  },
+  "ipa:2023r05a:au:am2:q12": {
+   "field": "04",
+   "topic": "TCOの比較"
+  },
+  "ipa:2023r05a:au:am2:q13": {
+   "field": "23",
+   "topic": "フェアユース"
+  },
+  "ipa:2023r05a:au:am2:q14": {
+   "field": "23",
+   "topic": "特定DP提供者の報告義務"
+  },
+  "ipa:2023r05a:au:am2:q15": {
+   "field": "23",
+   "topic": "契約不適合責任"
+  },
+  "ipa:2023r05a:au:am2:q16": {
+   "field": "22",
+   "topic": "SL理論"
+  },
+  "ipa:2023r05a:au:am2:q17": {
+   "field": "11",
+   "topic": "CPS"
+  },
+  "ipa:2023r05a:au:am2:q18": {
+   "field": "11",
+   "topic": "サイバー情報共有"
+  },
+  "ipa:2023r05a:au:am2:q19": {
+   "field": "11",
+   "topic": "リスク評価"
+  },
+  "ipa:2023r05a:au:am2:q20": {
+   "field": "11",
+   "topic": "クリプトジャッキング"
+  },
+  "ipa:2023r05a:au:am2:q21": {
+   "field": "09",
+   "topic": "UML図の関係DB実装"
+  },
+  "ipa:2023r05a:au:am2:q22": {
+   "field": "10",
+   "topic": "リンクアグリゲーション"
+  },
+  "ipa:2023r05a:au:am2:q23": {
+   "field": "12",
+   "topic": "レビュー手法"
+  },
+  "ipa:2023r05a:au:am2:q24": {
+   "field": "19",
+   "topic": "ファイブフォース分析"
+  },
+  "ipa:2023r05a:au:am2:q25": {
+   "field": "19",
+   "topic": "不協和低減型購買行動"
+  },
+  "ipa:2022r04a:au:am2:q01": {
+   "field": "17",
+   "topic": "情報システムのデューデリジェンス"
+  },
+  "ipa:2022r04a:au:am2:q02": {
+   "field": "16",
+   "topic": "試査"
+  },
+  "ipa:2022r04a:au:am2:q03": {
+   "field": "16",
+   "topic": "システム管理基準の活用"
+  },
+  "ipa:2022r04a:au:am2:q04": {
+   "field": "16",
+   "topic": "監査フォローアップ"
+  },
+  "ipa:2022r04a:au:am2:q05": {
+   "field": "16",
+   "topic": "監査意見の不一致対応"
+  },
+  "ipa:2022r04a:au:am2:q06": {
+   "field": "11",
+   "topic": "個人情報台帳の見直し"
+  },
+  "ipa:2022r04a:au:am2:q07": {
+   "field": "11",
+   "topic": "監査時の読出し専用アクセス"
+  },
+  "ipa:2022r04a:au:am2:q08": {
+   "field": "16",
+   "topic": "ITガバナンス原則"
+  },
+  "ipa:2022r04a:au:am2:q09": {
+   "field": "16",
+   "topic": "統制活動"
+  },
+  "ipa:2022r04a:au:am2:q10": {
+   "field": "16",
+   "topic": "ITAC運用状況評価"
+  },
+  "ipa:2022r04a:au:am2:q11": {
+   "field": "23",
+   "topic": "前払式支払手段の発行者義務"
+  },
+  "ipa:2022r04a:au:am2:q12": {
+   "field": "04",
+   "topic": "ウォームスタンバイ"
+  },
+  "ipa:2022r04a:au:am2:q13": {
+   "field": "04",
+   "topic": "バックアップ媒体本数計算"
+  },
+  "ipa:2022r04a:au:am2:q14": {
+   "field": "11",
+   "topic": "プライバシー影響評価"
+  },
+  "ipa:2022r04a:au:am2:q15": {
+   "field": "23",
+   "topic": "通信販売の表示義務"
+  },
+  "ipa:2022r04a:au:am2:q16": {
+   "field": "22",
+   "topic": "コンティンジェンシー理論"
+  },
+  "ipa:2022r04a:au:am2:q17": {
+   "field": "11",
+   "topic": "AESの暗号化方式"
+  },
+  "ipa:2022r04a:au:am2:q18": {
+   "field": "11",
+   "topic": "公開鍵の必要数"
+  },
+  "ipa:2022r04a:au:am2:q19": {
+   "field": "11",
+   "topic": "ビヘイビア法"
+  },
+  "ipa:2022r04a:au:am2:q20": {
+   "field": "10",
+   "topic": "OP25B"
+  },
+  "ipa:2022r04a:au:am2:q21": {
+   "field": "09",
+   "topic": "異常終了時のロールバック"
+  },
+  "ipa:2022r04a:au:am2:q22": {
+   "field": "10",
+   "topic": "DNSSECの電子署名検証"
+  },
+  "ipa:2022r04a:au:am2:q23": {
+   "field": "07",
+   "topic": "参照モード文書の要件"
+  },
+  "ipa:2022r04a:au:am2:q24": {
+   "field": "19",
+   "topic": "バリューチェーンの支援活動"
+  },
+  "ipa:2022r04a:au:am2:q25": {
+   "field": "19",
+   "topic": "顧客生涯価値"
+  },
+  "ipa:2021r03a:au:am2:q01": {
+   "field": "16",
+   "topic": "ITガバナンスのEDMモデル"
+  },
+  "ipa:2021r03a:au:am2:q02": {
+   "field": "16",
+   "topic": "第一者監査"
+  },
+  "ipa:2021r03a:au:am2:q03": {
+   "field": "13",
+   "topic": "アジャイル開発のデモ"
+  },
+  "ipa:2021r03a:au:am2:q04": {
+   "field": "16",
+   "topic": "システム監査基準の役割"
+  },
+  "ipa:2021r03a:au:am2:q05": {
+   "field": "16",
+   "topic": "ITF法"
+  },
+  "ipa:2021r03a:au:am2:q06": {
+   "field": "16",
+   "topic": "監査結論の形成"
+  },
+  "ipa:2021r03a:au:am2:q07": {
+   "field": "16",
+   "topic": "受託業務保証報告書"
+  },
+  "ipa:2021r03a:au:am2:q08": {
+   "field": "16",
+   "topic": "監査証拠の十分性と適切性"
+  },
+  "ipa:2021r03a:au:am2:q09": {
+   "field": "16",
+   "topic": "IT全般統制の運用管理"
+  },
+  "ipa:2021r03a:au:am2:q10": {
+   "field": "16",
+   "topic": "IT全般統制の変更管理"
+  },
+  "ipa:2021r03a:au:am2:q11": {
+   "field": "04",
+   "topic": "サービス可用性"
+  },
+  "ipa:2021r03a:au:am2:q12": {
+   "field": "15",
+   "topic": "コールドアイル"
+  },
+  "ipa:2021r03a:au:am2:q13": {
+   "field": "23",
+   "topic": "データポータビリティ権"
+  },
+  "ipa:2021r03a:au:am2:q14": {
+   "field": "23",
+   "topic": "下請代金の支払期日"
+  },
+  "ipa:2021r03a:au:am2:q15": {
+   "field": "23",
+   "topic": "契約不適合責任"
+  },
+  "ipa:2021r03a:au:am2:q16": {
+   "field": "22",
+   "topic": "営業利益の算出"
+  },
+  "ipa:2021r03a:au:am2:q17": {
+   "field": "11",
+   "topic": "コードサイニング証明書"
+  },
+  "ipa:2021r03a:au:am2:q18": {
+   "field": "11",
+   "topic": "共通鍵の必要数"
+  },
+  "ipa:2021r03a:au:am2:q19": {
+   "field": "11",
+   "topic": "NIST CSFの機能とカテゴリ"
+  },
+  "ipa:2021r03a:au:am2:q20": {
+   "field": "11",
+   "topic": "情報セキュリティ用語"
+  },
+  "ipa:2021r03a:au:am2:q21": {
+   "field": "09",
+   "topic": "関係DBのビュー"
+  },
+  "ipa:2021r03a:au:am2:q22": {
+   "field": "10",
+   "topic": "ZigBeeの特徴"
+  },
+  "ipa:2021r03a:au:am2:q23": {
+   "field": "12",
+   "topic": "製品品質特性と保守性"
+  },
+  "ipa:2021r03a:au:am2:q24": {
+   "field": "19",
+   "topic": "ペネトレーション価格戦略"
+  },
+  "ipa:2021r03a:au:am2:q25": {
+   "field": "21",
+   "topic": "IVR"
+  },
+  "ipa:2020r02o:au:am2:q01": {
+   "field": "16",
+   "topic": "統計的サンプリング"
+  },
+  "ipa:2020r02o:au:am2:q02": {
+   "field": "16",
+   "topic": "監査品質管理"
+  },
+  "ipa:2020r02o:au:am2:q03": {
+   "field": "16",
+   "topic": "試査"
+  },
+  "ipa:2020r02o:au:am2:q04": {
+   "field": "11",
+   "topic": "ペネトレーションテスト"
+  },
+  "ipa:2020r02o:au:am2:q05": {
+   "field": "16",
+   "topic": "リスクアプローチ"
+  },
+  "ipa:2020r02o:au:am2:q06": {
+   "field": "16",
+   "topic": "予備調査"
+  },
+  "ipa:2020r02o:au:am2:q07": {
+   "field": "16",
+   "topic": "改善提案の追跡"
+  },
+  "ipa:2020r02o:au:am2:q08": {
+   "field": "16",
+   "topic": "RFPの公平性"
+  },
+  "ipa:2020r02o:au:am2:q09": {
+   "field": "16",
+   "topic": "データベース直接修正"
+  },
+  "ipa:2020r02o:au:am2:q10": {
+   "field": "11",
+   "topic": "IT業務処理統制"
+  },
+  "ipa:2020r02o:au:am2:q11": {
+   "field": "15",
+   "topic": "SLA指標の設定順序"
+  },
+  "ipa:2020r02o:au:am2:q12": {
+   "field": "09",
+   "topic": "データ管理者の役割"
+  },
+  "ipa:2020r02o:au:am2:q13": {
+   "field": "23",
+   "topic": "フェアユース"
+  },
+  "ipa:2020r02o:au:am2:q14": {
+   "field": "23",
+   "topic": "職務発明"
+  },
+  "ipa:2020r02o:au:am2:q15": {
+   "field": "22",
+   "topic": "集団思考"
+  },
+  "ipa:2020r02o:au:am2:q16": {
+   "field": "22",
+   "topic": "コンピテンシーモデル"
+  },
+  "ipa:2020r02o:au:am2:q17": {
+   "field": "11",
+   "topic": "AESの特徴"
+  },
+  "ipa:2020r02o:au:am2:q18": {
+   "field": "11",
+   "topic": "NISC"
+  },
+  "ipa:2020r02o:au:am2:q19": {
+   "field": "11",
+   "topic": "CPS"
+  },
+  "ipa:2020r02o:au:am2:q20": {
+   "field": "11",
+   "topic": "サイバー・フィジカル・セキュリティ"
+  },
+  "ipa:2020r02o:au:am2:q21": {
+   "field": "09",
+   "topic": "ビューのアクセス制御"
+  },
+  "ipa:2020r02o:au:am2:q22": {
+   "field": "10",
+   "topic": "ブロードキャストストーム"
+  },
+  "ipa:2020r02o:au:am2:q23": {
+   "field": "12",
+   "topic": "教育効果の測定"
+  },
+  "ipa:2020r02o:au:am2:q24": {
+   "field": "19",
+   "topic": "VRIO分析"
+  },
+  "ipa:2020r02o:au:am2:q25": {
+   "field": "19",
+   "topic": "サプライチェーン管理"
+  },
+  "ipa:2019h31h:au:am2:q01": {
+   "field": "17",
+   "topic": "EDMモデル"
+  },
+  "ipa:2019h31h:au:am2:q02": {
+   "field": "16",
+   "topic": "ITF法"
+  },
+  "ipa:2019h31h:au:am2:q03": {
+   "field": "17",
+   "topic": "ITガバナンス原則"
+  },
+  "ipa:2019h31h:au:am2:q04": {
+   "field": "16",
+   "topic": "受託業務保証報告書"
+  },
+  "ipa:2019h31h:au:am2:q05": {
+   "field": "13",
+   "topic": "アジャイル開発"
+  },
+  "ipa:2019h31h:au:am2:q06": {
+   "field": "16",
+   "topic": "予備調査"
+  },
+  "ipa:2019h31h:au:am2:q07": {
+   "field": "16",
+   "topic": "IT全般統制"
+  },
+  "ipa:2019h31h:au:am2:q08": {
+   "field": "16",
+   "topic": "統制活動"
+  },
+  "ipa:2019h31h:au:am2:q09": {
+   "field": "16",
+   "topic": "システム監査基準"
+  },
+  "ipa:2019h31h:au:am2:q10": {
+   "field": "16",
+   "topic": "ITマネジメント監査"
+  },
+  "ipa:2019h31h:au:am2:q11": {
+   "field": "15",
+   "topic": "事業関係管理"
+  },
+  "ipa:2019h31h:au:am2:q12": {
+   "field": "09",
+   "topic": "フルバックアップ間隔"
+  },
+  "ipa:2019h31h:au:am2:q13": {
+   "field": "23",
+   "topic": "営業秘密侵害罪"
+  },
+  "ipa:2019h31h:au:am2:q14": {
+   "field": "23",
+   "topic": "通信販売の表示義務"
+  },
+  "ipa:2019h31h:au:am2:q15": {
+   "field": "23",
+   "topic": "製造物責任"
+  },
+  "ipa:2019h31h:au:am2:q16": {
+   "field": "22",
+   "topic": "SL理論"
+  },
+  "ipa:2019h31h:au:am2:q17": {
+   "field": "09",
+   "topic": "参照制約"
+  },
+  "ipa:2019h31h:au:am2:q18": {
+   "field": "10",
+   "topic": "ホップ数制限"
+  },
+  "ipa:2019h31h:au:am2:q19": {
+   "field": "11",
+   "topic": "サイドチャネル攻撃"
+  },
+  "ipa:2019h31h:au:am2:q20": {
+   "field": "11",
+   "topic": "リスク特定"
+  },
+  "ipa:2019h31h:au:am2:q21": {
+   "field": "11",
+   "topic": "ビヘイビア法"
+  },
+  "ipa:2019h31h:au:am2:q22": {
+   "field": "12",
+   "topic": "静的テスト"
+  },
+  "ipa:2019h31h:au:am2:q23": {
+   "field": "12",
+   "topic": "ソフトウェア廃棄"
+  },
+  "ipa:2019h31h:au:am2:q24": {
+   "field": "19",
+   "topic": "バイラルマーケティング"
+  },
+  "ipa:2019h31h:au:am2:q25": {
+   "field": "19",
+   "topic": "PEST分析"
+  },
+  "ipa:2018h30h:au:am2:q01": {
+   "field": "16",
+   "topic": "エディットバリデーションチェック"
+  },
+  "ipa:2018h30h:au:am2:q02": {
+   "field": "16",
+   "topic": "統計的サンプリング"
+  },
+  "ipa:2018h30h:au:am2:q03": {
+   "field": "16",
+   "topic": "監査意見の評価"
+  },
+  "ipa:2018h30h:au:am2:q04": {
+   "field": "16",
+   "topic": "改善勧告前の協議"
+  },
+  "ipa:2018h30h:au:am2:q05": {
+   "field": "16",
+   "topic": "監査調書"
+  },
+  "ipa:2018h30h:au:am2:q06": {
+   "field": "16",
+   "topic": "システム管理基準の目的"
+  },
+  "ipa:2018h30h:au:am2:q07": {
+   "field": "16",
+   "topic": "試査"
+  },
+  "ipa:2018h30h:au:am2:q08": {
+   "field": "16",
+   "topic": "IT業務処理統制"
+  },
+  "ipa:2018h30h:au:am2:q09": {
+   "field": "16",
+   "topic": "債権残高の分析的検証"
+  },
+  "ipa:2018h30h:au:am2:q10": {
+   "field": "16",
+   "topic": "内部統制の役割と責任"
+  },
+  "ipa:2018h30h:au:am2:q11": {
+   "field": "15",
+   "topic": "資源の力量管理"
+  },
+  "ipa:2018h30h:au:am2:q12": {
+   "field": "15",
+   "topic": "コールドアイル"
+  },
+  "ipa:2018h30h:au:am2:q13": {
+   "field": "23",
+   "topic": "CEマーキング"
+  },
+  "ipa:2018h30h:au:am2:q14": {
+   "field": "23",
+   "topic": "心の警備"
+  },
+  "ipa:2018h30h:au:am2:q15": {
+   "field": "23",
+   "topic": "製造物責任法の免責"
+  },
+  "ipa:2018h30h:au:am2:q16": {
+   "field": "22",
+   "topic": "投資活動キャッシュフロー"
+  },
+  "ipa:2018h30h:au:am2:q17": {
+   "field": "09",
+   "topic": "ロールフォワード"
+  },
+  "ipa:2018h30h:au:am2:q18": {
+   "field": "10",
+   "topic": "FTPとHTTPの違い"
+  },
+  "ipa:2018h30h:au:am2:q19": {
+   "field": "11",
+   "topic": "サイドチャネル攻撃"
+  },
+  "ipa:2018h30h:au:am2:q20": {
+   "field": "11",
+   "topic": "SAML"
+  },
+  "ipa:2018h30h:au:am2:q21": {
+   "field": "10",
+   "topic": "OP25B"
+  },
+  "ipa:2018h30h:au:am2:q22": {
+   "field": "02",
+   "topic": "Observerパターン"
+  },
+  "ipa:2018h30h:au:am2:q23": {
+   "field": "12",
+   "topic": "システム適格性確認テスト"
+  },
+  "ipa:2018h30h:au:am2:q24": {
+   "field": "19",
+   "topic": "LBO"
+  },
+  "ipa:2018h30h:au:am2:q25": {
+   "field": "19",
+   "topic": "サービスプロフィットチェーン"
+  },
+  "ipa:2017h29h:au:am2:q01": {
+   "field": "16",
+   "topic": "サンプリング用語"
+  },
+  "ipa:2017h29h:au:am2:q02": {
+   "field": "16",
+   "topic": "監査証拠"
+  },
+  "ipa:2017h29h:au:am2:q03": {
+   "field": "16",
+   "topic": "システム監査基準"
+  },
+  "ipa:2017h29h:au:am2:q04": {
+   "field": "16",
+   "topic": "ITF法"
+  },
+  "ipa:2017h29h:au:am2:q05": {
+   "field": "16",
+   "topic": "監査報告書"
+  },
+  "ipa:2017h29h:au:am2:q06": {
+   "field": "16",
+   "topic": "テストデータ法"
+  },
+  "ipa:2017h29h:au:am2:q07": {
+   "field": "16",
+   "topic": "監査証跡"
+  },
+  "ipa:2017h29h:au:am2:q08": {
+   "field": "16",
+   "topic": "保証意見の表明"
+  },
+  "ipa:2017h29h:au:am2:q09": {
+   "field": "16",
+   "topic": "IT全般統制"
+  },
+  "ipa:2017h29h:au:am2:q10": {
+   "field": "16",
+   "topic": "ITへの対応"
+  },
+  "ipa:2017h29h:au:am2:q11": {
+   "field": "15",
+   "topic": "SLA作成指針"
+  },
+  "ipa:2017h29h:au:am2:q12": {
+   "field": "09",
+   "topic": "DAの役割"
+  },
+  "ipa:2017h29h:au:am2:q13": {
+   "field": "23",
+   "topic": "プログラム著作権"
+  },
+  "ipa:2017h29h:au:am2:q14": {
+   "field": "23",
+   "topic": "下請代金の起算日"
+  },
+  "ipa:2017h29h:au:am2:q15": {
+   "field": "23",
+   "topic": "通信販売の広告表示"
+  },
+  "ipa:2017h29h:au:am2:q16": {
+   "field": "22",
+   "topic": "SL理論"
+  },
+  "ipa:2017h29h:au:am2:q17": {
+   "field": "09",
+   "topic": "外部結合と平均"
+  },
+  "ipa:2017h29h:au:am2:q18": {
+   "field": "10",
+   "topic": "サブネットアドレス"
+  },
+  "ipa:2017h29h:au:am2:q19": {
+   "field": "11",
+   "topic": "CSIRT"
+  },
+  "ipa:2017h29h:au:am2:q20": {
+   "field": "11",
+   "topic": "ブルートフォース攻撃"
+  },
+  "ipa:2017h29h:au:am2:q21": {
+   "field": "11",
+   "topic": "ペネトレーションテスト"
+  },
+  "ipa:2017h29h:au:am2:q22": {
+   "field": "12",
+   "topic": "ソフトウェア品質特性"
+  },
+  "ipa:2017h29h:au:am2:q23": {
+   "field": "12",
+   "topic": "CRUD分析"
+  },
+  "ipa:2017h29h:au:am2:q24": {
+   "field": "19",
+   "topic": "マーケットバスケット分析"
+  },
+  "ipa:2017h29h:au:am2:q25": {
+   "field": "19",
+   "topic": "ファイブフォース分析"
+  },
+  "ipa:2016h28h:au:am2:q01": {
+   "field": "16",
+   "topic": "監査業務の品質管理"
+  },
+  "ipa:2016h28h:au:am2:q02": {
+   "field": "16",
+   "topic": "監査の試査"
+  },
+  "ipa:2016h28h:au:am2:q03": {
+   "field": "16",
+   "topic": "リスクアプローチ監査"
+  },
+  "ipa:2016h28h:au:am2:q04": {
+   "field": "16",
+   "topic": "システム監査の手順"
+  },
+  "ipa:2016h28h:au:am2:q05": {
+   "field": "16",
+   "topic": "コンピュータ支援監査技法"
+  },
+  "ipa:2016h28h:au:am2:q06": {
+   "field": "16",
+   "topic": "受託業務の保証報告"
+  },
+  "ipa:2016h28h:au:am2:q07": {
+   "field": "16",
+   "topic": "第二者監査"
+  },
+  "ipa:2016h28h:au:am2:q08": {
+   "field": "16",
+   "topic": "統計的サンプリング"
+  },
+  "ipa:2016h28h:au:am2:q09": {
+   "field": "11",
+   "topic": "IT業務処理統制"
+  },
+  "ipa:2016h28h:au:am2:q10": {
+   "field": "11",
+   "topic": "事後的な異常検証"
+  },
+  "ipa:2016h28h:au:am2:q11": {
+   "field": "15",
+   "topic": "サービストランジション"
+  },
+  "ipa:2016h28h:au:am2:q12": {
+   "field": "15",
+   "topic": "構成ベースライン"
+  },
+  "ipa:2016h28h:au:am2:q13": {
+   "field": "23",
+   "topic": "法人著作権の保護期間"
+  },
+  "ipa:2016h28h:au:am2:q14": {
+   "field": "23",
+   "topic": "秘密保持と就業規則"
+  },
+  "ipa:2016h28h:au:am2:q15": {
+   "field": "23",
+   "topic": "製造物責任"
+  },
+  "ipa:2016h28h:au:am2:q16": {
+   "field": "22",
+   "topic": "CSRの責任分野"
+  },
+  "ipa:2016h28h:au:am2:q17": {
+   "field": "09",
+   "topic": "導出表"
+  },
+  "ipa:2016h28h:au:am2:q18": {
+   "field": "10",
+   "topic": "IPv6の経路制御"
+  },
+  "ipa:2016h28h:au:am2:q19": {
+   "field": "11",
+   "topic": "CRYPTRECの役割"
+  },
+  "ipa:2016h28h:au:am2:q20": {
+   "field": "11",
+   "topic": "ビヘイビア法"
+  },
+  "ipa:2016h28h:au:am2:q21": {
+   "field": "10",
+   "topic": "DNSSEC"
+  },
+  "ipa:2016h28h:au:am2:q22": {
+   "field": "12",
+   "topic": "デザインレビュー手法"
+  },
+  "ipa:2016h28h:au:am2:q23": {
+   "field": "12",
+   "topic": "適応保守"
+  },
+  "ipa:2016h28h:au:am2:q24": {
+   "field": "19",
+   "topic": "PPM"
+  },
+  "ipa:2016h28h:au:am2:q25": {
+   "field": "19",
+   "topic": "SECIモデル"
+  }
+ }
+}

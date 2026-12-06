@@ -65,6 +65,14 @@ class Subject:
         }
 
 
+# 論述（essay）の指導の観点。資格ごとの立場と、つながりを見る対象だけが変わる。既定はITストラテジスト
+ESSAY_DEFAULT = {
+    "role": "ITストラテジスト", "stance": "経営・事業の立場", "link": "経営課題とIT施策のつながり",
+    "flow": "経営課題 → 自分の判断 → 施策 → 成果",
+    "analysis_example": "例: 背景にある経営上の課題／○○の必要性／経営層への説明 …",
+}
+
+
 @dataclass
 class Course:
     id: str
@@ -83,6 +91,12 @@ class Course:
     extensions: list[str] = field(default_factory=list)
     # 今日の学習の設定。require_infographic: 図解生成済みの問題だけを新規に出すか（IPAの既定）
     plan: dict = field(default_factory=dict)
+    # 論述の指導の観点（ESSAY_DEFAULT を上書きする項目だけを定義に書く）
+    essay: dict = field(default_factory=dict)
+
+    @property
+    def essay_guide(self) -> dict:
+        return {**ESSAY_DEFAULT, **self.essay}
 
     @property
     def require_infographic(self) -> bool:
@@ -104,7 +118,7 @@ class Course:
             "past_questions_url": self.past_questions_url, "past_questions_label": self.past_questions_label,
             "exam_windows": self.exam_windows,
             "subjects": [s.to_dict() for s in self.subjects], "extensions": self.extensions,
-            "require_infographic": self.require_infographic,
+            "require_infographic": self.require_infographic, "essay": self.essay_guide,
         }
 
 
@@ -150,7 +164,7 @@ class Catalog:
                 past_questions_url=c.get("past_questions_url", ""),
                 past_questions_label=c.get("past_questions_label", "過去問題（IPA）"), taxonomy=c.get("taxonomy"),
                 exam_windows=c.get("exam_windows", []), subjects=subjects, extensions=c.get("extensions", []),
-                plan=c.get("plan", {}),
+                plan=c.get("plan", {}), essay=c.get("essay", {}),
             )
 
     def _load_pool(self, pool_dir: Path) -> None:

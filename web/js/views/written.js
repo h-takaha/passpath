@@ -18,7 +18,7 @@ export async function writtenListView(main, [cid]) {
     h('div', { class: 'card item-rows' }, data.items.map(i =>
       h('div', { class: 'item-row' },
         h('div', { class: 'grow' }, h('a', { href: `/c/${cid}/written/${encodeURIComponent(i.id)}`, 'data-link': '' }, h('b', null, i.label)),
-          h('div', { class: 'small muted' }, i.intent.replace(/^(ITストラテジスト|情報処理安全確保支援士|情報セキュリティスペシャリスト)には，?/, '').slice(0, 80), '…'),
+          h('div', { class: 'small muted' }, i.intent.replace(/^[^，。]{2,30}(?:者|スト|士|ャ|ト|人)には，?/, '').slice(0, 80), '…'),
           i.has_reader_material ? h('div', { class: 'small' }, '📘 翔泳社解説あり') : null),
         badge(i.status === 'submitted' ? 'ok' : i.status === 'draft' ? 'warn' : 'est', label[i.status])))));
 }

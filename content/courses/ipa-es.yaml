@@ -1,0 +1,74 @@
+# コース定義: IPA エンベデッドシステムスペシャリスト試験（ES）
+# 出典: IPA「エンベデッドシステムスペシャリスト試験」区分ページ（試験時間・出題形式・出題数）と「CBT方式での実施について」（2026-12-06 確認）。
+# 過去問は平成28年度〜令和7年度。受験予定と科目A-1の扱いは SC と同じ（利用者の決定 2026-12-06）:
+# 科目A-1 は免除予定で共通の午前Ⅰプールは増やさない。受験は2027年度（新制度）で日程が未発表のため試験期間は置かない。
+id: ipa-es
+order: 5
+name: エンベデッドシステムスペシャリスト試験
+short_name: ES
+provider: IPA（情報処理推進機構）
+citation_exam_name: エンベデッドシステムスペシャリスト試験
+edition: "2026"
+edition_note: >-
+  2026年度（CBT方式）の制度で練習する。現行制度は2026年度で終了し、2027年度から新試験制度へ移行予定。
+  新制度が確定したら別の定義として足す。
+official_url: https://www.ipa.go.jp/shiken/kubun/es.html
+past_questions_url: https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html
+taxonomy: ipa-ccsf
+exam_windows: []
+subjects:
+  - id: A1
+    name: 科目A-1
+    legacy_name: 午前Ⅰ
+    module: mcq
+    pools: [ipa-koudo-am1]
+    format: 多肢選択式（四肢択一）
+    minutes: 50
+    questions: 30
+    answer_count: 30
+    points_per_question: 3.4   # IPA配点: 各3.4点（上限100点）
+    pass: {score: 60, max: 100}
+    exemptable: true
+    exemption_note: 一定の条件を満たす場合は科目A-1が免除される（設定で切替）。
+  - id: A2
+    name: 科目A-2
+    legacy_name: 午前Ⅱ
+    module: mcq
+    pools: [ipa-es-am2]
+    format: 多肢選択式（四肢択一）
+    minutes: 40
+    questions: 25
+    answer_count: 25
+    points_per_question: 4
+    pass: {score: 60, max: 100}
+  - id: B1
+    name: 科目B-1
+    legacy_name: 午後Ⅰ
+    module: written
+    # 令和5年度春期までの午後Ⅱ（記述式）も、記述の練習として B-1 に入れる
+    pools: [ipa-es-pm1, ipa-es-pm2]
+    format: 記述式
+    minutes: 90
+    questions: 2
+    answer_count: 1
+    pass: {score: 60, max: 100}
+  - id: B2
+    name: 科目B-2
+    legacy_name: 午後Ⅱ
+    module: essay
+    # 午後Ⅱは令和5年度秋期から論述式（3問中1問）
+    pools: [ipa-es-pm2-essay]
+    format: 論述式
+    minutes: 120
+    questions: 3
+    answer_count: 1
+    pass: {rank: A, note: A〜Dの4段階評価でAが合格}
+# 論述の実務経験ストックは資格をまたいで共通（同じ経験を別の試験の論述にも使える）
+extensions: [st_experience]
+# 論述の指導の観点（立場・つながり・流れ）。既定はITストラテジスト
+essay:
+  role: "エンベデッドシステムスペシャリスト"
+  stance: "組込みシステムの企画・開発を担う立場"
+  link: "製品・システムへの要求と技術的な施策のつながり"
+  flow: "製品への要求・課題 → 自分の判断 → 施策 → 成果"
+  analysis_example: "例: 対象製品と要求仕様／工夫した設計・施策とその理由／評価と今後の展望 …"

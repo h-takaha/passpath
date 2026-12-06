@@ -6,7 +6,16 @@ const POOL_NAMES = { 'ipa-koudo-am1': '高度試験共通 午前Ⅰ（科目A-1�
   'ipa-st-pm1': 'ST 午後Ⅰ（科目B-1）', 'ipa-st-pm2': 'ST 午後Ⅱ（科目B-2）',
   'ipa-sc-am2': 'SC 午前Ⅱ（科目A-2）', 'ipa-sc-pm': 'SC 午後（科目B）',
   'ipa-sc-pm1': 'SC 午後Ⅰ（令和5年度春期まで・科目Bの練習）', 'ipa-sc-pm2': 'SC 午後Ⅱ（令和5年度春期まで・科目Bの練習）',
+  'ipa-es-pm2': 'ES 午後Ⅱ 記述式（令和4年度まで・科目B-1の練習）', 'ipa-es-pm2-essay': 'ES 午後Ⅱ 論述式（科目B-2）',
+  'ipa-ap-am': 'AP 午前（科目A）', 'ipa-ap-pm': 'AP 午後（科目B）',
   'aws-saa-gen': 'AWS SAA-C03（AI生成問題）' };
+// 高度試験の他の区分（午前Ⅱ・午後Ⅰ・午後Ⅱ）
+for (const k of ['sa', 'pm', 'nw', 'es', 'sm', 'au', 'db']) {
+  const K = k.toUpperCase();
+  POOL_NAMES[`ipa-${k}-am2`] ??= `${K} 午前Ⅱ（科目A-2）`;
+  POOL_NAMES[`ipa-${k}-pm1`] ??= `${K} 午後Ⅰ（科目B-1）`;
+  POOL_NAMES[`ipa-${k}-pm2`] ??= `${K} 午後Ⅱ（科目B-2）`;
+}
 
 export async function contentView(main) {
   main.className = 'narrow';

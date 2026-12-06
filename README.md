@@ -10,6 +10,11 @@
 科目A-2（旧午前Ⅱ）475問と、科目B（記述）として R5秋以降の午後・R5春までの午後Ⅰ・午後Ⅱを出す。
 科目A-1 は ST と共通の高度午前Ⅰプールを参照する（免除の設定あり）。解答後の解説・図解・記述の開示は ST と同じ。
 平成28年度は前身の情報セキュリティスペシャリスト試験で、出典もその名前で表示する。
+ほかの **IPA 高度試験7区分**（SA・PM・NW・ES・SM・AU・DB）と **応用情報技術者試験（AP）** も、H28〜R7 の
+IPA 公式過去問で同じように学ぶ（コース `ipa-sa` … `ipa-db`、`ipa-ap`）。高度は科目A-1（共通の午前Ⅰ、免除の設定あり）・
+A-2（午前Ⅱ 25問）・B-1（午後Ⅰ 記述）・B-2（午後Ⅱ。SA・PM・SM・AU・ES は論述、NW・DB は記述）。
+ES の午後Ⅱは R4秋まで記述（B-1の練習に回す）、R5秋から論述。AP は科目A（午前 80問）・科目B（午後 11問中5問・記述）。
+いずれも2027年度から新制度のため、実施期間（exam_windows）は空。
 
 - 科目A-1／A-2（旧午前Ⅰ／Ⅱ）: IPA公式過去問 880問（H21〜R7、全16回分）で演習・復習・模擬試験
 - 科目B-1・B-2の回答欄には、その欄で答える設問を原本の切り抜きで並べる（B-1は設問1・2…ごと、B-2は設問ア・イ・ウごと）
@@ -102,13 +107,18 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 .venv\Scripts\python.exe -m tools.ingest.setsumon --record-review   # 目視確認後に設問の範囲ハッシュを記録
 .venv\Scripts\python.exe -m tools.ingest.sheet <exam> <outdir>     # 切り抜きの目視確認シート
 .venv\Scripts\python.exe -m tools.ingest.mcq --record-review [exam] # 目視確認後に範囲ハッシュを記録
-.venv\Scripts\python.exe -m tools.ingest.classify   # 分野（中分類）の推定（ローカルLLM）
+.venv\Scripts\python.exe -m tools.ingest.retext     # 問題文テキストをローカルLLM（qwen3.5:9b）で読み直す（mcq/pm の後に実行）
+.venv\Scripts\python.exe -m tools.ingest.classify   # 分野（中分類）の推定（Codex gpt-6-luna low、ChatGPTの利用枠を使う）
 .venv\Scripts\python.exe -m tools.ingest.pm --comments [exam]  # 採点講評だけをテキスト層から取り直す（OCR不要）
+.venv\Scripts\python.exe -m tools.ingest.pm --limits          # 論述の設問別字数だけを pm2_limits.yaml から入れ直す（OCR不要）
 ```
 
 取込みは Windows 内蔵OCR（日本語）を使うため Windows 専用。稼働（表示）には不要。
+問の境目・切り抜き範囲は Windows OCR の行の位置で決める。保存する問題文テキストだけを `retext` でローカルLLMの読みに
+置き換える（`mcq`/`pm` をやり直すと Windows OCR に戻るので、`retext` を再実行する。読みは `var/llm-ocr/` にキャッシュ）。
 
-SC（支援士）も同じ手順で取り込む（`fetch` が H28 以降の SC の PDF も集める）。午後のツールは区分名を引数に
+SC（支援士）・高度7区分・AP も同じ手順で取り込む（`fetch` が H28 以降の各区分の PDF も集める。区分名は
+`sa_am2` `sa_pm1` `sa_pm2` … `db_pm2`、`ap_am` `ap_pm`）。午後のツールは区分名を引数に
 取ると、その区分だけを処理する。午後を取り込み直すと設問の切り抜き範囲が消えるため、他の資格の回を巻き込まないように指定する。
 
 ```powershell
@@ -178,6 +188,8 @@ PDFと索引はgit管理外の `var/reader_materials/` に保存します（`STU
 | `LOCAL_LLM_DISPATCHER_URL` | `http://127.0.0.1:11435` | ローカルLLM dispatcher |
 | `STUDY_LOCAL_MODEL` | `qwen3.5:9b` | ローカルLLMのモデル（画像入力対応のもの） |
 | `STUDY_LOCAL_MAX_TOKENS` | 3072 | ローカルLLMの出力の上限。まれな繰り返しの暴走で共通の dispatcher をふさがないため |
+| `STUDY_CLASSIFY_MODEL` / `STUDY_CLASSIFY_EFFORT` | gpt-6-luna / low | 取込みの分野推定（`tools.ingest.classify`）に使う Codex のモデルと推論の深さ |
+| `STUDY_RETEXT_MODEL` | qwen3.5:9b | 問題文テキストの読み直し（`tools.ingest.retext`）に使うローカルLLM（画像入力対応のもの） |
 | `STUDY_CODEX_TIMEOUT` | 420 | Codex CLI の応答待ち（秒） |
 | `STUDY_CODEX_IMAGE_TIMEOUT` | 1200 | Codex の画像生成（図解）の待ち時間（秒）。1枚 2〜10 分かかる |
 | `STUDY_AI_IMAGES` | `var/ai_images` | 図解の画像の置き場所（git 管理外） |

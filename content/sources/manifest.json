@@ -420,6 +420,36 @@
    "retrieved_at": "2026-10-04T11:03:03+00:00",
    "publisher": "IPA"
   },
+  "2016h28a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_ap_am_ans.pdf",
+   "sha256": "5178b96f8c75cec064fd6e89d976205afc72872c9b4d9e902c0bc7d06d8fe863",
+   "retrieved_at": "2026-12-06T13:15:10+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_ap_am_qs.pdf",
+   "sha256": "3eb408c3f5e9b4de6fbeac4972a85ff0e0a569da697137f7c4f953c44a43bc7d",
+   "retrieved_at": "2026-12-06T13:15:10+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_ap_pm_ans.pdf",
+   "sha256": "2366f6b2acafcd52ea98d1b0ca6abe58019615fd26e80737fa5fb93f7318f83c",
+   "retrieved_at": "2026-12-06T13:15:10+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_ap_pm_cmnt.pdf",
+   "sha256": "ee229de571794ab803a828a2922d70e9ade112337f2ada16b8cf2f494843405d",
+   "retrieved_at": "2026-12-06T13:15:10+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_ap_pm_qs.pdf",
+   "sha256": "e7b30b942a5c9558ad874d2bba6fa516232805e373d08de6034f47e2323ba240",
+   "retrieved_at": "2026-12-06T13:15:11+00:00",
+   "publisher": "IPA"
+  },
   "2016h28a_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_ans.pdf",
    "sha256": "726adb0a8c3b3b03bb9504459f48bb3938ea90efa5fb15cdea3d3c16cbf19815",
@@ -430,6 +460,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_koudo_am1_qs.pdf",
    "sha256": "e9461212d4ec4ceeb98745b5ea252745be04684e87c82947f4e1c43d7e76a987",
    "retrieved_at": "2026-10-04T11:03:03+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_nw_am2_ans.pdf",
+   "sha256": "b89ff3686ed1aea474df0e09d36af0f6948716737371826781470b1ea3dc03ac",
+   "retrieved_at": "2026-12-06T13:15:11+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_nw_am2_qs.pdf",
+   "sha256": "92f962289246ab1eafb3275230febc920251201ba3cc77815bd6e9b646c0630e",
+   "retrieved_at": "2026-12-06T13:15:11+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_nw_pm1_ans.pdf",
+   "sha256": "427ff09edc6ddd737ba8a0c1374a5b6bee84c3d8aa2d2959cb968c9fdc662c36",
+   "retrieved_at": "2026-12-06T13:15:11+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_nw_pm1_cmnt.pdf",
+   "sha256": "d262e6b5d02294a493dfc1f2b199520cd6f1657eb41dc38e12891614188cd42a",
+   "retrieved_at": "2026-12-06T13:15:11+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_nw_pm1_qs.pdf",
+   "sha256": "b70c260c86524d8c22836839ce5a38baa08430d3777b722dfb083eaf727d58c8",
+   "retrieved_at": "2026-12-06T13:15:11+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_nw_pm2_ans.pdf",
+   "sha256": "bcd98ca9cc37b330eb053a4166192ab5876b3e8fab5f0118d8132a704fb6fa90",
+   "retrieved_at": "2026-12-06T13:15:11+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_nw_pm2_cmnt.pdf",
+   "sha256": "aec7243d4f52d27055ff26865dd187e96798a07cd29dbcaecddf6150b4d81281",
+   "retrieved_at": "2026-12-06T13:15:11+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_nw_pm2_qs.pdf",
+   "sha256": "2fda544d54364468a4701e0b38615a19c5a4a419ef3d62470c7f13eb5c220e11",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sa_am2_ans.pdf",
+   "sha256": "85f3b779d40773ab18b1a00072e94209b2342795095a4affd5cb5f7b30ac0c36",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sa_am2_qs.pdf",
+   "sha256": "b7395e54f06492e37082ec2030e75a00a687450883436d7e9086fb1a14fc5ec2",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sa_pm1_ans.pdf",
+   "sha256": "76ae582aaa35da7d9148e4a1f82c09289daeaeae4ff979576730bea9adc502b2",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sa_pm1_cmnt.pdf",
+   "sha256": "eecbe3511a3941823d10d8eefac5a49de6a6e293e7f29e7bedefc7a6cd76fb59",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sa_pm1_qs.pdf",
+   "sha256": "a822e819655c6255abf38cab398c5883f5b4951c92de1364cd92303ea90a2067",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sa_pm2_ans.pdf",
+   "sha256": "d0764e44b4b0c19134bc2003b64db9f04e3c836cea3c2d592cd1b2163482f9e2",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sa_pm2_cmnt.pdf",
+   "sha256": "36d5312a6991abb236bd8252035c1f3c3bb6399b843b635a4b95ec50be341cc0",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sa_pm2_qs.pdf",
+   "sha256": "741665aa87b48d2991e2aeb15abb5b758706e2235ce90b1525eb68ae062cd260",
+   "retrieved_at": "2026-12-06T13:15:12+00:00",
    "publisher": "IPA"
   },
   "2016h28a_sc_am2_ans": {
@@ -480,6 +606,54 @@
    "retrieved_at": "2026-12-05T05:21:50+00:00",
    "publisher": "IPA"
   },
+  "2016h28a_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sm_am2_ans.pdf",
+   "sha256": "8a78af13a7d39bbbb383bcc94981ef15e19c6a0922bca3ff58c1534a3a1adc1f",
+   "retrieved_at": "2026-12-06T13:15:13+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sm_am2_qs.pdf",
+   "sha256": "6833c5916f07ea6e609c5cb78ba941ee7408dcbbb0d886d478b2625f3a321072",
+   "retrieved_at": "2026-12-06T13:15:13+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sm_pm1_ans.pdf",
+   "sha256": "793c2e889c043a6f00314ba2dac05aeac4ca79ef215fcd4a99548d100f9aa14f",
+   "retrieved_at": "2026-12-06T13:15:13+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sm_pm1_cmnt.pdf",
+   "sha256": "06a589462e90b430d2f3bf8ad4897a847c1a88c014282777ff358da86c349cd5",
+   "retrieved_at": "2026-12-06T13:15:13+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sm_pm1_qs.pdf",
+   "sha256": "4c6f19fb396eb95d085b34919303e7d8574f09f7db76cc9d0aca0113dbc8c846",
+   "retrieved_at": "2026-12-06T13:15:13+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sm_pm2_ans.pdf",
+   "sha256": "fce0b634168583a81a06f437c46cbaff3f301b64185d6ebdb684e69cb24091a1",
+   "retrieved_at": "2026-12-06T13:15:13+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sm_pm2_cmnt.pdf",
+   "sha256": "b4ff845efffa2646921d8889340d2f14754f99c2cc6a9b32015fa6c4b38304fd",
+   "retrieved_at": "2026-12-06T13:15:13+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28a_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sm_pm2_qs.pdf",
+   "sha256": "4c6497e4f33560f2f7a641f7592cac638fdbe1db1277962be7dd604910bc9ee3",
+   "retrieved_at": "2026-12-06T13:15:13+00:00",
+   "publisher": "IPA"
+  },
   "2016h28a_st_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_st_am2_ans.pdf",
    "sha256": "9071dc5b1ecf9b048451671ffd187d91e656a88925aa85b9c7348d253975f2df",
@@ -526,6 +700,228 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_st_pm2_qs.pdf",
    "sha256": "03a8f50c41aa597a10e349e2588e32eba2e54f462dbeaf180820249586ab7c50",
    "retrieved_at": "2026-10-04T11:03:04+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_ap_am_ans.pdf",
+   "sha256": "907c76f14cd3983558b95903d3a6a73fe551cc82d9cf7663c75d3da5c3deadf2",
+   "retrieved_at": "2026-12-06T13:15:14+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_ap_am_qs.pdf",
+   "sha256": "4ef2bdc10ee0a1b2f54e2f7f3bcab7fbf77926a7be3bb81b4a019827c0e93c2d",
+   "retrieved_at": "2026-12-06T13:15:14+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_ap_pm_ans.pdf",
+   "sha256": "201b935359af20d4d7b2b5f5f9524916d68fbf0863f26976187fd9aa65f30967",
+   "retrieved_at": "2026-12-06T13:15:14+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_ap_pm_cmnt.pdf",
+   "sha256": "34cee46243f9ba274b68f529413574e9e242ec98843d21faa834f83f6bec404f",
+   "retrieved_at": "2026-12-06T13:15:14+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_ap_pm_qs.pdf",
+   "sha256": "000ea2c4e67c5711d7e561f2ad18c6313bfd2ed64eab89fa22cad44cdedf0b4e",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_au_am2_ans.pdf",
+   "sha256": "48e419379e35c8fc4922066c78709d04cc2e2539801e4a45f07141f3378a98f5",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_au_am2_qs.pdf",
+   "sha256": "53409ce37cfa7641b0cdeb0157bc58314d5d65f84967631dae53ad9da1f083e3",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_au_pm1_ans.pdf",
+   "sha256": "6832ef65d1fb6dc8586d2bcf9665c31ff28f304314e9519ff0252041f94eaa6a",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_au_pm1_cmnt.pdf",
+   "sha256": "0d0b182a122802437173270344d86f4b122f4df1e584ec8cef7937d9fa947e9f",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_au_pm1_qs.pdf",
+   "sha256": "afedeff8c4fb16db643dd917c21a4296206377b699d66c24b3351d33add802e9",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_au_pm2_ans.pdf",
+   "sha256": "6c4d3322dabe28f077d2dbbc2a05531652c952d68e1d4b14410909ec30f8191d",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_au_pm2_cmnt.pdf",
+   "sha256": "fc5bb01b1872389cd5031a03a72b01bebf4131fd66b1a3531866dcd4b85b0fd1",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_au_pm2_qs.pdf",
+   "sha256": "335fbdea587dec4055da049a2c622e7723a295240d91d7ae5ca25e8032683fcf",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_db_am2_ans.pdf",
+   "sha256": "a6f0f85f3ddeca8dc4960acf636a1bd65521af2de9934943b7391544b566411b",
+   "retrieved_at": "2026-12-06T13:15:15+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_db_am2_qs.pdf",
+   "sha256": "ab43eb1f611876188a5c08330e6efcf3d247f9444e6c03ce4ee20253b1a6f661",
+   "retrieved_at": "2026-12-06T13:15:16+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_db_pm1_ans.pdf",
+   "sha256": "8c8f45da679da490fba2b5ebfa1dd914427fd991b7f42aef41420d97ff2a82d4",
+   "retrieved_at": "2026-12-06T13:15:16+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_db_pm1_cmnt.pdf",
+   "sha256": "eb346fe669df191f186243992ec278d6d6cda1c2d0396a97d6bdc1928a4d5daa",
+   "retrieved_at": "2026-12-06T13:15:16+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_db_pm1_qs.pdf",
+   "sha256": "1eb4c4ce3093a5afe7beed58810659c97420929b909b50130fd84a27d6cadf8c",
+   "retrieved_at": "2026-12-06T13:15:16+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_db_pm2_ans.pdf",
+   "sha256": "87c8995513ff3bd2a2a8a138b528a59406bbbf18c85ae68f9d95cedf17742504",
+   "retrieved_at": "2026-12-06T13:15:16+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_db_pm2_cmnt.pdf",
+   "sha256": "8bd5edc1b87acba94860baf2038a4e57cefbc506b575013fd3a081fd8b540231",
+   "retrieved_at": "2026-12-06T13:15:16+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_db_pm2_qs.pdf",
+   "sha256": "c79886fdf0630b1e9e3c5edd46d859025fac7036fb074acaa2109e9c4ada1246",
+   "retrieved_at": "2026-12-06T13:15:17+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_es_am2_ans.pdf",
+   "sha256": "71fa87ef1528800e6e897a53f16f0bf000a4e6d3f0c0739053cb11f0754a74c5",
+   "retrieved_at": "2026-12-06T13:15:17+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_es_am2_qs.pdf",
+   "sha256": "f12ac37ebf91e6658e1c64d835a3fd748bb61e7e1143b849583e5ea6bdd117ed",
+   "retrieved_at": "2026-12-06T13:15:17+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_es_pm1_ans.pdf",
+   "sha256": "178033e19626b420c1ef72accfc7d46502200858af7558eaf71ce328dc769316",
+   "retrieved_at": "2026-12-06T13:15:17+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_es_pm1_cmnt.pdf",
+   "sha256": "067914d128de85c3ae7ab3975781d2d89e6bb42229d5caa5491539395a4846e7",
+   "retrieved_at": "2026-12-06T13:15:17+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_es_pm1_qs.pdf",
+   "sha256": "319580f861ccb34a7fd5fc4d572b6a97e70e600b290de3322b8e6ab4ab755615",
+   "retrieved_at": "2026-12-06T13:15:17+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_es_pm2_ans.pdf",
+   "sha256": "26f5d6fcad5f6e4d6e1c620fbef61ff9c09c00fdc26af17d3886ba0d2ce0197a",
+   "retrieved_at": "2026-12-06T13:15:17+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_es_pm2_cmnt.pdf",
+   "sha256": "ae8fcb383aee350c39e120e299274c21f1a36da01f6dbbd5ba2ddd3101c0a113",
+   "retrieved_at": "2026-12-06T13:15:17+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_es_pm2_qs.pdf",
+   "sha256": "ce3db7ab48220c9fbd2cbbdb29f72ab54a0096d41a827291070cc0a0560bd00a",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_am2_ans.pdf",
+   "sha256": "03a4bd6d85d0bccf9f4aaf1fab25ff031c234f5e45d279f2722c544d6fa5dbfa",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_am2_qs.pdf",
+   "sha256": "f6626b0c304f7d14d1173ba2792dece6aad726134b6c0a453c43c99f295f381d",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm1_ans.pdf",
+   "sha256": "ba7d70378fb709e8d6aa442b2ddb8e7c23d6d399c2f72fe683e10843d0ddb567",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm1_cmnt.pdf",
+   "sha256": "412583e91cf263c5ae142482d07f95a7b2193fc9f1ed94d5bad03bcac2604216",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm1_qs.pdf",
+   "sha256": "e3bd3ea23061efcdebab3c262c71e01c80d8f893fcc93cdea080333b0e0ab6fc",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm2_ans.pdf",
+   "sha256": "255dbc73d9df1d2339c56be3208ea16ba262203d3f7250ec3ab054fc252133ec",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm2_cmnt.pdf",
+   "sha256": "c3dd1a7c4f3b5a69d6129cff2baf54737f5f7bcd709e3b0cfd1e6e498fe71c54",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
+   "publisher": "IPA"
+  },
+  "2016h28h_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_pm_pm2_qs.pdf",
+   "sha256": "a1970671c32fc83126d8d6620d8a0958373f5f0e0683f494e3bfe20b921320ed",
+   "retrieved_at": "2026-12-06T13:15:18+00:00",
    "publisher": "IPA"
   },
   "2016h28h_sc_am2_ans": {
@@ -576,6 +972,36 @@
    "retrieved_at": "2026-12-05T05:21:51+00:00",
    "publisher": "IPA"
   },
+  "2017h29a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_ap_am_ans.pdf",
+   "sha256": "2edbb2900e06b4dc4cf79375955708e7764b7e948598d05dd4e7d52315f33528",
+   "retrieved_at": "2026-12-06T13:15:19+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_ap_am_qs.pdf",
+   "sha256": "f653d813d30fad44bde192c6a7b9d0dde40e1227aa79e5fdea8b6504b3bc76d8",
+   "retrieved_at": "2026-12-06T13:15:19+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_ap_pm_ans.pdf",
+   "sha256": "155e99b0ab60ff4ce7ff05785e899fe0b937f72bec9fa903eb8ac4baff41c902",
+   "retrieved_at": "2026-12-06T13:15:19+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_ap_pm_cmnt.pdf",
+   "sha256": "54ca05dbbdbf86b196b1b2ecf3eba1a1d3381b9546a607bd372b5e355f23a438",
+   "retrieved_at": "2026-12-06T13:15:19+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_ap_pm_qs.pdf",
+   "sha256": "3afa88de7286ca3512c0badf3242e5e8c1509833d054da007083db89510f4cbf",
+   "retrieved_at": "2026-12-06T13:15:20+00:00",
+   "publisher": "IPA"
+  },
   "2017h29a_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_ans.pdf",
    "sha256": "349877021a6dbd41c5e85b602acc16f1624fe339b841fc96228c21489d86f36a",
@@ -586,6 +1012,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_koudo_am1_qs.pdf",
    "sha256": "495f78e378e892b8451d5e34a9baae4cfe114b491e25bad316147d3fbb983e38",
    "retrieved_at": "2026-10-04T11:03:04+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_nw_am2_ans.pdf",
+   "sha256": "9de5fb39d3ad2a1996da73eeaf8c12b96ae7224954de2df7c65b200fdc481130",
+   "retrieved_at": "2026-12-06T13:15:20+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_nw_am2_qs.pdf",
+   "sha256": "35163a8c035f3a02f3ad5532c029523325aede38e24d3dd11cdb3a335d29dc0d",
+   "retrieved_at": "2026-12-06T13:15:20+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_nw_pm1_ans.pdf",
+   "sha256": "2f6360d2687ecd53a0be4628c473131fb8126f50e300eba2b7d47319a12518c5",
+   "retrieved_at": "2026-12-06T13:15:20+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_nw_pm1_cmnt.pdf",
+   "sha256": "3b4c930d44024d89e3bbdeb9663526433a1fdc60b827d54e7df0a0eb630dd235",
+   "retrieved_at": "2026-12-06T13:15:20+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_nw_pm1_qs.pdf",
+   "sha256": "5d38f4b15700a0a0194936a475751673a7fd5657eae7e006b40905917b19798b",
+   "retrieved_at": "2026-12-06T13:15:20+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_nw_pm2_ans.pdf",
+   "sha256": "1098317a832f6232d169c73aa0ccc24523c694f003cbcf17ba7159d7bf8ce2fe",
+   "retrieved_at": "2026-12-06T13:15:20+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_nw_pm2_cmnt.pdf",
+   "sha256": "f3cfad79e5cb70132adf7a6865916a61ea346e35c1fa8e8cb4ab86f64e8f1e7c",
+   "retrieved_at": "2026-12-06T13:15:20+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_nw_pm2_qs.pdf",
+   "sha256": "36ae055551c7e205741a174c7c1385c1ce801aac7269bbbb820bed12024b316a",
+   "retrieved_at": "2026-12-06T13:15:21+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sa_am2_ans.pdf",
+   "sha256": "fefd094f2210b00cc229e5560f007bb45441f3580ed0f92bf118531e9f448c59",
+   "retrieved_at": "2026-12-06T13:15:21+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sa_am2_qs.pdf",
+   "sha256": "0779256bc23a67eb7e7043d3aa594766016cdb71d211654c9b64d831bee2dc87",
+   "retrieved_at": "2026-12-06T13:15:21+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sa_pm1_ans.pdf",
+   "sha256": "9edc403a60c610bfde6901f9e07aa553219a36033daa816318105e8832b201bd",
+   "retrieved_at": "2026-12-06T13:15:21+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sa_pm1_cmnt.pdf",
+   "sha256": "e966e4792816e971b08618d3553f96cefa37aa08e7d2edcb4aeb19022de5cb3b",
+   "retrieved_at": "2026-12-06T13:15:21+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sa_pm1_qs.pdf",
+   "sha256": "465509e525a1169a912c1a3c616492920e61310e08b6f4be940a3ab3b2cde6f2",
+   "retrieved_at": "2026-12-06T13:15:21+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sa_pm2_ans.pdf",
+   "sha256": "9407a382a60296eb3d509b3956285880d7ab5ce046b651e860ebd6e22f6ba962",
+   "retrieved_at": "2026-12-06T13:15:21+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sa_pm2_cmnt.pdf",
+   "sha256": "6cae3b487db8e53e11dcf9d454cea6bef66c8311592ce7af518a191ea90d99b7",
+   "retrieved_at": "2026-12-06T13:15:21+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sa_pm2_qs.pdf",
+   "sha256": "0caa6a2776c7e729b518150f25dfde5488427c81cebaf3603cbea42e100f8e6d",
+   "retrieved_at": "2026-12-06T13:15:22+00:00",
    "publisher": "IPA"
   },
   "2017h29a_sc_am2_ans": {
@@ -636,6 +1158,54 @@
    "retrieved_at": "2026-12-05T05:21:52+00:00",
    "publisher": "IPA"
   },
+  "2017h29a_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sm_am2_ans.pdf",
+   "sha256": "cd5284e4456da517e400b0043988f2bcf52774b34be5013bd121e600a2d9a3d0",
+   "retrieved_at": "2026-12-06T13:15:22+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sm_am2_qs.pdf",
+   "sha256": "52bc5bb5b7814dc0bfb43faad8ddcbdbba7389d34e15e3879a264959aa5af4d4",
+   "retrieved_at": "2026-12-06T13:15:22+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sm_pm1_ans.pdf",
+   "sha256": "301258a3d49f50334b5bec8590f6cf9d7181306d387c2d8b7c28cb07b33bb767",
+   "retrieved_at": "2026-12-06T13:15:22+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sm_pm1_cmnt.pdf",
+   "sha256": "496ccbcf7030c2df97b2b4bc26ed9f0be658b8b883a868e420f79c844e3a04ab",
+   "retrieved_at": "2026-12-06T13:15:22+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sm_pm1_qs.pdf",
+   "sha256": "0f6060196b1ee9fcbf534db63df8387132f98e904109af9b86bd152fd98d8e67",
+   "retrieved_at": "2026-12-06T13:15:22+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sm_pm2_ans.pdf",
+   "sha256": "ebed227b23525a762cf87e4325f2509d08a9821666c37f6d4d47c847aa1e99bb",
+   "retrieved_at": "2026-12-06T13:15:22+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sm_pm2_cmnt.pdf",
+   "sha256": "85276586feaa5bf7cc0c229178860c6256230578c329f81e6b1e688207e4a9c1",
+   "retrieved_at": "2026-12-06T13:15:22+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29a_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_sm_pm2_qs.pdf",
+   "sha256": "1d1ad6b98b546d1b11525ffe358af68397aeeea33b4e464d14504723ad9a1eda",
+   "retrieved_at": "2026-12-06T13:15:23+00:00",
+   "publisher": "IPA"
+  },
   "2017h29a_st_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_st_am2_ans.pdf",
    "sha256": "0d1d327da577952c975a2141ce8558cd9d717640bc31f13a4ff71b6b790f885b",
@@ -682,6 +1252,228 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_st_pm2_qs.pdf",
    "sha256": "b908a9e3a6f9e0bc9fe7dd2967a4eb7067900a9f142371b3201192e2c6814fa3",
    "retrieved_at": "2026-10-04T11:03:05+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_ap_am_ans.pdf",
+   "sha256": "8eb12090d315f165410953f0a14225c04a024865ec5bcb3498f1e269e4f356f2",
+   "retrieved_at": "2026-12-06T13:15:23+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_ap_am_qs.pdf",
+   "sha256": "bd2737a30ba4cd5778e920423791d6a9a00ea7faefe8283c6a5e939531328c20",
+   "retrieved_at": "2026-12-06T13:15:23+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_ap_pm_ans.pdf",
+   "sha256": "3c3ec80b9e875de6731ba2efda0ddf77d5389e453494acabd9576d39b55e25fd",
+   "retrieved_at": "2026-12-06T13:15:23+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_ap_pm_cmnt.pdf",
+   "sha256": "ec26b1ded2986a9739b1351d73316852f33e2322ebd7bca5d905c9e08ce1ac72",
+   "retrieved_at": "2026-12-06T13:15:23+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_ap_pm_qs.pdf",
+   "sha256": "02cd1583d6ee670624122e63e90f42d7420be6055740c0f4ab54e7a85dd57af6",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_au_am2_ans.pdf",
+   "sha256": "406a2a258f48cb1cc067605d3a3bfb8875f283e38b75ab3809ab1761fedfee8a",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_au_am2_qs.pdf",
+   "sha256": "73b4a2951f8d824f798268c100eb821b1fd7111b9817909b6a22278905764945",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_au_pm1_ans.pdf",
+   "sha256": "445ae17abbc891773ca564a0a597f66bffe591648c1d6f43f8e5cd4041a4fb9c",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_au_pm1_cmnt.pdf",
+   "sha256": "455c2465919ca689b667fef471ae8f006704ffb204dfcd445e76c99fe976f35b",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_au_pm1_qs.pdf",
+   "sha256": "8d5066589f8620579ddc6aa16da4301c89620f8fff1b1cc66d2f287dd2456332",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_au_pm2_ans.pdf",
+   "sha256": "5fda322da19c4552c3a637b06ae337975e0b7a4406c59af06c1f25b5386c504f",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_au_pm2_cmnt.pdf",
+   "sha256": "7d8421a1ec8f5e317ccea0a740b754a8c3206e6a4711c31f89e57992ff219cc0",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_au_pm2_qs.pdf",
+   "sha256": "25adee29c74d15223822c87020c215a4b000d64a738fbe8be7f633e34e6cf852",
+   "retrieved_at": "2026-12-06T13:15:24+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_db_am2_ans.pdf",
+   "sha256": "eddd7475bfdcadc48f2f275526436bbb0601382a7c1531aac5cae2c0a4ddd694",
+   "retrieved_at": "2026-12-06T13:15:25+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_db_am2_qs.pdf",
+   "sha256": "eb5a91f1816875d0f2671e49c8967bfee5efd5733200cb8afab48ccfa1c44bba",
+   "retrieved_at": "2026-12-06T13:15:25+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_db_pm1_ans.pdf",
+   "sha256": "b490b516534083c4042c85d44f78d0081244ef98a67551f25956638fbe62ae37",
+   "retrieved_at": "2026-12-06T13:15:25+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_db_pm1_cmnt.pdf",
+   "sha256": "325e5d7d033caf378a8413b1c92f93aa9b40ad45eba8124a5676a4b6de1d24f5",
+   "retrieved_at": "2026-12-06T13:15:25+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_db_pm1_qs.pdf",
+   "sha256": "e11c369413aae478cdcd9caa268f047dc4fc3a5aa1c9154d8fbd74f2ac19333f",
+   "retrieved_at": "2026-12-06T13:15:25+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_db_pm2_ans.pdf",
+   "sha256": "5417e2b4f3d7c4cbe81574ecc6a3214d4a9bba405dbf4ae4f341859135eb2866",
+   "retrieved_at": "2026-12-06T13:15:25+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_db_pm2_cmnt.pdf",
+   "sha256": "08103d5d16b763558dda7287f60792cf9e1bc1eb0bdaba54d81e3d6b6f144eec",
+   "retrieved_at": "2026-12-06T13:15:25+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_db_pm2_qs.pdf",
+   "sha256": "1c800e3cec9adae6812af017b9437bddbdaf3021db779d9c330d42b8973ef70b",
+   "retrieved_at": "2026-12-06T13:15:26+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_es_am2_ans.pdf",
+   "sha256": "8d7b84cb379a24ca00bbf9df6cad67d4c41ca865baa8ca0774f38f33c771eb7c",
+   "retrieved_at": "2026-12-06T13:15:26+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_es_am2_qs.pdf",
+   "sha256": "6627154127f8aef6a99f31ac6aa0a859fa7cc1f2903ed2e0d25f9c7ee4bf6820",
+   "retrieved_at": "2026-12-06T13:15:26+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_es_pm1_ans.pdf",
+   "sha256": "cb4db8c19b808f7428db381d6ba5261f2b04e4328290d01f780a516b18c62bcd",
+   "retrieved_at": "2026-12-06T13:15:26+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_es_pm1_cmnt.pdf",
+   "sha256": "e42d05bf22812226caafce1b532a6446f778b71e19ea72c95f1ef8dce2b8cf66",
+   "retrieved_at": "2026-12-06T13:15:26+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_es_pm1_qs.pdf",
+   "sha256": "ae0cb38835fa4f2c59b41a455eb350474bb024f5f06d2267bfb0bb9677dea0aa",
+   "retrieved_at": "2026-12-06T13:15:26+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_es_pm2_ans.pdf",
+   "sha256": "b004a21f8162e1bf5be33b39e9269bc778729b2107d7810f3c3547bf770b725f",
+   "retrieved_at": "2026-12-06T13:15:26+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_es_pm2_cmnt.pdf",
+   "sha256": "daafc0f069dc75d39431e7e71fb0da9d6bbbce98b8934781a6033ac84937a20b",
+   "retrieved_at": "2026-12-06T13:15:26+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_es_pm2_qs.pdf",
+   "sha256": "7a8b1e035afd5bd3ef192c89cd065fb62dc33fb75b6cdc87f8cf44605461b18b",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_pm_am2_ans.pdf",
+   "sha256": "0ce158b0e9ef32af61f91e65132770956daf84aace59aea8cd6504066d1259b2",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_pm_am2_qs.pdf",
+   "sha256": "69264f5920ec012174e71d110e91d1e43d5af3b97e9f79fd7917e750ad3e2a2c",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_pm_pm1_ans.pdf",
+   "sha256": "1b5863485853cb177bf06ebb66e39ea86c0ba2fd3aa768ed51cb851965f515d2",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_pm_pm1_cmnt.pdf",
+   "sha256": "9a08c0b1b8bd2e6f7e1f01fe194be22707ba73400451a5721d59eac2637df9a6",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_pm_pm1_qs.pdf",
+   "sha256": "a1f0d78208f7422ecacad5fa8bddbd49abf55be874dbece05c18f8ac1e7bc346",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_pm_pm2_ans.pdf",
+   "sha256": "d9923e87e99e5ea94facaaa0ecbfd226201cf49fd5f49cc98bceaba26bd726d8",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_pm_pm2_cmnt.pdf",
+   "sha256": "e93120383f5937126518abca1749d6bbae5e93dd9ed8a5927445c4294ac89d7c",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
+   "publisher": "IPA"
+  },
+  "2017h29h_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_pm_pm2_qs.pdf",
+   "sha256": "57f86c160aa8c57a9aeb89c47fe44425c28436ada35908b4d851d12764def027",
+   "retrieved_at": "2026-12-06T13:15:27+00:00",
    "publisher": "IPA"
   },
   "2017h29h_sc_am2_ans": {
@@ -732,6 +1524,36 @@
    "retrieved_at": "2026-12-05T05:21:53+00:00",
    "publisher": "IPA"
   },
+  "2018h30a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_ap_am_ans.pdf",
+   "sha256": "a27e3a9112c5cac84d9ff161000e7c28cd6983310e43b61e26a4b62052297461",
+   "retrieved_at": "2026-12-06T13:15:28+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_ap_am_qs.pdf",
+   "sha256": "f9b2c668f49cd0f29290df0427860d5e40c2fc124830f62825d98e3e75cc1977",
+   "retrieved_at": "2026-12-06T13:15:28+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_ap_pm_ans.pdf",
+   "sha256": "ff9098e56d188d85fc7e3bca60835912f520ece3682e8ccaec7167f2fbeb9379",
+   "retrieved_at": "2026-12-06T13:15:28+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_ap_pm_cmnt.pdf",
+   "sha256": "38b8d68add996dca43104cd83ec17ecb828794a4e6ed2f6cc26d24e37071aa09",
+   "retrieved_at": "2026-12-06T13:15:28+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_ap_pm_qs.pdf",
+   "sha256": "566e4bec1b536d7ebda20fba9afdb1d7ebdfccfe94e7da49887cea8747a3016f",
+   "retrieved_at": "2026-12-06T13:15:29+00:00",
+   "publisher": "IPA"
+  },
   "2018h30a_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_ans.pdf",
    "sha256": "ddba3412f25590746bb5a7931f88ec2a41ea95e2587a4ec31242663e11ee2f42",
@@ -742,6 +1564,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_koudo_am1_qs.pdf",
    "sha256": "0f9a8c56dc6cf0f2ed600c60a0ae3d0c89f658d98096e738488c6188f290f7dd",
    "retrieved_at": "2026-10-04T11:03:05+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_nw_am2_ans.pdf",
+   "sha256": "ace80ab5d960f618a11720459b3779df6dbca3bf0f9b518d6881ea2f95a716fe",
+   "retrieved_at": "2026-12-06T13:15:29+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_nw_am2_qs.pdf",
+   "sha256": "2448a3cb987b6ea8792b4950c292cfed305fa605b0f331ca08b01391fdf9f029",
+   "retrieved_at": "2026-12-06T13:15:29+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_nw_pm1_ans.pdf",
+   "sha256": "09a28fe2cf7859ce1f9be240ef0fe4b47c683a7b51ee983a4deefa2416d4860c",
+   "retrieved_at": "2026-12-06T13:15:29+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_nw_pm1_cmnt.pdf",
+   "sha256": "8231dab7e4eebbe6931edbcaf4389377af905ccf6555f9da773adfc93eeb0f0e",
+   "retrieved_at": "2026-12-06T13:15:29+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_nw_pm1_qs.pdf",
+   "sha256": "44cdec172415b6e636dad5b7be1264bc630da7aca3c4168cfff8e32a09484259",
+   "retrieved_at": "2026-12-06T13:15:29+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_nw_pm2_ans.pdf",
+   "sha256": "8c28a16e6eed587ce13551c25b5a075ff158f49677de24eac1cabbbe25b05b97",
+   "retrieved_at": "2026-12-06T13:15:29+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_nw_pm2_cmnt.pdf",
+   "sha256": "9cb9e6e5dd1d50c790682eb6bcd4cff239e19a8dbd402a051ac916a7c16fb1e6",
+   "retrieved_at": "2026-12-06T13:15:29+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_nw_pm2_qs.pdf",
+   "sha256": "d13bea63f5ba4fe23d33a080127f7633d11799759c39ae1a0cad1e25d95eab76",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sa_am2_ans.pdf",
+   "sha256": "4ec0ae2eaf907a61092b74da6e71b74f605ed01b7d8d02c3875c6e11b42f5aff",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sa_am2_qs.pdf",
+   "sha256": "95c5907e97f1771e23ba9646eabbd729da6304990b86e69638c5f3f3e7937b0a",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sa_pm1_ans.pdf",
+   "sha256": "256782565642a6b78544c0ffe82e71d695da18d398a258a2989f66dff376fa87",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sa_pm1_cmnt.pdf",
+   "sha256": "7eacc93fd058ca45270027a8248ef5c4a3ed5c2f627588f74ded2bebd8b2e9db",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sa_pm1_qs.pdf",
+   "sha256": "3a3dac354537681c8f735d1a0f83d06fcf8071be25f24e85b7d62b202901e51f",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sa_pm2_ans.pdf",
+   "sha256": "8896f81a35cc7b885cfa9258a98d44576221abfd782838b6a8c538f2233d0cf6",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sa_pm2_cmnt.pdf",
+   "sha256": "951a1330b2e54ea69e42cb7351fe0fcae5ec340d5f650e7602a6d7d04d6cd181",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sa_pm2_qs.pdf",
+   "sha256": "925c3600c3ce8df8be3fc1cd4044237aed3f6ca63994ad637117260aecfe3577",
+   "retrieved_at": "2026-12-06T13:15:30+00:00",
    "publisher": "IPA"
   },
   "2018h30a_sc_am2_ans": {
@@ -792,6 +1710,54 @@
    "retrieved_at": "2026-12-05T05:21:54+00:00",
    "publisher": "IPA"
   },
+  "2018h30a_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sm_am2_ans.pdf",
+   "sha256": "d2f3b214fc942aac19f0aed19dbe4169811ec308d0e850a44644142b68f3b6e9",
+   "retrieved_at": "2026-12-06T13:15:31+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sm_am2_qs.pdf",
+   "sha256": "281654073fcaac21e830c13a3a7e70d8226499c3860d704b966e2079dc8dc4f0",
+   "retrieved_at": "2026-12-06T13:15:31+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sm_pm1_ans.pdf",
+   "sha256": "fa1def4fc313c9af620f76736d517d931bcb20787ab9791294cfa1f46895f456",
+   "retrieved_at": "2026-12-06T13:15:31+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sm_pm1_cmnt.pdf",
+   "sha256": "56a290b0ac8adc94388742a945617eabb2bc699a67577ca2c1f3382d9ed3ba8b",
+   "retrieved_at": "2026-12-06T13:15:31+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sm_pm1_qs.pdf",
+   "sha256": "0af512e2ba2bffe751882001ee359f8959581181bc7fd77b0b7b184241a8e94e",
+   "retrieved_at": "2026-12-06T13:15:31+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sm_pm2_ans.pdf",
+   "sha256": "f8d1b13096caca00392aba81eb0fbc475463d5899f44d346e85bf018ea95ad49",
+   "retrieved_at": "2026-12-06T13:15:31+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sm_pm2_cmnt.pdf",
+   "sha256": "c29f9e39581f48a08e824856ffa54962d9577575a6dbf798c4b1087aa17dd5fb",
+   "retrieved_at": "2026-12-06T13:15:31+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30a_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_sm_pm2_qs.pdf",
+   "sha256": "af918533da04ac9cd90852c7b3fbc2a144e0a08ad80babdf4ddb5126fb5b2ed1",
+   "retrieved_at": "2026-12-06T13:15:31+00:00",
+   "publisher": "IPA"
+  },
   "2018h30a_st_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_st_am2_ans.pdf",
    "sha256": "ede4af042e6079ffe3c62c7b4a28382a08822439ef214ca8c2c899e782fa2839",
@@ -838,6 +1804,228 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_st_pm2_qs.pdf",
    "sha256": "dcf51d3f6cf28802bfee9abdd2e7b761ed86b17337d36fe423c9bce6ba0f6333",
    "retrieved_at": "2026-10-04T11:03:06+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_ap_am_ans.pdf",
+   "sha256": "1b46e9aeaa26e977a365abfdd20b6c0f86e0520837b0c84e9752e788be19ebcd",
+   "retrieved_at": "2026-12-06T13:15:32+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_ap_am_qs.pdf",
+   "sha256": "fead1be5eda1186606d04c20d8146463a918b3943600e1eef2e7a8a974a96a73",
+   "retrieved_at": "2026-12-06T13:15:32+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_ap_pm_ans.pdf",
+   "sha256": "4de6a779c60d3b23e41b125c23f2a0d163fafbfd4b59ed967376b6f47bc26c93",
+   "retrieved_at": "2026-12-06T13:15:32+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_ap_pm_cmnt.pdf",
+   "sha256": "7feeac696a5f6051005faeb0017c2563a74cf42c3145cff192fce46142e6e12f",
+   "retrieved_at": "2026-12-06T13:15:32+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_ap_pm_qs.pdf",
+   "sha256": "2960c4bb40816ad849b4d59af0f1043530c8edeeabbb801570c99040045cd730",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_au_am2_ans.pdf",
+   "sha256": "a8b0a66476f9fb8e4e65c12e76b7a4bdaf326124bf8eb33a4d1f4d29de686980",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_au_am2_qs.pdf",
+   "sha256": "a8cfe53f4813ea2713ce1f193d5a60aa6c013c1cac29a330138fa360b6f3ef39",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_au_pm1_ans.pdf",
+   "sha256": "1fe8e149223ef1e76941e6c2ddc248e557a128373540e1c28cc49cf0bf223a7e",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_au_pm1_cmnt.pdf",
+   "sha256": "219302c4eeb35b6d63076351d104d115ed52aa8b5bf944a951090801a90a0d73",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_au_pm1_qs.pdf",
+   "sha256": "91d7474df64424d0652dc88e0b86da34abdabf3d0acc27240a3f82c567409ff2",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_au_pm2_ans.pdf",
+   "sha256": "35f4090a2a4b31cc456f0c5a987daeb8d5d79fe0c52cb2f7f4f0570f489c4ef4",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_au_pm2_cmnt.pdf",
+   "sha256": "e4a098770f4f0704442e925b6cf5396fb53d695ff9981ea99b203694f6506ad4",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_au_pm2_qs.pdf",
+   "sha256": "e8f69bb15c7f597e8ee15f374c0dcd362794c55984308f6d6037c38fa160df6d",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_db_am2_ans.pdf",
+   "sha256": "83e6ea319682847c59d277b3ad5e6bc5a95e33fc4cce666a780a516cba3ed869",
+   "retrieved_at": "2026-12-06T13:15:33+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_db_am2_qs.pdf",
+   "sha256": "e54738ba1d1e37b551e5d2904eadf4b1e32edc148233f6ecf4f87f4fc8622d44",
+   "retrieved_at": "2026-12-06T13:15:34+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_db_pm1_ans.pdf",
+   "sha256": "ea2f46572f203ec7f077cad9f910b3af839acb40b4bcba6130d80cf8f07f79f5",
+   "retrieved_at": "2026-12-06T13:15:34+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_db_pm1_cmnt.pdf",
+   "sha256": "71fb8140ad7f02fde8fd93456d287faf51659529de60aab9fd1657c08968280d",
+   "retrieved_at": "2026-12-06T13:15:34+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_db_pm1_qs.pdf",
+   "sha256": "001f3c32cab1463ee79beffc43c86f90b564d2790de65d03af4c6b16bf5a1733",
+   "retrieved_at": "2026-12-06T13:15:34+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_db_pm2_ans.pdf",
+   "sha256": "e8559e52796d35da2aee8137f6b64a59510366d92fad50ccc3135bff7378d3dd",
+   "retrieved_at": "2026-12-06T13:15:34+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_db_pm2_cmnt.pdf",
+   "sha256": "5274f2583a1eb01fe6f6907531b0d451571f27f57ed6e97d1934eac66fc0d8e5",
+   "retrieved_at": "2026-12-06T13:15:34+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_db_pm2_qs.pdf",
+   "sha256": "1d5af784ac128a4f2a13d7b33b93b5473a31271830b1cfb99a9b734af5b0316d",
+   "retrieved_at": "2026-12-06T13:15:34+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_es_am2_ans.pdf",
+   "sha256": "1f44a760423c582f8dd6a07d65f81751f17645d72cea4c18358e2719a4a62166",
+   "retrieved_at": "2026-12-06T13:15:34+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_es_am2_qs.pdf",
+   "sha256": "5adb6d3c444f93a0b2852148fdacf9304832d159e6e5525089ea134e09fde991",
+   "retrieved_at": "2026-12-06T13:15:35+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_es_pm1_ans.pdf",
+   "sha256": "f08e56e39425d7ee3f54ed4b64266db56289a7b938f77ac6e1e972de4908caef",
+   "retrieved_at": "2026-12-06T13:15:35+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_es_pm1_cmnt.pdf",
+   "sha256": "939aea3ee326570de402a14ea478235480490cea7f9b8a85b89afd757347167a",
+   "retrieved_at": "2026-12-06T13:15:35+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_es_pm1_qs.pdf",
+   "sha256": "1043f201b94500788b6f9ac510b816d1aa2145bbe6cef162189277149b26d644",
+   "retrieved_at": "2026-12-06T13:15:35+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_es_pm2_ans.pdf",
+   "sha256": "f3ea4c793f996f525ce451307ec4b631d39ed41510553590ee699b7d23857e8a",
+   "retrieved_at": "2026-12-06T13:15:35+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_es_pm2_cmnt.pdf",
+   "sha256": "3bfe64cb8a72e4f005063b8a8f0b71e19bc4a25e79c009961018f1f6c15e30e6",
+   "retrieved_at": "2026-12-06T13:15:35+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_es_pm2_qs.pdf",
+   "sha256": "dddaefe190315765dd7ff85430a419587d56b95ae3d6ae9af8dafa35af1c8912",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_am2_ans.pdf",
+   "sha256": "673b1b378ec7da029820ee65e985c17c44baaaec2187fcdbe53b6310c70d5905",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_am2_qs.pdf",
+   "sha256": "ff17998620a7e2e059a855033e3253755c7cffe0477fc7a1e8fd25a97c40ff38",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm1_ans.pdf",
+   "sha256": "3ce174b9ef81b92150a37e5e31bd303e9fa2799afb2aea5d306c146e927c3e7e",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm1_cmnt.pdf",
+   "sha256": "ca009c13bb88250c5ac567abf9b38a131ad712011a4d75c7160e942b8a3f2ebc",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm1_qs.pdf",
+   "sha256": "c6e024e2cdf1fd92d2ec0bf3475e7e85ec36417db14bd439eed22a0a8cdbc4c9",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm2_ans.pdf",
+   "sha256": "a0bb4510ab12162634b44c8ef5ecb6690d875666aee73c6c6724d059a77d1d06",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm2_cmnt.pdf",
+   "sha256": "4dd8d9a9df889658bf8e71189ff33a21cff1495ad80b8221989cbe8e458f0899",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
+   "publisher": "IPA"
+  },
+  "2018h30h_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_pm_pm2_qs.pdf",
+   "sha256": "b13f1dd219cb34476c4ce54ad8bdddc27889eaa3fe3835e0198c677471a4ac09",
+   "retrieved_at": "2026-12-06T13:15:36+00:00",
    "publisher": "IPA"
   },
   "2018h30h_sc_am2_ans": {
@@ -888,6 +2076,228 @@
    "retrieved_at": "2026-12-05T05:21:55+00:00",
    "publisher": "IPA"
   },
+  "2019h31h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_ap_am_ans.pdf",
+   "sha256": "ea5db939d02ab136a31f18c98d89458680d82aff979acd36acbe1c1eab6f76cf",
+   "retrieved_at": "2026-12-06T13:15:37+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_ap_am_qs.pdf",
+   "sha256": "6603308387c4ef7e2648db30be973e4ca6de936012351e5aa4e1fa94550e56ee",
+   "retrieved_at": "2026-12-06T13:15:37+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_ap_pm_ans.pdf",
+   "sha256": "3fdca0af9975fabad195f804e0e945c51cb115eb488a17f31d5efac1c4095cc1",
+   "retrieved_at": "2026-12-06T13:15:37+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_ap_pm_cmnt.pdf",
+   "sha256": "5782d432b394458d39fbad8a944fe12db0e197bde3b8d8e4981cfdf236cae21a",
+   "retrieved_at": "2026-12-06T13:15:37+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_ap_pm_qs.pdf",
+   "sha256": "d4cf033504e90c010947682095733076485360afa9e9407233f993a6e973deba",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_au_am2_ans.pdf",
+   "sha256": "f38337e54c66ee351644cd9900150b60c73fa2c446852d572e623712eb9e0cdb",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_au_am2_qs.pdf",
+   "sha256": "c513022293ecb426c35d5cf6263704623c8a8080f42cab0717e336ccb115295a",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_au_pm1_ans.pdf",
+   "sha256": "c18ab7b91db734e326fa88ae16d23cac4c4f9cc0dd63abdb8414214e561eb05b",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_au_pm1_cmnt.pdf",
+   "sha256": "9ee4a413a1ab8c0f505499df310acb8d3860a73ffb2178bad79a31117c22727e",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_au_pm1_qs.pdf",
+   "sha256": "27d41487a86cd29979d4e770331351a4a86d335cac0137d7bf1d90ccac20b1d0",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_au_pm2_ans.pdf",
+   "sha256": "d1abff6c872aa32a389ae000ce6f6f05857c201232a7eca50c70d50ab718ac48",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_au_pm2_cmnt.pdf",
+   "sha256": "ccbb04436473047c0e4801e900bf9761bd41db2a1f8c43a741392cb2f1c549c3",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_au_pm2_qs.pdf",
+   "sha256": "4b9069037befcd88ef037e99892116e56457ff5a7a3f1bfbee1ae59ba3ed8ee9",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_db_am2_ans.pdf",
+   "sha256": "4c925ac017c240fff80f3ce76942f0d11c08be085fbae8cea9fbba1b402bba81",
+   "retrieved_at": "2026-12-06T13:15:38+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_db_am2_qs.pdf",
+   "sha256": "1ee7d0bbc5f97e6253f9083360da65d790516638e52667d5c25d4e6cff4fffd2",
+   "retrieved_at": "2026-12-06T13:15:39+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_db_pm1_ans.pdf",
+   "sha256": "36540ebbc9e81752ea95573d3ba5c7008ec22b1a395fb40a07db9c12d8bd230e",
+   "retrieved_at": "2026-12-06T13:15:39+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_db_pm1_cmnt.pdf",
+   "sha256": "b5efc1fe02dbc8cf1f105255fc962543207c110aff9f07cb2eb67ba658c3df14",
+   "retrieved_at": "2026-12-06T13:15:39+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_db_pm1_qs.pdf",
+   "sha256": "9f3e7dfbed0cfcc2b14f01a34d1347a25aa739ca5becfdfa1fd47d5911353482",
+   "retrieved_at": "2026-12-06T13:15:39+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_db_pm2_ans.pdf",
+   "sha256": "28e32d9a81fec40a0866c01ef02137eff2021d0df7f27c0cbdc783e30374e854",
+   "retrieved_at": "2026-12-06T13:15:39+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_db_pm2_cmnt.pdf",
+   "sha256": "69465f9015f8f60523071c045eb8e005083d647ad8fcac8fa5162d6af46b1639",
+   "retrieved_at": "2026-12-06T13:15:39+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_db_pm2_qs.pdf",
+   "sha256": "31f36eda449dfda64e9721cd355a1ccdd6e664d21f7ff2d77d95cabf8bd34d1a",
+   "retrieved_at": "2026-12-06T13:15:39+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_am2_ans.pdf",
+   "sha256": "40ea6f313133c1cd9c700a88578cb5c829e81379621e8b5518c61b2799b9da16",
+   "retrieved_at": "2026-12-06T13:15:39+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_am2_qs.pdf",
+   "sha256": "8ddf8dd4ed5a017904d8b21bda053ec31d4506dc2bbddc64100360a676878502",
+   "retrieved_at": "2026-12-06T13:15:40+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_pm1_ans.pdf",
+   "sha256": "352db41440de164ecee97fcaf7b1f5241efa1496a767efe8e9cf7d3a643d29df",
+   "retrieved_at": "2026-12-06T13:15:40+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_pm1_cmnt.pdf",
+   "sha256": "d67cc01f6cd7ad86922cdc50e18c4b2aaa1e2a04fc019ecb95f59ec50a7cf886",
+   "retrieved_at": "2026-12-06T13:15:40+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_pm1_qs.pdf",
+   "sha256": "5212777909b317451077352f5c1f52baacde26a95364a31bf4186a32a21904c9",
+   "retrieved_at": "2026-12-06T13:15:40+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_pm2_ans.pdf",
+   "sha256": "cfeb897541233d0b7734c4825e235804b48b67dc1a76168351709559c3961fe9",
+   "retrieved_at": "2026-12-06T13:15:40+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_pm2_cmnt.pdf",
+   "sha256": "1c5c2e00670f36204a5e98be95c39e9ae502daecf6b4f55bef8b00cc2314bc14",
+   "retrieved_at": "2026-12-06T13:15:40+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_es_pm2_qs.pdf",
+   "sha256": "c7b8151bc16b5124e146c92c48140173f9a2a58f17b1b69e26637339a5e2683b",
+   "retrieved_at": "2026-12-06T13:15:40+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_pm_am2_ans.pdf",
+   "sha256": "c64e6155349b9a22e25ea88068fe8e6ca8669db56c71303d9f81cff73cb9496d",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_pm_am2_qs.pdf",
+   "sha256": "7273d388f0abda9c3c71d3bc5acf3a78b36b50c38f39c084a1816cea1e0c3545",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_pm_pm1_ans.pdf",
+   "sha256": "cd3e6a2690f86ac069169850334780567ad0416ab26580517cc053c18e50db27",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_pm_pm1_cmnt.pdf",
+   "sha256": "c060bbb5f31c42ed255505e80b20b54683af4f4baaac84ed007efad98925885c",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_pm_pm1_qs.pdf",
+   "sha256": "89fa2e8aa6aeac66f194a9b7e182de79c8a59f59f8adaaeb203e4862def72ab1",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_pm_pm2_ans.pdf",
+   "sha256": "80686a7e50c5a45aed52c04ccff4201012c7b302c2a5e4cca6113796c8d4404e",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_pm_pm2_cmnt.pdf",
+   "sha256": "bd89f1faa4c580e09c6d32a3cd4ccbed08cdd803877003f2b191e2039b9682d3",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
+  "2019h31h_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_pm_pm2_qs.pdf",
+   "sha256": "1c05c6e674e852881954f3fbf0e1773c8360133f8ae380475602dbccb00bc985",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
   "2019h31h_sc_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_sc_am2_ans.pdf",
    "sha256": "32b10d12af5f0a4b50eb4e5ad7390d1db2b5cedbbc274f0b9cabc4a6428e8174",
@@ -936,6 +2346,36 @@
    "retrieved_at": "2026-12-05T05:21:56+00:00",
    "publisher": "IPA"
   },
+  "2019r01a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_ap_am_ans.pdf",
+   "sha256": "64d8b3e848c673b783ceb07ea3589dd309c6461fc03bbb8150991972e9e51dc6",
+   "retrieved_at": "2026-12-06T13:15:41+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_ap_am_qs.pdf",
+   "sha256": "31aaa0686e9bdae6bec22f3d2ab930627637908cbb54eaf6676282ec3d27d8e6",
+   "retrieved_at": "2026-12-06T13:15:42+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_ap_pm_ans.pdf",
+   "sha256": "f233d3745e678d861777aabaf6564b1f13320dcb3cdcbe839a85afe23b0c8b3a",
+   "retrieved_at": "2026-12-06T13:15:42+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_ap_pm_cmnt.pdf",
+   "sha256": "ae968455d8dd3b902a159b19b64bacc795b6468169e0be9117de198e16912384",
+   "retrieved_at": "2026-12-06T13:15:42+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_ap_pm_qs.pdf",
+   "sha256": "96f45492f41e2aaa4989046cd91c4ec66a50bc19d0573d1c98ba1fb114ec00c7",
+   "retrieved_at": "2026-12-06T13:15:42+00:00",
+   "publisher": "IPA"
+  },
   "2019r01a_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_koudo_am1_ans.pdf",
    "sha256": "9bd2f461d6e6b34cd82966c595a8f977f4ada3a0d8b5649a388d8799fe407e0d",
@@ -946,6 +2386,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_koudo_am1_qs.pdf",
    "sha256": "4b2a908528f4393bcfa6c48a3dc56aad306ccbcfbe64561efe957285194a66e5",
    "retrieved_at": "2026-10-04T11:03:06+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_nw_am2_ans.pdf",
+   "sha256": "7dee83325b23c86c8b69c3a1ef76093f0633da716d4622a8d775d928c4e265fc",
+   "retrieved_at": "2026-12-06T13:15:42+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_nw_am2_qs.pdf",
+   "sha256": "0f786e1f286ec0535f3133eda22e2ecc4009d09c87412a355647cb0ef3ebac25",
+   "retrieved_at": "2026-12-06T13:15:43+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_nw_pm1_ans.pdf",
+   "sha256": "6e64abf1ea8d0c9bfe94a74fbfa2e24877a69f25ce155f0cde2e621e8a16f26a",
+   "retrieved_at": "2026-12-06T13:15:43+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_nw_pm1_cmnt.pdf",
+   "sha256": "f8a89224b044a41f10b7a8d7964d6919cfc9453f703059bf05be483c1806178f",
+   "retrieved_at": "2026-12-06T13:15:43+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_nw_pm1_qs.pdf",
+   "sha256": "a55fc8f5aa4bd356c75397464ce89e4d046c154d038f4014e066ff8e9434ac10",
+   "retrieved_at": "2026-12-06T13:15:43+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_nw_pm2_ans.pdf",
+   "sha256": "9d1b5d5f544c69b29fdb25b47b23133720591450e0060e735369dc1aa0269aee",
+   "retrieved_at": "2026-12-06T13:15:43+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_nw_pm2_cmnt.pdf",
+   "sha256": "48859c2f8435e2f7353eac5b49d18fe6c125fc3072bf7d80e1c1f29d149065cd",
+   "retrieved_at": "2026-12-06T13:15:43+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_nw_pm2_qs.pdf",
+   "sha256": "5ff0a033fa2f6e87f7e78211c36dddfecd83e183033ac57abc1cdb69593e1874",
+   "retrieved_at": "2026-12-06T13:15:43+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sa_am2_ans.pdf",
+   "sha256": "bb00a1013622ffe125b5eb4b4245de97eaeeeb313efedcb1de4a213a1659eb89",
+   "retrieved_at": "2026-12-06T13:15:43+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sa_am2_qs.pdf",
+   "sha256": "dd042435e302e815bb47ab24d791df121aa0200e18a2ffab90cb31cd4f9767c6",
+   "retrieved_at": "2026-12-06T13:15:44+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sa_pm1_ans.pdf",
+   "sha256": "d1013d115f2d4aaef6493c7c3de6c3975923767880f39036087d3d0d7f29f896",
+   "retrieved_at": "2026-12-06T13:15:44+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sa_pm1_cmnt.pdf",
+   "sha256": "fbc8e5d1df833373bc5bf1f167e9ca236bff6488883b1ec46aa42ea7ef7cbd0a",
+   "retrieved_at": "2026-12-06T13:15:44+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sa_pm1_qs.pdf",
+   "sha256": "f6feb24f9ae4c267ab8be1ec5592c74dd33223d810b47d83e5c239f4c240e5c3",
+   "retrieved_at": "2026-12-06T13:15:44+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sa_pm2_ans.pdf",
+   "sha256": "fdca9e92d5962ec958f990bd52bc73366d7022874e3d14bc6dc111ee66df91ba",
+   "retrieved_at": "2026-12-06T13:15:44+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sa_pm2_cmnt.pdf",
+   "sha256": "523bb78206f92f0c50cc48ec83b7a6e3780fd840200cf84fb1602eceef2617fd",
+   "retrieved_at": "2026-12-06T13:15:44+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sa_pm2_qs.pdf",
+   "sha256": "146a477068904ccfba77013f21f65a091cf27547618c0ac91a7fc9397717b2ca",
+   "retrieved_at": "2026-12-06T13:15:44+00:00",
    "publisher": "IPA"
   },
   "2019r01a_sc_am2_ans": {
@@ -996,6 +2532,54 @@
    "retrieved_at": "2026-12-05T05:21:57+00:00",
    "publisher": "IPA"
   },
+  "2019r01a_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_am2_ans.pdf",
+   "sha256": "8b04a340e5cea3f12d3f581cd3f4761c1fac741efe90e6f9faaa85fd9ebdfe1c",
+   "retrieved_at": "2026-12-06T13:15:44+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_am2_qs.pdf",
+   "sha256": "6c1e44b965642afe24fba9579454063a0a9a22f5ee3104091a6b89a4dd43a7d6",
+   "retrieved_at": "2026-12-06T13:15:45+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_pm1_ans.pdf",
+   "sha256": "0a11444f042a574593a41da5f2789526ec7af7ddd1af9d0fb66fafe9bee650a4",
+   "retrieved_at": "2026-12-06T13:15:45+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_pm1_cmnt.pdf",
+   "sha256": "30c8f20277b5d63fb073fea7b5125d3732b8e71e93d8e4751fe1f5cf62a86c9c",
+   "retrieved_at": "2026-12-06T13:15:45+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_pm1_qs.pdf",
+   "sha256": "e9ae545bd2c38d38ccb24d21d63930f9a02a10be4113a868b9f2c61e43664e32",
+   "retrieved_at": "2026-12-06T13:15:45+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_pm2_ans.pdf",
+   "sha256": "7aa185dbd3a5f780fd7eaad71e2bd1994f3300486d14864159ec889fcdd1f623",
+   "retrieved_at": "2026-12-06T13:15:45+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_pm2_cmnt.pdf",
+   "sha256": "25e9d256a1c92b8376ebf4913eb85add9da757beb1554938c8887f67cad2a014",
+   "retrieved_at": "2026-12-06T13:15:45+00:00",
+   "publisher": "IPA"
+  },
+  "2019r01a_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_sm_pm2_qs.pdf",
+   "sha256": "352a2987f0a12e0100b01e6514ecbb05c8213d7e44c9214f7e2536959a1ba1f1",
+   "retrieved_at": "2026-12-06T13:15:45+00:00",
+   "publisher": "IPA"
+  },
   "2019r01a_st_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_st_am2_ans.pdf",
    "sha256": "ce4d19324c0890d9ea9b23aae3224500f55fcc7f3e09026a11c204a5ff61f83e",
@@ -1042,6 +2626,228 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_st_pm2_qs.pdf",
    "sha256": "14e8c59f7c3744f52a57751f4ee8a8cd204fbf2f736d82611209433a24ec3c1b",
    "retrieved_at": "2026-10-04T11:03:07+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_ap_am_ans.pdf",
+   "sha256": "da5a0d78c031062c56bea2a9dd07277ba693a29f0199041db8471d3be466c6c1",
+   "retrieved_at": "2026-12-06T13:15:45+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_ap_am_qs.pdf",
+   "sha256": "1574cc9c17739d9227b6464676163d2cf4182826b0c946ba70c8b8f6aa0ef438",
+   "retrieved_at": "2026-12-06T13:15:46+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_ap_pm_ans.pdf",
+   "sha256": "0e72fd3ae12380b2c9f026a55eedd044cb68f962a48917e2bbe7325b3cdad69f",
+   "retrieved_at": "2026-12-06T13:15:46+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_ap_pm_cmnt.pdf",
+   "sha256": "14f72bf9d474244e827130fadf5cda597699941200f22cd7b6f740278a0aaef8",
+   "retrieved_at": "2026-12-06T13:15:46+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_ap_pm_qs.pdf",
+   "sha256": "9ee776310be08b14f4322bac75c7949a6d3f24a3287f4b7be9d9398dd8d249d8",
+   "retrieved_at": "2026-12-06T13:15:46+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_au_am2_ans.pdf",
+   "sha256": "f4d4f86512645adae9f0aa5232b004420e9dab618880074fb67d3c05b7b2da59",
+   "retrieved_at": "2026-12-06T13:15:46+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_au_am2_qs.pdf",
+   "sha256": "9bfdc9dfdf9b9eb0dd34bf7a2c64e76a0c7d4d711362cbc0a1249443df023c61",
+   "retrieved_at": "2026-12-06T13:15:46+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_au_pm1_ans.pdf",
+   "sha256": "86111837a0407f74a25c91681b5843a506aa21c53552c89f70bfd02c63c96732",
+   "retrieved_at": "2026-12-06T13:15:46+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_au_pm1_cmnt.pdf",
+   "sha256": "b8ef2ce736cd3d992f9d2e9ddc4e9b63757a2fe4bc111af3bac9ffa8e520f9b3",
+   "retrieved_at": "2026-12-06T13:15:46+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_au_pm1_qs.pdf",
+   "sha256": "af4179b9b3c6fba5d61266b0dc026f97b40acd5cf7f752f1477e63817623938c",
+   "retrieved_at": "2026-12-06T13:15:47+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_au_pm2_ans.pdf",
+   "sha256": "f3138293cbf286427ae535d359721de479d31d4a4219b891a1115b7663a3a9bd",
+   "retrieved_at": "2026-12-06T13:15:47+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_au_pm2_cmnt.pdf",
+   "sha256": "2a066ba24b04c5614c71ffe83f796d6d2e59501dfde905a37344c14a2cbb43e4",
+   "retrieved_at": "2026-12-06T13:15:47+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_au_pm2_qs.pdf",
+   "sha256": "dba4a94a8eddc5fff5306723a7758c64f35d958f6c9df59c28736471bdd7f357",
+   "retrieved_at": "2026-12-06T13:15:47+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_db_am2_ans.pdf",
+   "sha256": "8bf233b9166a7d55f51b1a217f98fcd8dc2f6accbacc115645a5155be1f4d2ae",
+   "retrieved_at": "2026-12-06T13:15:47+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_db_am2_qs.pdf",
+   "sha256": "082ec59b7ea9796a3c3eef29216b4e1ca16c18f8e8b3a9678d10a2086e862bac",
+   "retrieved_at": "2026-12-06T13:15:47+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_db_pm1_ans.pdf",
+   "sha256": "69b76b36bc9193523098393724750bafb32800fd1ab1a2464a54f2390497e3fb",
+   "retrieved_at": "2026-12-06T13:15:47+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_db_pm1_cmnt.pdf",
+   "sha256": "cc94f09218978e7a55877f1b7b74c729ff587cd874e0c44b8bc4b62d34e1cc63",
+   "retrieved_at": "2026-12-06T13:15:47+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_db_pm1_qs.pdf",
+   "sha256": "d262face534656a5d4100c8ce56b78c4cf03b39cb10d35af4096497e4abf3a31",
+   "retrieved_at": "2026-12-06T13:15:48+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_db_pm2_ans.pdf",
+   "sha256": "730ac24ad37ce8beeb6af59f270af062b785bcabd7ce621579e38c818e4693ec",
+   "retrieved_at": "2026-12-06T13:15:48+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_db_pm2_cmnt.pdf",
+   "sha256": "d8cf46ac330ab83f9108fddff58b6a127d1cc031a548f7986a2f17d6f6f2453d",
+   "retrieved_at": "2026-12-06T13:15:48+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_db_pm2_qs.pdf",
+   "sha256": "4f0ea7f136bfc67b5dc32941796e18f1aa835b713f441a21d97d4fe9b6498bfe",
+   "retrieved_at": "2026-12-06T13:15:48+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_es_am2_ans.pdf",
+   "sha256": "cd9ae64158fa6132333094a4ca203634501ddf559ac219c5f4a5c7dd08b4e461",
+   "retrieved_at": "2026-12-06T13:15:48+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_es_am2_qs.pdf",
+   "sha256": "4b4c487c61b4a2d3188dd6c451a0c70d611709905c2f19b9e7df21f569149c2a",
+   "retrieved_at": "2026-12-06T13:15:48+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_es_pm1_ans.pdf",
+   "sha256": "ba8d8299fc5b05d5d154d21d2b02f605e4ae7ff58bc765616b54e757e4a7d02d",
+   "retrieved_at": "2026-12-06T13:15:48+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_es_pm1_cmnt.pdf",
+   "sha256": "288fb4f8ca5fe5996a2902ce30c77d41f6dcb0f898688661cd8b92654bdbf112",
+   "retrieved_at": "2026-12-06T13:15:48+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_es_pm1_qs.pdf",
+   "sha256": "446820982c7e6c3598207e53959d3b399f6feeffe592d21c3fc46f51eeae35e6",
+   "retrieved_at": "2026-12-06T13:15:49+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_es_pm2_ans.pdf",
+   "sha256": "689227f285b1b8b93691a4f6ddb21a5b17f3b5fa77c9066edcb774b4c8a390c6",
+   "retrieved_at": "2026-12-06T13:15:49+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_es_pm2_cmnt.pdf",
+   "sha256": "c432c24eee647660a7ba0b8b6888c62eb9a67082533eddcf28e85e3b29585d20",
+   "retrieved_at": "2026-12-06T13:15:49+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_es_pm2_qs.pdf",
+   "sha256": "82c13e0080026f715e4a81689d1d902731311ca176e5547ca90f6a0cd7da93c4",
+   "retrieved_at": "2026-12-06T13:15:49+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_am2_ans.pdf",
+   "sha256": "209d7142736d095ca3aa923deecdbf7d4cde45e6adcf11a88316a985b5b8785b",
+   "retrieved_at": "2026-12-06T13:15:49+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_am2_qs.pdf",
+   "sha256": "133344c6c6b4a1df6e93c462cf7c5496add245b6bc84c757c2b9bfb0c83b2773",
+   "retrieved_at": "2026-12-06T13:15:49+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm1_ans.pdf",
+   "sha256": "4b4cb9d00262342fe61e8ae3954d867af2c37a179ca98970c7c40d14d69a2ee8",
+   "retrieved_at": "2026-12-06T13:15:49+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm1_cmnt.pdf",
+   "sha256": "e7effb45494dcaab7f5a7d54c9889bd0942081aaa250141e4afde0a42de84a34",
+   "retrieved_at": "2026-12-06T13:15:49+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm1_qs.pdf",
+   "sha256": "88d1d1883717af057c611432f535a2995f90eb84fbecef5fc922784de007605b",
+   "retrieved_at": "2026-12-06T13:15:50+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm2_ans.pdf",
+   "sha256": "acd29ddbfb8994daa2ad5b27a61d52a1432f8d25c1fcad31f7caf96af06b4b99",
+   "retrieved_at": "2026-12-06T13:15:50+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm2_cmnt.pdf",
+   "sha256": "44e2d3f8f443188499c92f2e5ec0e742a4c80511771c0491dbb084eb5c9bb6aa",
+   "retrieved_at": "2026-12-06T13:15:50+00:00",
+   "publisher": "IPA"
+  },
+  "2020r02o_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d05l-att/2020r02o_pm_pm2_qs.pdf",
+   "sha256": "f36d0f3b7b440a1f47bc0b3895a90efb0e1ce4e57396bd94b19d545199591b60",
+   "retrieved_at": "2026-12-06T13:15:50+00:00",
    "publisher": "IPA"
   },
   "2020r02o_sc_am2_ans": {
@@ -1092,6 +2898,228 @@
    "retrieved_at": "2026-12-05T05:21:59+00:00",
    "publisher": "IPA"
   },
+  "2021r03a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_ap_am_ans.pdf",
+   "sha256": "7de38604ec8ce68484acb20ba4a13c7722c0f54fc7e420368c8ceea01947d799",
+   "retrieved_at": "2026-12-06T13:15:50+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_ap_am_qs.pdf",
+   "sha256": "925e7ba7c230c42ce653d1cd43198a47dfe7c88493800d0a13af0297c18bb9af",
+   "retrieved_at": "2026-12-06T13:15:50+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_ap_pm_ans.pdf",
+   "sha256": "c9b55ff47c59294ca6b028019eabbc115878bdd797d3ae0420a52c33da8dbb86",
+   "retrieved_at": "2026-12-06T13:15:51+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_ap_pm_cmnt.pdf",
+   "sha256": "d5ee43b83a93999b1946859b54daba3b413bba2f63df0d770615adf35360a3d0",
+   "retrieved_at": "2026-12-06T13:15:51+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_ap_pm_qs.pdf",
+   "sha256": "3cda11b36da6c2dcf074e6e3e803da082d1455f11c5bb4220391d15221cf7433",
+   "retrieved_at": "2026-12-06T13:15:51+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_am2_ans.pdf",
+   "sha256": "8cdfa00daac130d4e8cb3b952e9ae1f22e1b8377909d6c9a2ab418955ac1acf4",
+   "retrieved_at": "2026-12-06T13:15:51+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_am2_qs.pdf",
+   "sha256": "400ad3f9ea670f0cc0cf6ae03e698e3e58a96a38f38582d5586e285bd2f70be7",
+   "retrieved_at": "2026-12-06T13:15:51+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm1_ans.pdf",
+   "sha256": "ca6c577ca4dbabaae74d53b5ae08194403b9101f8ffabd50b33ae75334f1103a",
+   "retrieved_at": "2026-12-06T13:15:51+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm1_cmnt.pdf",
+   "sha256": "9174b236c88956165fe51dce9edc5794b2c40032a94f44c8e5a560fa9fb8e0ee",
+   "retrieved_at": "2026-12-06T13:15:51+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm1_qs.pdf",
+   "sha256": "3e0d0bc6a937a1da9e1856cb40726d58df638ad514db9218c30281c1df3253b1",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_ans.pdf",
+   "sha256": "68f941235a65ad2a1197134fdb7fc7def4cf5a9c0865191ae5549afae7925468",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_cmnt.pdf",
+   "sha256": "9f9c0f72d98c6b92034d7aaf433a2ef9f46d2e0d56a7c7d827a7ab7b20867e96",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_au_pm2_qs.pdf",
+   "sha256": "633d3da9657c11dbde5b142e7a93f2f4efbb82c4d4a60531e1aa106811a30473",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_db_am2_ans.pdf",
+   "sha256": "88ed0e97044764cea04ce723bca4d2fe567884dfa6da68d2526a99aacbef587f",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_db_am2_qs.pdf",
+   "sha256": "d6c1a69f9e2bec7036976c13af36b985c0ceedb2f6a31e3075b9974863955dec",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_db_pm1_ans.pdf",
+   "sha256": "e18d29bde7f068dd97e99ed3133f97297c395905a83745bd6bfe2dbc6c2e7c8d",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_db_pm1_cmnt.pdf",
+   "sha256": "86711f3a336149fcf3a689f979efa54ffaf4d329b4f10dea436ad82417782e30",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_db_pm1_qs.pdf",
+   "sha256": "169f3f042026238456b22b1ca3459499a4eac7adfb93c4faa516276eec7f2460",
+   "retrieved_at": "2026-12-06T13:15:53+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_db_pm2_ans.pdf",
+   "sha256": "507e27838e1ae68586ab481b242d613e28e74af61637d9d6332e582d626b6bf4",
+   "retrieved_at": "2026-12-06T13:15:53+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_db_pm2_cmnt.pdf",
+   "sha256": "6a3da2ef98ae2ed7fd691abb4fb00bd1aedfc0f3b807af8453b177dc7ddb847e",
+   "retrieved_at": "2026-12-06T13:15:53+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_db_pm2_qs.pdf",
+   "sha256": "53dcc350fdfc47fd618aead848970669c55cdbda7576facc0c8ff655b10f6d6c",
+   "retrieved_at": "2026-12-06T13:15:53+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_ans.pdf",
+   "sha256": "2e1d2499ad84d113cd2b45040c85d3a95c979d9819f114bf225c66211f4bd833",
+   "retrieved_at": "2026-12-06T13:15:53+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_am2_qs.pdf",
+   "sha256": "15c57cce770546d64b8895eb31100d020223cf10bbec7aebc36c24c0d524dfc3",
+   "retrieved_at": "2026-12-06T13:15:53+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_pm1_ans.pdf",
+   "sha256": "1a5938ffa54f8eb027fecd615ca982d0e8a1a12e02707e1abf691ee9c5803c7f",
+   "retrieved_at": "2026-12-06T13:15:53+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_pm1_cmnt.pdf",
+   "sha256": "c1631396fcba5546dd7c43dc41ff65884ae3db74286372c50d797da8fc8525b6",
+   "retrieved_at": "2026-12-06T13:15:53+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_pm1_qs.pdf",
+   "sha256": "1bdcd4f171a43e1d400742c4aef150d2fadb53b658de22246cd827b5b1c7c03e",
+   "retrieved_at": "2026-12-06T13:15:54+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_pm2_ans.pdf",
+   "sha256": "d62b0ba0213acb0f9e0105bf0d25e48356886720aaf3b19e403781febceecc59",
+   "retrieved_at": "2026-12-06T13:15:54+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_pm2_cmnt.pdf",
+   "sha256": "ae1cd9399e420c0a8085c827b7e49cb8f2c82a5ed6b74ac9bffba9638910c1ed",
+   "retrieved_at": "2026-12-06T13:15:54+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_es_pm2_qs.pdf",
+   "sha256": "dcd79bbe7fd1d8ab28d9ed6e68ce4cbe202b18baef4cb073c50ac43499b14d33",
+   "retrieved_at": "2026-12-06T13:15:54+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_am2_ans.pdf",
+   "sha256": "1f60ccd5d66c0ce3449010e5faab64506324a3ba9f5df289096e167120a22115",
+   "retrieved_at": "2026-12-06T13:15:54+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_am2_qs.pdf",
+   "sha256": "04b2d2ca38e5fd6c0c27d7e481026ccfc5431fff7b60386752d5ae186901043e",
+   "retrieved_at": "2026-12-06T13:15:54+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm1_ans.pdf",
+   "sha256": "f24635d1fc267bf3a0a9b5dcaf0156381ba86399b1781e4b4135e0f56d4e474c",
+   "retrieved_at": "2026-12-06T13:15:54+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm1_cmnt.pdf",
+   "sha256": "d36970d6a80af2ea55a16ffb20104818bc586717346443b1027f952e07aeecde",
+   "retrieved_at": "2026-12-06T13:15:54+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm1_qs.pdf",
+   "sha256": "6bb31f28a8c41b30b786448a66876f149456ba5b400bafbf77b4661e6f6523a8",
+   "retrieved_at": "2026-12-06T13:15:55+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm2_ans.pdf",
+   "sha256": "9bc3ae990e98285c91267de675ca1e5e6f482329e1b35151715bc293ba2ef38b",
+   "retrieved_at": "2026-12-06T13:15:55+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm2_cmnt.pdf",
+   "sha256": "72f26af9b1fd001a87752fd51249f68debe846b370d20e0c91496efa933accae",
+   "retrieved_at": "2026-12-06T13:15:55+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03a_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_pm_pm2_qs.pdf",
+   "sha256": "168b28f42ec6701ee8340a8972429551434f109391e3ee31f2db67a70ac6dc86",
+   "retrieved_at": "2026-12-06T13:15:55+00:00",
+   "publisher": "IPA"
+  },
   "2021r03a_sc_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_sc_am2_ans.pdf",
    "sha256": "fa0fd9522acb522093a62227c59d0be83d80322dac647fa80109910dd2338373",
@@ -1140,6 +3168,36 @@
    "retrieved_at": "2026-12-05T05:22:00+00:00",
    "publisher": "IPA"
   },
+  "2021r03h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_ap_am_ans.pdf",
+   "sha256": "7a8c92e7c23b232eb08ec134d6e17eeaa2c6f6a3a3161f9765322e25f37b54a1",
+   "retrieved_at": "2026-12-06T13:15:55+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_ap_am_qs.pdf",
+   "sha256": "f5740921e635739d0d707ae68c5db14d49525c4e09cba4b0243c3d85e4095e07",
+   "retrieved_at": "2026-12-06T13:15:55+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_ap_pm_ans.pdf",
+   "sha256": "8868f9f59b28422daade036b9679351ccd27b30f16c0ada84257d489ac9de1f5",
+   "retrieved_at": "2026-12-06T13:15:55+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_ap_pm_cmnt.pdf",
+   "sha256": "bc6a82a517f3524cd2d45cdd087b6a394c9a41235c5b0d5ee7cdc31dde412621",
+   "retrieved_at": "2026-12-06T13:15:55+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_ap_pm_qs.pdf",
+   "sha256": "6b0796cded06185e04df229d6aeef2d71aad380599fa970f5cf8974ee805dbc6",
+   "retrieved_at": "2026-12-06T13:15:56+00:00",
+   "publisher": "IPA"
+  },
   "2021r03h_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf",
    "sha256": "6b7f7588c3bab22a2a0b69bd823f2b361bcca415d77b44f77e5a477847eb5022",
@@ -1150,6 +3208,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf",
    "sha256": "fbe471779c919e56a0eb8d39fd99036ea4ceb426987501945c135dba29114387",
    "retrieved_at": "2026-10-04T11:03:07+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_nw_am2_ans.pdf",
+   "sha256": "36c4a17386f191c4ef6e1cd946b9a0fb0063dfd78b2a40a44a96c13fa14d1773",
+   "retrieved_at": "2026-12-06T13:15:56+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_nw_am2_qs.pdf",
+   "sha256": "6f7497e20d8e42ad3e4871bcccd962de312bf9421cb3da13053f69974733ad80",
+   "retrieved_at": "2026-12-06T13:15:56+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_nw_pm1_ans.pdf",
+   "sha256": "069741915e21b342aa470d0b82c1ede46763c70a763df25998ac826692136cde",
+   "retrieved_at": "2026-12-06T13:15:56+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_nw_pm1_cmnt.pdf",
+   "sha256": "760e3555077e26485eebf6bf69bf19f859115441aa7ffe14c1b0704c6b9a9be3",
+   "retrieved_at": "2026-12-06T13:15:56+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_nw_pm1_qs.pdf",
+   "sha256": "07607651106f4e62b77e0fcdb5e6b7497d093db025e9c57dd5d1c2e423e7b8f3",
+   "retrieved_at": "2026-12-06T13:15:57+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_nw_pm2_ans.pdf",
+   "sha256": "b6ddd3d47ef2fc77f439932f42b65bd8920fe0eac764d39b8f1a4a4bf2c13641",
+   "retrieved_at": "2026-12-06T13:15:57+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_nw_pm2_cmnt.pdf",
+   "sha256": "25eb98f42efec8ee2ef57d1ff0b9dd989d7bbcc0f41b5590812791848a05bcad",
+   "retrieved_at": "2026-12-06T13:15:57+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_nw_pm2_qs.pdf",
+   "sha256": "c2f33fcde646cca5f5119196c1a1b99f1a14c6fd0fcb0d876c8c6c71d5c67e9b",
+   "retrieved_at": "2026-12-06T13:15:57+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sa_am2_ans.pdf",
+   "sha256": "9f5a9d991ac49fc42450dc72b393474d85b48935673289a1af2d69c2e3dd5388",
+   "retrieved_at": "2026-12-06T13:15:57+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sa_am2_qs.pdf",
+   "sha256": "5a4216226c2415dfec9fee1d37dce3ebfceeb6c77b2f3c29fee9448366dc737c",
+   "retrieved_at": "2026-12-06T13:15:57+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sa_pm1_ans.pdf",
+   "sha256": "d15991a3b6842c752390534b65671d19e7fa5dc2002ce01a4591f0d831340a1e",
+   "retrieved_at": "2026-12-06T13:15:57+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sa_pm1_cmnt.pdf",
+   "sha256": "6f63d0d5c210cc13efb2ed1cf77424b5a7893cb2957f372986bbdc6365508d87",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sa_pm1_qs.pdf",
+   "sha256": "d57320e132bc1aaef97beaf51eb7e714993266701b6ea5380865e5053377188f",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sa_pm2_ans.pdf",
+   "sha256": "6085982fe559410cb24e26d6460f949dc203020c2a82ba01624ec78b75e3f275",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sa_pm2_cmnt.pdf",
+   "sha256": "ce22492792f3828ebbf826730c28ac2c0aba7c85e6980a3b2e25531d2705429a",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sa_pm2_qs.pdf",
+   "sha256": "e3f7bacc1da424e5b482ea5c5847c97b1027ca0b323a74e08615052a19fe5d47",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
    "publisher": "IPA"
   },
   "2021r03h_sc_am2_ans": {
@@ -1200,6 +3354,54 @@
    "retrieved_at": "2026-12-05T05:22:01+00:00",
    "publisher": "IPA"
   },
+  "2021r03h_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_am2_ans.pdf",
+   "sha256": "a8e8e22cdd23bc08d8f398db9640384233fcbea5b555317129fccc368e327e44",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_am2_qs.pdf",
+   "sha256": "e5dcc2250b383ffa46413853fdbae328e055a1d41d094afa5381a98a8d41cdb3",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_pm1_ans.pdf",
+   "sha256": "ce1e2c7ec717ba7acea98bdd00d9b0fcc731647213a3f5f0985764993a8d7e57",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_pm1_cmnt.pdf",
+   "sha256": "8e3a958e5178ff655a31a2527ebd87dda02f34673a186865bf383e9833f8c5ef",
+   "retrieved_at": "2026-12-06T13:15:58+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_pm1_qs.pdf",
+   "sha256": "8c3c703f61e1a45f21b3ebea5db6bd542e9bbdd2ff668bda4f68be0f0e9be1b1",
+   "retrieved_at": "2026-12-06T13:15:59+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_pm2_ans.pdf",
+   "sha256": "1b2d3aef066070f6ecc4b5f73f7b39b0c3b3390d112c99b39746b95e45d11f45",
+   "retrieved_at": "2026-12-06T13:15:59+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_pm2_cmnt.pdf",
+   "sha256": "3a9b8b430c05c21f8641a68615b5b253bc3043fd87bd355724c3f75749e84e97",
+   "retrieved_at": "2026-12-06T13:15:59+00:00",
+   "publisher": "IPA"
+  },
+  "2021r03h_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_pm2_qs.pdf",
+   "sha256": "6e67118c9f5a505ff32e061d1b83ac7b1aa609c2a77f15e12c063ac7ddd53b36",
+   "retrieved_at": "2026-12-06T13:15:59+00:00",
+   "publisher": "IPA"
+  },
   "2021r03h_st_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_st_am2_ans.pdf",
    "sha256": "e990e85b88fb94418ef3c4e60d94d0ec6e59a9854c1a36f42cac30b2149de396",
@@ -1246,6 +3448,228 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_st_pm2_qs.pdf",
    "sha256": "8483cb16244cbf2f7b4c51a5c76cfcef534229aa48ef3adcb50eeb86567a1461",
    "retrieved_at": "2026-10-04T11:03:08+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_ap_am_ans.pdf",
+   "sha256": "cd68eafa610df4365fa478311b7a560f7bbbcbaabf647ae6be637d05cc0862a1",
+   "retrieved_at": "2026-12-06T13:15:59+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_ap_am_qs.pdf",
+   "sha256": "be15eff0f6a9245ea1ffa7581fed55cac5eccc3df1b1c00924b8321d45a719ca",
+   "retrieved_at": "2026-12-06T13:15:59+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_ap_pm_ans.pdf",
+   "sha256": "e8bef42fa9f56c605f9afeb8de859af735f80adeb5a799035c778f667dc280a5",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_ap_pm_cmnt.pdf",
+   "sha256": "c1fcb585220f59a68694b9fb6e094aab62133198ef810da203f5d7b63d9fc200",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_ap_pm_qs.pdf",
+   "sha256": "55ad29e7f2448e5784eee28ea48b37b18ac94829eb0bcb417dfc8ab87373975c",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_ans.pdf",
+   "sha256": "62b45fd4788b3661eda1d59b507c7f78a1a49fe939d89f93f741ad3899cd7ca7",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_qs.pdf",
+   "sha256": "26ce415ecd6a2926995f95e602a17b56ef6d5980509311f6aa4fe3a55f17046a",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_pm1_ans.pdf",
+   "sha256": "4a5c6fa58ec89ec169d05f253344573db5e52fe3c98ba829f5bfb405a8f884cd",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_pm1_cmnt.pdf",
+   "sha256": "418eccaa0b387245aa081b8b170b643132ef1d080ab33ebb9343f6bd79f2d52e",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_pm1_qs.pdf",
+   "sha256": "a94bb53ece5897a711737e1021d52f18972675a2dd19def41082bfe5d954512c",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_pm2_ans.pdf",
+   "sha256": "ca6f19d40f8bd0b4eae4c3bd56468321123bee44277648f1d8c621e2894d6e37",
+   "retrieved_at": "2026-12-06T13:16:00+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_pm2_cmnt.pdf",
+   "sha256": "9f70fffcf0007506e4bd937a44316adabc0a9b12ccbf94d3e114a45ab88cf4e3",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_pm2_qs.pdf",
+   "sha256": "aca010a7b2d51abf0a4d34ddc59cd590e14d0afc37f735d1892307abffa0bc87",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf",
+   "sha256": "8992506a1c249e0327bacf7082e88a6ad2b24ab17d05ad727e8f32d67b7d9cf2",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+   "sha256": "642b912ff64d83fffed02f2cbaf680b635b9db8a8d3a23ca0542962a89c736bb",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_pm1_ans.pdf",
+   "sha256": "cac48730b601f84c66f043f152ade13f9e88bea83d6e798a91d4edc74c062f22",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_pm1_cmnt.pdf",
+   "sha256": "d3168c7685cc59b59299d403ae5e0ce60b5f83e2fa512f12bbc56b4163fc1fc4",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_pm1_qs.pdf",
+   "sha256": "e0e338eb8bc6fdf8316c4b1cc940c371da65ece009bc69b454043ef0838824ae",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_pm2_ans.pdf",
+   "sha256": "1820f65117b0a738b35736049111ffe4b9f20181bd4fcb99e64a7868c599a4a1",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_pm2_cmnt.pdf",
+   "sha256": "d931322547d231f378296f826b67582456b4e0a339166e520072914b3ca30556",
+   "retrieved_at": "2026-12-06T13:16:01+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_pm2_qs.pdf",
+   "sha256": "d66e5c7685b1fcbfdbe9e0fba581c09e7aeee745929124945b64ffa885b90cd9",
+   "retrieved_at": "2026-12-06T13:16:02+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_ans.pdf",
+   "sha256": "05e665afc9aa3e73b53132f81379672c9b4fae7ca2cc0cfb76cacdc31e0cf125",
+   "retrieved_at": "2026-12-06T13:16:02+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_qs.pdf",
+   "sha256": "ae7fa5328567c67d2f6b3be5c2d42d10089f4ee118e0a82c3f11aeab0daf9e61",
+   "retrieved_at": "2026-12-06T13:16:02+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_pm1_ans.pdf",
+   "sha256": "63df83cd994ab9e7d7c72c8ba0f9c6aaea78e45c6d513807a1a3646019b0c325",
+   "retrieved_at": "2026-12-06T13:16:02+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_pm1_cmnt.pdf",
+   "sha256": "52d60b75fd1694b3054a5398c1e3fbea406656a5a0b4506f9b0b52f92668a770",
+   "retrieved_at": "2026-12-06T13:16:02+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_pm1_qs.pdf",
+   "sha256": "59fc5fa306e3457dfc6d2c16d0f879a77bfed7393c769c51fc3750c1481dae78",
+   "retrieved_at": "2026-12-06T13:16:02+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_pm2_ans.pdf",
+   "sha256": "5a446c4c41600bfd2ab37ff5b643314ad5b17218f7496d2812e285e583afc9fc",
+   "retrieved_at": "2026-12-06T13:16:03+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_pm2_cmnt.pdf",
+   "sha256": "a373c595512dfff88133cba10fd8d7605b196afb97ed9ab66b5352d5542599f9",
+   "retrieved_at": "2026-12-06T13:16:03+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_pm2_qs.pdf",
+   "sha256": "2da70ab0598a6029d5a5cf9d00173df0de73d032c524d50f534f23accd20b1b7",
+   "retrieved_at": "2026-12-06T13:16:03+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_ans.pdf",
+   "sha256": "21045d79e77a917534864be0d94044d542557372629d8c176ec9eb06ea21ec7d",
+   "retrieved_at": "2026-12-06T13:16:03+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_am2_qs.pdf",
+   "sha256": "8c4f52bf24a81c34d078f4f719145bb2eade14313d2603e4d53f184b4a2afef3",
+   "retrieved_at": "2026-12-06T13:16:03+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm1_ans.pdf",
+   "sha256": "989cb52041e21cc1b229d533ec09cf5aa528ea6a067d76b4bc925cce7801edf6",
+   "retrieved_at": "2026-12-06T13:16:03+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm1_cmnt.pdf",
+   "sha256": "50b7aefd8bcbf46124051c41b64f1eef4aefa1f838023a83e496dcfb1585fd0e",
+   "retrieved_at": "2026-12-06T13:16:03+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm1_qs.pdf",
+   "sha256": "e158009f7b74b90e086f54c03e8d2f7522bd6518592a196c6da92a938fcf0037",
+   "retrieved_at": "2026-12-06T13:16:04+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm2_ans.pdf",
+   "sha256": "7ead1d364be38252005fcb08e096848a67b55517dba6eea63df08ead2a43740b",
+   "retrieved_at": "2026-12-06T13:16:04+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm2_cmnt.pdf",
+   "sha256": "662cc9ebffbe65a15b91546fb10ec9fcded86baa0b8ec962e4964b153faa3b76",
+   "retrieved_at": "2026-12-06T13:16:04+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04a_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_pm_pm2_qs.pdf",
+   "sha256": "627e0de8e161db9f94f8ee331e15edad76143bac203f6b62fd2848597154255e",
+   "retrieved_at": "2026-12-06T13:16:04+00:00",
    "publisher": "IPA"
   },
   "2022r04a_sc_am2_ans": {
@@ -1296,6 +3720,36 @@
    "retrieved_at": "2026-12-05T05:22:02+00:00",
    "publisher": "IPA"
   },
+  "2022r04h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_ap_am_ans.pdf",
+   "sha256": "92d7035cef510e293003d8838681a66440dbc88facc3b50d416ad06828378a59",
+   "retrieved_at": "2026-12-06T13:16:04+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_ap_am_qs.pdf",
+   "sha256": "22a1cc0d7653631a977dcf2f0061e5b9e7632f23f5ee010a800b23a9df4a2c1d",
+   "retrieved_at": "2026-12-06T13:16:04+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_ap_pm_ans.pdf",
+   "sha256": "f428f105bf27e010edab5be950f9d1249febd83ab0082fbdf04b918292e1ede7",
+   "retrieved_at": "2026-12-06T13:16:04+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_ap_pm_cmnt.pdf",
+   "sha256": "4f4fdd3db407c918724972b7223ab4083524a6f8799daa1952dab3e55c3a2f38",
+   "retrieved_at": "2026-12-06T13:16:04+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_ap_pm_qs.pdf",
+   "sha256": "2655ebf47995c24045c304a1577f88aed3c4d17d2e17a4e3b940d75bbfbee406",
+   "retrieved_at": "2026-12-06T13:16:05+00:00",
+   "publisher": "IPA"
+  },
   "2022r04h_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf",
    "sha256": "5b74b3f967d84df242b652da743356a420e4ff88dae1b3dc99d4bd93d6b14a2c",
@@ -1306,6 +3760,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf",
    "sha256": "f96f5f1e6e46b957b334a4a808614b6703ed56cbb98cefcc5ad725532892f1f4",
    "retrieved_at": "2026-10-04T11:03:08+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_ans.pdf",
+   "sha256": "44434e2f7f94963325ef195f054b49a1937b74e4f4667f7a69749d1222cbb4d5",
+   "retrieved_at": "2026-12-06T13:16:05+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_qs.pdf",
+   "sha256": "bff91041bc093499c82499bac421b021fb3ea8bd679b32bdce6c99b217d6557a",
+   "retrieved_at": "2026-12-06T13:16:05+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_ans.pdf",
+   "sha256": "b0ac2844846d802b5bd7df8722a8af1a261c7e7f5f071273084f5a77314953e2",
+   "retrieved_at": "2026-12-06T13:16:05+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_cmnt.pdf",
+   "sha256": "4039e2d001cf5df66afb76949d9f6d9dcfcfe7f02bf88dfef0577bc7aa8a31c1",
+   "retrieved_at": "2026-12-06T13:16:05+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_qs.pdf",
+   "sha256": "0c844c7ac8300ffae8e33d0039ee158928f52e44e7cb7a9446b3eaa910eef044",
+   "retrieved_at": "2026-12-06T13:16:05+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf",
+   "sha256": "ae19ef4f3577500e6b5ab5897f4a675540fc3e6ebaa3e927c541db22f339c3d7",
+   "retrieved_at": "2026-12-06T13:16:05+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_cmnt.pdf",
+   "sha256": "4212d9a3d6689033b04375acd20e9f23ee94e896d652103fa83556eb79cb0bb8",
+   "retrieved_at": "2026-12-06T13:16:06+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf",
+   "sha256": "3d39f49a5c76b12da8b3803482a719704dbc4f2995095d504c217451d6b1da70",
+   "retrieved_at": "2026-12-06T13:16:06+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_am2_ans.pdf",
+   "sha256": "8d9de1c250fd86524e2585343d8237382c1c4f7f29392fec71f99663c6c6f7c0",
+   "retrieved_at": "2026-12-06T13:16:06+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_am2_qs.pdf",
+   "sha256": "eeaacd8d1eae20cc2ff80fd4bfd6fca0e48ecfd7598b4f9b14d3a297a6dd87bd",
+   "retrieved_at": "2026-12-06T13:16:06+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_pm1_ans.pdf",
+   "sha256": "1f555afe6b7e67c715dc582ea7302b3cf7d0792f7e8ee3613c1a60d27da741fc",
+   "retrieved_at": "2026-12-06T13:16:06+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_pm1_cmnt.pdf",
+   "sha256": "3bd02d9c3e36edb0a2eb7b2eba376cc0fcb1f1763c5f42f2f7b8981ec309fb13",
+   "retrieved_at": "2026-12-06T13:16:06+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_pm1_qs.pdf",
+   "sha256": "f08367a1754bdcb8221fd935f70971728a94551479e1d3abf1796cbee96f0818",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_pm2_ans.pdf",
+   "sha256": "818b14150fc165b0556f2d550d8ababfe7822b60ffc0b3102c028519741ee26f",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_pm2_cmnt.pdf",
+   "sha256": "add1f6b94fa5c0895c7f2d54ae7d163564bb5e76eff4e4d0c6495b7f123b598b",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sa_pm2_qs.pdf",
+   "sha256": "589ce9687bcca3795ee413babb269be1a85fb7a6df348d5dbdcc64b95d337c3c",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
    "publisher": "IPA"
   },
   "2022r04h_sc_am2_ans": {
@@ -1356,6 +3906,54 @@
    "retrieved_at": "2026-12-05T05:22:03+00:00",
    "publisher": "IPA"
   },
+  "2022r04h_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_am2_ans.pdf",
+   "sha256": "5a79ca0794e209a79d14a5f5372c2e7e2f7868e2ffa15d7a5486203279ab1872",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_am2_qs.pdf",
+   "sha256": "9ad88a27c035cf36245acb4969b551607b22b4983a972683d06ab44f619486b8",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_pm1_ans.pdf",
+   "sha256": "ffa7c80ee4b9a0b23a6846006a8ee4709682b10c189c8297f5b7e9885bd421df",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_pm1_cmnt.pdf",
+   "sha256": "adfc9f5b470ea7c11e4a40b98aadf1f778d7e5da0c707d4ba58f2506001eebe2",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_pm1_qs.pdf",
+   "sha256": "5351d5965f5624843710ecd85fd08da7ebb003113df6ee873ee4e74c34b07a66",
+   "retrieved_at": "2026-12-06T13:16:07+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_pm2_ans.pdf",
+   "sha256": "a83b5ee4563df00ad2d7dd31a73cb03a0b06cb9d5e8b3d20ac1863ffaa8ca47b",
+   "retrieved_at": "2026-12-06T13:16:08+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_pm2_cmnt.pdf",
+   "sha256": "dfd2f44e039c950200bc3ec8b333266306df7ff1072ffef51d5d602a76c79b92",
+   "retrieved_at": "2026-12-06T13:16:08+00:00",
+   "publisher": "IPA"
+  },
+  "2022r04h_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_pm2_qs.pdf",
+   "sha256": "f827b1c8b2c24228896a8792208d3ca829b5f4c85610ba2182bdba8a782f2f3d",
+   "retrieved_at": "2026-12-06T13:16:08+00:00",
+   "publisher": "IPA"
+  },
   "2022r04h_st_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_st_am2_ans.pdf",
    "sha256": "8e926e06a3d38e37025811e9a20a764c522649f7f3ddf0f73e30339760c99095",
@@ -1404,6 +4002,228 @@
    "retrieved_at": "2026-10-04T11:03:09+00:00",
    "publisher": "IPA"
   },
+  "2023r05a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_am_ans.pdf",
+   "sha256": "412a0691b6d0e6b4856d2a512d0634ab561d11443e0a157c6bbd8767768bc741",
+   "retrieved_at": "2026-12-06T13:16:08+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_am_qs.pdf",
+   "sha256": "fe0ecb20676af5e67385cccba3b2ac7b8a03d88a2e4858a7fa16427702c63fa2",
+   "retrieved_at": "2026-12-06T13:16:08+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_pm_ans.pdf",
+   "sha256": "36ed6bedd545f68d1eb72e996b53a0510da0c27a40df0b0d5ba4596bfbd652e0",
+   "retrieved_at": "2026-12-06T13:16:08+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_pm_cmnt.pdf",
+   "sha256": "0d71d902cdb50767f0bbab24e2ab61f4879c18ec6acf2c788bf2ebbb6eee7517",
+   "retrieved_at": "2026-12-06T13:16:08+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_pm_qs.pdf",
+   "sha256": "4f2b3aceff152364a41e9550d669196a2ff00f398573f6ea6b9e4dbd0ae1ae69",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_ans.pdf",
+   "sha256": "c47cf40a373f32d02ca521627f7699b05dc67e4de413dbd18a9dd255d5548358",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_qs.pdf",
+   "sha256": "f4d9771d0bf96ca18e2d9818cacd188c7551c106f6ba9461067903973dcc001b",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_pm1_ans.pdf",
+   "sha256": "7e8edc85df206e4a067d9583184c998c35f27c6b001412092b32162d9d379f82",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_pm1_cmnt.pdf",
+   "sha256": "b3626fc6146a5a6b09d622810556ecf15a5adb7a89b0e384be0fb355d756fcbc",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_pm1_qs.pdf",
+   "sha256": "4c809df3db5a1989f64274ffba47265c69547ee53941e9fa2ec20c575cfddba9",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_pm2_ans.pdf",
+   "sha256": "47f5f02fd75113efc906b777c1a27d35580b7643183fde40431faa8257f26371",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_pm2_cmnt.pdf",
+   "sha256": "173b2a684b373e93a8f49c3bcb48152459686b0a72c362daa953de4e7132d2c7",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_pm2_qs.pdf",
+   "sha256": "774061da2bc58404fed61cc1d53f6d44260cbadd96215f32841ab724229ca060",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf",
+   "sha256": "6e7350a06a4b3eab379433c9191d8ade61e1e0825c8a93d7eaea5d3fbf7c87dc",
+   "retrieved_at": "2026-12-06T13:16:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+   "sha256": "b70a375eb388747dda76e6bed46196866e3f77804fcc3f60a07048c063d41c08",
+   "retrieved_at": "2026-12-06T13:16:10+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_ans.pdf",
+   "sha256": "21f4cb216ced666f7ca00ab4085ae18d234c7288cf51a4cdbde2479cc0c54301",
+   "retrieved_at": "2026-12-06T13:16:10+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_cmnt.pdf",
+   "sha256": "67d1abeab4f4cda3da4a670d51eb5b5cb6fb8ee1e6ecfdff09c5096958c64c2c",
+   "retrieved_at": "2026-12-06T13:16:10+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_qs.pdf",
+   "sha256": "8ab00fc624094914c14d55d801f2346f52c6017c01e6512275005524030515c9",
+   "retrieved_at": "2026-12-06T13:16:10+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm2_ans.pdf",
+   "sha256": "311f6dbffb28144d3b94373473f0b3a14e815040a60e27aded7f2fcfc29f3ab3",
+   "retrieved_at": "2026-12-06T13:16:10+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm2_cmnt.pdf",
+   "sha256": "d6ab89372993e59f8b696ec97101bf46abf7b6183871c45efee76dda02485dcb",
+   "retrieved_at": "2026-12-06T13:16:10+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm2_qs.pdf",
+   "sha256": "2279963126abbaa4a2067317d45c9eb2fbede7036053a98ba77cc62a9c6a6c45",
+   "retrieved_at": "2026-12-06T13:16:10+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf",
+   "sha256": "5d5b8e54f7f343d34bfe6b6e8e1865958dd5275a40f280f36bebea1fa5df2e9b",
+   "retrieved_at": "2026-12-06T13:16:10+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+   "sha256": "f23a37dae22048f5067e8d7a4c77f059d99d3c9747fdfde83327f40c259036e9",
+   "retrieved_at": "2026-12-06T13:16:11+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_pm1_ans.pdf",
+   "sha256": "41926dc72437fb29942e539084e2cd52b4c401aa176c9483bec263fbf6bfd355",
+   "retrieved_at": "2026-12-06T13:16:11+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_pm1_cmnt.pdf",
+   "sha256": "ffb2ee1fedac0eead99bd131783fe166a6202a9f01874ae4feabb4e723800de3",
+   "retrieved_at": "2026-12-06T13:16:11+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_pm1_qs.pdf",
+   "sha256": "09fc9af7fbb54448885dbb1bba714b3fadd52e9e12b73e788bc0fa291a3e4eea",
+   "retrieved_at": "2026-12-06T13:16:11+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_pm2_ans.pdf",
+   "sha256": "00bdc02fa9c324098f6fe31dcad75c9b0aab547611bf9402f2692869f9001d7e",
+   "retrieved_at": "2026-12-06T13:16:11+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_pm2_cmnt.pdf",
+   "sha256": "9fd615e52f80d954190d26ad24b30e5b5c9d19db28723f6d4e259eeca62d34b7",
+   "retrieved_at": "2026-12-06T13:16:11+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_pm2_qs.pdf",
+   "sha256": "2147bfaf28447f06ade7676e4f7c720debefa9b181327025232f8fd99b137252",
+   "retrieved_at": "2026-12-06T13:16:11+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_am2_ans.pdf",
+   "sha256": "d63a41f731fb600279fafe907a6803f24bd40ef91e2912071732e0756b7a599a",
+   "retrieved_at": "2026-12-06T13:16:11+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_am2_qs.pdf",
+   "sha256": "7276c2f972cf276c588ba979b670ec6edf37e7fb1e14e3d76f3fa2c9f336f4f5",
+   "retrieved_at": "2026-12-06T13:16:12+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm1_ans.pdf",
+   "sha256": "9ee01aabf6e8a84e73fb398a7173a6a87e0275e8449ece62af97d050e1999237",
+   "retrieved_at": "2026-12-06T13:16:12+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm1_cmnt.pdf",
+   "sha256": "a070e1651bedcc0b17f792151108ef16c0ff715e68640c7c3da0f5917af7159e",
+   "retrieved_at": "2026-12-06T13:16:12+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm1_qs.pdf",
+   "sha256": "e3516eeaafd31248ad30d9f3d1af2d1ddc2fb70df241d0c87a6ee9f154cf6bfa",
+   "retrieved_at": "2026-12-06T13:16:12+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm2_ans.pdf",
+   "sha256": "44aa57437cf0fbc9b1d5f133c02ed63193faaac5b2e76b1d282fc60adeee174c",
+   "retrieved_at": "2026-12-06T13:16:12+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm2_cmnt.pdf",
+   "sha256": "b3d807f035277f1760bd952831b156dcdf560ec36498a22d8f6307d815c5035f",
+   "retrieved_at": "2026-12-06T13:16:12+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05a_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_pm_pm2_qs.pdf",
+   "sha256": "37170f9b460214b2360d135afda75333386e33df9dfa6f54efbbb874ed330fe8",
+   "retrieved_at": "2026-12-06T13:16:12+00:00",
+   "publisher": "IPA"
+  },
   "2023r05a_sc_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_ans.pdf",
    "sha256": "a38301e44c7e00907ba3117198356ff0dcb537f8eddf1c233571f75bcebf7938",
@@ -1434,6 +4254,36 @@
    "retrieved_at": "2026-12-05T05:22:04+00:00",
    "publisher": "IPA"
   },
+  "2023r05h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_ap_am_ans.pdf",
+   "sha256": "334407e6c98a5fcf15ef2d03ee9980326b55fcf7abfa9c44948e9ff4f0d76546",
+   "retrieved_at": "2026-12-06T13:16:12+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_ap_am_qs.pdf",
+   "sha256": "70efa5ffb5676105191c6e53f6897c00eec46ad4c3007d1b930b0016aacc9a5a",
+   "retrieved_at": "2026-12-06T13:16:13+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_ap_pm_ans.pdf",
+   "sha256": "dea64ec1f36d2aeabe4ff8eb1fbe66c75229757b84be574aa161cfa0ec40c0fa",
+   "retrieved_at": "2026-12-06T13:16:13+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_ap_pm_cmnt.pdf",
+   "sha256": "796fbcb644f17ec9ab60b151e527757b92d1aec53d235117ce65667148ab4390",
+   "retrieved_at": "2026-12-06T13:16:13+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_ap_pm_qs.pdf",
+   "sha256": "801f06d5f13652b6d3a8a09e72d0b1bf01746278db3f8590b952ec5341c9940c",
+   "retrieved_at": "2026-12-06T13:16:13+00:00",
+   "publisher": "IPA"
+  },
   "2023r05h_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf",
    "sha256": "9c4761d51ec820f2e623886fe935bb41e51fc3e982c293cb6aae9879c31c1d9d",
@@ -1444,6 +4294,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
    "sha256": "d66769ca17df2b0f0d08263330231298ed5b2ed7d106bdef229d905cad0aaa30",
    "retrieved_at": "2026-10-04T11:03:09+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_ans.pdf",
+   "sha256": "1c99df5e8f4df5c88da2fd35b0c7987271a4950b031970872f7e924950342ad9",
+   "retrieved_at": "2026-12-06T13:16:13+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_qs.pdf",
+   "sha256": "3d7d1e8f9215c582e4157d560f73c93e296db9c46997609e358bc2f6558275a9",
+   "retrieved_at": "2026-12-06T13:16:13+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_ans.pdf",
+   "sha256": "b22651ba94aa348a81f4925c92677dfd1c4e2e7c237341eebf0282a7319360d4",
+   "retrieved_at": "2026-12-06T13:16:13+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_cmnt.pdf",
+   "sha256": "9220fa0a07f40d13405948b190040474340ae480c96233d6a6e3cb84fd5e6cce",
+   "retrieved_at": "2026-12-06T13:16:13+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_qs.pdf",
+   "sha256": "fb3cc91792f6f88cf6c3dbd4630be8143e41161f3d5085e439545e9b0d900cc3",
+   "retrieved_at": "2026-12-06T13:16:14+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_ans.pdf",
+   "sha256": "772a6e3f52ed1b194491f03a54fe19e1d68fbf13c6bfe5a2175aa37921b0f96c",
+   "retrieved_at": "2026-12-06T13:16:14+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_cmnt.pdf",
+   "sha256": "3efca43142f12bfccf1ed6232273c20972c719140c0d382f96e361a0215f1244",
+   "retrieved_at": "2026-12-06T13:16:14+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_qs.pdf",
+   "sha256": "0c6fd50f942d0d20c7430c24dca460f5cec84d821eb2e05332d950a06d3e8b62",
+   "retrieved_at": "2026-12-06T13:16:14+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_am2_ans.pdf",
+   "sha256": "00eb23bd7a02dc25ab8078d2501ba339c8952f5acc0fc58775c23f444567d266",
+   "retrieved_at": "2026-12-06T13:16:14+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_am2_qs.pdf",
+   "sha256": "7372e2c433fc2770ae5d64a83661a4f46f9fe7e6b04334a111836e8236f9420d",
+   "retrieved_at": "2026-12-06T13:16:14+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_pm1_ans.pdf",
+   "sha256": "b9f450293cc2a3f9efb82be2392f0340387d365037f2c64b6909bd20640592e4",
+   "retrieved_at": "2026-12-06T13:16:14+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_pm1_cmnt.pdf",
+   "sha256": "9c0829f895097811e946d05ebea03f9feb06596890a9f1e9fd8b827bce1e3274",
+   "retrieved_at": "2026-12-06T13:16:14+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_pm1_qs.pdf",
+   "sha256": "4d528ef494e9404a86b7cd61249fa476b821b80540857c3e30df3926dfa2520c",
+   "retrieved_at": "2026-12-06T13:16:15+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_pm2_ans.pdf",
+   "sha256": "c8308370dc9fb315cfc26d35083824006b221844f084641551ac7e13dc9412a0",
+   "retrieved_at": "2026-12-06T13:16:15+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_pm2_cmnt.pdf",
+   "sha256": "40430cc4b9a089f1db42721a0af2fe2a4e6d956337d1314cbe10f3bc581a6e93",
+   "retrieved_at": "2026-12-06T13:16:15+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_pm2_qs.pdf",
+   "sha256": "61389c19fc03c3ab1bcbe5d67427f55ffdf6ca9c088277cb4e6047c756fc8522",
+   "retrieved_at": "2026-12-06T13:16:15+00:00",
    "publisher": "IPA"
   },
   "2023r05h_sc_am2_ans": {
@@ -1494,6 +4440,54 @@
    "retrieved_at": "2026-12-05T05:22:05+00:00",
    "publisher": "IPA"
   },
+  "2023r05h_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_am2_ans.pdf",
+   "sha256": "fad12a9f824e63af616b0238c8c6b4af9c2e2d2a5720e81aea93971804d2c2d1",
+   "retrieved_at": "2026-12-06T13:16:15+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_am2_qs.pdf",
+   "sha256": "23dae0644a73a1c0e9d03c63f690bb4a747b8cbd440fffbcf596d5322fe643aa",
+   "retrieved_at": "2026-12-06T13:16:15+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_pm1_ans.pdf",
+   "sha256": "0624fdd4b23f0c864813e0e7aa8e601b2a0fce5edce246916a6799481621956b",
+   "retrieved_at": "2026-12-06T13:16:15+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_pm1_cmnt.pdf",
+   "sha256": "484435cc5dfc86157eeab171c2d457b3fd84be6dd6e40d5efb7b5248f3a1b312",
+   "retrieved_at": "2026-12-06T13:16:15+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_pm1_qs.pdf",
+   "sha256": "639e43be04ced1837bbe2474236a90903e990bbe9fb367a4c82d9730cb34a3f7",
+   "retrieved_at": "2026-12-06T13:16:16+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_pm2_ans.pdf",
+   "sha256": "a0446a0f3b730603ec980d882063fe609fb9859455d3ea304987749e2fa13efc",
+   "retrieved_at": "2026-12-06T13:16:16+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_pm2_cmnt.pdf",
+   "sha256": "8b2b3d0b8b41bb32172238bacb3bac1edf3b584d36ad5b17f18bd78cd6dbf417",
+   "retrieved_at": "2026-12-06T13:16:16+00:00",
+   "publisher": "IPA"
+  },
+  "2023r05h_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_pm2_qs.pdf",
+   "sha256": "a2d4576ea25bfbfb82e9713a5430d8288036b2dcf60e49a7a8e94745784c7efb",
+   "retrieved_at": "2026-12-06T13:16:16+00:00",
+   "publisher": "IPA"
+  },
   "2023r05h_st_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_st_am2_ans.pdf",
    "sha256": "27a26442d6cef1b2a4ede5f3d8a1d95ac77fb2e8b12bcabe9924a59be3f6c54b",
@@ -1542,6 +4536,228 @@
    "retrieved_at": "2026-10-04T11:03:10+00:00",
    "publisher": "IPA"
   },
+  "2024r06a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf",
+   "sha256": "e0b959f62990aad2da659cd59a20a54d0b001c5c7c388511f11e9f053d666732",
+   "retrieved_at": "2026-12-06T13:16:16+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+   "sha256": "08103c1758973e085b66672cfc404c28b2035bff8603570d88506a98df5a7908",
+   "retrieved_at": "2026-12-06T13:16:16+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_ans.pdf",
+   "sha256": "0f932ad45533191657944f36e4153e53f3c224a6023d3ca0c1699616053e3e0f",
+   "retrieved_at": "2026-12-06T13:16:16+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_cmnt.pdf",
+   "sha256": "df23d4965055c48c1533ecf21052a3e5382406a7fbf97f6f7e0a8a86c69c3839",
+   "retrieved_at": "2026-12-06T13:16:16+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_qs.pdf",
+   "sha256": "d0c24399c37b3ef20dd25d0fa12d88f0b2324b4c143940a351ca1514c102eb4d",
+   "retrieved_at": "2026-12-06T13:16:17+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_ans.pdf",
+   "sha256": "12be8e4dff952039f541b946e8cbe35217349ca8ece29bc746b23b71d40892a6",
+   "retrieved_at": "2026-12-06T13:16:17+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_qs.pdf",
+   "sha256": "7b94c0d20ea68a7973bbff1b1afc3e57c481795365da3dcaf93b8d6980c4f7bd",
+   "retrieved_at": "2026-12-06T13:16:17+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm1_ans.pdf",
+   "sha256": "56b84df6acb50948fb0f909f1699e12a5401e9da37a9a7e4f96925b3555e86e6",
+   "retrieved_at": "2026-12-06T13:16:17+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm1_cmnt.pdf",
+   "sha256": "d91257dd806f222ad6b2d6e733f34a80fb66ca2edd9d65ea32a8fae36de1577f",
+   "retrieved_at": "2026-12-06T13:16:17+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm1_qs.pdf",
+   "sha256": "b8e9905f729fde2bbe937e06f03da42472cf684578d6e16ef226be96f380650b",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm2_ans.pdf",
+   "sha256": "d7ec63265f78705fcc24665902b840b3f64378511ce4250e3692b648b140ad92",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm2_cmnt.pdf",
+   "sha256": "07b32d2ae2984ab0c12e201f78cb38809bbef66e9791e9e4a052e1ffc064d28f",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_pm2_qs.pdf",
+   "sha256": "516f110e6e8a14b1b39abe3c22d72919be8ff9033348897f0dac7fb61bc2694c",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf",
+   "sha256": "c24e0434b52a6a10c214369053bc12972cf02f2ffdf09d74a394a3e5f2e40901",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+   "sha256": "36f05c60dd446dcd35ffbc2322c51d46edf108abc1771539561718582aa09e90",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_pm1_ans.pdf",
+   "sha256": "17a4b5993274670439c6c3a500383a1984eca35a6a612e65b98dda8d3f231d1f",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_pm1_cmnt.pdf",
+   "sha256": "2bdff0e246f491543afb427417302b64b38719c9b4b4964904e99a3918ff89c4",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_pm1_qs.pdf",
+   "sha256": "fadc8b91a4784ccc72e5a27997caae65999ebf225e835fd3b951c24cbb6402a9",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_pm2_ans.pdf",
+   "sha256": "77469980ad76da655ecec3bb3d12a37ffb7afb96aa6c6083d3048eb7d66a0b5a",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_pm2_cmnt.pdf",
+   "sha256": "1e2049c7e7bddf58a54b33ef18cce9761f422136c6e7a36ec526e74706faa4bc",
+   "retrieved_at": "2026-12-06T13:16:18+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_pm2_qs.pdf",
+   "sha256": "8b878faf8435e7f1dd0954328699fc8eb640b76394cb956be503fe11b79c7ae2",
+   "retrieved_at": "2026-12-06T13:16:19+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf",
+   "sha256": "eb811a56e4d1bef3eb8f275291907328d8f78cf318f4022e528830bf464d2a07",
+   "retrieved_at": "2026-12-06T13:16:19+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf",
+   "sha256": "67639291d092b4a9ebcf6cc440241bb138016fcd2e5c561bf2e66a33f9c1130d",
+   "retrieved_at": "2026-12-06T13:16:19+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_pm1_ans.pdf",
+   "sha256": "761ac1a6e9c1e2d2893a70f45995f170161c8d87f973172c0905fb6b5ff5aaa4",
+   "retrieved_at": "2026-12-06T13:16:19+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_pm1_cmnt.pdf",
+   "sha256": "ad6bd4729a96fa94346a37fc1c8f48c27928cc7c2554f2779ba9711e878447d2",
+   "retrieved_at": "2026-12-06T13:16:19+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_pm1_qs.pdf",
+   "sha256": "416b32ec891013f81589c10960277ab1cdd25cbe6e2966d9210a9718279d70bc",
+   "retrieved_at": "2026-12-06T13:16:19+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_pm2_ans.pdf",
+   "sha256": "c01ce00f4df2824fa3d96756357f02c2d453f4ae48e4e768f5cbc85ba25c24d9",
+   "retrieved_at": "2026-12-06T13:16:19+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_pm2_cmnt.pdf",
+   "sha256": "b8670cd93398451f86928416b36deccb0f6469224172228e89f73f0f62364083",
+   "retrieved_at": "2026-12-06T13:16:19+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_pm2_qs.pdf",
+   "sha256": "3bb7e7ad0fd2b3e11dcd05afd2f45512c211989dc194b97396d251fc723bb3e1",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_ans.pdf",
+   "sha256": "3404e8a12575634025534beee4d85d45c4b7b027ba9afe87c6b4a96f90eb8e54",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_am2_qs.pdf",
+   "sha256": "68a846a5a6968d445ce3f127379aa68474e60452a982bc8ef7c89db970b9b832",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm1_ans.pdf",
+   "sha256": "10981bf6b77ba8ecc4db0cd180e864eca47f7b1377c0c303b5f7696d38b62e46",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm1_cmnt.pdf",
+   "sha256": "70b6a062bce56eb70cf499ee71870d14c4439e511f1aae45815c0225b0e4cf93",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm1_qs.pdf",
+   "sha256": "e3edfa0ed071422c78e081126b17f0bc629e05ebf62b2443e03d7b1cdd8efc91",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm2_ans.pdf",
+   "sha256": "82b7ee84045f5397ca7530edec6799862a25dd09aa4d7cbee7e1d8d399cb86a5",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm2_cmnt.pdf",
+   "sha256": "112bb167087ddc46d6665efa0ada0400721dd41045ba6fa05704f0b6d8ebd940",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06a_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_pm_pm2_qs.pdf",
+   "sha256": "4b93f48798edca6661b8c3b1afafa9c779a1a31ccb2ba92918782d969af8558e",
+   "retrieved_at": "2026-12-06T13:16:20+00:00",
+   "publisher": "IPA"
+  },
   "2024r06a_sc_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf",
    "sha256": "6ba83fa276a60a0f425b536b6da15deeb42d226b5aeb14a00fb13f020ad1e6c0",
@@ -1572,6 +4788,36 @@
    "retrieved_at": "2026-12-05T05:22:05+00:00",
    "publisher": "IPA"
   },
+  "2024r06h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf",
+   "sha256": "2bfa304bc0745e8b4a07e81e5c6023569ccdebffe8166483957bef624a8bde37",
+   "retrieved_at": "2026-12-06T13:16:21+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+   "sha256": "aaaa80a132d543435e1c3d7dcf5edb9762f8c2d5db46b78cba205017789a543c",
+   "retrieved_at": "2026-12-06T13:16:21+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_ans.pdf",
+   "sha256": "772d9531137a4e1c36c3528db40da20b88723d0b0d6e8a10570d52b9f906a283",
+   "retrieved_at": "2026-12-06T13:16:21+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_cmnt.pdf",
+   "sha256": "a99ad7c3f37a112953a4838dee8469901ac69a5e3d70e84909895c71243e11f1",
+   "retrieved_at": "2026-12-06T13:16:21+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_qs.pdf",
+   "sha256": "43a003abf1229427d0597b76e23896398280b11770147d117238cc9da6c33798",
+   "retrieved_at": "2026-12-06T13:16:21+00:00",
+   "publisher": "IPA"
+  },
   "2024r06h_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf",
    "sha256": "b8a61bdebc21cb91edf8313ce5a14ce61265fee30d3307ff59eb12b6001083cc",
@@ -1582,6 +4828,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
    "sha256": "af5a908f675557dcef3f2de64c97ce8a4e577d3a741bc98039c29fc730f6bb07",
    "retrieved_at": "2026-10-04T11:03:10+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_am2_ans.pdf",
+   "sha256": "0e53b3fdfb8711b0adf16fb994bf2c67a9d4c34ac5218f3ba5a4c95fbda68131",
+   "retrieved_at": "2026-12-06T13:16:21+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_am2_qs.pdf",
+   "sha256": "773ca23c1abbd9c252ab3dda71fdd67597a86942d9467327c3027559d13ba8fb",
+   "retrieved_at": "2026-12-06T13:16:22+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_ans.pdf",
+   "sha256": "c1651b75fb8bf4ace1213c8032e8c709947e39532901b59c402207400cc597b6",
+   "retrieved_at": "2026-12-06T13:16:22+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_cmnt.pdf",
+   "sha256": "e6ff3952c8a9c16fca5e10f2e0201b7900cdfffe15fdc731957287abb07d889d",
+   "retrieved_at": "2026-12-06T13:16:22+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_qs.pdf",
+   "sha256": "070a3fbe5b8e1e5f48e8554f0f29c032aa2dbab4cc06239692d8f4629aef2ec6",
+   "retrieved_at": "2026-12-06T13:16:22+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_ans.pdf",
+   "sha256": "466293160ab76c5a150aae7b73219a87106a617de54201f0678d1fabe867ec70",
+   "retrieved_at": "2026-12-06T13:16:22+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_cmnt.pdf",
+   "sha256": "237f15263826aa811cb80f0de57cabe3984a94c6045da734a26db0c9e823cb43",
+   "retrieved_at": "2026-12-06T13:16:22+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_qs.pdf",
+   "sha256": "2967e2f7cec566be73775503e2f2581be045d5b2600a3e65519d09be3c251c31",
+   "retrieved_at": "2026-12-06T13:16:22+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_am2_ans.pdf",
+   "sha256": "05fcf591901cf2550189b20c169e6c7faa821d089e0797719444f66de30794a4",
+   "retrieved_at": "2026-12-06T13:16:22+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_am2_qs.pdf",
+   "sha256": "b52b01e152453c59d0e8afafdc4d942dcd859b28ed93dd0cfb2c7f5dc3f54b7e",
+   "retrieved_at": "2026-12-06T13:16:23+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_pm1_ans.pdf",
+   "sha256": "b3e26ec2069acfd7c8d1eb698206c92503ac88bf1231d03a48e518259d085f1c",
+   "retrieved_at": "2026-12-06T13:16:23+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_pm1_cmnt.pdf",
+   "sha256": "6d306489fd624fb0bcd576bfb1fbbb98cdb02ca6328dd4726eac533c7e0c8b71",
+   "retrieved_at": "2026-12-06T13:16:23+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_pm1_qs.pdf",
+   "sha256": "ae2eed373953ce292dd88b6fd42dab2d263a9fde3ed3ad9f08ec6a23060e8ede",
+   "retrieved_at": "2026-12-06T13:16:23+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_pm2_ans.pdf",
+   "sha256": "0fb63cfdaeb9553c1eb43cba28857b02582e1dc15357b385ae12339c41f9c5d6",
+   "retrieved_at": "2026-12-06T13:16:23+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_pm2_cmnt.pdf",
+   "sha256": "05e8e109cdee201a275600cff76d462bb65fc2f4678914fd64619dcd58d676df",
+   "retrieved_at": "2026-12-06T13:16:23+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_pm2_qs.pdf",
+   "sha256": "aabe3ef7cf1a52a71db61d60271372f315fed60198c9f045b76ce6e58f55eaa7",
+   "retrieved_at": "2026-12-06T13:16:23+00:00",
    "publisher": "IPA"
   },
   "2024r06h_sc_am2_ans": {
@@ -1612,6 +4954,54 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_pm_qs.pdf",
    "sha256": "96f9f59dc9f679c58f1e0a59aaf4594ed6479fece8b4b593a9569849203d0eb0",
    "retrieved_at": "2026-12-05T05:22:06+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_am2_ans.pdf",
+   "sha256": "68f8a11081e496d34f01c0e31cdac8885d594eab578294b516178eefa0dd21ef",
+   "retrieved_at": "2026-12-06T13:16:23+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_am2_qs.pdf",
+   "sha256": "11319b93d0f0231101c6d63ace26e99c7687ab8bf450f21641d3f5517243e7a7",
+   "retrieved_at": "2026-12-06T13:16:24+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_pm1_ans.pdf",
+   "sha256": "a5458799a47d7478f6147b2cc6311801bef4cf8b1f4f22794952aa4186c61913",
+   "retrieved_at": "2026-12-06T13:16:24+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_pm1_cmnt.pdf",
+   "sha256": "4c0ca6588456040196fc302a2e81805ac81990dc679b0704c39779a3f2ad065e",
+   "retrieved_at": "2026-12-06T13:16:24+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_pm1_qs.pdf",
+   "sha256": "0dd02272ae2554a51831132401ee4df0b35e598d013f089b707290a2c1222427",
+   "retrieved_at": "2026-12-06T13:16:24+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_pm2_ans.pdf",
+   "sha256": "75f4422879af3a8759c4ecde50cce6a5275333584aefd12c8174ee7fce340a7a",
+   "retrieved_at": "2026-12-06T13:16:24+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_pm2_cmnt.pdf",
+   "sha256": "311af3b4c32c323b4a3499c782faf44bf2ccef75fe477423e3cd7da802bdd6f9",
+   "retrieved_at": "2026-12-06T13:16:24+00:00",
+   "publisher": "IPA"
+  },
+  "2024r06h_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_pm2_qs.pdf",
+   "sha256": "e141130426020a5d711f60990249aed84ed5fe286f9feca664c9e6b4e11236ad",
+   "retrieved_at": "2026-12-06T13:16:24+00:00",
    "publisher": "IPA"
   },
   "2024r06h_st_am2_ans": {
@@ -1662,6 +5052,228 @@
    "retrieved_at": "2026-10-04T11:03:11+00:00",
    "publisher": "IPA"
   },
+  "2025r07a_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_ans.pdf",
+   "sha256": "ee7109c6dcd4c4e452a880d28268877974413172e38ed56f1143d69aaff70b82",
+   "retrieved_at": "2026-12-06T13:16:24+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_am_qs.pdf",
+   "sha256": "1e705af2f38ad50eeebcad436b8476264a6f101e3c0d8cfa2f177f9962770f27",
+   "retrieved_at": "2026-12-06T13:16:25+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_pm_ans.pdf",
+   "sha256": "5d44280a82179093499ef2aece4fa9ea0e74e7b59f8afd7ef23d32bebe260147",
+   "retrieved_at": "2026-12-06T13:16:25+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_pm_cmnt.pdf",
+   "sha256": "10ba8584577625960f9f7229d3be77a9cd01aad04d13bb533eabf9074773f07f",
+   "retrieved_at": "2026-12-06T13:16:25+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_pm_qs.pdf",
+   "sha256": "9eeb6e4844ea596670b83164dcff074383cf7ad920b6c80c321fc19c7953ab54",
+   "retrieved_at": "2026-12-06T13:16:25+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_au_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf",
+   "sha256": "700db64fbc5b743fb543a294bc9bd36b53494a3dc10fd855ad407d249d5ab30b",
+   "retrieved_at": "2026-12-06T13:16:25+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_au_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_qs.pdf",
+   "sha256": "33b27d263bd20c5926c669560e1c7454bc1e962c87a30cf55a50fd17fc2544b1",
+   "retrieved_at": "2026-12-06T13:16:25+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_au_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_pm1_ans.pdf",
+   "sha256": "5e21a5ea26b46cf659b04147a41575ced4e7c6d4c287582aace03b7c584140d4",
+   "retrieved_at": "2026-12-06T13:16:25+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_au_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_pm1_cmnt.pdf",
+   "sha256": "470dd2e3de73c418d0fb13687126d3d7a3d09735f50639f9245f27588f171e32",
+   "retrieved_at": "2026-12-06T13:16:25+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_au_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_pm1_qs.pdf",
+   "sha256": "f4d8c2ca4d577429bf9076676f30002df7003c78f3ab7891181ebb7cb925a960",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_au_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_pm2_ans.pdf",
+   "sha256": "228f91d326f4ff7d5dc9081b8b6de63195ac813eab9a2431477e32c0535a7119",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_au_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_pm2_cmnt.pdf",
+   "sha256": "7725d978a60194fefbbb6016bd5a31e86bad58d7799ba50d5d62fe477bbad78c",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_au_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_pm2_qs.pdf",
+   "sha256": "862d46d3bc0f22a916130ac606fe2197992e23d50fb6d9fadb71e03fb292eefd",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_db_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_ans.pdf",
+   "sha256": "9bdcdc2e6eb23961e5561df41e221a8fdf1e519e1ad7e42716961b392be0043f",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_db_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_qs.pdf",
+   "sha256": "f738384d70c6bcb85866397145020f577f1c7cbee62b5a02181a923bf7e72936",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_db_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_pm1_ans.pdf",
+   "sha256": "9aa1128fff95bf210f27351953dc9982b44c1e1e835aee256e9d939815944dbf",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_db_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_pm1_cmnt.pdf",
+   "sha256": "57d4c81ab4dd4787df20fce101e337840c25b7293a1b2f7beaefd0dfeafbedda",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_db_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_pm1_qs.pdf",
+   "sha256": "a16a66e43b12d7123ef7ef93f4bc4ede10ea34bb6ed6e57f9dba3404bd71774e",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_db_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_pm2_ans.pdf",
+   "sha256": "b99984e5b48fe571c0338da8da665e78c7b3950e6569684bfc8dfc0134b8a1aa",
+   "retrieved_at": "2026-12-06T13:16:26+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_db_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_pm2_cmnt.pdf",
+   "sha256": "52af9bc6bcb7749bdc63042cd4818ba4d10cedb4414ee52f18a0322ee2593d95",
+   "retrieved_at": "2026-12-06T13:16:27+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_db_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_pm2_qs.pdf",
+   "sha256": "4c26f2b0f8eaf6cdd3fb70f9f9afe74e18cd9eaea20e64e1a0f570b1d219fb7a",
+   "retrieved_at": "2026-12-06T13:16:27+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_es_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_ans.pdf",
+   "sha256": "94f51ec9de2f158e5dea5628dfe77b4823733105fba19fd62f86da2264548061",
+   "retrieved_at": "2026-12-06T13:16:27+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_es_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_qs.pdf",
+   "sha256": "0ffe79102d3108abb735405d8c04203f13f316b420fd82be7fc1397e504b04e7",
+   "retrieved_at": "2026-12-06T13:16:27+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_es_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_pm1_ans.pdf",
+   "sha256": "a1645ff31cc66767fc96ad901ed51cae91e5b7cf6292b330c8e022e9f85013be",
+   "retrieved_at": "2026-12-06T13:16:27+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_es_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_pm1_cmnt.pdf",
+   "sha256": "741b253f178af96e6f14dd7dc21fbab39ee9d74b64ba405b9a9b22263ee3c353",
+   "retrieved_at": "2026-12-06T13:16:27+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_es_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_pm1_qs.pdf",
+   "sha256": "c22d108b9683464ebe12f4f6d077dcf84f3e6bd810e46450398337740925c92b",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_es_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_pm2_ans.pdf",
+   "sha256": "63041252491782bdb8e85d63248d1ad24f0c97cf57640dd77d387eedee00e0fd",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_es_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_pm2_cmnt.pdf",
+   "sha256": "a541141e131e5766b02036258efa6f1ab5812aa5c07ca9f54bc8455ce8a3d812",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_es_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_pm2_qs.pdf",
+   "sha256": "60e3bb37d07c4b94328d0072d2daf2bb69ca0786f0f48399f6b7bc8324aba8eb",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_pm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf",
+   "sha256": "589a296ac6512ddebfa9e8b03e7f1ed3f7941c51d0ec60132caed5bbcc178b65",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_pm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+   "sha256": "a19d080c2d6734e6f0fb8a8849ca53d60b33b704f8cf34e7873a44ef8d477444",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_pm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_ans.pdf",
+   "sha256": "d11fc725c83144c8990ccd1b738f52d39d073f69f2481281f0ae0dbfce293da2",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_pm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_cmnt.pdf",
+   "sha256": "83eb38c15944c2a5806c65877b997acf0c7a857f689861079569708cf46ff94b",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_pm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm1_qs.pdf",
+   "sha256": "2b70809008e9adf447b9b8425546d05173b0c9193a2473d6cd281cde8eb1387a",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_pm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm2_ans.pdf",
+   "sha256": "5adec2703c84879d118081df475b034ce27fc0a9d00342a4e07871131d79ac99",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_pm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm2_cmnt.pdf",
+   "sha256": "fbd9573a04f4f5f5b9d8d94948fcbe658f56b8cc25cfb31f414b719f6fa788fe",
+   "retrieved_at": "2026-12-06T13:16:28+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07a_pm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_pm2_qs.pdf",
+   "sha256": "d75cc39f913b265ac62ff8629948c960a9a4303b3ec3ebf8e42318020c8d6c15",
+   "retrieved_at": "2026-12-06T13:16:29+00:00",
+   "publisher": "IPA"
+  },
   "2025r07a_sc_am2_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf",
    "sha256": "58106ed3edb8fb8c0483f29024f121a32c500d9e3122ed5a3ed8fcede180f85b",
@@ -1692,6 +5304,36 @@
    "retrieved_at": "2026-12-05T05:22:07+00:00",
    "publisher": "IPA"
   },
+  "2025r07h_ap_am_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf",
+   "sha256": "656af75ddbf63ac5ece53a73f5ab674ff110710ce3d25f1caa854892d9ac3907",
+   "retrieved_at": "2026-12-06T13:16:29+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_ap_am_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+   "sha256": "1e95bc839260464cbadb209a3d41685cad66662dc1f33cdb187c1b03c6607c2c",
+   "retrieved_at": "2026-12-06T13:16:29+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_ap_pm_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_pm_ans.pdf",
+   "sha256": "8ac9a45ae67c822fdceb9a35973d9afd44ed8805edd4cd46d8812c2b02bb1583",
+   "retrieved_at": "2026-12-06T13:16:29+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_ap_pm_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_pm_cmnt.pdf",
+   "sha256": "4e79dbae3e2ba8c6928bac5bf9f68a7fe1336798c2c095e8e395f87d69aaaec5",
+   "retrieved_at": "2026-12-06T13:16:29+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_ap_pm_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_pm_qs.pdf",
+   "sha256": "bb5d30aec1814e276a093d7930a94e4e641cd6892a467153ac780ad24979fd1b",
+   "retrieved_at": "2026-12-06T13:16:29+00:00",
+   "publisher": "IPA"
+  },
   "2025r07h_koudo_am1_ans": {
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf",
    "sha256": "e1121c3c11c0ffe120ab25e688e39de7d6dcdbfb15aafd95ec6f5bb1e4f61f37",
@@ -1702,6 +5344,102 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
    "sha256": "ad34ffa99163fb1ec0ebe97f3f874dcb129fc0925820d53f43a9abf41f5d9f53",
    "retrieved_at": "2026-10-04T11:03:12+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_nw_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf",
+   "sha256": "5c920bfbd8e7ca82e4812f07a2596f6e26b95b53ca215413d0ad94ee990908ff",
+   "retrieved_at": "2026-12-06T13:16:29+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_nw_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_qs.pdf",
+   "sha256": "3ac3560e459d7e683c913569e3ed118992010c639d13c88d1840481b5e64cb2b",
+   "retrieved_at": "2026-12-06T13:16:30+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_nw_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_pm1_ans.pdf",
+   "sha256": "5d5d07ee7d387a664ff0444ad7c374bdc6b9c908b40027ff041f1e72ac40047b",
+   "retrieved_at": "2026-12-06T13:16:30+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_nw_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_pm1_cmnt.pdf",
+   "sha256": "bc43bec5178008b32c3e26cf4abd6fedbbef26a36f33aff9e359f0443a931a19",
+   "retrieved_at": "2026-12-06T13:16:30+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_nw_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_pm1_qs.pdf",
+   "sha256": "1abc5b0c9408d462635b112d391d675ed9063b2589239bc22101da28d81d8dd6",
+   "retrieved_at": "2026-12-06T13:16:30+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_nw_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_pm2_ans.pdf",
+   "sha256": "183d1ef391786cd4ba69ea61431bbd5262607ffbc98d4988e259f50fd48d9a29",
+   "retrieved_at": "2026-12-06T13:16:30+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_nw_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_pm2_cmnt.pdf",
+   "sha256": "5c7a31656a6e0dabe1fd81e7abd3335bfb2e121bcae5676853b6e3a101dd5fed",
+   "retrieved_at": "2026-12-06T13:16:30+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_nw_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_pm2_qs.pdf",
+   "sha256": "ad53e9fb57e0b3b57f5afe92eca717c10744836fbc8fb5cf01caa079b07aa5dd",
+   "retrieved_at": "2026-12-06T13:16:30+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sa_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf",
+   "sha256": "d8be94e5a061e1121610bdc30a74dd16206af6df48d534e8437ec4564a3fa4d2",
+   "retrieved_at": "2026-12-06T13:16:30+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sa_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_qs.pdf",
+   "sha256": "6bdfc33d2a2f8312bbbe51f3ae7333bb5bcdecb34dc4746c23073e1aee91b130",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sa_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_pm1_ans.pdf",
+   "sha256": "17a5e6a4fa9e87eccedef545b1afaa35ff81c4a8a34bb2cc1ece62c357488a0b",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sa_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_pm1_cmnt.pdf",
+   "sha256": "cc881148506f698dd522ff62aaf8b92255f6a50ad1390f3802ecddf314bab477",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sa_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_pm1_qs.pdf",
+   "sha256": "9fd9e8bb078a6f7503406efcd02c7f92c233c48863dc57c123f03dbbeddeec11",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sa_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_pm2_ans.pdf",
+   "sha256": "64f841e69ec194ef9793cdc63469ececf5abf538b0352bfa90dff0054c9e33c0",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sa_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_pm2_cmnt.pdf",
+   "sha256": "bcf267a5a2306ffbb74d6da4343add81fa5fdb8d2fccb4dc999d8f6f9698db65",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sa_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_pm2_qs.pdf",
+   "sha256": "a200f3c3a6ca8155ab4555024884a3a08d1c8781fb62f3bb5e79e0dcd951e05f",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
    "publisher": "IPA"
   },
   "2025r07h_sc_am2_ans": {
@@ -1732,6 +5470,54 @@
    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_qs.pdf",
    "sha256": "63cf7d1bffa5c1d11ce891720a424b8fee82a9f6ac3332f741b87677d17cf1bf",
    "retrieved_at": "2026-12-05T05:22:08+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sm_am2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_ans.pdf",
+   "sha256": "41394cb6bb1c12630cb3e6db1d80feb809b59051dc12444ce5cf79202f1aebfa",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sm_am2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_qs.pdf",
+   "sha256": "bdf83c01a5819d3ba029e99f418dbc40e355fddffecaa72a17f20c4bf7995417",
+   "retrieved_at": "2026-12-06T13:16:31+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sm_pm1_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_pm1_ans.pdf",
+   "sha256": "10eeca474032eb8fa72a363eec88d5b6689ef5b6c59087ddf325d1aedd366905",
+   "retrieved_at": "2026-12-06T13:16:32+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sm_pm1_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_pm1_cmnt.pdf",
+   "sha256": "15a4833cfc63836fcfc48866decd9a2063c1acd656a10264e2055efa4dc7dd25",
+   "retrieved_at": "2026-12-06T13:16:32+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sm_pm1_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_pm1_qs.pdf",
+   "sha256": "cd10a6b53a33195f9d964c462eb3634f25b3be6ffd5bb3a68de5724f5ac22f7c",
+   "retrieved_at": "2026-12-06T13:16:32+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sm_pm2_ans": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_pm2_ans.pdf",
+   "sha256": "f8024d0cb763a5ea6ef73300132d84feaac9c40689a0aa23012c820a9ed85ac5",
+   "retrieved_at": "2026-12-06T13:16:32+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sm_pm2_cmnt": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_pm2_cmnt.pdf",
+   "sha256": "5ea5f22729d22c2c405cf37afaaae1eb994b38ad316502da243459c3f341edd6",
+   "retrieved_at": "2026-12-06T13:16:32+00:00",
+   "publisher": "IPA"
+  },
+  "2025r07h_sm_pm2_qs": {
+   "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_pm2_qs.pdf",
+   "sha256": "5651ba2d589b047b456774a0392bcc7742d3429431d6bb3db8a7dd46bd683d04",
+   "retrieved_at": "2026-12-06T13:16:32+00:00",
    "publisher": "IPA"
   },
   "2025r07h_st_am2_ans": {

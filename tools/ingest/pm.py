@@ -14,21 +14,26 @@ import sys
 
 import yaml
 
-from .common import (PM_PARTS, POOLS, citation_name, doc_text_lines, exam_label, exam_name, join_paragraph,
-                     manifest, open_doc, parts, targets, write_json)
+from .common import (OVERRIDES, PM_PARTS, POOLS, pm_spec, citation_name, doc_text_lines, exam_label, exam_name, join_paragraph,
+                     manifest, max_question, open_doc, parts, targets, write_json)
 from .mcq import REVIEW
 from .ocr import ocr_page
 
 ZEN = str.maketrans("１２３４５６７８９０", "1234567890")
-_Q_HEAD = re.compile(r"^問\s*([1-4１-４])\s*$")
 
 
-def split_by_question(lines: list[str]) -> dict[str, list[str]]:
+def qnum(qmax: int = 4) -> str:
+    """問番号の正規表現（グループ1つ）。高度試験・支援士は問1〜4、応用情報の午後は問1〜11（全角数字も受ける）。"""
+    return "([1-4１-４])" if qmax == 4 else "(1[01]|１[０１]|[1-9１-９])"
+
+
+def split_by_question(lines: list[str], qmax: int = 4) -> dict[str, list[str]]:
     """「問N」単独行で区切る。'全問共通' は common に入れる。"""
+    head = re.compile(rf"^問\s*{qnum(qmax)}\s*$")
     out: dict[str, list[str]] = {}
     cur = "preamble"
     for s in lines:
-        m = _Q_HEAD.match(s)
+        m = head.match(s)
         if m:
             cur = m[1].translate(ZEN)
             out[cur] = []
@@ -41,10 +46,10 @@ def split_by_question(lines: list[str]) -> dict[str, list[str]]:
     return out
 
 
-def parse_pm1_answers(lines: list[str]) -> dict:
+def parse_pm1_answers(lines: list[str], qmax: int = 4) -> dict:
     """問ごとに 出題趣旨 と 設問ごとの解答例 を取り出す。"""
     result = {}
-    for q, body in split_by_question(lines).items():
+    for q, body in split_by_question(lines, qmax).items():
         if not q.isdigit():
             continue
         try:
@@ -60,6 +65,9 @@ def parse_pm1_answers(lines: list[str]) -> dict:
             rows = rows[1:]
         answers: list[dict] = []
         cur_set = None
+        if rows and not any(re.match(r"^設問\s*[0-9０-９]", s) for s in rows) and rows[0].startswith("(1)"):
+            # 設問が1つだけの問（DB 午後Ⅱ 問2 など）は、表が「設問1」を書かずに「(1)」から始まる
+            cur_set = "1"
         for s in rows:
             m = re.match(r"^設問\s*([0-9０-９]+)\s*(.*)$", s)
             if m:
@@ -104,18 +112,18 @@ def _answer_entry(setsumon: str, rest: str) -> dict:
     return {"setsumon": setsumon, "sub": "", "answer": rest}
 
 
-_Q_INLINE = re.compile(r"^問\s*([1-4１-４])\s*[（(]")
 _PART_HEAD = re.compile(r"^午後\s*[ⅠⅡ]\s*試験$")
 
 
-def split_inline(lines: list[str]) -> dict[str, list[str]]:
+def split_inline(lines: list[str], qmax: int = 4) -> dict[str, list[str]]:
     """見出し行の無い採点講評（R1以前）: 「問N（題名）では，…」で始まる段落ごとに区切る。
 
     題名を含む段落の行はそのまま本文に残す。表題と「午後Ⅱ試験」の後、最初の問までを全問共通とする。"""
+    inline = re.compile(rf"^問\s*{qnum(qmax)}\s*[（(]")
     out: dict[str, list[str]] = {}
     cur = "preamble"
     for s in lines:
-        m = _Q_INLINE.match(s)
+        m = inline.match(s)
         if m and m[1].translate(ZEN) not in out:
             cur = m[1].translate(ZEN)
             out[cur] = [s]
@@ -128,12 +136,12 @@ def split_inline(lines: list[str]) -> dict[str, list[str]]:
     return out
 
 
-def parse_paragraphs(lines: list[str]) -> dict[str, str]:
+def parse_paragraphs(lines: list[str], qmax: int = 4) -> dict[str, str]:
     """採点講評・午後Ⅱ出題趣旨: 問ごと（と全問共通）の本文。"""
     out = {}
-    parts = split_by_question(lines)
+    parts = split_by_question(lines, qmax)
     if set(parts) == {"preamble"}:
-        parts = split_inline(lines)
+        parts = split_inline(lines, qmax)
     for q, body in parts.items():
         if q == "preamble":
             continue
@@ -143,11 +151,19 @@ def parse_paragraphs(lines: list[str]) -> dict[str, str]:
     return out
 
 
-_INSTRUCTION = ("注意事項", "答案用紙", "受験番号", "選択した場合に記入", "論述の対象とする", "問題番号")
+_INSTRUCTION = ("注意事項", "答案用紙", "受験番号", "選択した場合に記入", "論述の対象とする", "問題番号",
+                "記入方法", "己入方法")  # AU 午後Ⅱ「“あなたが携わったシステム監査…の概要”の記入方法」のページ。OCRは「記」を落とすことがある
 _NON_CONTENT = ("メモ用紙", "白紙")
+# 見出しも「次の記述を読んで」もOCRで拾えない問の開始ページ（原本を目視して記録。0始まりのページ番号）
+STARTS = OVERRIDES / "pm_starts.yaml"
 
 
-def question_pages(doc_id: str, expected: list[str]) -> tuple[dict[str, list[int]], dict[str, str], list[str]]:
+def manual_starts(doc_id: str) -> dict[int, str]:
+    data = yaml.safe_load(STARTS.read_text("utf-8")) if STARTS.exists() else {}
+    return {int(pg): str(q) for q, pg in ((data or {}).get(doc_id) or {}).items()}
+
+
+def question_pages(doc_id: str, expected: list[str], qmax: int = 4) -> tuple[dict[str, list[int]], dict[str, str], list[str]]:
     """OCRで各問の開始ページを求め、問ごとのページ番号列・OCRテキスト・補完の記録を返す。
 
     expected は公式解答例（出題趣旨）にある問番号。見出しは 問1 から順にしか受け付けない。
@@ -155,14 +171,31 @@ def question_pages(doc_id: str, expected: list[str]) -> tuple[dict[str, list[int
     """
     doc = open_doc(doc_id)
     width = doc[0].rect.width
+    head = re.compile(rf"^問\s*{qnum(qmax)}(?![0-9])(.?)")
     starts: dict[str, int] = {}
     texts: list[str] = []
+    tops: list[str] = []  # 各ページ先頭3行（見出しを落としたときの補完に使う）
     instruction_pages: list[int] = [0]
     notes: list[str] = []
     end = doc.page_count
+    manual = manual_starts(doc_id)
+
+    def fill_by_title(missing: list[str], prev: int, stop: int) -> bool:
+        """白紙で区切られない回（応用情報の午後: 問の直後に次の問が続く）向け。問の1ページ目は見出しの次が
+        「〜に関する次の記述を読んで，設問に答えよ。」なので、先頭3行にそれがあるページを落とした問の開始とみなす。
+        数が落とした問の数と一致するときだけ使う。"""
+        cands = [p for p in range(prev + 1, stop) if "次の記述を" in tops[p]]
+        if len(cands) != len(missing):
+            return False
+        for miss, b in zip(missing, cands):
+            starts[miss] = b
+            notes.append(f"問{miss}: 見出しをOCRが読めないため、先頭に「次の記述を読んで」があるページ（p{b}）から問{miss}とした")
+        return True
+
     for pi in range(doc.page_count):
         lines = ocr_page(doc[pi])
         texts.append("\n".join(l.text for l in lines))
+        tops.append("".join(l.text for l in lines[:3]))
         if pi == 0:
             continue
         joined = texts[-1]
@@ -171,8 +204,27 @@ def question_pages(doc_id: str, expected: list[str]) -> tuple[dict[str, list[int
             end = min(end, pi)
         if not starts and any(k in joined for k in _INSTRUCTION):
             instruction_pages.append(pi)
-        for ln in lines[:6]:  # 問は新しいページの先頭から始まる
-            m = re.match(r"^問\s*([1-4１-４])(?![0-9])(.?)", ln.text)
+        if qmax > 4 and "問題一覧" in joined:
+            # 応用情報の午後: 表紙の次の〔問題一覧〕（問番号・分野・必須/選択の表）の「問1」を見出しと取り違えない
+            instruction_pages.append(pi)
+            continue
+        if manual.get(pi) == str(len(starts) + 1):
+            starts[manual[pi]] = pi
+            notes.append(f"問{manual[pi]}: 見出しをOCRが読めないため、原本を目視して記録した開始ページ（p{pi}）を使用")
+            continue
+        top = lines[:6]  # 問は新しいページの先頭から始まる
+        if qmax > 4 and any(l.text.startswith("問") and l.x0 <= width * 0.3 and not head.match(l.text) for l in top):
+            # 応用情報の午後: 「問10」を「問純」「問囲」と読む（200dpi）。問で始まるのに番号が読めない
+            # ページだけ高解像度で読み直す（高度試験・支援士の問1〜4では起きないので対象外）
+            for dpi in (300, 400):
+                hi = ocr_page(doc[pi], dpi=dpi)[:6]
+                if any(head.match(l.text) for l in hi if l.text.startswith("問")):
+                    top = hi
+                    break
+        for ln in top:
+            # 応用情報の午後: OCRは「問11」を「問1 1」と2桁の間に空白を入れて読む
+            text = re.sub(r"^問\s*(\d)\s+(\d)", r"問\1\2", ln.text) if qmax > 4 else ln.text
+            m = head.match(text)
             if not m or ln.x0 > width * 0.3 or (m[2] and m[2] in "をはがのにでとも,，、)）"):
                 continue
             q = m[1].translate(ZEN)
@@ -186,11 +238,43 @@ def question_pages(doc_id: str, expected: list[str]) -> tuple[dict[str, list[int
                     starts["1"] = first
                     starts[q] = pi
                     notes.append(f"問1: 見出しをOCRが読めないため、指示ページ（p{first - 1}）の次ページから問1とした")
+            elif starts and q.isdigit() and int(q) > len(starts) + 1 and q in expected:
+                # 問1以外の見出しをOCRが落とした（SA 令和4年度春期 午後Ⅰ 問2、応用情報の問8〜11 など）: 問は白紙・
+                # メモ用紙のページで区切られる。前の問からこの問までの間で「白紙の次に本文が来る」境目が、落とした
+                # 問の数と同じだけあるときだけ、その境目から順に落とした問が始まるとみなす
+                prev = starts[str(len(starts))]
+                missing = [str(n) for n in range(len(starts) + 1, int(q))]
+                blank = [p for p in range(prev + 1, pi) if len(texts[p].strip()) <= 20
+                         or any(k in texts[p] for k in _NON_CONTENT)]
+                bounds = [b + 1 for b in blank if b + 1 < pi and b + 1 not in blank]
+                if len(bounds) == len(missing):
+                    for miss, b in zip(missing, bounds):
+                        starts[miss] = b
+                        notes.append(f"問{miss}: 見出しをOCRが読めないため、前の問の後の白紙ページ（p{b - 1}）の次ページから問{miss}とした")
+                    starts[q] = pi
+                elif fill_by_title(missing, prev, pi):
+                    starts[q] = pi
+    rest = [q for q in expected if q not in starts]
+    if starts and rest and len(starts) + len(rest) == len(expected) and min(map(int, rest)) == len(starts) + 1:
+        # 末尾の問の見出しを落とした（後ろに見出しが無いので上の補完が効かない）: 同じ規則で冊子の終わりまでを見る
+        prev = starts[str(len(starts))]
+        blank = [p for p in range(prev + 1, end) if len(texts[p].strip()) <= 20
+                 or any(k in texts[p] for k in _NON_CONTENT)]
+        bounds = [b + 1 for b in blank if b + 1 < end and b + 1 not in blank]
+        if len(bounds) == len(rest):
+            for miss, b in zip(rest, bounds):
+                starts[miss] = b
+                notes.append(f"問{miss}: 見出しをOCRが読めないため、前の問の後の白紙ページ（p{b - 1}）の次ページから問{miss}とした")
+        else:
+            fill_by_title(rest, prev, end)
     order = sorted(starts, key=int)
     pages: dict[str, list[int]] = {}
     for k, q in enumerate(order):
         stop = starts[order[k + 1]] if k + 1 < len(order) else end
-        keep = [p for p in range(starts[q], stop) if len(texts[p].strip()) > 20]
+        # 白紙・ページ番号だけのページは除く。ただし設問の最後の1行だけが次ページに送られたページ
+        # （SM 令和元年度秋期 午後Ⅰ 問1 の「か。40字以内で答えよ。」）は問のページに含める
+        keep = [p for p in range(starts[q], stop) if len(texts[p].strip()) > 20
+                or re.search(r"(答え|述べ)よ", texts[p])]
         # メモ用紙・白紙のページは問の後ろ（冊子の末尾）にだけ来る。本文に「メモ用紙」が出る問（SC 令和5年度秋期
         # 午後 問4 の表4「IDとPWをメモ用紙などに書き写して」）があるため、末尾に続くページだけを除く
         while keep and any(k in texts[keep[-1]] for k in _NON_CONTENT):
@@ -203,7 +287,7 @@ def question_pages(doc_id: str, expected: list[str]) -> tuple[dict[str, list[int
 _LIMIT = re.compile(r"([0-9]{2,3})字以内")
 
 
-def answer_regions(doc_id: str) -> dict[str, list[dict]]:
+def answer_regions(doc_id: str, qmax: int = 4) -> dict[str, list[dict]]:
     """テキスト層のある解答例PDFで、各問のブロック（「問N」見出し～次の見出し）の切り抜き範囲を返す。
 
     古い年度の解答例は表組みで、テキスト抽出ではセルの順序が崩れる。公式解答例の表示は
@@ -220,7 +304,7 @@ def answer_regions(doc_id: str) -> dict[str, list[dict]]:
                 if not t or "©" in t or re.fullmatch(r"\d+/\d+", t):
                     continue
                 ys.append((ln["bbox"][1], ln["bbox"][3]))
-                m = re.fullmatch(r"問\s*([1-4１-４])", t)
+                m = re.fullmatch(rf"問\s*{qnum(qmax)}", t)
                 if m:
                     heads.append((m[1].translate(ZEN), pi, ln["bbox"][1]))
         if ys:
@@ -277,7 +361,7 @@ def record_review(exams_: list[str], only: set[str] | None = None) -> None:
     hashes = data.get("regions_sha256") or {}
     for exam in exams_:
         for part in pm_parts(exam, only):
-            pool = PM_PARTS[part][0]
+            pool = pm_spec(part, exam)[0]
             d = json.loads((POOLS / pool / f"{exam}.json").read_text("utf-8"))
             hashes[f"{exam}_{part}"] = pages_hash(d["items"])
     head = REVIEW.read_text("utf-8").split("regions_sha256:")[0].rstrip()
@@ -286,7 +370,7 @@ def record_review(exams_: list[str], only: set[str] | None = None) -> None:
     # 記録したページ割当てをプールへ反映する（OCRをやり直さないので、設問の切り抜き範囲も残る）
     for exam in exams_:
         for part in pm_parts(exam, only):
-            path = POOLS / PM_PARTS[part][0] / f"{exam}.json"
+            path = POOLS / pm_spec(part, exam)[0] / f"{exam}.json"
             d = json.loads(path.read_text("utf-8"))
             apply_review(d)
             write_json(path, d)
@@ -303,13 +387,14 @@ def _names(part: str, exam: str) -> dict:
 
 
 def ingest_written(exam: str, part: str) -> dict:
-    pool, part_label, _fmt = PM_PARTS[part]
+    pool, part_label, _fmt = pm_spec(part, exam)
     docs = manifest()
+    qmax = max_question(part)
     qs, ans, cmnt = (f"{exam}_{part}_{k}" for k in ("qs", "ans", "cmnt"))
-    answers = parse_pm1_answers(doc_text_lines(ans))
-    ans_regions = answer_regions(ans)
-    pages, q_text, notes = question_pages(qs, sorted(answers, key=int))
-    comments = parse_paragraphs(doc_text_lines(cmnt))
+    answers = parse_pm1_answers(doc_text_lines(ans), qmax)
+    ans_regions = answer_regions(ans, qmax)
+    pages, q_text, notes = question_pages(qs, sorted(answers, key=int), qmax)
+    comments = parse_paragraphs(doc_text_lines(cmnt), qmax)
     items = []
     for q, ps in pages.items():
         a = answers.get(q, {"intent": "", "answers": []})
@@ -357,7 +442,7 @@ def ingest_written(exam: str, part: str) -> dict:
 
 
 def ingest_essay(exam: str, part: str, limits: dict[str, dict]) -> dict:
-    pool, part_label, _fmt = PM_PARTS[part]
+    pool, part_label, _fmt = pm_spec(part, exam)
     docs = manifest()
     qs, ans, cmnt = (f"{exam}_{part}_{k}" for k in ("qs", "ans", "cmnt"))
     intents = parse_paragraphs(doc_text_lines(ans))
@@ -403,11 +488,11 @@ def refresh_comments(exams_: list[str], only: set[str] | None = None) -> int:
     changed = 0
     for exam in exams_:
         for part in pm_parts(exam, only):
-            path = POOLS / PM_PARTS[part][0] / f"{exam}.json"
+            path = POOLS / pm_spec(part, exam)[0] / f"{exam}.json"
             data = json.loads(path.read_text("utf-8"))
             if data["comment_doc"]["sha256"] != manifest()[f"{exam}_{part}_cmnt"]["sha256"]:
                 raise ValueError(f"{exam} {part}: 採点講評の原本が台帳と一致しません")
-            comments = parse_paragraphs(doc_text_lines(f"{exam}_{part}_cmnt"))
+            comments = parse_paragraphs(doc_text_lines(f"{exam}_{part}_cmnt"), max_question(part))
             before = json.dumps(data, ensure_ascii=False, sort_keys=True)
             data["comment_common"] = comments.get("common", "")
             for it in data["items"]:
@@ -419,12 +504,39 @@ def refresh_comments(exams_: list[str], only: set[str] | None = None) -> int:
     return changed
 
 
+def refresh_limits() -> None:
+    """論述プールの設問別字数だけを pm2_limits.yaml から入れ直す（OCRも設問の切り抜きもやり直さない）。"""
+    from .common import OVERRIDES
+    limits_all = yaml.safe_load((OVERRIDES / "pm2_limits.yaml").read_text("utf-8"))
+    for f in sorted(POOLS.glob("*/*.json")):
+        if f.name == "fields.json":
+            continue
+        d = json.loads(f.read_text("utf-8"))
+        if d.get("format") != "essay":
+            continue
+        limits = essay_limits(limits_all, d["exam"], d["part"])
+        if d.get("limits") != limits:
+            d["limits"] = limits
+            write_json(f, d)
+        print(f"{'OK' if limits else 'MISSING':7} {f.parent.name} {d['exam']}")
+
+
+def essay_limits(limits_all: dict, exam: str, part: str) -> dict:
+    """論述の設問別字数。STは exams（回ごと）、ほかの区分は parts.<区分>.<回> に置く。"""
+    if part == "st_pm2":
+        return limits_all["exams"].get(exam) or {}
+    return ((limits_all.get("parts") or {}).get(part) or {}).get(exam) or {}
+
+
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--record-review"]:
         record_review(*targets(argv[1:], PM_PARTS))
         return 0
     if argv[:1] == ["--comments"]:
         refresh_comments(*targets(argv[1:], PM_PARTS))
+        return 0
+    if argv[:1] == ["--limits"]:
+        refresh_limits()
         return 0
 
     from .common import OVERRIDES
@@ -434,8 +546,8 @@ def main(argv: list[str]) -> int:
     for exam in exams_:
         done = []
         for part in pm_parts(exam, only):
-            if PM_PARTS[part][2] == "essay":
-                done.append(ingest_essay(exam, part, limits_all["exams"].get(exam) or {}))
+            if pm_spec(part, exam)[2] == "essay":
+                done.append(ingest_essay(exam, part, essay_limits(limits_all, exam, part)))
             else:
                 done.append(ingest_written(exam, part))
         for d in done:

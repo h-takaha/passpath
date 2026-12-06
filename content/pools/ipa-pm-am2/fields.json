@@ -1,0 +1,3259 @@
+{
+ "raw": {
+  "ipa:2025r07a:pm:am2:q01": {
+   "candidates": [
+    "14",
+    "17",
+    "12"
+   ],
+   "topic": "プロジェクトガバナンス責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロセス群間の変更",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "22",
+    "01"
+   ],
+   "topic": "回帰分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "スコープクリープ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q05": {
+   "candidates": [
+    "22",
+    "14",
+    "13"
+   ],
+   "topic": "ホーソン効果",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "12",
+    "02"
+   ],
+   "topic": "プレシデンス図の所要日数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "ファストトラッキング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "クリティカルチェーン法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "20",
+    "22"
+   ],
+   "topic": "COCOMO生産性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "17",
+    "15"
+   ],
+   "topic": "リスク管理のプロセス群",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "12",
+    "15"
+   ],
+   "topic": "コミュニケーション計画項目",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q12": {
+   "candidates": [
+    "14",
+    "15",
+    "12"
+   ],
+   "topic": "コミュニケーション計画",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q13": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "INVESTとユーザーストーリー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q14": {
+   "candidates": [
+    "12",
+    "13",
+    "16"
+   ],
+   "topic": "妥当性確認プロセス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q15": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "スプリントバックログ変更",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q16": {
+   "candidates": [
+    "13",
+    "12",
+    "16"
+   ],
+   "topic": "プロセスアセスメント",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q17": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "バグ追跡管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q18": {
+   "candidates": [
+    "15",
+    "17",
+    "22"
+   ],
+   "topic": "逓減課金方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q19": {
+   "candidates": [
+    "15",
+    "14",
+    "05"
+   ],
+   "topic": "チケット管理OSS",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q20": {
+   "candidates": [
+    "18",
+    "12",
+    "17"
+   ],
+   "topic": "非機能要件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q21": {
+   "candidates": [
+    "23",
+    "18",
+    "13"
+   ],
+   "topic": "下請代金の支払期日",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q22": {
+   "candidates": [
+    "23",
+    "16",
+    "17"
+   ],
+   "topic": "公益通報制度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q23": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "多要素認証疲労攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q24": {
+   "candidates": [
+    "22",
+    "11",
+    "14"
+   ],
+   "topic": "オペレーショナルリスク",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2025r07a:pm:am2:q25": {
+   "candidates": [
+    "11",
+    "16",
+    "05"
+   ],
+   "topic": "証拠の揮発性順序",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q01": {
+   "candidates": [
+    "14",
+    "18",
+    "12"
+   ],
+   "topic": "プロジェクトマネジメント計画書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "RACIチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "プロジェクト組織の定義",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "04",
+    "22"
+   ],
+   "topic": "残作業効率指数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "12",
+    "02"
+   ],
+   "topic": "クリティカルパスと作業余裕",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "12",
+    "04"
+   ],
+   "topic": "資源制約付き日程計画",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q07": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "アジャイルのベロシティ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "22",
+    "15"
+   ],
+   "topic": "EVMのコスト効率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "12",
+    "22"
+   ],
+   "topic": "ソフトウェア生産性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "12",
+    "22"
+   ],
+   "topic": "工程別生産性の合成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "13",
+    "15"
+   ],
+   "topic": "プロジェクトリスク対応",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q12": {
+   "candidates": [
+    "14",
+    "18",
+    "22"
+   ],
+   "topic": "PCレンタル費用の算定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q13": {
+   "candidates": [
+    "12",
+    "13",
+    "02"
+   ],
+   "topic": "GoFデザインパターン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q14": {
+   "candidates": [
+    "12",
+    "05",
+    "15"
+   ],
+   "topic": "移行リハーサル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q15": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "CMMI成熟度レベル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q16": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "INVESTの独立性と適切な大きさ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q17": {
+   "candidates": [
+    "13",
+    "12",
+    "17"
+   ],
+   "topic": "アジャイル宣言の価値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q18": {
+   "candidates": [
+    "15",
+    "17",
+    "18"
+   ],
+   "topic": "サービスマネジメントシステム要求事項",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q19": {
+   "candidates": [
+    "09",
+    "05",
+    "15"
+   ],
+   "topic": "フルバックアップ間隔と復旧",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q20": {
+   "candidates": [
+    "18",
+    "14",
+    "23"
+   ],
+   "topic": "実費償還契約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q21": {
+   "candidates": [
+    "23",
+    "18",
+    "20"
+   ],
+   "topic": "AI開発契約の責任分担",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q22": {
+   "candidates": [
+    "22",
+    "16",
+    "19"
+   ],
+   "topic": "集団思考の自己検閲",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q23": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "SAMLによる認証・認可情報交換",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q24": {
+   "candidates": [
+    "11",
+    "15",
+    "16"
+   ],
+   "topic": "インシデントハンドリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2024r06a:pm:am2:q25": {
+   "candidates": [
+    "11",
+    "05",
+    "10"
+   ],
+   "topic": "脆弱性修正プログラムの適用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q01": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "アジャイル宣言の原則",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "18",
+    "12"
+   ],
+   "topic": "プロジェクト全体計画",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "計画プロセス群",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "18",
+    "15"
+   ],
+   "topic": "ステークホルダ分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "22",
+    "13"
+   ],
+   "topic": "完成時総コスト見積り",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "クリティカルチェーン法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "資源制約スケジューリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "クリティカルチェーン法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "22",
+    "13"
+   ],
+   "topic": "チーム規模と工数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q10": {
+   "candidates": [
+    "12",
+    "14",
+    "13"
+   ],
+   "topic": "ファンクションポイント法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "22",
+    "19"
+   ],
+   "topic": "期待金額価値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q12": {
+   "candidates": [
+    "14",
+    "13",
+    "15"
+   ],
+   "topic": "リスクの特定と評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q13": {
+   "candidates": [
+    "12",
+    "13",
+    "15"
+   ],
+   "topic": "レビュー技法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q14": {
+   "candidates": [
+    "12",
+    "02",
+    "05"
+   ],
+   "topic": "汎化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q15": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "スクラムのルール",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q16": {
+   "candidates": [
+    "12",
+    "18",
+    "13"
+   ],
+   "topic": "テクニカルプロセス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q17": {
+   "candidates": [
+    "23",
+    "18",
+    "13"
+   ],
+   "topic": "委託開発成果物の著作権",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q18": {
+   "candidates": [
+    "17",
+    "18",
+    "22"
+   ],
+   "topic": "総所有費用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q19": {
+   "candidates": [
+    "15",
+    "16",
+    "11"
+   ],
+   "topic": "内部監査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q20": {
+   "candidates": [
+    "12",
+    "18",
+    "16"
+   ],
+   "topic": "要件の検証可能性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q21": {
+   "candidates": [
+    "23",
+    "11",
+    "15"
+   ],
+   "topic": "送信防止措置",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q22": {
+   "candidates": [
+    "23",
+    "22",
+    "15"
+   ],
+   "topic": "36協定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q23": {
+   "candidates": [
+    "11",
+    "16",
+    "23"
+   ],
+   "topic": "ISO/IEC 15408",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q24": {
+   "candidates": [
+    "11",
+    "16",
+    "15"
+   ],
+   "topic": "デジタルフォレンジックス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2023r05a:pm:am2:q25": {
+   "candidates": [
+    "11",
+    "12",
+    "05"
+   ],
+   "topic": "ファジング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q01": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "プロセス群の相互作用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "18",
+    "17"
+   ],
+   "topic": "プロジェクト憲章",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "WBSと管理プロセス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "RACIチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "13",
+    "22"
+   ],
+   "topic": "タックマンモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "13",
+    "15"
+   ],
+   "topic": "資源の管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "22",
+    "18"
+   ],
+   "topic": "EVMの進捗評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "WBSの目的",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "12",
+    "02"
+   ],
+   "topic": "アローダイアグラム",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "22",
+    "13"
+   ],
+   "topic": "COCOMO生産性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "22",
+    "13"
+   ],
+   "topic": "工程別生産性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q12": {
+   "candidates": [
+    "14",
+    "19",
+    "22"
+   ],
+   "topic": "期待金額価値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q13": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "レビュー品質指標",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q14": {
+   "candidates": [
+    "12",
+    "05",
+    "04"
+   ],
+   "topic": "品質副特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q15": {
+   "candidates": [
+    "13",
+    "12",
+    "14"
+   ],
+   "topic": "アジャイル宣言の価値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q16": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "XPプラクティス",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q17": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "ユースケース駆動開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q18": {
+   "candidates": [
+    "17",
+    "22",
+    "18"
+   ],
+   "topic": "投資利益率",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q19": {
+   "candidates": [
+    "04",
+    "15",
+    "05"
+   ],
+   "topic": "ウォームスタンバイ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q20": {
+   "candidates": [
+    "23",
+    "18",
+    "21"
+   ],
+   "topic": "契約と追加費用負担",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q21": {
+   "candidates": [
+    "23",
+    "21",
+    "06"
+   ],
+   "topic": "RoHS指令",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q22": {
+   "candidates": [
+    "21",
+    "17",
+    "23"
+   ],
+   "topic": "SDGs",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q23": {
+   "candidates": [
+    "11",
+    "10",
+    "23"
+   ],
+   "topic": "証明書失効リスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q24": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "シングルサインオン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04a:pm:am2:q25": {
+   "candidates": [
+    "11",
+    "15",
+    "16"
+   ],
+   "topic": "レッドチーム",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q01": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "PMOの役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "RACIの説明責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "13",
+    "15"
+   ],
+   "topic": "組織のプロセス資産",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "クリティカルパス所要日数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "ガントチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "クラッシング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "クリティカルチェーン法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "22",
+    "18"
+   ],
+   "topic": "要員減少時の人件費",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "COSMIC法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "15",
+    "13"
+   ],
+   "topic": "リスク特定・評価のプロセス群",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "01",
+    "20"
+   ],
+   "topic": "トルネード図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q12": {
+   "candidates": [
+    "14",
+    "01",
+    "04"
+   ],
+   "topic": "傾向分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q13": {
+   "candidates": [
+    "14",
+    "18",
+    "22"
+   ],
+   "topic": "PCレンタル費用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q14": {
+   "candidates": [
+    "14",
+    "15",
+    "13"
+   ],
+   "topic": "コミュニケーション管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q15": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "ロバストネス分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q16": {
+   "candidates": [
+    "13",
+    "12",
+    "15"
+   ],
+   "topic": "リーンソフトウェア開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q17": {
+   "candidates": [
+    "02",
+    "21",
+    "13"
+   ],
+   "topic": "マッシュアップ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q18": {
+   "candidates": [
+    "17",
+    "14",
+    "18"
+   ],
+   "topic": "重み付き総合評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q19": {
+   "candidates": [
+    "04",
+    "03",
+    "05"
+   ],
+   "topic": "フェールソフト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q20": {
+   "candidates": [
+    "07",
+    "12",
+    "17"
+   ],
+   "topic": "UXデザイン",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q21": {
+   "candidates": [
+    "23",
+    "11",
+    "13"
+   ],
+   "topic": "秘密保持と就業規則",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q22": {
+   "candidates": [
+    "23",
+    "20",
+    "16"
+   ],
+   "topic": "ホイッスルブローイング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q23": {
+   "candidates": [
+    "11",
+    "01",
+    "03"
+   ],
+   "topic": "共通鍵暗号",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q24": {
+   "candidates": [
+    "11",
+    "06",
+    "10"
+   ],
+   "topic": "テンペスト攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03a:pm:am2:q25": {
+   "candidates": [
+    "10",
+    "11",
+    "23"
+   ],
+   "topic": "DNSSEC",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q01": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "変更要求とプロセス群",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "15",
+    "12"
+   ],
+   "topic": "プロジェクト作業の管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "18",
+    "17"
+   ],
+   "topic": "プロジェクト憲章",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "RACIの役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "04",
+    "22"
+   ],
+   "topic": "EVMの差異分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "ガントチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "12",
+    "02"
+   ],
+   "topic": "クリティカルパス計算",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "資源平準化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "COCOMO工数見積り",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "19",
+    "22"
+   ],
+   "topic": "EMVとデシジョンツリー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "13",
+    "20"
+   ],
+   "topic": "好機への強化戦略",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q12": {
+   "candidates": [
+    "12",
+    "05",
+    "13"
+   ],
+   "topic": "保守性の品質指標",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q13": {
+   "candidates": [
+    "14",
+    "18",
+    "23"
+   ],
+   "topic": "インセンティブフィー契約",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q14": {
+   "candidates": [
+    "14",
+    "15",
+    "12"
+   ],
+   "topic": "コミュニケーション計画",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q15": {
+   "candidates": [
+    "12",
+    "15",
+    "18"
+   ],
+   "topic": "カークパトリック評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q16": {
+   "candidates": [
+    "12",
+    "05",
+    "17"
+   ],
+   "topic": "SOAの疎結合設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q17": {
+   "candidates": [
+    "12",
+    "13",
+    "14"
+   ],
+   "topic": "ユースケース駆動開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q18": {
+   "candidates": [
+    "09",
+    "12",
+    "05"
+   ],
+   "topic": "DAの論理データ設計",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q19": {
+   "candidates": [
+    "15",
+    "06",
+    "04"
+   ],
+   "topic": "伝熱負荷の軽減",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q20": {
+   "candidates": [
+    "17",
+    "19",
+    "12"
+   ],
+   "topic": "デザイン思考",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q21": {
+   "candidates": [
+    "23",
+    "11",
+    "16"
+   ],
+   "topic": "個人情報の定義",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q22": {
+   "candidates": [
+    "23",
+    "15",
+    "18"
+   ],
+   "topic": "派遣労働の就業条件",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q23": {
+   "candidates": [
+    "11",
+    "10",
+    "05"
+   ],
+   "topic": "シングルサインオン方式",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q24": {
+   "candidates": [
+    "11",
+    "23",
+    "16"
+   ],
+   "topic": "CVSSの特徴",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2020r02o:pm:am2:q25": {
+   "candidates": [
+    "11",
+    "12",
+    "05"
+   ],
+   "topic": "ファジング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q01": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "PMOの役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "RACIの説明責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "ガントチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "クリティカルチェーン法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "12",
+    "15"
+   ],
+   "topic": "リスク対応",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "重み付けマイルストーン法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "12",
+    "15"
+   ],
+   "topic": "ステークホルダー対応",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "12",
+    "22"
+   ],
+   "topic": "要員生産性と工数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "22",
+    "01"
+   ],
+   "topic": "工程別生産性の合成",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "01",
+    "12"
+   ],
+   "topic": "トルネード図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "01",
+    "12"
+   ],
+   "topic": "傾向分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q12": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "WBSのワークパッケージ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q13": {
+   "candidates": [
+    "14",
+    "18",
+    "22"
+   ],
+   "topic": "PCレンタル費用",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q14": {
+   "candidates": [
+    "14",
+    "15",
+    "12"
+   ],
+   "topic": "報告情報の内容と詳細度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q15": {
+   "candidates": [
+    "12",
+    "14",
+    "18"
+   ],
+   "topic": "プロジェクトスコープ記述書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q16": {
+   "candidates": [
+    "12",
+    "02",
+    "13"
+   ],
+   "topic": "ペアワイズ法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q17": {
+   "candidates": [
+    "02",
+    "21",
+    "17"
+   ],
+   "topic": "マッシュアップ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q18": {
+   "candidates": [
+    "23",
+    "12",
+    "13"
+   ],
+   "topic": "請負ソフトの著作権帰属",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q19": {
+   "candidates": [
+    "15",
+    "17",
+    "18"
+   ],
+   "topic": "事業関係マネージャの責任",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q20": {
+   "candidates": [
+    "09",
+    "05",
+    "15"
+   ],
+   "topic": "フルバックアップ間隔と復旧",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q21": {
+   "candidates": [
+    "18",
+    "17",
+    "15"
+   ],
+   "topic": "RFI",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q22": {
+   "candidates": [
+    "23",
+    "18",
+    "12"
+   ],
+   "topic": "下請法の支払期日",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q23": {
+   "candidates": [
+    "22",
+    "23",
+    "13"
+   ],
+   "topic": "集団思考",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q24": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "AESの鍵長",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2019h31h:pm:am2:q25": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "DNSSEC",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q01": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "変更要求とプロセス群",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "18",
+    "12"
+   ],
+   "topic": "プロジェクト憲章",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "構成管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "RACIチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "13",
+    "15"
+   ],
+   "topic": "資源のコントロール",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "ファストトラッキング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "作業配分モデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "COCOMO生産性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "19",
+    "22"
+   ],
+   "topic": "期待金額価値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "リスク対応戦略",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "発生確率・影響度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q12": {
+   "candidates": [
+    "01",
+    "12",
+    "07"
+   ],
+   "topic": "利用時の満足性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q13": {
+   "candidates": [
+    "14",
+    "22",
+    "12"
+   ],
+   "topic": "パレート図",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q14": {
+   "candidates": [
+    "12",
+    "14",
+    "15"
+   ],
+   "topic": "品質尺度",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q15": {
+   "candidates": [
+    "14",
+    "18",
+    "12"
+   ],
+   "topic": "調達作業範囲記述書",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q16": {
+   "candidates": [
+    "12",
+    "18",
+    "15"
+   ],
+   "topic": "システム適格性確認",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q17": {
+   "candidates": [
+    "13",
+    "12",
+    "02"
+   ],
+   "topic": "テスト駆動開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q18": {
+   "candidates": [
+    "13",
+    "21",
+    "12"
+   ],
+   "topic": "リーンソフトウェア開発",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q19": {
+   "candidates": [
+    "15",
+    "05",
+    "04"
+   ],
+   "topic": "イベント管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q20": {
+   "candidates": [
+    "15",
+    "16",
+    "12"
+   ],
+   "topic": "サービス監査",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q21": {
+   "candidates": [
+    "11",
+    "18",
+    "15"
+   ],
+   "topic": "委託先のセキュリティ管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q22": {
+   "candidates": [
+    "23",
+    "22",
+    "15"
+   ],
+   "topic": "就業規則の周知",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q23": {
+   "candidates": [
+    "23",
+    "21",
+    "06"
+   ],
+   "topic": "RoHS指令",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q24": {
+   "candidates": [
+    "11",
+    "01",
+    "10"
+   ],
+   "topic": "公開鍵暗号の鍵数",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2018h30h:pm:am2:q25": {
+   "candidates": [
+    "11",
+    "06",
+    "10"
+   ],
+   "topic": "テンペスト攻撃",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q01": {
+   "candidates": [
+    "14",
+    "13",
+    "04"
+   ],
+   "topic": "クリティカルチェーン法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "13",
+    "16"
+   ],
+   "topic": "組織のプロセス資産",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "是正処置",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "ローリングウェーブ計画法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "ワークパッケージ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "RACIチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "13",
+    "22"
+   ],
+   "topic": "タックマンモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "ガントチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "クラッシング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "資源制約付き日程計画",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q11": {
+   "candidates": [
+    "13",
+    "14",
+    "12"
+   ],
+   "topic": "ベロシティ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q12": {
+   "candidates": [
+    "14",
+    "13",
+    "22"
+   ],
+   "topic": "CPIとコスト管理",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q13": {
+   "candidates": [
+    "14",
+    "12",
+    "02"
+   ],
+   "topic": "ファンクションポイント法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q14": {
+   "candidates": [
+    "22",
+    "14",
+    "20"
+   ],
+   "topic": "全体生産性の算出",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q15": {
+   "candidates": [
+    "14",
+    "18",
+    "22"
+   ],
+   "topic": "PCレンタル費用の最小化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q16": {
+   "candidates": [
+    "22",
+    "14",
+    "20"
+   ],
+   "topic": "品質管理の費用対効果",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q17": {
+   "candidates": [
+    "02",
+    "08",
+    "21"
+   ],
+   "topic": "マッシュアップ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q18": {
+   "candidates": [
+    "13",
+    "12",
+    "05"
+   ],
+   "topic": "リファクタリング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q19": {
+   "candidates": [
+    "09",
+    "05",
+    "15"
+   ],
+   "topic": "バックアップと復旧",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q20": {
+   "candidates": [
+    "09",
+    "12",
+    "05"
+   ],
+   "topic": "データ管理者の役割",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q21": {
+   "candidates": [
+    "18",
+    "12",
+    "23"
+   ],
+   "topic": "委託契約の形態",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q22": {
+   "candidates": [
+    "23",
+    "22",
+    "18"
+   ],
+   "topic": "36協定",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q23": {
+   "candidates": [
+    "23",
+    "18",
+    "22"
+   ],
+   "topic": "派遣先責任者",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q24": {
+   "candidates": [
+    "11",
+    "15",
+    "16"
+   ],
+   "topic": "CSIRT",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2017h29h:pm:am2:q25": {
+   "candidates": [
+    "11",
+    "12",
+    "15"
+   ],
+   "topic": "ペネトレーションテスト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q01": {
+   "candidates": [
+    "13",
+    "12",
+    "16"
+   ],
+   "topic": "SPAプロセス能力評価",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q02": {
+   "candidates": [
+    "14",
+    "09",
+    "12"
+   ],
+   "topic": "PMBOK共通インプット",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q03": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "プロジェクト特性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q04": {
+   "candidates": [
+    "14",
+    "18",
+    "12"
+   ],
+   "topic": "プロジェクト憲章",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q05": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "スコープコントロール",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q06": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "RACIチャート",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q07": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "資源カレンダー",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q08": {
+   "candidates": [
+    "14",
+    "12",
+    "04"
+   ],
+   "topic": "EVMの予測",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q09": {
+   "candidates": [
+    "14",
+    "12",
+    "04"
+   ],
+   "topic": "傾向分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q10": {
+   "candidates": [
+    "14",
+    "13",
+    "22"
+   ],
+   "topic": "チーム工数見積り",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q11": {
+   "candidates": [
+    "14",
+    "20",
+    "02"
+   ],
+   "topic": "COCOMO生産性",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q12": {
+   "candidates": [
+    "14",
+    "17",
+    "22"
+   ],
+   "topic": "期待金額価値",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q13": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "デルファイ法",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q14": {
+   "candidates": [
+    "14",
+    "12",
+    "13"
+   ],
+   "topic": "定性的リスク分析",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q15": {
+   "candidates": [
+    "14",
+    "13",
+    "12"
+   ],
+   "topic": "リスク対応戦略",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q16": {
+   "candidates": [
+    "12",
+    "13",
+    "05"
+   ],
+   "topic": "ソフトウェア結合",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q17": {
+   "candidates": [
+    "04",
+    "06",
+    "03"
+   ],
+   "topic": "フェールセーフ",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q18": {
+   "candidates": [
+    "13",
+    "12",
+    "16"
+   ],
+   "topic": "CMMIプロセス改善",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q19": {
+   "candidates": [
+    "13",
+    "02",
+    "12"
+   ],
+   "topic": "ペアプログラミング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q20": {
+   "candidates": [
+    "15",
+    "12",
+    "05"
+   ],
+   "topic": "サービストランジション",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q21": {
+   "candidates": [
+    "04",
+    "06",
+    "03"
+   ],
+   "topic": "フェールソフト",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q22": {
+   "candidates": [
+    "17",
+    "22",
+    "14"
+   ],
+   "topic": "ROI",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q23": {
+   "candidates": [
+    "23",
+    "22",
+    "16"
+   ],
+   "topic": "就業規則の周知義務",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q24": {
+   "candidates": [
+    "17",
+    "15",
+    "11"
+   ],
+   "topic": "シャドーIT",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2016h28h:pm:am2:q25": {
+   "candidates": [
+    "10",
+    "11",
+    "05"
+   ],
+   "topic": "DNSSEC",
+   "method": "luna-batch-v1"
+  }
+ },
+ "taxonomy": "ipa-ccsf",
+ "provenance": "estimated",
+ "method": "codex:gpt-6-luna low 冊子単位で概念と中分類top-3（候補1位）",
+ "items": {
+  "ipa:2025r07a:pm:am2:q01": {
+   "field": "14",
+   "topic": "プロジェクトガバナンス責任"
+  },
+  "ipa:2025r07a:pm:am2:q02": {
+   "field": "14",
+   "topic": "プロセス群間の変更"
+  },
+  "ipa:2025r07a:pm:am2:q03": {
+   "field": "14",
+   "topic": "回帰分析"
+  },
+  "ipa:2025r07a:pm:am2:q04": {
+   "field": "14",
+   "topic": "スコープクリープ"
+  },
+  "ipa:2025r07a:pm:am2:q05": {
+   "field": "22",
+   "topic": "ホーソン効果"
+  },
+  "ipa:2025r07a:pm:am2:q06": {
+   "field": "14",
+   "topic": "プレシデンス図の所要日数"
+  },
+  "ipa:2025r07a:pm:am2:q07": {
+   "field": "14",
+   "topic": "ファストトラッキング"
+  },
+  "ipa:2025r07a:pm:am2:q08": {
+   "field": "14",
+   "topic": "クリティカルチェーン法"
+  },
+  "ipa:2025r07a:pm:am2:q09": {
+   "field": "14",
+   "topic": "COCOMO生産性"
+  },
+  "ipa:2025r07a:pm:am2:q10": {
+   "field": "14",
+   "topic": "リスク管理のプロセス群"
+  },
+  "ipa:2025r07a:pm:am2:q11": {
+   "field": "14",
+   "topic": "コミュニケーション計画項目"
+  },
+  "ipa:2025r07a:pm:am2:q12": {
+   "field": "14",
+   "topic": "コミュニケーション計画"
+  },
+  "ipa:2025r07a:pm:am2:q13": {
+   "field": "13",
+   "topic": "INVESTとユーザーストーリー"
+  },
+  "ipa:2025r07a:pm:am2:q14": {
+   "field": "12",
+   "topic": "妥当性確認プロセス"
+  },
+  "ipa:2025r07a:pm:am2:q15": {
+   "field": "13",
+   "topic": "スプリントバックログ変更"
+  },
+  "ipa:2025r07a:pm:am2:q16": {
+   "field": "13",
+   "topic": "プロセスアセスメント"
+  },
+  "ipa:2025r07a:pm:am2:q17": {
+   "field": "12",
+   "topic": "バグ追跡管理"
+  },
+  "ipa:2025r07a:pm:am2:q18": {
+   "field": "15",
+   "topic": "逓減課金方式"
+  },
+  "ipa:2025r07a:pm:am2:q19": {
+   "field": "15",
+   "topic": "チケット管理OSS"
+  },
+  "ipa:2025r07a:pm:am2:q20": {
+   "field": "18",
+   "topic": "非機能要件"
+  },
+  "ipa:2025r07a:pm:am2:q21": {
+   "field": "23",
+   "topic": "下請代金の支払期日"
+  },
+  "ipa:2025r07a:pm:am2:q22": {
+   "field": "23",
+   "topic": "公益通報制度"
+  },
+  "ipa:2025r07a:pm:am2:q23": {
+   "field": "11",
+   "topic": "多要素認証疲労攻撃"
+  },
+  "ipa:2025r07a:pm:am2:q24": {
+   "field": "22",
+   "topic": "オペレーショナルリスク"
+  },
+  "ipa:2025r07a:pm:am2:q25": {
+   "field": "11",
+   "topic": "証拠の揮発性順序"
+  },
+  "ipa:2024r06a:pm:am2:q01": {
+   "field": "14",
+   "topic": "プロジェクトマネジメント計画書"
+  },
+  "ipa:2024r06a:pm:am2:q02": {
+   "field": "14",
+   "topic": "RACIチャート"
+  },
+  "ipa:2024r06a:pm:am2:q03": {
+   "field": "14",
+   "topic": "プロジェクト組織の定義"
+  },
+  "ipa:2024r06a:pm:am2:q04": {
+   "field": "14",
+   "topic": "残作業効率指数"
+  },
+  "ipa:2024r06a:pm:am2:q05": {
+   "field": "14",
+   "topic": "クリティカルパスと作業余裕"
+  },
+  "ipa:2024r06a:pm:am2:q06": {
+   "field": "14",
+   "topic": "資源制約付き日程計画"
+  },
+  "ipa:2024r06a:pm:am2:q07": {
+   "field": "13",
+   "topic": "アジャイルのベロシティ"
+  },
+  "ipa:2024r06a:pm:am2:q08": {
+   "field": "14",
+   "topic": "EVMのコスト効率"
+  },
+  "ipa:2024r06a:pm:am2:q09": {
+   "field": "14",
+   "topic": "ソフトウェア生産性"
+  },
+  "ipa:2024r06a:pm:am2:q10": {
+   "field": "14",
+   "topic": "工程別生産性の合成"
+  },
+  "ipa:2024r06a:pm:am2:q11": {
+   "field": "14",
+   "topic": "プロジェクトリスク対応"
+  },
+  "ipa:2024r06a:pm:am2:q12": {
+   "field": "14",
+   "topic": "PCレンタル費用の算定"
+  },
+  "ipa:2024r06a:pm:am2:q13": {
+   "field": "12",
+   "topic": "GoFデザインパターン"
+  },
+  "ipa:2024r06a:pm:am2:q14": {
+   "field": "12",
+   "topic": "移行リハーサル"
+  },
+  "ipa:2024r06a:pm:am2:q15": {
+   "field": "13",
+   "topic": "CMMI成熟度レベル"
+  },
+  "ipa:2024r06a:pm:am2:q16": {
+   "field": "13",
+   "topic": "INVESTの独立性と適切な大きさ"
+  },
+  "ipa:2024r06a:pm:am2:q17": {
+   "field": "13",
+   "topic": "アジャイル宣言の価値"
+  },
+  "ipa:2024r06a:pm:am2:q18": {
+   "field": "15",
+   "topic": "サービスマネジメントシステム要求事項"
+  },
+  "ipa:2024r06a:pm:am2:q19": {
+   "field": "09",
+   "topic": "フルバックアップ間隔と復旧"
+  },
+  "ipa:2024r06a:pm:am2:q20": {
+   "field": "18",
+   "topic": "実費償還契約"
+  },
+  "ipa:2024r06a:pm:am2:q21": {
+   "field": "23",
+   "topic": "AI開発契約の責任分担"
+  },
+  "ipa:2024r06a:pm:am2:q22": {
+   "field": "22",
+   "topic": "集団思考の自己検閲"
+  },
+  "ipa:2024r06a:pm:am2:q23": {
+   "field": "11",
+   "topic": "SAMLによる認証・認可情報交換"
+  },
+  "ipa:2024r06a:pm:am2:q24": {
+   "field": "11",
+   "topic": "インシデントハンドリング"
+  },
+  "ipa:2024r06a:pm:am2:q25": {
+   "field": "11",
+   "topic": "脆弱性修正プログラムの適用"
+  },
+  "ipa:2023r05a:pm:am2:q01": {
+   "field": "13",
+   "topic": "アジャイル宣言の原則"
+  },
+  "ipa:2023r05a:pm:am2:q02": {
+   "field": "14",
+   "topic": "プロジェクト全体計画"
+  },
+  "ipa:2023r05a:pm:am2:q03": {
+   "field": "14",
+   "topic": "計画プロセス群"
+  },
+  "ipa:2023r05a:pm:am2:q04": {
+   "field": "14",
+   "topic": "ステークホルダ分析"
+  },
+  "ipa:2023r05a:pm:am2:q05": {
+   "field": "14",
+   "topic": "完成時総コスト見積り"
+  },
+  "ipa:2023r05a:pm:am2:q06": {
+   "field": "14",
+   "topic": "クリティカルチェーン法"
+  },
+  "ipa:2023r05a:pm:am2:q07": {
+   "field": "14",
+   "topic": "資源制約スケジューリング"
+  },
+  "ipa:2023r05a:pm:am2:q08": {
+   "field": "14",
+   "topic": "クリティカルチェーン法"
+  },
+  "ipa:2023r05a:pm:am2:q09": {
+   "field": "14",
+   "topic": "チーム規模と工数"
+  },
+  "ipa:2023r05a:pm:am2:q10": {
+   "field": "12",
+   "topic": "ファンクションポイント法"
+  },
+  "ipa:2023r05a:pm:am2:q11": {
+   "field": "14",
+   "topic": "期待金額価値"
+  },
+  "ipa:2023r05a:pm:am2:q12": {
+   "field": "14",
+   "topic": "リスクの特定と評価"
+  },
+  "ipa:2023r05a:pm:am2:q13": {
+   "field": "12",
+   "topic": "レビュー技法"
+  },
+  "ipa:2023r05a:pm:am2:q14": {
+   "field": "12",
+   "topic": "汎化"
+  },
+  "ipa:2023r05a:pm:am2:q15": {
+   "field": "13",
+   "topic": "スクラムのルール"
+  },
+  "ipa:2023r05a:pm:am2:q16": {
+   "field": "12",
+   "topic": "テクニカルプロセス"
+  },
+  "ipa:2023r05a:pm:am2:q17": {
+   "field": "23",
+   "topic": "委託開発成果物の著作権"
+  },
+  "ipa:2023r05a:pm:am2:q18": {
+   "field": "17",
+   "topic": "総所有費用"
+  },
+  "ipa:2023r05a:pm:am2:q19": {
+   "field": "15",
+   "topic": "内部監査"
+  },
+  "ipa:2023r05a:pm:am2:q20": {
+   "field": "12",
+   "topic": "要件の検証可能性"
+  },
+  "ipa:2023r05a:pm:am2:q21": {
+   "field": "23",
+   "topic": "送信防止措置"
+  },
+  "ipa:2023r05a:pm:am2:q22": {
+   "field": "23",
+   "topic": "36協定"
+  },
+  "ipa:2023r05a:pm:am2:q23": {
+   "field": "11",
+   "topic": "ISO/IEC 15408"
+  },
+  "ipa:2023r05a:pm:am2:q24": {
+   "field": "11",
+   "topic": "デジタルフォレンジックス"
+  },
+  "ipa:2023r05a:pm:am2:q25": {
+   "field": "11",
+   "topic": "ファジング"
+  },
+  "ipa:2022r04a:pm:am2:q01": {
+   "field": "14",
+   "topic": "プロセス群の相互作用"
+  },
+  "ipa:2022r04a:pm:am2:q02": {
+   "field": "14",
+   "topic": "プロジェクト憲章"
+  },
+  "ipa:2022r04a:pm:am2:q03": {
+   "field": "14",
+   "topic": "WBSと管理プロセス"
+  },
+  "ipa:2022r04a:pm:am2:q04": {
+   "field": "14",
+   "topic": "RACIチャート"
+  },
+  "ipa:2022r04a:pm:am2:q05": {
+   "field": "14",
+   "topic": "タックマンモデル"
+  },
+  "ipa:2022r04a:pm:am2:q06": {
+   "field": "14",
+   "topic": "資源の管理"
+  },
+  "ipa:2022r04a:pm:am2:q07": {
+   "field": "14",
+   "topic": "EVMの進捗評価"
+  },
+  "ipa:2022r04a:pm:am2:q08": {
+   "field": "14",
+   "topic": "WBSの目的"
+  },
+  "ipa:2022r04a:pm:am2:q09": {
+   "field": "14",
+   "topic": "アローダイアグラム"
+  },
+  "ipa:2022r04a:pm:am2:q10": {
+   "field": "14",
+   "topic": "COCOMO生産性"
+  },
+  "ipa:2022r04a:pm:am2:q11": {
+   "field": "14",
+   "topic": "工程別生産性"
+  },
+  "ipa:2022r04a:pm:am2:q12": {
+   "field": "14",
+   "topic": "期待金額価値"
+  },
+  "ipa:2022r04a:pm:am2:q13": {
+   "field": "12",
+   "topic": "レビュー品質指標"
+  },
+  "ipa:2022r04a:pm:am2:q14": {
+   "field": "12",
+   "topic": "品質副特性"
+  },
+  "ipa:2022r04a:pm:am2:q15": {
+   "field": "13",
+   "topic": "アジャイル宣言の価値"
+  },
+  "ipa:2022r04a:pm:am2:q16": {
+   "field": "13",
+   "topic": "XPプラクティス"
+  },
+  "ipa:2022r04a:pm:am2:q17": {
+   "field": "13",
+   "topic": "ユースケース駆動開発"
+  },
+  "ipa:2022r04a:pm:am2:q18": {
+   "field": "17",
+   "topic": "投資利益率"
+  },
+  "ipa:2022r04a:pm:am2:q19": {
+   "field": "04",
+   "topic": "ウォームスタンバイ"
+  },
+  "ipa:2022r04a:pm:am2:q20": {
+   "field": "23",
+   "topic": "契約と追加費用負担"
+  },
+  "ipa:2022r04a:pm:am2:q21": {
+   "field": "23",
+   "topic": "RoHS指令"
+  },
+  "ipa:2022r04a:pm:am2:q22": {
+   "field": "21",
+   "topic": "SDGs"
+  },
+  "ipa:2022r04a:pm:am2:q23": {
+   "field": "11",
+   "topic": "証明書失効リスト"
+  },
+  "ipa:2022r04a:pm:am2:q24": {
+   "field": "11",
+   "topic": "シングルサインオン"
+  },
+  "ipa:2022r04a:pm:am2:q25": {
+   "field": "11",
+   "topic": "レッドチーム"
+  },
+  "ipa:2021r03a:pm:am2:q01": {
+   "field": "14",
+   "topic": "PMOの役割"
+  },
+  "ipa:2021r03a:pm:am2:q02": {
+   "field": "14",
+   "topic": "RACIの説明責任"
+  },
+  "ipa:2021r03a:pm:am2:q03": {
+   "field": "14",
+   "topic": "組織のプロセス資産"
+  },
+  "ipa:2021r03a:pm:am2:q04": {
+   "field": "14",
+   "topic": "クリティカルパス所要日数"
+  },
+  "ipa:2021r03a:pm:am2:q05": {
+   "field": "14",
+   "topic": "ガントチャート"
+  },
+  "ipa:2021r03a:pm:am2:q06": {
+   "field": "14",
+   "topic": "クラッシング"
+  },
+  "ipa:2021r03a:pm:am2:q07": {
+   "field": "14",
+   "topic": "クリティカルチェーン法"
+  },
+  "ipa:2021r03a:pm:am2:q08": {
+   "field": "14",
+   "topic": "要員減少時の人件費"
+  },
+  "ipa:2021r03a:pm:am2:q09": {
+   "field": "14",
+   "topic": "COSMIC法"
+  },
+  "ipa:2021r03a:pm:am2:q10": {
+   "field": "14",
+   "topic": "リスク特定・評価のプロセス群"
+  },
+  "ipa:2021r03a:pm:am2:q11": {
+   "field": "14",
+   "topic": "トルネード図"
+  },
+  "ipa:2021r03a:pm:am2:q12": {
+   "field": "14",
+   "topic": "傾向分析"
+  },
+  "ipa:2021r03a:pm:am2:q13": {
+   "field": "14",
+   "topic": "PCレンタル費用"
+  },
+  "ipa:2021r03a:pm:am2:q14": {
+   "field": "14",
+   "topic": "コミュニケーション管理"
+  },
+  "ipa:2021r03a:pm:am2:q15": {
+   "field": "12",
+   "topic": "ロバストネス分析"
+  },
+  "ipa:2021r03a:pm:am2:q16": {
+   "field": "13",
+   "topic": "リーンソフトウェア開発"
+  },
+  "ipa:2021r03a:pm:am2:q17": {
+   "field": "02",
+   "topic": "マッシュアップ"
+  },
+  "ipa:2021r03a:pm:am2:q18": {
+   "field": "17",
+   "topic": "重み付き総合評価"
+  },
+  "ipa:2021r03a:pm:am2:q19": {
+   "field": "04",
+   "topic": "フェールソフト"
+  },
+  "ipa:2021r03a:pm:am2:q20": {
+   "field": "07",
+   "topic": "UXデザイン"
+  },
+  "ipa:2021r03a:pm:am2:q21": {
+   "field": "23",
+   "topic": "秘密保持と就業規則"
+  },
+  "ipa:2021r03a:pm:am2:q22": {
+   "field": "23",
+   "topic": "ホイッスルブローイング"
+  },
+  "ipa:2021r03a:pm:am2:q23": {
+   "field": "11",
+   "topic": "共通鍵暗号"
+  },
+  "ipa:2021r03a:pm:am2:q24": {
+   "field": "11",
+   "topic": "テンペスト攻撃"
+  },
+  "ipa:2021r03a:pm:am2:q25": {
+   "field": "10",
+   "topic": "DNSSEC"
+  },
+  "ipa:2020r02o:pm:am2:q01": {
+   "field": "14",
+   "topic": "変更要求とプロセス群"
+  },
+  "ipa:2020r02o:pm:am2:q02": {
+   "field": "14",
+   "topic": "プロジェクト作業の管理"
+  },
+  "ipa:2020r02o:pm:am2:q03": {
+   "field": "14",
+   "topic": "プロジェクト憲章"
+  },
+  "ipa:2020r02o:pm:am2:q04": {
+   "field": "14",
+   "topic": "RACIの役割"
+  },
+  "ipa:2020r02o:pm:am2:q05": {
+   "field": "14",
+   "topic": "EVMの差異分析"
+  },
+  "ipa:2020r02o:pm:am2:q06": {
+   "field": "14",
+   "topic": "ガントチャート"
+  },
+  "ipa:2020r02o:pm:am2:q07": {
+   "field": "14",
+   "topic": "クリティカルパス計算"
+  },
+  "ipa:2020r02o:pm:am2:q08": {
+   "field": "14",
+   "topic": "資源平準化"
+  },
+  "ipa:2020r02o:pm:am2:q09": {
+   "field": "14",
+   "topic": "COCOMO工数見積り"
+  },
+  "ipa:2020r02o:pm:am2:q10": {
+   "field": "14",
+   "topic": "EMVとデシジョンツリー"
+  },
+  "ipa:2020r02o:pm:am2:q11": {
+   "field": "14",
+   "topic": "好機への強化戦略"
+  },
+  "ipa:2020r02o:pm:am2:q12": {
+   "field": "12",
+   "topic": "保守性の品質指標"
+  },
+  "ipa:2020r02o:pm:am2:q13": {
+   "field": "14",
+   "topic": "インセンティブフィー契約"
+  },
+  "ipa:2020r02o:pm:am2:q14": {
+   "field": "14",
+   "topic": "コミュニケーション計画"
+  },
+  "ipa:2020r02o:pm:am2:q15": {
+   "field": "12",
+   "topic": "カークパトリック評価"
+  },
+  "ipa:2020r02o:pm:am2:q16": {
+   "field": "12",
+   "topic": "SOAの疎結合設計"
+  },
+  "ipa:2020r02o:pm:am2:q17": {
+   "field": "12",
+   "topic": "ユースケース駆動開発"
+  },
+  "ipa:2020r02o:pm:am2:q18": {
+   "field": "09",
+   "topic": "DAの論理データ設計"
+  },
+  "ipa:2020r02o:pm:am2:q19": {
+   "field": "15",
+   "topic": "伝熱負荷の軽減"
+  },
+  "ipa:2020r02o:pm:am2:q20": {
+   "field": "17",
+   "topic": "デザイン思考"
+  },
+  "ipa:2020r02o:pm:am2:q21": {
+   "field": "23",
+   "topic": "個人情報の定義"
+  },
+  "ipa:2020r02o:pm:am2:q22": {
+   "field": "23",
+   "topic": "派遣労働の就業条件"
+  },
+  "ipa:2020r02o:pm:am2:q23": {
+   "field": "11",
+   "topic": "シングルサインオン方式"
+  },
+  "ipa:2020r02o:pm:am2:q24": {
+   "field": "11",
+   "topic": "CVSSの特徴"
+  },
+  "ipa:2020r02o:pm:am2:q25": {
+   "field": "11",
+   "topic": "ファジング"
+  },
+  "ipa:2019h31h:pm:am2:q01": {
+   "field": "14",
+   "topic": "PMOの役割"
+  },
+  "ipa:2019h31h:pm:am2:q02": {
+   "field": "14",
+   "topic": "RACIの説明責任"
+  },
+  "ipa:2019h31h:pm:am2:q03": {
+   "field": "14",
+   "topic": "ガントチャート"
+  },
+  "ipa:2019h31h:pm:am2:q04": {
+   "field": "14",
+   "topic": "クリティカルチェーン法"
+  },
+  "ipa:2019h31h:pm:am2:q05": {
+   "field": "14",
+   "topic": "リスク対応"
+  },
+  "ipa:2019h31h:pm:am2:q06": {
+   "field": "14",
+   "topic": "重み付けマイルストーン法"
+  },
+  "ipa:2019h31h:pm:am2:q07": {
+   "field": "14",
+   "topic": "ステークホルダー対応"
+  },
+  "ipa:2019h31h:pm:am2:q08": {
+   "field": "14",
+   "topic": "要員生産性と工数"
+  },
+  "ipa:2019h31h:pm:am2:q09": {
+   "field": "14",
+   "topic": "工程別生産性の合成"
+  },
+  "ipa:2019h31h:pm:am2:q10": {
+   "field": "14",
+   "topic": "トルネード図"
+  },
+  "ipa:2019h31h:pm:am2:q11": {
+   "field": "14",
+   "topic": "傾向分析"
+  },
+  "ipa:2019h31h:pm:am2:q12": {
+   "field": "14",
+   "topic": "WBSのワークパッケージ"
+  },
+  "ipa:2019h31h:pm:am2:q13": {
+   "field": "14",
+   "topic": "PCレンタル費用"
+  },
+  "ipa:2019h31h:pm:am2:q14": {
+   "field": "14",
+   "topic": "報告情報の内容と詳細度"
+  },
+  "ipa:2019h31h:pm:am2:q15": {
+   "field": "12",
+   "topic": "プロジェクトスコープ記述書"
+  },
+  "ipa:2019h31h:pm:am2:q16": {
+   "field": "12",
+   "topic": "ペアワイズ法"
+  },
+  "ipa:2019h31h:pm:am2:q17": {
+   "field": "02",
+   "topic": "マッシュアップ"
+  },
+  "ipa:2019h31h:pm:am2:q18": {
+   "field": "23",
+   "topic": "請負ソフトの著作権帰属"
+  },
+  "ipa:2019h31h:pm:am2:q19": {
+   "field": "15",
+   "topic": "事業関係マネージャの責任"
+  },
+  "ipa:2019h31h:pm:am2:q20": {
+   "field": "09",
+   "topic": "フルバックアップ間隔と復旧"
+  },
+  "ipa:2019h31h:pm:am2:q21": {
+   "field": "18",
+   "topic": "RFI"
+  },
+  "ipa:2019h31h:pm:am2:q22": {
+   "field": "23",
+   "topic": "下請法の支払期日"
+  },
+  "ipa:2019h31h:pm:am2:q23": {
+   "field": "22",
+   "topic": "集団思考"
+  },
+  "ipa:2019h31h:pm:am2:q24": {
+   "field": "11",
+   "topic": "AESの鍵長"
+  },
+  "ipa:2019h31h:pm:am2:q25": {
+   "field": "10",
+   "topic": "DNSSEC"
+  },
+  "ipa:2018h30h:pm:am2:q01": {
+   "field": "14",
+   "topic": "変更要求とプロセス群"
+  },
+  "ipa:2018h30h:pm:am2:q02": {
+   "field": "14",
+   "topic": "プロジェクト憲章"
+  },
+  "ipa:2018h30h:pm:am2:q03": {
+   "field": "14",
+   "topic": "構成管理"
+  },
+  "ipa:2018h30h:pm:am2:q04": {
+   "field": "14",
+   "topic": "RACIチャート"
+  },
+  "ipa:2018h30h:pm:am2:q05": {
+   "field": "14",
+   "topic": "資源のコントロール"
+  },
+  "ipa:2018h30h:pm:am2:q06": {
+   "field": "14",
+   "topic": "ファストトラッキング"
+  },
+  "ipa:2018h30h:pm:am2:q07": {
+   "field": "14",
+   "topic": "作業配分モデル"
+  },
+  "ipa:2018h30h:pm:am2:q08": {
+   "field": "14",
+   "topic": "COCOMO生産性"
+  },
+  "ipa:2018h30h:pm:am2:q09": {
+   "field": "14",
+   "topic": "期待金額価値"
+  },
+  "ipa:2018h30h:pm:am2:q10": {
+   "field": "14",
+   "topic": "リスク対応戦略"
+  },
+  "ipa:2018h30h:pm:am2:q11": {
+   "field": "14",
+   "topic": "発生確率・影響度"
+  },
+  "ipa:2018h30h:pm:am2:q12": {
+   "field": "01",
+   "topic": "利用時の満足性"
+  },
+  "ipa:2018h30h:pm:am2:q13": {
+   "field": "14",
+   "topic": "パレート図"
+  },
+  "ipa:2018h30h:pm:am2:q14": {
+   "field": "12",
+   "topic": "品質尺度"
+  },
+  "ipa:2018h30h:pm:am2:q15": {
+   "field": "14",
+   "topic": "調達作業範囲記述書"
+  },
+  "ipa:2018h30h:pm:am2:q16": {
+   "field": "12",
+   "topic": "システム適格性確認"
+  },
+  "ipa:2018h30h:pm:am2:q17": {
+   "field": "13",
+   "topic": "テスト駆動開発"
+  },
+  "ipa:2018h30h:pm:am2:q18": {
+   "field": "13",
+   "topic": "リーンソフトウェア開発"
+  },
+  "ipa:2018h30h:pm:am2:q19": {
+   "field": "15",
+   "topic": "イベント管理"
+  },
+  "ipa:2018h30h:pm:am2:q20": {
+   "field": "15",
+   "topic": "サービス監査"
+  },
+  "ipa:2018h30h:pm:am2:q21": {
+   "field": "11",
+   "topic": "委託先のセキュリティ管理"
+  },
+  "ipa:2018h30h:pm:am2:q22": {
+   "field": "23",
+   "topic": "就業規則の周知"
+  },
+  "ipa:2018h30h:pm:am2:q23": {
+   "field": "23",
+   "topic": "RoHS指令"
+  },
+  "ipa:2018h30h:pm:am2:q24": {
+   "field": "11",
+   "topic": "公開鍵暗号の鍵数"
+  },
+  "ipa:2018h30h:pm:am2:q25": {
+   "field": "11",
+   "topic": "テンペスト攻撃"
+  },
+  "ipa:2017h29h:pm:am2:q01": {
+   "field": "14",
+   "topic": "クリティカルチェーン法"
+  },
+  "ipa:2017h29h:pm:am2:q02": {
+   "field": "14",
+   "topic": "組織のプロセス資産"
+  },
+  "ipa:2017h29h:pm:am2:q03": {
+   "field": "14",
+   "topic": "是正処置"
+  },
+  "ipa:2017h29h:pm:am2:q04": {
+   "field": "14",
+   "topic": "ローリングウェーブ計画法"
+  },
+  "ipa:2017h29h:pm:am2:q05": {
+   "field": "14",
+   "topic": "ワークパッケージ"
+  },
+  "ipa:2017h29h:pm:am2:q06": {
+   "field": "14",
+   "topic": "RACIチャート"
+  },
+  "ipa:2017h29h:pm:am2:q07": {
+   "field": "14",
+   "topic": "タックマンモデル"
+  },
+  "ipa:2017h29h:pm:am2:q08": {
+   "field": "14",
+   "topic": "ガントチャート"
+  },
+  "ipa:2017h29h:pm:am2:q09": {
+   "field": "14",
+   "topic": "クラッシング"
+  },
+  "ipa:2017h29h:pm:am2:q10": {
+   "field": "14",
+   "topic": "資源制約付き日程計画"
+  },
+  "ipa:2017h29h:pm:am2:q11": {
+   "field": "13",
+   "topic": "ベロシティ"
+  },
+  "ipa:2017h29h:pm:am2:q12": {
+   "field": "14",
+   "topic": "CPIとコスト管理"
+  },
+  "ipa:2017h29h:pm:am2:q13": {
+   "field": "14",
+   "topic": "ファンクションポイント法"
+  },
+  "ipa:2017h29h:pm:am2:q14": {
+   "field": "22",
+   "topic": "全体生産性の算出"
+  },
+  "ipa:2017h29h:pm:am2:q15": {
+   "field": "14",
+   "topic": "PCレンタル費用の最小化"
+  },
+  "ipa:2017h29h:pm:am2:q16": {
+   "field": "22",
+   "topic": "品質管理の費用対効果"
+  },
+  "ipa:2017h29h:pm:am2:q17": {
+   "field": "02",
+   "topic": "マッシュアップ"
+  },
+  "ipa:2017h29h:pm:am2:q18": {
+   "field": "13",
+   "topic": "リファクタリング"
+  },
+  "ipa:2017h29h:pm:am2:q19": {
+   "field": "09",
+   "topic": "バックアップと復旧"
+  },
+  "ipa:2017h29h:pm:am2:q20": {
+   "field": "09",
+   "topic": "データ管理者の役割"
+  },
+  "ipa:2017h29h:pm:am2:q21": {
+   "field": "18",
+   "topic": "委託契約の形態"
+  },
+  "ipa:2017h29h:pm:am2:q22": {
+   "field": "23",
+   "topic": "36協定"
+  },
+  "ipa:2017h29h:pm:am2:q23": {
+   "field": "23",
+   "topic": "派遣先責任者"
+  },
+  "ipa:2017h29h:pm:am2:q24": {
+   "field": "11",
+   "topic": "CSIRT"
+  },
+  "ipa:2017h29h:pm:am2:q25": {
+   "field": "11",
+   "topic": "ペネトレーションテスト"
+  },
+  "ipa:2016h28h:pm:am2:q01": {
+   "field": "13",
+   "topic": "SPAプロセス能力評価"
+  },
+  "ipa:2016h28h:pm:am2:q02": {
+   "field": "14",
+   "topic": "PMBOK共通インプット"
+  },
+  "ipa:2016h28h:pm:am2:q03": {
+   "field": "14",
+   "topic": "プロジェクト特性"
+  },
+  "ipa:2016h28h:pm:am2:q04": {
+   "field": "14",
+   "topic": "プロジェクト憲章"
+  },
+  "ipa:2016h28h:pm:am2:q05": {
+   "field": "14",
+   "topic": "スコープコントロール"
+  },
+  "ipa:2016h28h:pm:am2:q06": {
+   "field": "14",
+   "topic": "RACIチャート"
+  },
+  "ipa:2016h28h:pm:am2:q07": {
+   "field": "14",
+   "topic": "資源カレンダー"
+  },
+  "ipa:2016h28h:pm:am2:q08": {
+   "field": "14",
+   "topic": "EVMの予測"
+  },
+  "ipa:2016h28h:pm:am2:q09": {
+   "field": "14",
+   "topic": "傾向分析"
+  },
+  "ipa:2016h28h:pm:am2:q10": {
+   "field": "14",
+   "topic": "チーム工数見積り"
+  },
+  "ipa:2016h28h:pm:am2:q11": {
+   "field": "14",
+   "topic": "COCOMO生産性"
+  },
+  "ipa:2016h28h:pm:am2:q12": {
+   "field": "14",
+   "topic": "期待金額価値"
+  },
+  "ipa:2016h28h:pm:am2:q13": {
+   "field": "14",
+   "topic": "デルファイ法"
+  },
+  "ipa:2016h28h:pm:am2:q14": {
+   "field": "14",
+   "topic": "定性的リスク分析"
+  },
+  "ipa:2016h28h:pm:am2:q15": {
+   "field": "14",
+   "topic": "リスク対応戦略"
+  },
+  "ipa:2016h28h:pm:am2:q16": {
+   "field": "12",
+   "topic": "ソフトウェア結合"
+  },
+  "ipa:2016h28h:pm:am2:q17": {
+   "field": "04",
+   "topic": "フェールセーフ"
+  },
+  "ipa:2016h28h:pm:am2:q18": {
+   "field": "13",
+   "topic": "CMMIプロセス改善"
+  },
+  "ipa:2016h28h:pm:am2:q19": {
+   "field": "13",
+   "topic": "ペアプログラミング"
+  },
+  "ipa:2016h28h:pm:am2:q20": {
+   "field": "15",
+   "topic": "サービストランジション"
+  },
+  "ipa:2016h28h:pm:am2:q21": {
+   "field": "04",
+   "topic": "フェールソフト"
+  },
+  "ipa:2016h28h:pm:am2:q22": {
+   "field": "17",
+   "topic": "ROI"
+  },
+  "ipa:2016h28h:pm:am2:q23": {
+   "field": "23",
+   "topic": "就業規則の周知義務"
+  },
+  "ipa:2016h28h:pm:am2:q24": {
+   "field": "17",
+   "topic": "シャドーIT"
+  },
+  "ipa:2016h28h:pm:am2:q25": {
+   "field": "10",
+   "topic": "DNSSEC"
+  }
+ }
+}

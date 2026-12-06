@@ -2,62 +2,66 @@
  "raw": {
   "ipa:2025r07h:st:am2:q01": {
    "candidates": [
+    "22",
     "01",
-    "22"
+    "02"
    ],
-   "topic": "回帰分析による確率推定手法",
-   "method": "topic-v2"
+   "topic": "ロジスティック回帰",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q02": {
    "candidates": [
+    "22",
     "17",
-    "12",
-    "21"
+    "14"
    ],
-   "topic": "業務改善フレームワーク ECRS",
-   "method": "topic-v2"
+   "topic": "ECRSの排除",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q03": {
    "candidates": [
-    "01"
+    "01",
+    "19",
+    "21"
    ],
-   "topic": "購買履歴から購入可能性を予測する手法",
-   "method": "topic-v2"
+   "topic": "決定木分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q04": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "14",
+    "22"
    ],
-   "topic": "DCF 法による投資評価と金銭的価値",
-   "method": "topic-v2"
+   "topic": "DCF法",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q05": {
    "candidates": [
-    "18",
-    "14"
+    "21",
+    "17",
+    "18"
    ],
-   "topic": "システム調達における役割分担と契約",
-   "method": "topic-v2"
+   "topic": "ODMの役割分担",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q06": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "22"
    ],
-   "topic": "バリューチェーン分析の分類",
-   "method": "topic-v2"
+   "topic": "バリューチェーン",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q07": {
    "candidates": [
-    "17",
     "19",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "コンテンツマーケティングの定義と手法",
-   "method": "topic-v2"
+   "topic": "コンテンツマーケティング",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q08": {
    "candidates": [
@@ -65,152 +69,152 @@
     "17",
     "18"
    ],
-   "topic": "マーケティング戦略の策定プロセス",
-   "method": "topic-v2"
+   "topic": "マーケティング戦略策定",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q09": {
    "candidates": [
-    "01",
     "19",
-    "22"
+    "22",
+    "01"
    ],
-   "topic": "需要の価格弾力性に関する知識",
-   "method": "topic-v2"
+   "topic": "需要の価格弾力性",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q10": {
    "candidates": [
     "19",
-    "18",
-    "21"
+    "22",
+    "07"
    ],
-   "topic": "購買行動モデルと意思決定プロセス",
-   "method": "topic-v2"
+   "topic": "不協和低減型購買行動",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q11": {
    "candidates": [
-    "17",
     "19",
-    "20"
+    "17",
+    "22"
    ],
-   "topic": "学習と成長の視点（戦略マップ）",
-   "method": "topic-v2"
+   "topic": "学習と成長の視点",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q12": {
    "candidates": [
-    "17",
     "21",
-    "19"
+    "19",
+    "17"
    ],
-   "topic": "マルチサイドプラットフォームのビジネスモデル",
-   "method": "topic-v2"
+   "topic": "マルチサイドプラットフォーム",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q13": {
    "candidates": [
-    "21",
     "19",
-    "18"
+    "21",
+    "15"
    ],
-   "topic": "サプライチェーンとマーケティングの統合計画",
-   "method": "topic-v2"
+   "topic": "S&OP",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q14": {
    "candidates": [
     "20",
-    "17",
-    "21"
+    "13",
+    "17"
    ],
-   "topic": "技術経営における魔の川に関する知識",
-   "method": "topic-v2"
+   "topic": "魔の川",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q15": {
    "candidates": [
-    "17",
-    "18",
-    "19"
+    "15",
+    "21",
+    "06"
    ],
-   "topic": "エネルギーレビューの特定活動",
-   "method": "topic-v2"
+   "topic": "エネルギーレビュー",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q16": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "21",
+    "20",
+    "19"
    ],
-   "topic": "機能定義手法の誤読（6σなど）",
-   "method": "topic-v2"
+   "topic": "ティアダウン",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q17": {
    "candidates": [
-    "06",
     "21",
-    "12"
+    "17",
+    "04"
    ],
-   "topic": "サイバーフィジカルシステム（CPS）",
-   "method": "topic-v2"
+   "topic": "サイバーフィジカルシステム",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q18": {
    "candidates": [
-    "19",
+    "22",
     "17",
-    "18"
+    "13"
    ],
-   "topic": "変革型リーダーシップの機能",
-   "method": "topic-v2"
+   "topic": "変革型リーダーシップ",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q19": {
    "candidates": [
     "22",
     "17",
-    "18"
+    "19"
    ],
-   "topic": "キャッシュフロー計算書の投資活動",
-   "method": "topic-v2"
+   "topic": "投資活動CF",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q20": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "19",
+    "17"
    ],
-   "topic": "財務状態と純資産の定義",
-   "method": "topic-v2"
+   "topic": "債務超過",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q21": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "19",
+    "01"
    ],
-   "topic": "損益計算書から算出する営業利益",
-   "method": "topic-v2"
+   "topic": "営業利益",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q22": {
    "candidates": [
     "23",
-    "18",
-    "21"
+    "13",
+    "11"
    ],
-   "topic": "フェアユースと著作権の制限",
-   "method": "topic-v2"
+   "topic": "フェアユース",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q23": {
    "candidates": [
-    "03",
+    "11",
     "05",
-    "02"
+    "12"
    ],
-   "topic": "共有リソース同時アクセスによる問題",
-   "method": "topic-v2"
+   "topic": "レースコンディション",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q24": {
    "candidates": [
     "11",
-    "16",
+    "15",
     "12"
    ],
-   "topic": "CSIRT の機能とサービス対象の組み合わせ",
-   "method": "topic-v2"
+   "topic": "ベンダーCSIRT",
+   "method": "luna-batch-v1"
   },
   "ipa:2025r07h:st:am2:q25": {
    "candidates": [
@@ -218,71 +222,71 @@
     "16",
     "12"
    ],
-   "topic": "デジタルフォレンジックとセキュリティ対策",
-   "method": "topic-v2"
+   "topic": "デジタルフォレンジックス",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q01": {
    "candidates": [
     "17",
-    "18",
-    "23"
+    "23",
+    "11"
    ],
-   "topic": "国境を越えたデータ流通の促進コンセプト",
-   "method": "topic-v2"
+   "topic": "DFFT",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q02": {
    "candidates": [
-    "16",
+    "21",
     "17",
-    "18"
+    "11"
    ],
-   "topic": "規制対応効率化の技術的取組",
-   "method": "topic-v2"
+   "topic": "レグテック",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q03": {
    "candidates": [
     "21",
     "17",
-    "22"
+    "09"
    ],
-   "topic": "組み込み型金融の事例と関連知識",
-   "method": "topic-v2"
+   "topic": "組み込み型金融",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q04": {
    "candidates": [
+    "19",
     "12",
-    "18",
-    "21"
+    "07"
    ],
-   "topic": "デザイン思考の手法とプロセス",
-   "method": "topic-v2"
+   "topic": "デザイン思考",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q05": {
    "candidates": [
-    "12",
     "18",
-    "16"
+    "12",
+    "13"
    ],
-   "topic": "システム開発の契約形態とフェーズ",
-   "method": "topic-v2"
+   "topic": "モデル取引契約",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q06": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "アンゾフの成長マトリクスと多角化戦略",
-   "method": "topic-v2"
+   "topic": "アンゾフの多角化戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q07": {
    "candidates": [
-    "10",
-    "12",
-    "21"
+    "19",
+    "21",
+    "10"
    ],
-   "topic": "広告取引の仕組みとネットワーク技術",
-   "method": "topic-v2"
+   "topic": "アドエクスチェンジ",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q08": {
    "candidates": [
@@ -290,693 +294,701 @@
     "17",
     "21"
    ],
-   "topic": "顧客生涯価値と信頼関係の構築",
-   "method": "topic-v2"
+   "topic": "コーズリレーテッドマーケティング",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q09": {
    "candidates": [
-    "17",
-    "18",
-    "21"
+    "19",
+    "20",
+    "17"
    ],
-   "topic": "製品ライフサイクルの延長手法",
-   "method": "topic-v2"
+   "topic": "製品ライフサイクル延長",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q10": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "21",
+    "22"
    ],
-   "topic": "顧客生涯価値の算出と考慮点",
-   "method": "topic-v2"
+   "topic": "顧客生涯価値",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q11": {
    "candidates": [
-    "20",
+    "19",
     "17",
     "21"
    ],
-   "topic": "製品開発のレベルとイノベーション戦略",
-   "method": "topic-v2"
+   "topic": "顧客価値階層",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q12": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "22",
+    "13"
    ],
-   "topic": "バランススコアカードの業績評価指標",
-   "method": "topic-v2"
+   "topic": "バランススコアカード",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q13": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "13",
+    "17",
+    "19"
    ],
-   "topic": "SECI モデルの知識創造プロセス",
-   "method": "topic-v2"
+   "topic": "SECIモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q14": {
    "candidates": [
-    "21",
     "17",
-    "18"
+    "21",
+    "10"
    ],
-   "topic": "API 活用によるビジネス事例の分類",
-   "method": "topic-v2"
+   "topic": "APIエコノミー",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q15": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "21",
+    "09"
    ],
-   "topic": "SoE(Engagement)の定義と目的",
-   "method": "topic-v2"
+   "topic": "SoE",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q16": {
    "candidates": [
     "22",
-    "14",
-    "17"
+    "21",
+    "14"
    ],
-   "topic": "生産性指標の定義と計算方法",
-   "method": "topic-v2"
+   "topic": "操業度",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q17": {
    "candidates": [
     "17",
-    "19",
-    "21"
+    "07",
+    "23"
    ],
-   "topic": "フィルターバブルの定義と影響",
-   "method": "topic-v2"
+   "topic": "フィルターバブル",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q18": {
    "candidates": [
     "04",
-    "06",
-    "12"
+    "22",
+    "03"
    ],
-   "topic": "故障率の時間変化（バスタブ曲線）",
-   "method": "topic-v2"
+   "topic": "偶発故障期間",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q19": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "22",
+    "14",
+    "12"
    ],
-   "topic": "親和図の整理・分析手法の特徴",
-   "method": "topic-v2"
+   "topic": "親和図",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q20": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "19",
+    "09"
    ],
-   "topic": "キャッシュフロー計算書の営業活動",
-   "method": "topic-v2"
+   "topic": "営業キャッシュフロー",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q21": {
    "candidates": [
-    "19",
     "22",
+    "19",
     "17"
    ],
-   "topic": "経済的付加価値の算出方法",
-   "method": "topic-v2"
+   "topic": "EVA",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q22": {
    "candidates": [
     "23",
-    "12",
-    "05"
+    "11",
+    "01"
    ],
-   "topic": "AI 学習データ利用の著作権法上の制限",
-   "method": "topic-v2"
+   "topic": "AI学習と著作権",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q23": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "OCSP による証明書有効性確認",
-   "method": "topic-v2"
+   "topic": "OCSP証明書失効確認",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q24": {
    "candidates": [
     "11",
-    "06",
-    "05"
+    "05",
+    "10"
    ],
-   "topic": "メモリ上のファイルレスマルウェア攻撃",
-   "method": "topic-v2"
+   "topic": "ファイルレス攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2024r06h:st:am2:q25": {
    "candidates": [
     "11",
     "16",
-    "17"
+    "15"
    ],
-   "topic": "政府情報システムセキュリティ評価制度",
-   "method": "topic-v2"
+   "topic": "ISMAP管理基準",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q01": {
    "candidates": [
+    "19",
     "21",
-    "18",
-    "19"
+    "17"
    ],
-   "topic": "SCM の実行プロセスと自社ソース",
-   "method": "topic-v2"
+   "topic": "SCORのSourceプロセス",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q02": {
    "candidates": [
-    "04",
-    "12",
-    "17"
+    "17",
+    "15",
+    "04"
    ],
-   "topic": "クラウドサービスのプロビジョニング",
-   "method": "topic-v2"
+   "topic": "プロビジョニング",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q03": {
    "candidates": [
     "01",
-    "22"
+    "22",
+    "19"
    ],
-   "topic": "回帰分析による確率推定手法",
-   "method": "topic-v2"
+   "topic": "ロジスティック回帰分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q04": {
    "candidates": [
-    "22",
+    "19",
     "17",
-    "14"
+    "22"
    ],
-   "topic": "投資効果評価（NPV）とキャッシュフロー",
-   "method": "topic-v2"
+   "topic": "NPVによる投資評価",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q05": {
    "candidates": [
     "18",
     "12",
-    "17"
+    "04"
    ],
-   "topic": "システム要件定義における非機能要件",
-   "method": "topic-v2"
+   "topic": "非機能要件",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q06": {
    "candidates": [
     "19",
-    "18",
+    "22",
     "21"
    ],
-   "topic": "市場セグメンテーションの人口統計的変数",
-   "method": "topic-v2"
+   "topic": "人口統計的変数",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q07": {
    "candidates": [
     "19",
     "17",
-    "23"
+    "21"
    ],
-   "topic": "ブランドエクイティの定義と関連法規",
-   "method": "topic-v2"
+   "topic": "ブランドエクイティ",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q08": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "19",
+    "22",
+    "07"
    ],
-   "topic": "エスノグラフィの活用事例",
-   "method": "topic-v2"
+   "topic": "エスノグラフィー",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q09": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "19",
+    "17",
+    "21"
    ],
-   "topic": "Web サイト流入経路分析の目的",
-   "method": "topic-v2"
+   "topic": "Web流入経路分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q10": {
    "candidates": [
     "19",
-    "21",
-    "17"
+    "17",
+    "15"
    ],
-   "topic": "サービスプロフィットチェーンの因果関係",
-   "method": "topic-v2"
+   "topic": "サービスプロフィットチェーン",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q11": {
    "candidates": [
-    "12",
-    "14",
-    "18"
+    "22",
+    "15",
+    "13"
    ],
-   "topic": "継続的改善サイクルのフェーズ",
-   "method": "topic-v2"
+   "topic": "シックスシグマ改善サイクル",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q12": {
    "candidates": [
     "22",
     "21",
-    "18"
+    "19"
    ],
-   "topic": "在庫管理手法のダブルビン方式",
-   "method": "topic-v2"
+   "topic": "ダブルビン方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q13": {
    "candidates": [
-    "12",
+    "19",
     "13",
-    "18"
+    "17"
    ],
-   "topic": "SECI モデルの内面化の説明",
-   "method": "topic-v2"
+   "topic": "SECIモデルの内面化",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q14": {
    "candidates": [
     "20",
-    "17",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "技術経営における魔の川に関する知識",
-   "method": "topic-v2"
+   "topic": "魔の川",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q15": {
    "candidates": [
-    "17",
     "21",
-    "18"
+    "17",
+    "12"
    ],
-   "topic": "建設生産管理システム（BIM/CIM）",
-   "method": "topic-v2"
+   "topic": "BIM/CIM",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q16": {
    "candidates": [
     "21",
     "22",
-    "12"
+    "19"
    ],
-   "topic": "JIT 方式の特徴と適用分野",
-   "method": "topic-v2"
+   "topic": "JIT生産方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q17": {
    "candidates": [
-    "06",
     "21",
-    "04"
+    "06",
+    "10"
    ],
-   "topic": "OT(Operational Technology)の説明",
-   "method": "topic-v2"
+   "topic": "OT",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q18": {
    "candidates": [
     "01",
-    "12"
+    "22",
+    "02"
    ],
-   "topic": "ベイズ統計の定義と応用分野",
-   "method": "topic-v2"
+   "topic": "ベイズ統計",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q19": {
    "candidates": [
     "22",
-    "21",
+    "19",
     "17"
    ],
-   "topic": "活動基準原価計算の導入効果",
-   "method": "topic-v2"
+   "topic": "活動基準原価計算",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q20": {
    "candidates": [
     "22",
-    "17",
-    "21"
+    "19",
+    "17"
    ],
-   "topic": "売上高増加額と変動費率の計算",
-   "method": "topic-v2"
+   "topic": "損益分岐点分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q21": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "19",
+    "09"
    ],
-   "topic": "連結損益計算書の売上高総利益率の計算",
-   "method": "topic-v2"
+   "topic": "連結売上総利益率",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q22": {
    "candidates": [
+    "23",
     "11",
-    "16",
-    "23"
+    "19"
    ],
-   "topic": "資金決済法における暗号資産の規制",
-   "method": "topic-v2"
+   "topic": "暗号資産の定義",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q23": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "23",
+    "10"
    ],
-   "topic": "デジタル署名と改ざん検知の原理",
-   "method": "topic-v2"
+   "topic": "ディジタル署名の検証",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q24": {
    "candidates": [
     "11",
     "01",
-    "12"
+    "10"
    ],
-   "topic": "共通鍵暗号方式の具体例",
-   "method": "topic-v2"
+   "topic": "共通鍵暗号方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2023r05h:st:am2:q25": {
    "candidates": [
-    "16",
-    "18",
-    "17"
+    "11",
+    "10",
+    "16"
    ],
-   "topic": "公開情報収集分析活動の名称",
-   "method": "topic-v2"
+   "topic": "OSINT",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q01": {
    "candidates": [
     "17",
-    "18",
-    "16"
+    "23",
+    "18"
    ],
-   "topic": "オープンデータバイデザインの行政取組",
-   "method": "topic-v2"
+   "topic": "オープンデータ・バイ・デザイン",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q02": {
    "candidates": [
-    "16",
-    "17",
-    "18"
+    "21",
+    "19",
+    "17"
    ],
-   "topic": "規制対応効率化の技術（レグテック）",
-   "method": "topic-v2"
+   "topic": "レグテック",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q03": {
    "candidates": [
-    "01"
+    "19",
+    "01",
+    "02"
    ],
-   "topic": "購買履歴から購入可能性を予測する手法",
-   "method": "topic-v2"
+   "topic": "決定木分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q04": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "22",
+    "01"
    ],
-   "topic": "DCF 法による投資評価と金銭的価値",
-   "method": "topic-v2"
+   "topic": "DCF法による投資評価",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q05": {
    "candidates": [
-    "12",
     "18",
-    "16"
+    "12",
+    "13"
    ],
-   "topic": "システム開発の契約形態とフェーズ",
-   "method": "topic-v2"
+   "topic": "モデル契約の契約形態",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q06": {
    "candidates": [
-    "17",
     "19",
+    "17",
     "20"
    ],
-   "topic": "ダイナミック・キャパビリティの定義",
-   "method": "topic-v2"
+   "topic": "ダイナミック・ケイパビリティ",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q07": {
    "candidates": [
     "19",
-    "21",
-    "18"
+    "17",
+    "21"
    ],
-   "topic": "インバウンドマーケティングの定義",
-   "method": "topic-v2"
+   "topic": "インバウンドマーケティング",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q08": {
    "candidates": [
     "19",
-    "17"
-   ],
-   "topic": "顧客生涯価値と社会貢献のマーケティング",
-   "method": "topic-v2"
-  },
-  "ipa:2022r04h:st:am2:q09": {
-   "candidates": [
-    "09",
     "17",
     "21"
    ],
-   "topic": "マーケットバスケット分析の定義",
-   "method": "topic-v2"
+   "topic": "コーズリレーテッドマーケティング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2022r04h:st:am2:q09": {
+   "candidates": [
+    "19",
+    "22",
+    "01"
+   ],
+   "topic": "マーケットバスケット分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q10": {
    "candidates": [
-    "01",
-    "22"
+    "19",
+    "22",
+    "01"
    ],
-   "topic": "需要の価格弾力性の定義と性質",
-   "method": "topic-v2"
+   "topic": "需要の価格弾力性",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q11": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "マクロ環境分析と戦略策定",
-   "method": "topic-v2"
+   "topic": "PEST分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q12": {
    "candidates": [
-    "17",
     "21",
-    "19"
+    "19",
+    "17"
    ],
-   "topic": "マルチサイドプラットフォームのビジネスモデル",
-   "method": "topic-v2"
+   "topic": "マルチサイドプラットフォーム",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q13": {
    "candidates": [
-    "12",
-    "18",
-    "19"
+    "19",
+    "13",
+    "17"
    ],
-   "topic": "知識創造プロセスの分類",
-   "method": "topic-v2"
+   "topic": "SECIモデルの内面化",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q14": {
    "candidates": [
     "20",
-    "17",
-    "21"
+    "21",
+    "19"
    ],
-   "topic": "プロダクトイノベーションの具体例",
-   "method": "topic-v2"
+   "topic": "プロダクトイノベーション",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q15": {
    "candidates": [
-    "19",
-    "21"
+    "17",
+    "21",
+    "09"
    ],
-   "topic": "顧客との関係性を深めるシステム",
-   "method": "topic-v2"
+   "topic": "SoE",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q16": {
    "candidates": [
-    "09",
-    "12",
-    "05"
+    "21",
+    "02",
+    "22"
    ],
-   "topic": "部品表と正味必要量計算",
-   "method": "topic-v2"
+   "topic": "MRPの正味所要量",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q17": {
    "candidates": [
-    "08",
-    "12",
-    "06"
+    "21",
+    "06",
+    "17"
    ],
-   "topic": "実世界と仮想空間の連携システム",
-   "method": "topic-v2"
+   "topic": "サイバーフィジカルシステム",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q18": {
    "candidates": [
-    "16",
-    "17",
-    "18"
+    "15",
+    "04",
+    "17"
    ],
-   "topic": "事業継続計画と組織的対応力",
-   "method": "topic-v2"
+   "topic": "BCMのレジリエンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q19": {
    "candidates": [
-    "12",
+    "22",
     "17",
-    "21"
+    "18"
    ],
-   "topic": "システム改善のための手法の分類",
-   "method": "topic-v2"
+   "topic": "ワークデザイン法",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q20": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "01",
+    "09"
    ],
-   "topic": "キャッシュフロー計算書の営業活動",
-   "method": "topic-v2"
+   "topic": "営業活動によるキャッシュフロー",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q21": {
    "candidates": [
     "22",
-    "16",
+    "23",
     "17"
    ],
-   "topic": "固定資産の減損会計手続",
-   "method": "topic-v2"
+   "topic": "減損会計",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q22": {
    "candidates": [
     "23",
-    "18",
-    "21"
+    "17",
+    "12"
    ],
-   "topic": "フェアユースと著作権の制限",
-   "method": "topic-v2"
+   "topic": "フェアユース",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q23": {
    "candidates": [
     "11",
-    "01",
-    "12"
+    "23",
+    "17"
    ],
-   "topic": "電子政府推奨暗号リストの構成",
-   "method": "topic-v2"
+   "topic": "CRYPTREC暗号リスト",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q24": {
    "candidates": [
-    "16",
-    "18",
-    "12"
+    "11",
+    "15",
+    "16"
    ],
-   "topic": "ISMAP 管理基準の構成と役割",
-   "method": "topic-v2"
+   "topic": "ISMAP管理基準",
+   "method": "luna-batch-v1"
   },
   "ipa:2022r04h:st:am2:q25": {
    "candidates": [
     "11",
     "10",
-    "04"
+    "06"
    ],
-   "topic": "アクセスポイントの接続防止対策",
-   "method": "topic-v2"
+   "topic": "無線LANの事前共有鍵認証",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q01": {
    "candidates": [
-    "16",
     "17",
-    "11"
+    "18",
+    "16"
    ],
-   "topic": "DX推進指標と内部統制・セキュリティ",
-   "method": "topic-v2"
+   "topic": "DX推進指標",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q02": {
    "candidates": [
-    "19",
     "17",
-    "14"
+    "19",
+    "22"
    ],
-   "topic": "キャッシュフローの現在価値による投資効果評価",
-   "method": "topic-v2"
+   "topic": "正味現在価値",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q03": {
    "candidates": [
     "17",
     "18",
-    "14"
+    "19"
    ],
-   "topic": "トランザクション投資の目的はコスト削減",
-   "method": "topic-v2"
+   "topic": "IT投資ポートフォリオ",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q04": {
    "candidates": [
+    "15",
     "04",
     "17"
    ],
-   "topic": "クラウドサービスとプロビジョニング",
-   "method": "topic-v2"
+   "topic": "プロビジョニング",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q05": {
    "candidates": [
-    "17",
     "19",
-    "18"
+    "18",
+    "17"
    ],
-   "topic": "ビジネスモデルキャンバスの説明",
-   "method": "topic-v2"
+   "topic": "ビジネスモデルキャンバス",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q06": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "業界構造と競争要因の分析",
-   "method": "topic-v2"
+   "topic": "ファイブフォース分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q07": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "20",
+    "17"
    ],
-   "topic": "ブルーオーシャン戦略の特徴",
-   "method": "topic-v2"
+   "topic": "ブルーオーシャン戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q08": {
-   "candidates": [
-    "17",
-    "18",
-    "19"
-   ],
-   "topic": "AIDMA モデルの活用方法",
-   "method": "topic-v2"
-  },
-  "ipa:2021r03h:st:am2:q09": {
-   "candidates": [
-    "19",
-    "18",
-    "21"
-   ],
-   "topic": "バイラルマーケティングの定義と手法",
-   "method": "topic-v2"
-  },
-  "ipa:2021r03h:st:am2:q10": {
    "candidates": [
     "19",
     "21",
     "22"
    ],
-   "topic": "市場セグメント化の人口統計的変数",
-   "method": "topic-v2"
+   "topic": "AIDMAモデル",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:st:am2:q09": {
+   "candidates": [
+    "19",
+    "21",
+    "17"
+   ],
+   "topic": "バイラルマーケティング",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2021r03h:st:am2:q10": {
+   "candidates": [
+    "19",
+    "22",
+    "21"
+   ],
+   "topic": "人口統計的変数",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q11": {
    "candidates": [
@@ -984,134 +996,134 @@
     "17",
     "18"
    ],
-   "topic": "マーケティング戦略の策定プロセス",
-   "method": "topic-v2"
+   "topic": "マーケティング戦略策定",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q12": {
    "candidates": [
-    "18",
     "19",
-    "21"
+    "21",
+    "22"
    ],
-   "topic": "マーケティング調査手法とエスノグラフィー",
-   "method": "topic-v2"
+   "topic": "エスノグラフィー",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q13": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "19",
+    "13",
+    "20"
    ],
-   "topic": "SECI モデルの知識創造プロセス",
-   "method": "topic-v2"
+   "topic": "SECIモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q14": {
    "candidates": [
     "20",
-    "17",
-    "18"
+    "21",
+    "19"
    ],
-   "topic": "技術経営における死の谷の説明",
-   "method": "topic-v2"
+   "topic": "死の谷",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q15": {
    "candidates": [
     "21",
     "22",
-    "12"
+    "19"
    ],
-   "topic": "JIT 方式の特徴と適用分野",
-   "method": "topic-v2"
+   "topic": "JIT生産方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q16": {
    "candidates": [
-    "17",
-    "18",
-    "14"
+    "21",
+    "22",
+    "19"
    ],
-   "topic": "制約理論（TOC）の特徴と適用範囲",
-   "method": "topic-v2"
+   "topic": "制約理論（TOC）",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q17": {
    "candidates": [
-    "22",
     "21",
-    "18"
+    "22",
+    "19"
    ],
-   "topic": "在庫管理と生産計画の計算式",
-   "method": "topic-v2"
+   "topic": "生産計画量の算出",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q18": {
    "candidates": [
-    "19",
     "22",
-    "18"
+    "19",
+    "13"
    ],
-   "topic": "行動科学理論の X 理論と Y 理論",
-   "method": "topic-v2"
+   "topic": "X理論",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q19": {
    "candidates": [
-    "17",
+    "20",
     "19",
-    "20"
+    "14"
    ],
-   "topic": "技術予測手法（デルファイ法）",
-   "method": "topic-v2"
+   "topic": "デルファイ法",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q20": {
    "candidates": [
-    "01",
-    "04",
-    "22"
+    "22",
+    "21",
+    "20"
    ],
-   "topic": "抜取検査における誤判定確率（生産者危険）",
-   "method": "topic-v2"
+   "topic": "抜取検査の生産者危険",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q21": {
    "candidates": [
-    "01",
-    "12",
-    "22"
+    "22",
+    "15",
+    "16"
    ],
-   "topic": "原因と結果の関係を整理する図",
-   "method": "topic-v2"
+   "topic": "特性要因図",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q22": {
    "candidates": [
     "23",
-    "18",
-    "21"
+    "21",
+    "19"
    ],
-   "topic": "特定商取引法による表示義務",
-   "method": "topic-v2"
+   "topic": "特定商取引法",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q23": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "格納型クロスサイトスクリプティング攻撃",
-   "method": "topic-v2"
+   "topic": "格納型XSS",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q24": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "ディジタル証明書の失効確認プロトコル",
-   "method": "topic-v2"
+   "topic": "OCSP",
+   "method": "luna-batch-v1"
   },
   "ipa:2021r03h:st:am2:q25": {
    "candidates": [
-    "23",
     "11",
-    "16"
+    "10",
+    "21"
    ],
-   "topic": "不正アクセス禁止法に基づく通知制度",
-   "method": "topic-v2"
+   "topic": "NOTICE",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q01": {
    "candidates": [
@@ -1119,107 +1131,107 @@
     "18",
     "12"
    ],
-   "topic": "企業アーキテクチャの参照モデル",
-   "method": "topic-v2"
+   "topic": "EA業務参照モデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q02": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "23",
+    "18"
    ],
-   "topic": "オープンデータ行政機関の取組",
-   "method": "topic-v2"
+   "topic": "オープンデータバイデザイン",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q03": {
    "candidates": [
+    "19",
     "21",
-    "18",
-    "19"
+    "17"
    ],
-   "topic": "SCM の実行プロセスにおける Source",
-   "method": "topic-v2"
+   "topic": "SCOR実行プロセス",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q04": {
    "candidates": [
     "21",
     "17",
-    "22"
+    "13"
    ],
-   "topic": "受託製造サービス（EMS）の定義",
-   "method": "topic-v2"
+   "topic": "EMS",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q05": {
    "candidates": [
+    "14",
     "18",
-    "12",
-    "14"
+    "13"
    ],
-   "topic": "システム開発契約方式の分類",
-   "method": "topic-v2"
+   "topic": "実費償還型契約",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q06": {
    "candidates": [
-    "17",
     "19",
-    "21"
+    "17",
+    "22"
    ],
-   "topic": "LBO（レバレッジ・ボイアウト）の説明",
-   "method": "topic-v2"
+   "topic": "LBO",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q07": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "アンゾフの成長マトリクス",
-   "method": "topic-v2"
+   "topic": "アンゾフ成長マトリクス",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q08": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "マーケティング戦略（ブランド拡張）",
-   "method": "topic-v2"
+   "topic": "ブランド拡張",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q09": {
    "candidates": [
-    "17",
-    "18",
-    "19"
+    "19",
+    "22",
+    "21"
    ],
-   "topic": "投資収益率に基づく価格設定手法",
-   "method": "topic-v2"
+   "topic": "ターゲットリターン価格設定",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q10": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "価格戦略（ベネトレーション）",
-   "method": "topic-v2"
+   "topic": "ペネトレーション価格戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q11": {
    "candidates": [
-    "14",
-    "12",
-    "18"
+    "19",
+    "13",
+    "14"
    ],
-   "topic": "目標管理手法 OKR の設定原則",
-   "method": "topic-v2"
+   "topic": "OKR",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q12": {
    "candidates": [
-    "12",
-    "14",
-    "18"
+    "22",
+    "13",
+    "15"
    ],
-   "topic": "シックスシグマの改善サイクル（DMAIC）",
-   "method": "topic-v2"
+   "topic": "シックスシグマDMAIC",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q13": {
    "candidates": [
@@ -1227,391 +1239,395 @@
     "17",
     "21"
    ],
-   "topic": "ポーターの五力分析モデル",
-   "method": "topic-v2"
+   "topic": "ファイブフォース分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q14": {
    "candidates": [
-    "08",
-    "06",
-    "05"
+    "21",
+    "07",
+    "03"
    ],
-   "topic": "IVR（音声応答システム）の仕組み",
-   "method": "topic-v2"
+   "topic": "IVR",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q15": {
    "candidates": [
+    "20",
     "23",
-    "17",
-    "20"
+    "13"
    ],
-   "topic": "共同研究の法務・契約・戦略",
-   "method": "topic-v2"
+   "topic": "産学共同研究",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q16": {
    "candidates": [
-    "05",
-    "12",
-    "10"
+    "21",
+    "09",
+    "11"
    ],
-   "topic": "スマートコントラクトの仕組みと特徴",
-   "method": "topic-v2"
+   "topic": "スマートコントラクト",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q17": {
    "candidates": [
+    "19",
     "21",
-    "17",
-    "22"
+    "17"
    ],
-   "topic": "インプレッション保証型広告の定義",
-   "method": "topic-v2"
+   "topic": "インプレッション保証型広告",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q18": {
    "candidates": [
     "19",
-    "18",
+    "22",
     "21"
    ],
-   "topic": "コンバージョン率と顧客獲得単価の計算",
-   "method": "topic-v2"
+   "topic": "コンバージョン率・顧客獲得単価",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q19": {
    "candidates": [
-    "17",
-    "19",
-    "20"
+    "22",
+    "14",
+    "01"
    ],
-   "topic": "デルファイ法による予測手法の説明",
-   "method": "topic-v2"
+   "topic": "デルファイ法",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q20": {
    "candidates": [
     "01",
-    "22",
-    "09"
+    "20",
+    "02"
    ],
-   "topic": "統計学とデータ分析の基礎知識",
-   "method": "topic-v2"
+   "topic": "ベイズ統計",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q21": {
    "candidates": [
+    "01",
     "22",
-    "17",
-    "14"
+    "19"
    ],
-   "topic": "線形計画問題による利益最大化",
-   "method": "topic-v2"
+   "topic": "線形計画法",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q22": {
    "candidates": [
-    "17",
-    "18"
+    "22",
+    "19",
+    "17"
    ],
-   "topic": "投資効果評価の内部収益率法",
-   "method": "topic-v2"
+   "topic": "内部収益率法(IRR)",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q23": {
    "candidates": [
-    "16",
-    "17",
-    "18"
+    "23",
+    "21",
+    "06"
    ],
-   "topic": "有害物質使用制限に関する欧州指令",
-   "method": "topic-v2"
+   "topic": "RoHS指令",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q24": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "04"
    ],
-   "topic": "DNS 水責め攻撃の分類",
-   "method": "topic-v2"
+   "topic": "DNS水責め攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2019r01a:st:am2:q25": {
    "candidates": [
     "11",
     "01",
-    "12"
+    "10"
    ],
-   "topic": "共通鍵暗号方式の具体例",
-   "method": "topic-v2"
+   "topic": "共通鍵暗号方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q01": {
    "candidates": [
+    "13",
     "12",
-    "18",
-    "14"
+    "15"
    ],
-   "topic": "IDEAL プロセス改善の各段階",
-   "method": "topic-v2"
+   "topic": "IDEAL改善サイクル",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q02": {
    "candidates": [
-    "05",
+    "17",
     "12",
-    "08"
+    "05"
    ],
-   "topic": "SOA（サービス指向アーキテクチャ）",
-   "method": "topic-v2"
+   "topic": "SOA",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q03": {
    "candidates": [
-    "01"
+    "19",
+    "01",
+    "02"
    ],
-   "topic": "購買履歴から購入可能性を予測する手法",
-   "method": "topic-v2"
+   "topic": "決定木分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q04": {
    "candidates": [
-    "12",
     "18",
-    "14"
+    "12",
+    "22"
    ],
-   "topic": "構造化インタビューの手法と特徴",
-   "method": "topic-v2"
+   "topic": "構造化インタビュー",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q05": {
    "candidates": [
     "12",
     "18",
-    "14"
+    "17"
    ],
-   "topic": "要件定義プロセスの活動内容",
-   "method": "topic-v2"
+   "topic": "要件の識別",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q06": {
    "candidates": [
-    "17",
     "19",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "M&Aによる垂直統合の具体例",
-   "method": "topic-v2"
+   "topic": "垂直統合",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q07": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "14"
    ],
-   "topic": "PPM マトリックスの軸と経営戦略手法",
-   "method": "topic-v2"
+   "topic": "PPMマトリックス",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q08": {
    "candidates": [
     "19",
+    "17",
     "21"
    ],
-   "topic": "顧客ロイヤリティと購買分析手法",
-   "method": "topic-v2"
+   "topic": "FSP",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q09": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "価格設定戦略（スキミングプライシング）",
-   "method": "topic-v2"
+   "topic": "スキミング価格",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q10": {
    "candidates": [
     "19",
-    "18",
-    "21"
+    "21",
+    "22"
    ],
-   "topic": "市場セグメンテーションの人口統計的変数",
-   "method": "topic-v2"
+   "topic": "人口統計的変数",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q11": {
    "candidates": [
-    "17",
     "19",
-    "21"
+    "21",
+    "20"
    ],
-   "topic": "ブランド戦略のラインエクステンション",
-   "method": "topic-v2"
+   "topic": "ラインエクステンション",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q12": {
    "candidates": [
-    "17",
     "20",
-    "18"
+    "19",
+    "21"
    ],
-   "topic": "技術普及における採用者区分の断絶",
-   "method": "topic-v2"
+   "topic": "キャズム理論",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q13": {
    "candidates": [
     "22",
     "21",
-    "18"
+    "14"
    ],
-   "topic": "在庫管理手法のダブルビン方式",
-   "method": "topic-v2"
+   "topic": "ダブルビン方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q14": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "19",
+    "13",
+    "12"
    ],
-   "topic": "知識創造プロセスの表出化",
-   "method": "topic-v2"
+   "topic": "SECIモデル表出化",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q15": {
    "candidates": [
-    "17",
-    "18",
-    "19"
+    "20",
+    "23",
+    "17"
    ],
-   "topic": "TLO 法に基づく産学連携の役割",
-   "method": "topic-v2"
+   "topic": "TLOの技術移転",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q16": {
    "candidates": [
-    "23",
-    "17",
-    "22"
+    "21",
+    "09",
+    "17"
    ],
-   "topic": "XBRL と財務会計情報の開示・交換",
-   "method": "topic-v2"
+   "topic": "XBRL",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q17": {
    "candidates": [
-    "17",
-    "18",
-    "14"
+    "21",
+    "19",
+    "22"
    ],
-   "topic": "制約理論（TOC）の特徴と適用範囲",
-   "method": "topic-v2"
+   "topic": "制約理論",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q18": {
    "candidates": [
     "21",
-    "17",
+    "20",
     "19"
    ],
-   "topic": "8 階層ダウン（コスト競争力向上手法）",
-   "method": "topic-v2"
+   "topic": "ティアダウン",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q19": {
    "candidates": [
     "22",
-    "17",
-    "14"
+    "19",
+    "13"
    ],
-   "topic": "リーダーシップ理論と組織行動論",
-   "method": "topic-v2"
+   "topic": "リーダーシップ理論",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q20": {
    "candidates": [
-    "12",
+    "22",
     "18",
-    "16"
+    "12"
    ],
-   "topic": "現状問題の洗い出しと改善策策定手法",
-   "method": "topic-v2"
+   "topic": "ワークデザイン法",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q21": {
    "candidates": [
     "22",
-    "21",
-    "18"
+    "19",
+    "01"
    ],
-   "topic": "在庫管理と安全在庫の算定方法",
-   "method": "topic-v2"
+   "topic": "在庫補充量の算定",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q22": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "09",
+    "19"
    ],
-   "topic": "連結損益計算書の売上高総利益率の計算",
-   "method": "topic-v2"
+   "topic": "連結売上総利益率",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q23": {
    "candidates": [
     "23",
     "11",
-    "16"
+    "10"
    ],
-   "topic": "刑法の電子計算機使用詐欺罪",
-   "method": "topic-v2"
+   "topic": "電子計算機使用詐欺",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q24": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "格納型クロスサイトスクリプティング攻撃",
-   "method": "topic-v2"
+   "topic": "格納型XSS",
+   "method": "luna-batch-v1"
   },
   "ipa:2018h30a:st:am2:q25": {
    "candidates": [
     "11",
     "16",
-    "23"
+    "17"
    ],
-   "topic": "個人情報漏えいリスクの回避策",
-   "method": "topic-v2"
+   "topic": "リスク回避",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q01": {
    "candidates": [
     "18",
-    "12",
-    "17"
+    "17",
+    "12"
    ],
-   "topic": "システム化構想の立案プロセス",
-   "method": "topic-v2"
+   "topic": "システム化構想の立案",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q02": {
    "candidates": [
     "15",
-    "16",
-    "17"
+    "04",
+    "18"
    ],
-   "topic": "BCP における目標復旧時間（RTO）",
-   "method": "topic-v2"
+   "topic": "目標復旧時間",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q03": {
    "candidates": [
+    "16",
     "17",
-    "18",
-    "19"
+    "18"
    ],
-   "topic": "情報戦略における全体最適化計画の策定",
-   "method": "topic-v2"
+   "topic": "全体最適化計画",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q04": {
    "candidates": [
     "17",
-    "14",
-    "18"
+    "18",
+    "14"
    ],
-   "topic": "IT 投資効果評価手法（ROI など）",
-   "method": "topic-v2"
+   "topic": "ROI",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q05": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
    "topic": "アンゾフの成長マトリクス",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q06": {
    "candidates": [
-    "17",
+    "19",
     "21",
-    "19"
+    "17"
    ],
-   "topic": "バリューチェーンの支援活動",
-   "method": "topic-v2"
+   "topic": "バリューチェーン支援活動",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q07": {
    "candidates": [
@@ -1619,8 +1635,8 @@
     "17",
     "21"
    ],
-   "topic": "業界構造と競争要因の分析",
-   "method": "topic-v2"
+   "topic": "ファイブフォース分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q08": {
    "candidates": [
@@ -1628,33 +1644,35 @@
     "14",
     "22"
    ],
-   "topic": "投資評価指標の計算と解釈",
-   "method": "topic-v2"
+   "topic": "正味現在価値法",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q09": {
    "candidates": [
     "19",
-    "17"
+    "17",
+    "21"
    ],
-   "topic": "顧客生涯価値と社会貢献のマーケティング",
-   "method": "topic-v2"
+   "topic": "コーズリレーテッドマーケティング",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q10": {
    "candidates": [
     "19",
+    "17",
     "21"
    ],
-   "topic": "評判拡散を利用するマーケティング手法",
-   "method": "topic-v2"
+   "topic": "バイラルマーケティング",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q11": {
    "candidates": [
     "19",
-    "21",
-    "18"
+    "17",
+    "07"
    ],
-   "topic": "マーケティングの 4P と 4C の対応",
-   "method": "topic-v2"
+   "topic": "4Pと4C",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q12": {
    "candidates": [
@@ -1662,168 +1680,170 @@
     "17",
     "21"
    ],
-   "topic": "価格戦略（ベネトレーション）",
-   "method": "topic-v2"
+   "topic": "ペネトレーション価格戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q13": {
    "candidates": [
-    "01",
-    "22"
+    "22",
+    "19",
+    "01"
    ],
-   "topic": "需要の価格弾力性の定義と意味",
-   "method": "topic-v2"
+   "topic": "需要の価格弾力性",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q14": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "マクロ環境分析と戦略策定",
-   "method": "topic-v2"
+   "topic": "PEST分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q15": {
    "candidates": [
     "20",
-    "17",
-    "21"
+    "21",
+    "19"
    ],
-   "topic": "プロダクトイノベーションの具体例",
-   "method": "topic-v2"
+   "topic": "プロダクトイノベーション",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q16": {
    "candidates": [
+    "19",
     "17",
-    "18",
     "21"
    ],
-   "topic": "広告形態とインプレッション保証",
-   "method": "topic-v2"
+   "topic": "インプレッション保証型広告",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q17": {
    "candidates": [
-    "17",
     "21",
+    "17",
     "19"
    ],
-   "topic": "フリーミアムモデルの特徴と適用",
-   "method": "topic-v2"
+   "topic": "フリーミアム",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q18": {
    "candidates": [
-    "21",
+    "19",
     "17",
-    "19"
+    "21"
    ],
-   "topic": "インターネット広告のコンバージョン率",
-   "method": "topic-v2"
+   "topic": "コンバージョン率",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q19": {
    "candidates": [
-    "19",
     "22",
-    "18"
+    "19",
+    "13"
    ],
-   "topic": "ハーバードのSL理論（自己理解と対人関係）",
-   "method": "topic-v2"
+   "topic": "SL理論",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q20": {
    "candidates": [
     "22",
-    "17",
-    "14"
+    "01",
+    "19"
    ],
-   "topic": "線形計画問題による利益最大化",
-   "method": "topic-v2"
+   "topic": "線形計画法",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q21": {
    "candidates": [
-    "01",
-    "12",
-    "22"
+    "22",
+    "15",
+    "16"
    ],
-   "topic": "原因と結果の関係を整理する図",
-   "method": "topic-v2"
+   "topic": "特性要因図",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q22": {
    "candidates": [
     "22",
-    "17",
+    "19",
     "18"
    ],
-   "topic": "損益計算書から営業利益を算出する",
-   "method": "topic-v2"
+   "topic": "営業利益",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q23": {
    "candidates": [
+    "23",
     "16",
-    "18",
-    "23"
+    "09"
    ],
-   "topic": "電子帳簿保存法の媒体規定と承認要件",
-   "method": "topic-v2"
+   "topic": "国税関係帳簿の電子保存",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q24": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "05"
    ],
-   "topic": "ブラウザ改ざんによる情報漏洩攻撃",
-   "method": "topic-v2"
+   "topic": "Man-in-the-Browser攻撃",
+   "method": "luna-batch-v1"
   },
   "ipa:2017h29a:st:am2:q25": {
    "candidates": [
     "11",
     "10",
-    "12"
+    "03"
    ],
-   "topic": "ディジタル証明書の失効確認プロトコル",
-   "method": "topic-v2"
+   "topic": "OCSP",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q01": {
    "candidates": [
+    "17",
     "12",
-    "18",
-    "17"
+    "09"
    ],
-   "topic": "機能情報関連図の作成目的",
-   "method": "topic-v2"
+   "topic": "DFDの目的",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q02": {
    "candidates": [
+    "19",
     "21",
-    "12",
     "18"
    ],
-   "topic": "SCM 実行プロセスの source の定義",
-   "method": "topic-v2"
+   "topic": "SCORの調達プロセス",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q03": {
    "candidates": [
+    "19",
     "01",
-    "05"
+    "09"
    ],
-   "topic": "協調フィルタリングの分類と仕組み",
-   "method": "topic-v2"
+   "topic": "協調フィルタリング",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q04": {
    "candidates": [
-    "14",
     "17",
-    "18"
+    "22",
+    "14"
    ],
-   "topic": "投資回収期間の計算と評価",
-   "method": "topic-v2"
+   "topic": "投資回収期間",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q05": {
    "candidates": [
+    "17",
     "09",
-    "12",
-    "01"
+    "18"
    ],
-   "topic": "E-Rモデルを用いたデータモデル作成手順",
-   "method": "topic-v2"
+   "topic": "全社データモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q06": {
    "candidates": [
@@ -1831,202 +1851,206 @@
     "17",
     "22"
    ],
-   "topic": "LBO（レバレッジ・バイアウト）の説明",
-   "method": "topic-v2"
+   "topic": "LBO",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q07": {
    "candidates": [
-    "17",
     "19",
+    "17",
     "20"
    ],
-   "topic": "環境分析フレームワークの分類",
-   "method": "topic-v2"
+   "topic": "環境分析フレームワーク",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q08": {
    "candidates": [
     "19",
-    "17",
+    "20",
     "21"
    ],
-   "topic": "企業の競争優位性の源泉",
-   "method": "topic-v2"
+   "topic": "コアコンピタンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q09": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "20",
+    "17"
    ],
-   "topic": "ブルーオーシャン戦略の特徴",
-   "method": "topic-v2"
+   "topic": "ブルーオーシャン戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q10": {
    "candidates": [
     "19",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "顧客ロイヤリティと購買分析手法",
-   "method": "topic-v2"
+   "topic": "FSP",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q11": {
    "candidates": [
     "19",
-    "18",
-    "21"
+    "22",
+    "17"
    ],
-   "topic": "市場セグメンテーションの行動的変数",
-   "method": "topic-v2"
+   "topic": "行動的セグメンテーション",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q12": {
    "candidates": [
-    "17",
     "20",
+    "19",
     "21"
    ],
-   "topic": "技術の普及における採用者区分とキャズム",
-   "method": "topic-v2"
+   "topic": "キャズム",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q13": {
    "candidates": [
     "19",
     "17",
-    "18"
+    "20"
    ],
-   "topic": "経営戦略における CSF 分析の内容",
-   "method": "topic-v2"
+   "topic": "CSF分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q14": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "19",
+    "13",
+    "21"
    ],
-   "topic": "SECI モデルの知識変換プロセス",
-   "method": "topic-v2"
+   "topic": "SECIモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q15": {
    "candidates": [
     "20",
-    "12",
-    "01"
+    "22",
+    "13"
    ],
-   "topic": "特許から生まれた問題解決技法",
-   "method": "topic-v2"
+   "topic": "TRIZ",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q16": {
    "candidates": [
-    "18",
-    "17",
-    "21"
+    "21",
+    "09",
+    "19"
    ],
-   "topic": "XBRL（財務報告用標準言語）",
-   "method": "topic-v2"
+   "topic": "XBRL",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q17": {
    "candidates": [
     "21",
-    "19"
+    "19",
+    "17"
    ],
-   "topic": "サプライチェーンの最適化と連携",
-   "method": "topic-v2"
+   "topic": "ボランタリーチェーン",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q18": {
    "candidates": [
-    "17",
-    "18",
-    "14"
+    "21",
+    "22",
+    "13"
    ],
-   "topic": "制約理論（TOC）の特徴と適用範囲",
-   "method": "topic-v2"
+   "topic": "TOC",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q19": {
    "candidates": [
-    "16",
+    "15",
     "17",
-    "18"
+    "14"
    ],
-   "topic": "事業継続計画と組織的対応力",
-   "method": "topic-v2"
+   "topic": "レジリエンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q20": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "22",
+    "13",
+    "19"
    ],
-   "topic": "コンピテンシモデルの定義と目的",
-   "method": "topic-v2"
+   "topic": "コンピテンシモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q21": {
    "candidates": [
-    "19",
     "22",
-    "18"
+    "19",
+    "13"
    ],
-   "topic": "人事考課の心理的バイアスと評価傾向",
-   "method": "topic-v2"
+   "topic": "ハロー効果",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q22": {
    "candidates": [
     "22",
+    "09",
     "19"
    ],
-   "topic": "連結決算における内部取引の消去処理",
-   "method": "topic-v2"
+   "topic": "連結売上高",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q23": {
    "candidates": [
     "23",
-    "22",
-    "18"
+    "12",
+    "13"
    ],
-   "topic": "下請代金支払遅延等防止法の禁止行為",
-   "method": "topic-v2"
+   "topic": "下請法の禁止行為",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q24": {
    "candidates": [
     "11",
-    "12",
+    "10",
     "05"
    ],
-   "topic": "シングルサインオンの実装方式と認証",
-   "method": "topic-v2"
+   "topic": "シングルサインオン",
+   "method": "luna-batch-v1"
   },
   "ipa:2016h28a:st:am2:q25": {
    "candidates": [
-    "11",
     "10",
-    "08"
+    "11",
+    "06"
    ],
-   "topic": "無線LANの暗号化アルゴリズム",
-   "method": "topic-v2"
+   "topic": "WPA2暗号化",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q01": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "14",
+    "18"
    ],
-   "topic": "IT 投資マネジメントの分類と戦略",
-   "method": "topic-v2"
+   "topic": "IT投資ポートフォリオ",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q02": {
    "candidates": [
     "17",
-    "18"
+    "04",
+    "15"
    ],
-   "topic": "TCO 算定における費用の考慮範囲",
-   "method": "topic-v2"
+   "topic": "TCOの費用範囲",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q03": {
    "candidates": [
-    "19",
     "17",
-    "18"
+    "22",
+    "19"
    ],
-   "topic": "経営戦略・業務改善手法の適用",
-   "method": "topic-v2"
+   "topic": "KPIの設定",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q04": {
    "candidates": [
@@ -2034,196 +2058,197 @@
     "12",
     "17"
    ],
-   "topic": "システム化計画の機能要件定義",
-   "method": "topic-v2"
+   "topic": "業務モデル作成",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q05": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "22",
+    "14"
    ],
-   "topic": "投資効果評価（NPV）の算出式",
-   "method": "topic-v2"
+   "topic": "NPVの算出",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q06": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "アンゾフの成長マトリクス",
-   "method": "topic-v2"
+   "topic": "アンゾフ成長マトリクス",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q07": {
    "candidates": [
-    "17",
+    "19",
     "21",
-    "19"
+    "20"
    ],
-   "topic": "バリューチェーンの支援活動",
-   "method": "topic-v2"
+   "topic": "バリューチェーン支援活動",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q08": {
    "candidates": [
+    "22",
     "01",
-    "09",
-    "02"
+    "19"
    ],
-   "topic": "類似性によるデータ分類手法",
-   "method": "topic-v2"
+   "topic": "クラスタ分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q09": {
    "candidates": [
     "19",
-    "21"
+    "22",
+    "07"
    ],
-   "topic": "消費者市場のセグメンテーション変数",
-   "method": "topic-v2"
+   "topic": "心理的セグメント変数",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q10": {
    "candidates": [
     "19",
-    "18",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "バイラルマーケティングの定義と手法",
-   "method": "topic-v2"
+   "topic": "バイラルマーケティング",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q11": {
    "candidates": [
+    "19",
     "09",
-    "12",
-    "21"
+    "22"
    ],
-   "topic": "マーケットバスケット分析の分類",
-   "method": "topic-v2"
+   "topic": "マーケットバスケット分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q12": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "22"
    ],
-   "topic": "顧客生涯価値の算出と留意点",
-   "method": "topic-v2"
+   "topic": "顧客生涯価値",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q13": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "マクロ環境分析と戦略策定",
-   "method": "topic-v2"
+   "topic": "PEST分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q14": {
    "candidates": [
-    "12",
-    "18",
-    "17"
-   ],
-   "topic": "知識創造プロセスの表出化",
-   "method": "topic-v2"
-  },
-  "ipa:2015h27a:st:am2:q15": {
-   "candidates": [
-    "23",
-    "17",
-    "20"
-   ],
-   "topic": "共同研究の法務・契約・戦略",
-   "method": "topic-v2"
-  },
-  "ipa:2015h27a:st:am2:q16": {
-   "candidates": [
-    "02",
+    "19",
     "13",
     "12"
    ],
-   "topic": "Webサービス記述言語の仕様定義",
-   "method": "topic-v2"
+   "topic": "SECIモデルの表出化",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2015h27a:st:am2:q15": {
+   "candidates": [
+    "20",
+    "23",
+    "13"
+   ],
+   "topic": "産学共同研究の成果",
+   "method": "luna-batch-v1"
+  },
+  "ipa:2015h27a:st:am2:q16": {
+   "candidates": [
+    "21",
+    "02",
+    "10"
+   ],
+   "topic": "Webサービス仕様",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q17": {
    "candidates": [
-    "17",
-    "18",
-    "21"
+    "21",
+    "19",
+    "17"
    ],
-   "topic": "広告形態とインプレッション保証",
-   "method": "topic-v2"
+   "topic": "インプレッション保証型広告",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q18": {
    "candidates": [
     "21",
-    "17",
-    "19"
+    "19",
+    "17"
    ],
-   "topic": "e-ビジネスにおけるロングテール戦略",
-   "method": "topic-v2"
+   "topic": "ロングテール",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q19": {
    "candidates": [
-    "19",
     "22",
-    "18"
+    "19",
+    "13"
    ],
-   "topic": "タスク・人間関係志向のリーダーシップ理論",
-   "method": "topic-v2"
+   "topic": "SL理論",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q20": {
    "candidates": [
     "22",
-    "17",
-    "14"
+    "19",
+    "17"
    ],
-   "topic": "損益分岐点と不況抵抗力の比較",
-   "method": "topic-v2"
+   "topic": "営業レバレッジ",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q21": {
    "candidates": [
-    "19",
     "22",
-    "17"
+    "17",
+    "19"
    ],
-   "topic": "経済的付加価値の算出方法",
-   "method": "topic-v2"
+   "topic": "EVAの算出",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q22": {
    "candidates": [
-    "18",
-    "19",
-    "17"
+    "22",
+    "23",
+    "16"
    ],
-   "topic": "連結対象子会社の決定基準",
-   "method": "topic-v2"
+   "topic": "子会社の連結基準",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q23": {
    "candidates": [
-    "16",
-    "18",
-    "23"
+    "23",
+    "09",
+    "16"
    ],
-   "topic": "電子帳簿保存法の媒体規定と承認要件",
-   "method": "topic-v2"
+   "topic": "帳簿の電子保存要件",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q24": {
    "candidates": [
-    "16",
-    "12",
-    "18"
+    "15",
+    "11",
+    "17"
    ],
-   "topic": "JIS Q22301 の対象システム",
-   "method": "topic-v2"
+   "topic": "事業継続マネジメント",
+   "method": "luna-batch-v1"
   },
   "ipa:2015h27a:st:am2:q25": {
    "candidates": [
     "11",
-    "12",
-    "16"
+    "10",
+    "15"
    ],
-   "topic": "メールサーバーのセキュリティ設定",
-   "method": "topic-v2"
+   "topic": "SMTPサーバの第三者中継",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q01": {
    "candidates": [
@@ -2231,258 +2256,260 @@
     "18",
     "12"
    ],
-   "topic": "EA 参照モデルの BRM の内容と範囲",
-   "method": "topic-v2"
+   "topic": "BRM業務参照モデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q02": {
    "candidates": [
+    "13",
     "12",
-    "18",
-    "14"
+    "15"
    ],
-   "topic": "IDEAL プロセス改善の各段階",
-   "method": "topic-v2"
+   "topic": "IDEAL改善サイクル",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q03": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "19",
+    "21"
    ],
-   "topic": "BIによる意思決定支援手法",
-   "method": "topic-v2"
+   "topic": "BIによる意思決定支援",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q04": {
    "candidates": [
-    "14",
     "17",
-    "18"
+    "22",
+    "14"
    ],
-   "topic": "投資回収期間の計算と評価",
-   "method": "topic-v2"
+   "topic": "投資回収期間",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q05": {
    "candidates": [
     "18",
-    "12",
-    "14"
+    "17",
+    "12"
    ],
-   "topic": "ベンダへの情報提供要請（RFI）",
-   "method": "topic-v2"
+   "topic": "RFIによる情報提供要請",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q06": {
    "candidates": [
+    "21",
     "17",
-    "04",
-    "12"
+    "15"
    ],
-   "topic": "クラウドサービス（SaaS/PaaS/IaaS）の定義",
-   "method": "topic-v2"
+   "topic": "EMS製造受託サービス",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q07": {
    "candidates": [
     "19",
-    "17",
-    "22"
+    "22",
+    "23"
    ],
-   "topic": "LBO（レバレッジ・バイアウト）の説明",
-   "method": "topic-v2"
+   "topic": "LBO",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q08": {
    "candidates": [
     "19",
     "17",
-    "18"
+    "22"
    ],
-   "topic": "事業ポートフォリオと資金源の位置付け",
-   "method": "topic-v2"
+   "topic": "PPMの資金源",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q09": {
    "candidates": [
-    "08",
-    "06",
-    "05"
+    "21",
+    "15",
+    "07"
    ],
-   "topic": "IVR（音声応答システム）の仕組みと構成要素",
-   "method": "topic-v2"
+   "topic": "IVR自動音声応答",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q10": {
    "candidates": [
     "19",
-    "18",
-    "21"
+    "22",
+    "07"
    ],
-   "topic": "市場セグメンテーションの行動的変数",
-   "method": "topic-v2"
+   "topic": "行動的セグメンテーション",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q11": {
    "candidates": [
     "19",
-    "18",
-    "21"
+    "22",
+    "07"
    ],
-   "topic": "マーケティング調査手法の活用事例",
-   "method": "topic-v2"
+   "topic": "エスノグラフィー調査",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q12": {
    "candidates": [
-    "17",
-    "21",
-    "22"
+    "19",
+    "22",
+    "17"
    ],
-   "topic": "割引率を用いた顧客生涯価値の計算",
-   "method": "topic-v2"
+   "topic": "顧客生涯価値",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q13": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "20",
+    "17"
    ],
-   "topic": "ポーターの五力分析モデル",
-   "method": "topic-v2"
+   "topic": "ファイブフォース分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q14": {
    "candidates": [
     "19",
     "17",
-    "18"
+    "20"
    ],
-   "topic": "経営戦略における CSF 分析の内容",
-   "method": "topic-v2"
+   "topic": "CSF分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q15": {
    "candidates": [
-    "17",
-    "18",
-    "19"
+    "19",
+    "20",
+    "17"
    ],
-   "topic": "事業部門の独立化（カープアウト）",
-   "method": "topic-v2"
+   "topic": "カーブアウト",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q16": {
    "candidates": [
+    "13",
     "12",
-    "18",
-    "13"
+    "20"
    ],
-   "topic": "資産再利用による低コスト開発",
-   "method": "topic-v2"
+   "topic": "プロダクトライン開発",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q17": {
    "candidates": [
-    "17",
-    "18",
-    "14"
+    "22",
+    "21",
+    "19"
    ],
-   "topic": "制約理論（TOC）の特徴と適用範囲",
-   "method": "topic-v2"
+   "topic": "TOCスループット重視",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q18": {
    "candidates": [
     "22",
     "21",
-    "12"
+    "14"
    ],
-   "topic": "在庫管理と生産計画の最適化手法",
-   "method": "topic-v2"
+   "topic": "計画生産量の算定",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q19": {
    "candidates": [
     "21",
-    "17",
-    "06"
+    "06",
+    "17"
    ],
-   "topic": "HEMS（家庭エネルギー管理システム）",
-   "method": "topic-v2"
+   "topic": "HEMS電力最適制御",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q20": {
    "candidates": [
-    "12",
-    "18",
-    "17"
+    "22",
+    "14",
+    "19"
    ],
-   "topic": "コンピテンシモデルの定義と活用",
-   "method": "topic-v2"
+   "topic": "コンピテンシモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q21": {
    "candidates": [
+    "22",
     "19",
-    "18"
+    "14"
    ],
-   "topic": "マトリックス組織の定義と特徴",
-   "method": "topic-v2"
+   "topic": "マトリックス組織",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q22": {
    "candidates": [
-    "19",
     "22",
+    "19",
     "17"
    ],
-   "topic": "財務指標と経営戦略の理解",
-   "method": "topic-v2"
+   "topic": "ROEと自己資本比率",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q23": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "09",
+    "19"
    ],
-   "topic": "連結決算における売上高の計算",
-   "method": "topic-v2"
+   "topic": "連結売上高",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q24": {
    "candidates": [
     "23",
     "11",
-    "16"
+    "10"
    ],
-   "topic": "電子計算機使用詐欺罪の適用範囲",
-   "method": "topic-v2"
+   "topic": "電子計算機使用詐欺",
+   "method": "luna-batch-v1"
   },
   "ipa:2014h26a:st:am2:q25": {
    "candidates": [
     "11",
-    "12",
+    "10",
     "05"
    ],
-   "topic": "シングルサインオンの実装方式と認証",
-   "method": "topic-v2"
+   "topic": "シングルサインオン方式",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q01": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "19",
+    "22"
    ],
-   "topic": "投資効果を評価する指標（ROI など）",
-   "method": "topic-v2"
+   "topic": "ROI",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q02": {
    "candidates": [
     "17",
     "18",
-    "14"
+    "15"
    ],
-   "topic": "TCO 策定におけるコスト考慮事項",
-   "method": "topic-v2"
+   "topic": "TCO",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q03": {
    "candidates": [
     "17",
-    "16",
-    "18"
+    "18",
+    "16"
    ],
-   "topic": "IT アーキテクチャとガバナンスの定義",
-   "method": "topic-v2"
+   "topic": "EA",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q04": {
    "candidates": [
     "18",
-    "12"
+    "12",
+    "17"
    ],
-   "topic": "ソリューション要求の定義と分類",
-   "method": "topic-v2"
+   "topic": "ソリューション要求",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q05": {
    "candidates": [
@@ -2490,241 +2517,242 @@
     "07",
     "12"
    ],
-   "topic": "非機能要件の使用性に関する判定",
-   "method": "topic-v2"
+   "topic": "使用性",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q06": {
    "candidates": [
+    "23",
     "17",
-    "18",
-    "22"
+    "21"
    ],
-   "topic": "グリーン購入法の環境物品等の定義",
-   "method": "topic-v2"
+   "topic": "環境物品等",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q07": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "市場成長率と相対的シェアから資源配分を求める手法",
-   "method": "topic-v2"
+   "topic": "PPM",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q08": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
    "topic": "アンゾフの成長マトリクス",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q09": {
    "candidates": [
     "19",
-    "17",
+    "20",
     "21"
    ],
-   "topic": "企業の競争優位性の源泉",
-   "method": "topic-v2"
+   "topic": "コアコンピタンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q10": {
    "candidates": [
+    "19",
     "17",
-    "21",
-    "19"
+    "21"
    ],
-   "topic": "バリューチェーンの支援活動",
-   "method": "topic-v2"
+   "topic": "バリューチェーン",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q11": {
    "candidates": [
+    "22",
     "01",
-    "09",
-    "12"
+    "19"
    ],
-   "topic": "観測データの類似性に基づく分類手法",
-   "method": "topic-v2"
+   "topic": "クラスタ分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q12": {
    "candidates": [
     "19",
+    "17",
     "21"
    ],
-   "topic": "口コミ活用マーケティング手法",
-   "method": "topic-v2"
+   "topic": "バイラルマーケティング",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q13": {
    "candidates": [
     "19",
     "17",
-    "23"
+    "21"
    ],
-   "topic": "ブランドエクイティの定義と関連法規",
-   "method": "topic-v2"
+   "topic": "ブランドエクイティ",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q14": {
    "candidates": [
-    "17",
-    "18",
-    "21"
+    "19",
+    "21",
+    "20"
    ],
-   "topic": "製品価値低下による計画的陳腐化",
-   "method": "topic-v2"
+   "topic": "計画的陳腐化",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q15": {
    "candidates": [
-    "09",
-    "12",
-    "21"
+    "19",
+    "22",
+    "01"
    ],
-   "topic": "マーケットバスケット分析の知識",
-   "method": "topic-v2"
+   "topic": "マーケットバスケット分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q16": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "マクロ環境分析と戦略策定",
-   "method": "topic-v2"
+   "topic": "PEST分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q17": {
    "candidates": [
-    "12",
+    "22",
     "13",
-    "18"
+    "17"
    ],
-   "topic": "SECI モデルの内面化の説明",
-   "method": "topic-v2"
+   "topic": "SECIモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q18": {
    "candidates": [
     "20",
-    "12",
-    "01"
+    "13",
+    "12"
    ],
-   "topic": "特許から生まれた問題解決技法",
-   "method": "topic-v2"
+   "topic": "TRIZ",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q19": {
    "candidates": [
-    "22",
     "21",
-    "18"
+    "19",
+    "22"
    ],
-   "topic": "MRP 計算と在庫管理の正味必要量",
-   "method": "topic-v2"
+   "topic": "MRP正味所要量",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q20": {
    "candidates": [
     "21",
-    "22",
+    "19",
     "17"
    ],
-   "topic": "フアプレス（ファブレス）の特徴",
-   "method": "topic-v2"
+   "topic": "ファブレス",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q21": {
    "candidates": [
     "22",
-    "17",
-    "14"
+    "19",
+    "13"
    ],
-   "topic": "リーダーシップ理論と組織行動論",
-   "method": "topic-v2"
+   "topic": "SL理論",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q22": {
    "candidates": [
-    "12",
+    "22",
     "13",
     "14"
    ],
-   "topic": "アクションラーニングの分類",
-   "method": "topic-v2"
+   "topic": "アクションラーニング",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q23": {
    "candidates": [
-    "22",
     "21",
-    "18"
+    "22",
+    "19"
    ],
-   "topic": "在庫管理と補充量の算定方式",
-   "method": "topic-v2"
+   "topic": "在庫補充量の算定",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q24": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "23",
+    "16"
    ],
-   "topic": "連結決算における相殺消去処理",
-   "method": "topic-v2"
+   "topic": "連結相殺消去",
+   "method": "luna-batch-v1"
   },
   "ipa:2013h25a:st:am2:q25": {
    "candidates": [
-    "22",
     "23",
-    "18"
+    "15",
+    "22"
    ],
-   "topic": "労働者派遣法に基づく派遣先責任者の役割",
-   "method": "topic-v2"
+   "topic": "派遣先責任者",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q01": {
    "candidates": [
+    "17",
     "12",
-    "18",
-    "17"
+    "09"
    ],
-   "topic": "機能情報関連図の作成目的",
-   "method": "topic-v2"
+   "topic": "DFDの目的",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q02": {
    "candidates": [
     "17",
     "18",
-    "19"
+    "16"
    ],
-   "topic": "システム管理基準による情報戦略計画",
-   "method": "topic-v2"
+   "topic": "情報戦略の全体最適化",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q03": {
    "candidates": [
     "15",
-    "12",
-    "14"
+    "17",
+    "12"
    ],
-   "topic": "事業継続計画の継続的改善プロセス",
-   "method": "topic-v2"
+   "topic": "BCPの継続的改善",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q04": {
    "candidates": [
-    "12",
     "18",
-    "01"
+    "12",
+    "17"
    ],
-   "topic": "システム化機能の整理と情報処理の流れ",
-   "method": "topic-v2"
+   "topic": "業務モデルの作成",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q05": {
    "candidates": [
+    "17",
     "09",
-    "12",
-    "01"
+    "18"
    ],
-   "topic": "E-Rモデルを用いたデータモデル作成手順",
-   "method": "topic-v2"
+   "topic": "全社データモデルの作成",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q06": {
    "candidates": [
-    "04",
-    "05",
-    "06"
+    "21",
+    "17",
+    "15"
    ],
-   "topic": "稼働率・信頼性・性能評価",
-   "method": "topic-v2"
+   "topic": "EMS",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q07": {
    "candidates": [
@@ -2732,215 +2760,215 @@
     "17",
     "22"
    ],
-   "topic": "LBO（レバレッジ・バイアウト）の説明",
-   "method": "topic-v2"
+   "topic": "LBO",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q08": {
    "candidates": [
     "19",
     "17",
-    "14"
+    "20"
    ],
-   "topic": "PPM マトリックスの軸と評価項目",
-   "method": "topic-v2"
+   "topic": "PPMマトリックス",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q09": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "企業の競争優位性の源泉",
-   "method": "topic-v2"
+   "topic": "コアコンピタンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q10": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "事業戦略における収穫戦略の分類",
-   "method": "topic-v2"
+   "topic": "収穫戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q11": {
    "candidates": [
+    "19",
     "21",
-    "18",
-    "19"
+    "17"
    ],
-   "topic": "EC における販売促進手法の分類",
-   "method": "topic-v2"
+   "topic": "クロスセリング",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q12": {
    "candidates": [
     "19",
     "22",
-    "21"
+    "01"
    ],
-   "topic": "顧客の属性と購買行動の分析手法",
-   "method": "topic-v2"
+   "topic": "コンジョイント分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q13": {
    "candidates": [
+    "20",
     "17",
-    "19",
-    "20"
+    "01"
    ],
-   "topic": "デルファイ法による予測手法",
-   "method": "topic-v2"
+   "topic": "デルファイ法",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q14": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "22",
+    "01"
    ],
-   "topic": "顧客生涯価値の割引計算と収益分析",
-   "method": "topic-v2"
+   "topic": "顧客生涯価値",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q15": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "経営戦略における CSF 分析の特徴",
-   "method": "topic-v2"
+   "topic": "CSF分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q16": {
    "candidates": [
-    "08",
-    "06",
-    "05"
+    "21",
+    "07",
+    "10"
    ],
-   "topic": "IVR（音声応答システム）の仕組みと構成要素",
-   "method": "topic-v2"
+   "topic": "IVR",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q17": {
    "candidates": [
-    "05",
+    "13",
     "12",
-    "13"
+    "20"
    ],
-   "topic": "ソフトウェア資産の再利用と品質安定化",
-   "method": "topic-v2"
+   "topic": "プロダクトライン開発",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q18": {
    "candidates": [
     "21",
-    "18",
-    "19"
+    "19",
+    "17"
    ],
-   "topic": "SPA（サプライ・プロバイダ・アパレル）の定義",
-   "method": "topic-v2"
+   "topic": "SPA",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q19": {
    "candidates": [
-    "18",
-    "17",
-    "21"
+    "21",
+    "09",
+    "10"
    ],
-   "topic": "XBRL（財務報告用標準言語）",
-   "method": "topic-v2"
+   "topic": "XBRL",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q20": {
    "candidates": [
-    "17",
-    "18",
-    "14"
+    "21",
+    "22",
+    "19"
    ],
-   "topic": "制約理論（TOC）の特徴と適用範囲",
-   "method": "topic-v2"
+   "topic": "制約理論（TOC）",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q21": {
    "candidates": [
+    "19",
     "01",
-    "17",
-    "19"
+    "22"
    ],
-   "topic": "ゲーム理論の適用分野",
-   "method": "topic-v2"
+   "topic": "ゲーム理論",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q22": {
    "candidates": [
+    "22",
     "01",
-    "04",
-    "05"
+    "21"
    ],
-   "topic": "抜取検査における誤判定確率（生産者危険）",
-   "method": "topic-v2"
+   "topic": "生産者危険",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q23": {
    "candidates": [
     "17",
-    "14",
-    "22"
+    "22",
+    "19"
    ],
-   "topic": "投資評価方法（IRR）の説明",
-   "method": "topic-v2"
+   "topic": "IRR法",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q24": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "09",
+    "19"
    ],
-   "topic": "連結損益計算書の売上高の算出",
-   "method": "topic-v2"
+   "topic": "連結売上高",
+   "method": "luna-batch-v1"
   },
   "ipa:2012h24a:st:am2:q25": {
    "candidates": [
     "23",
-    "22",
-    "16"
+    "16",
+    "17"
    ],
-   "topic": "製造物責任法における免責事由",
-   "method": "topic-v2"
+   "topic": "製造物責任法の免責",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q01": {
    "candidates": [
     "17",
     "19",
-    "20"
+    "13"
    ],
-   "topic": "IT経営力指標の定義と評価軸",
-   "method": "topic-v2"
+   "topic": "IT経営力指標",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q02": {
    "candidates": [
     "17",
     "16",
-    "18"
+    "12"
    ],
-   "topic": "IT アーキテクチャとガバナンスの定義",
-   "method": "topic-v2"
+   "topic": "エンタープライズアーキテクチャ",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q03": {
    "candidates": [
-    "21",
     "17",
+    "09",
     "19"
    ],
-   "topic": "BI（ビジネスインテリジェンス）の定義と活用",
-   "method": "topic-v2"
+   "topic": "ビジネスインテリジェンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q04": {
    "candidates": [
     "17",
-    "18",
-    "19"
+    "22",
+    "14"
    ],
-   "topic": "投資評価と割引キャッシュフローの計算",
-   "method": "topic-v2"
+   "topic": "現在価値法",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q05": {
    "candidates": [
-    "12",
     "18",
+    "12",
     "14"
    ],
-   "topic": "ビジネスアナリシス知識体系 BABOK",
-   "method": "topic-v2"
+   "topic": "BABOK",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q06": {
    "candidates": [
@@ -2948,44 +2976,44 @@
     "12",
     "17"
    ],
-   "topic": "要件定義とシステム化の前提",
-   "method": "topic-v2"
+   "topic": "機能要件の前提要件",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q07": {
    "candidates": [
     "19",
     "17",
-    "14"
+    "21"
    ],
-   "topic": "PPM における事業の資金源位置付け",
-   "method": "topic-v2"
+   "topic": "PPMの資金源",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q08": {
    "candidates": [
-    "17",
     "19",
+    "23",
     "21"
    ],
-   "topic": "企業戦略におけるTOBの説明",
-   "method": "topic-v2"
+   "topic": "TOB",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q09": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "20",
+    "17"
    ],
-   "topic": "企業の競争優位性の源泉",
-   "method": "topic-v2"
+   "topic": "コアコンピタンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q10": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "20",
+    "17"
    ],
-   "topic": "ブルーオーシャン戦略の説明",
-   "method": "topic-v2"
+   "topic": "ブルーオーシャン戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q11": {
    "candidates": [
@@ -2993,35 +3021,35 @@
     "17",
     "21"
    ],
-   "topic": "アンゾフの成長ベクトルの戦略分類",
-   "method": "topic-v2"
+   "topic": "アンゾフの成長戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q12": {
    "candidates": [
-    "17",
     "19",
-    "21"
+    "21",
+    "17"
    ],
-   "topic": "ブランド戦略のラインエクステンション",
-   "method": "topic-v2"
+   "topic": "ラインエクステンション",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q13": {
    "candidates": [
     "19",
-    "21",
-    "18"
+    "17",
+    "21"
    ],
-   "topic": "マーケティングの 4P と 4C の対応",
-   "method": "topic-v2"
+   "topic": "マーケティング4P・4C",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q14": {
    "candidates": [
-    "17",
     "19",
-    "21"
+    "22",
+    "17"
    ],
-   "topic": "顧客生涯価値（LTV）の計算",
-   "method": "topic-v2"
+   "topic": "顧客生涯価値",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q15": {
    "candidates": [
@@ -3029,363 +3057,368 @@
     "17",
     "21"
    ],
-   "topic": "ポーターの五力分析モデル",
-   "method": "topic-v2"
+   "topic": "ファイブフォース分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q16": {
    "candidates": [
-    "12",
+    "19",
     "13",
-    "18"
+    "17"
    ],
-   "topic": "SECI モデルの内面化の説明",
-   "method": "topic-v2"
+   "topic": "SECIモデルの内面化",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q17": {
    "candidates": [
     "20",
-    "12",
-    "01"
+    "22",
+    "13"
    ],
-   "topic": "特許から生まれた問題解決技法",
-   "method": "topic-v2"
+   "topic": "TRIZ",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q18": {
    "candidates": [
     "22",
     "21",
-    "12"
+    "02"
    ],
-   "topic": "在庫管理と生産計画の最適化",
-   "method": "topic-v2"
+   "topic": "生産計画と在庫量",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q19": {
    "candidates": [
+    "21",
     "11",
-    "12",
-    "16"
+    "19"
    ],
-   "topic": "決済の安全確保と仲介仕組み",
-   "method": "topic-v2"
+   "topic": "エスクローサービス",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q20": {
    "candidates": [
     "21",
-    "17",
-    "22"
+    "19",
+    "17"
    ],
-   "topic": "e-ビジネスにおけるロングテール戦略",
-   "method": "topic-v2"
+   "topic": "ロングテール",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q21": {
    "candidates": [
     "22",
-    "01",
-    "12"
+    "06",
+    "01"
    ],
-   "topic": "管理図の適用対象と統計的品質管理",
-   "method": "topic-v2"
+   "topic": "c管理図",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q22": {
    "candidates": [
-    "19",
+    "01",
     "22",
-    "17"
+    "19"
    ],
-   "topic": "線形計画問題による最適化と利益最大化",
-   "method": "topic-v2"
+   "topic": "線形計画法",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q23": {
    "candidates": [
     "22",
-    "21",
-    "18"
+    "19",
+    "21"
    ],
-   "topic": "活動基準原価計算の定義と仕組み",
-   "method": "topic-v2"
+   "topic": "活動基準原価計算",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q24": {
    "candidates": [
     "22",
-    "17",
-    "18"
+    "09",
+    "19"
    ],
-   "topic": "キャッシュフロー計算書の営業活動",
-   "method": "topic-v2"
+   "topic": "営業キャッシュフロー",
+   "method": "luna-batch-v1"
   },
   "ipa:2011h23a:st:am2:q25": {
    "candidates": [
-    "16",
-    "18",
-    "23"
+    "23",
+    "09",
+    "17"
    ],
-   "topic": "電子帳簿保存法の規定と媒体要件",
-   "method": "topic-v2"
+   "topic": "国税帳簿の電子保存",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q01": {
    "candidates": [
-    "12",
-    "18"
+    "17",
+    "18",
+    "12"
    ],
-   "topic": "業務モデル化の目的とシステム設計",
-   "method": "topic-v2"
+   "topic": "業務モデル化の目的",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q02": {
    "candidates": [
-    "16",
-    "17"
+    "17",
+    "18",
+    "13"
    ],
-   "topic": "システム管理基準の全体最適化",
-   "method": "topic-v2"
+   "topic": "全体最適化",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q03": {
    "candidates": [
-    "19",
     "17",
-    "14"
+    "19",
+    "22"
    ],
-   "topic": "経営指標と目標管理手法の適用",
-   "method": "topic-v2"
+   "topic": "KPIの設定",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q04": {
    "candidates": [
     "18",
     "12",
-    "14"
+    "17"
    ],
-   "topic": "システム化計画の定義内容",
-   "method": "topic-v2"
+   "topic": "システム化計画",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q05": {
    "candidates": [
-    "09",
-    "12",
-    "02"
+    "17",
+    "18",
+    "09"
    ],
-   "topic": "E-R モデルを用いたデータモデル作成手順",
-   "method": "topic-v2"
+   "topic": "全社データモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q06": {
    "candidates": [
     "17",
-    "18",
-    "14"
+    "22",
+    "19"
    ],
-   "topic": "投資効果評価（NPV）の算出式",
-   "method": "topic-v2"
+   "topic": "正味現在価値",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q07": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
    "topic": "アンゾフの成長マトリクス",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q08": {
    "candidates": [
+    "19",
     "17",
-    "21",
-    "19"
+    "21"
    ],
-   "topic": "バリューチェーンの支援活動",
-   "method": "topic-v2"
+   "topic": "バリューチェーン",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q09": {
    "candidates": [
     "19",
     "17",
-    "21"
+    "20"
    ],
-   "topic": "事業戦略の分類（収穫戦略など）",
-   "method": "topic-v2"
+   "topic": "収穫戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q10": {
    "candidates": [
-    "09",
-    "12",
-    "21"
+    "19",
+    "01",
+    "09"
    ],
-   "topic": "マーケットバスケット分析の定義",
-   "method": "topic-v2"
+   "topic": "マーケットバスケット分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q11": {
    "candidates": [
-    "01"
+    "19",
+    "01",
+    "22"
    ],
-   "topic": "推移確率行列と市場シェアの計算",
-   "method": "topic-v2"
+   "topic": "市場シェア推移確率",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q12": {
    "candidates": [
-    "17",
-    "18",
-    "12"
+    "19",
+    "21",
+    "20"
    ],
-   "topic": "製品寿命周期における計画的陳腐化",
-   "method": "topic-v2"
+   "topic": "計画的陳腐化",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q13": {
    "candidates": [
     "19",
-    "21",
-    "18"
+    "17",
+    "21"
    ],
-   "topic": "顧客関係管理（CRM）の考え方",
-   "method": "topic-v2"
+   "topic": "ワントゥワンマーケティング",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q14": {
    "candidates": [
     "19",
-    "21",
-    "18"
+    "17",
+    "21"
    ],
-   "topic": "営業活動支援の手法・概念",
-   "method": "topic-v2"
+   "topic": "SFA",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q15": {
    "candidates": [
-    "04",
-    "05",
-    "12"
+    "21",
+    "17",
+    "10"
    ],
-   "topic": "コールセンターシステムの仕組み",
-   "method": "topic-v2"
+   "topic": "CTI",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q16": {
    "candidates": [
-    "12",
-    "18",
+    "19",
+    "13",
     "17"
    ],
-   "topic": "知識創造プロセスの表出化",
-   "method": "topic-v2"
+   "topic": "SECIモデルの表出化",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q17": {
    "candidates": [
-    "17",
-    "18",
-    "19"
+    "20",
+    "23",
+    "17"
    ],
-   "topic": "TLO 法に基づく産学連携の役割",
-   "method": "topic-v2"
+   "topic": "TLOの技術移転",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q18": {
    "candidates": [
     "21",
     "19",
-    "18"
+    "17"
    ],
-   "topic": "サプライチェーン・マネジメント（SCM）",
-   "method": "topic-v2"
+   "topic": "3PL",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q19": {
    "candidates": [
-    "17",
-    "18",
-    "14"
+    "21",
+    "22",
+    "19"
    ],
-   "topic": "制約理論（TOC）の特徴と適用範囲",
-   "method": "topic-v2"
+   "topic": "TOC",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q20": {
    "candidates": [
-    "12",
-    "13",
-    "14"
+    "21",
+    "22",
+    "02"
    ],
-   "topic": "BOM 展開と部品手配数量の計算",
-   "method": "topic-v2"
+   "topic": "部品所要量計算",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q21": {
    "candidates": [
-    "17",
     "19",
-    "16"
+    "22",
+    "17"
    ],
-   "topic": "社会的責任投資（ESG）の定義",
-   "method": "topic-v2"
+   "topic": "社会的責任投資",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q22": {
    "candidates": [
-    "12",
-    "14",
-    "18"
+    "22",
+    "15",
+    "16"
    ],
-   "topic": "優先度が高い課題の抽出手法",
-   "method": "topic-v2"
+   "topic": "パレート図",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q23": {
    "candidates": [
+    "22",
     "01",
-    "14"
+    "21"
    ],
-   "topic": "期待値を用いた費用削減額の計算",
-   "method": "topic-v2"
+   "topic": "受入検査の期待費用",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q24": {
    "candidates": [
+    "22",
     "01",
-    "04",
-    "05"
+    "21"
    ],
-   "topic": "抜取検査における誤判定確率（生産者危険）",
-   "method": "topic-v2"
+   "topic": "生産者危険",
+   "method": "luna-batch-v1"
   },
   "ipa:2010h22a:st:am2:q25": {
    "candidates": [
-    "18",
     "23",
-    "22"
+    "12",
+    "13"
    ],
-   "topic": "請負契約と出向契約の区別",
-   "method": "topic-v2"
+   "topic": "準委任契約",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q01": {
    "candidates": [
-    "12",
     "18",
-    "17"
+    "17",
+    "12"
    ],
-   "topic": "業務機能の定義と体系化",
-   "method": "topic-v2"
+   "topic": "あるべき業務の論理モデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q02": {
    "candidates": [
     "17",
-    "18",
-    "21"
+    "19",
+    "15"
    ],
-   "topic": "BPO（ビジネスプロセスアウトソーシング）の説明",
-   "method": "topic-v2"
+   "topic": "BPO",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q03": {
    "candidates": [
-    "12",
     "17",
-    "18"
+    "19",
+    "13"
    ],
-   "topic": "リエンジニアリングの特徴",
-   "method": "topic-v2"
+   "topic": "リエンジニアリング",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q04": {
    "candidates": [
-    "21",
     "17",
-    "19"
+    "09",
+    "22"
    ],
-   "topic": "BI（ビジネスインテリジェンス）の定義と活用",
-   "method": "topic-v2"
+   "topic": "BI",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q05": {
    "candidates": [
-    "18",
-    "12",
-    "17"
+    "17",
+    "15",
+    "13"
    ],
    "topic": "情報システムのアウトソーシング",
-   "method": "topic-v2"
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q06": {
    "candidates": [
@@ -3393,17 +3426,17 @@
     "12",
     "14"
    ],
-   "topic": "システム化計画の立案プロセス",
-   "method": "topic-v2"
+   "topic": "システム化計画後の作業",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q07": {
    "candidates": [
     "18",
-    "12",
-    "17"
+    "14",
+    "12"
    ],
-   "topic": "共通フレームの企画プロセスアクティビティ",
-   "method": "topic-v2"
+   "topic": "企画プロセス",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q08": {
    "candidates": [
@@ -3411,1294 +3444,1294 @@
     "12",
     "17"
    ],
-   "topic": "要件定義とシステム化の前提",
-   "method": "topic-v2"
+   "topic": "業務要件の定義",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q09": {
    "candidates": [
+    "19",
     "20",
-    "17",
-    "19"
+    "21"
    ],
-   "topic": "技術戦略マネジメントの分野",
-   "method": "topic-v2"
+   "topic": "ニッチ戦略",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q10": {
    "candidates": [
     "19",
     "17",
-    "18"
+    "23"
    ],
-   "topic": "マネジメントバイアウト（MBO）の分類",
-   "method": "topic-v2"
+   "topic": "マネジメントバイアウト",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q11": {
    "candidates": [
     "19",
     "21",
-    "18"
+    "17"
    ],
-   "topic": "マーケティングの 4P と 4C の対応関係",
-   "method": "topic-v2"
+   "topic": "4Pと4C",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q12": {
    "candidates": [
+    "19",
     "21",
-    "12",
-    "18"
+    "17"
    ],
-   "topic": "大量生産とカスタマイズの両立手法",
-   "method": "topic-v2"
+   "topic": "マスカスタマイゼーション",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q13": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "22",
+    "17"
    ],
-   "topic": "顧客生涯価値（LTV）の計算と評価",
-   "method": "topic-v2"
+   "topic": "顧客生涯価値",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q14": {
    "candidates": [
+    "19",
     "14",
-    "12",
-    "17"
+    "22"
    ],
-   "topic": "KPI と KGI の定義と設定",
-   "method": "topic-v2"
+   "topic": "KPIとKGI",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q15": {
    "candidates": [
     "19",
-    "17",
-    "21"
+    "22",
+    "17"
    ],
-   "topic": "バランストスコアカードの学習と成長視点",
-   "method": "topic-v2"
+   "topic": "バランススコアカード",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q16": {
    "candidates": [
     "19",
-    "17",
+    "20",
     "21"
    ],
-   "topic": "ポーターの五力分析の要因",
-   "method": "topic-v2"
+   "topic": "ファイブフォース分析",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q17": {
    "candidates": [
+    "19",
     "21",
-    "22",
     "17"
    ],
-   "topic": "サプライチェーン管理の最適化",
-   "method": "topic-v2"
+   "topic": "サプライチェーン管理",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q18": {
    "candidates": [
-    "12",
-    "17",
-    "18"
+    "19",
+    "22",
+    "13"
    ],
-   "topic": "ナレッジマネジメントの SECI モデル",
-   "method": "topic-v2"
+   "topic": "SECIモデル",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q19": {
    "candidates": [
     "20",
-    "17",
-    "19"
+    "21",
+    "17"
    ],
-   "topic": "技術経営における死の谷の説明",
-   "method": "topic-v2"
+   "topic": "死の谷",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q20": {
    "candidates": [
     "22",
     "21",
-    "18"
+    "19"
    ],
-   "topic": "在庫管理と計画生産量の決定",
-   "method": "topic-v2"
+   "topic": "生産計画と在庫管理",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q21": {
    "candidates": [
     "21",
-    "17",
-    "22"
+    "19",
+    "17"
    ],
-   "topic": "e-ビジネスのロングテール戦略",
-   "method": "topic-v2"
+   "topic": "ロングテール",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q22": {
    "candidates": [
-    "17",
+    "22",
     "16",
-    "19"
+    "17"
    ],
-   "topic": "コーポレートガバナンスの定義",
-   "method": "topic-v2"
+   "topic": "コーポレートガバナンス",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q23": {
    "candidates": [
-    "01",
     "22",
-    "12"
+    "01",
+    "06"
    ],
-   "topic": "計測・制御と品質管理の統計手法",
-   "method": "topic-v2"
+   "topic": "管理図による品質管理",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q24": {
    "candidates": [
-    "19",
     "22",
+    "19",
     "17"
    ],
-   "topic": "経済付加価値（EVA）の算出方法",
-   "method": "topic-v2"
+   "topic": "EVA",
+   "method": "luna-batch-v1"
   },
   "ipa:2009h21a:st:am2:q25": {
    "candidates": [
     "23",
-    "18",
-    "19"
+    "13",
+    "05"
    ],
-   "topic": "パブリックドメインの条件と著作権",
-   "method": "topic-v2"
+   "topic": "パブリックドメイン",
+   "method": "luna-batch-v1"
   }
  },
  "taxonomy": "ipa-ccsf",
  "provenance": "estimated",
- "method": "local-llm:qwen3.5:9b 概念抽出→中分類top-3 + 冊子内の出題順制約",
+ "method": "codex:gpt-6-luna low 冊子単位で概念と中分類top-3 + 冊子内の出題順制約",
  "items": {
   "ipa:2025r07h:st:am2:q01": {
    "field": "17",
-   "topic": "回帰分析による確率推定手法"
+   "topic": "ロジスティック回帰"
   },
   "ipa:2025r07h:st:am2:q02": {
    "field": "17",
-   "topic": "業務改善フレームワーク ECRS"
+   "topic": "ECRSの排除"
   },
   "ipa:2025r07h:st:am2:q03": {
    "field": "17",
-   "topic": "購買履歴から購入可能性を予測する手法"
+   "topic": "決定木分析"
   },
   "ipa:2025r07h:st:am2:q04": {
    "field": "17",
-   "topic": "DCF 法による投資評価と金銭的価値"
+   "topic": "DCF法"
   },
   "ipa:2025r07h:st:am2:q05": {
-   "field": "18",
-   "topic": "システム調達における役割分担と契約"
+   "field": "17",
+   "topic": "ODMの役割分担"
   },
   "ipa:2025r07h:st:am2:q06": {
    "field": "19",
-   "topic": "バリューチェーン分析の分類"
+   "topic": "バリューチェーン"
   },
   "ipa:2025r07h:st:am2:q07": {
    "field": "19",
-   "topic": "コンテンツマーケティングの定義と手法"
+   "topic": "コンテンツマーケティング"
   },
   "ipa:2025r07h:st:am2:q08": {
    "field": "19",
-   "topic": "マーケティング戦略の策定プロセス"
+   "topic": "マーケティング戦略策定"
   },
   "ipa:2025r07h:st:am2:q09": {
    "field": "19",
-   "topic": "需要の価格弾力性に関する知識"
+   "topic": "需要の価格弾力性"
   },
   "ipa:2025r07h:st:am2:q10": {
    "field": "19",
-   "topic": "購買行動モデルと意思決定プロセス"
+   "topic": "不協和低減型購買行動"
   },
   "ipa:2025r07h:st:am2:q11": {
    "field": "19",
-   "topic": "学習と成長の視点（戦略マップ）"
+   "topic": "学習と成長の視点"
   },
   "ipa:2025r07h:st:am2:q12": {
    "field": "19",
-   "topic": "マルチサイドプラットフォームのビジネスモデル"
+   "topic": "マルチサイドプラットフォーム"
   },
   "ipa:2025r07h:st:am2:q13": {
    "field": "19",
-   "topic": "サプライチェーンとマーケティングの統合計画"
+   "topic": "S&OP"
   },
   "ipa:2025r07h:st:am2:q14": {
    "field": "20",
-   "topic": "技術経営における魔の川に関する知識"
+   "topic": "魔の川"
   },
   "ipa:2025r07h:st:am2:q15": {
-   "field": "20",
-   "topic": "エネルギーレビューの特定活動"
+   "field": "21",
+   "topic": "エネルギーレビュー"
   },
   "ipa:2025r07h:st:am2:q16": {
-   "field": "20",
-   "topic": "機能定義手法の誤読（6σなど）"
+   "field": "21",
+   "topic": "ティアダウン"
   },
   "ipa:2025r07h:st:am2:q17": {
    "field": "21",
-   "topic": "サイバーフィジカルシステム（CPS）"
+   "topic": "サイバーフィジカルシステム"
   },
   "ipa:2025r07h:st:am2:q18": {
-   "field": "21",
-   "topic": "変革型リーダーシップの機能"
+   "field": "22",
+   "topic": "変革型リーダーシップ"
   },
   "ipa:2025r07h:st:am2:q19": {
    "field": "22",
-   "topic": "キャッシュフロー計算書の投資活動"
+   "topic": "投資活動CF"
   },
   "ipa:2025r07h:st:am2:q20": {
    "field": "22",
-   "topic": "財務状態と純資産の定義"
+   "topic": "債務超過"
   },
   "ipa:2025r07h:st:am2:q21": {
    "field": "22",
-   "topic": "損益計算書から算出する営業利益"
+   "topic": "営業利益"
   },
   "ipa:2025r07h:st:am2:q22": {
    "field": "23",
-   "topic": "フェアユースと著作権の制限"
+   "topic": "フェアユース"
   },
   "ipa:2025r07h:st:am2:q23": {
-   "field": "03",
-   "topic": "共有リソース同時アクセスによる問題"
+   "field": "11",
+   "topic": "レースコンディション"
   },
   "ipa:2025r07h:st:am2:q24": {
    "field": "11",
-   "topic": "CSIRT の機能とサービス対象の組み合わせ"
+   "topic": "ベンダーCSIRT"
   },
   "ipa:2025r07h:st:am2:q25": {
    "field": "11",
-   "topic": "デジタルフォレンジックとセキュリティ対策"
+   "topic": "デジタルフォレンジックス"
   },
   "ipa:2024r06h:st:am2:q01": {
    "field": "17",
-   "topic": "国境を越えたデータ流通の促進コンセプト"
+   "topic": "DFFT"
   },
   "ipa:2024r06h:st:am2:q02": {
    "field": "17",
-   "topic": "規制対応効率化の技術的取組"
+   "topic": "レグテック"
   },
   "ipa:2024r06h:st:am2:q03": {
    "field": "17",
-   "topic": "組み込み型金融の事例と関連知識"
+   "topic": "組み込み型金融"
   },
   "ipa:2024r06h:st:am2:q04": {
    "field": "17",
-   "topic": "デザイン思考の手法とプロセス"
+   "topic": "デザイン思考"
   },
   "ipa:2024r06h:st:am2:q05": {
-   "field": "17",
-   "topic": "システム開発の契約形態とフェーズ"
+   "field": "18",
+   "topic": "モデル取引契約"
   },
   "ipa:2024r06h:st:am2:q06": {
-   "field": "17",
-   "topic": "アンゾフの成長マトリクスと多角化戦略"
+   "field": "19",
+   "topic": "アンゾフの多角化戦略"
   },
   "ipa:2024r06h:st:am2:q07": {
-   "field": "17",
-   "topic": "広告取引の仕組みとネットワーク技術"
+   "field": "19",
+   "topic": "アドエクスチェンジ"
   },
   "ipa:2024r06h:st:am2:q08": {
-   "field": "17",
-   "topic": "顧客生涯価値と信頼関係の構築"
+   "field": "19",
+   "topic": "コーズリレーテッドマーケティング"
   },
   "ipa:2024r06h:st:am2:q09": {
-   "field": "17",
-   "topic": "製品ライフサイクルの延長手法"
+   "field": "19",
+   "topic": "製品ライフサイクル延長"
   },
   "ipa:2024r06h:st:am2:q10": {
-   "field": "17",
-   "topic": "顧客生涯価値の算出と考慮点"
+   "field": "19",
+   "topic": "顧客生涯価値"
   },
   "ipa:2024r06h:st:am2:q11": {
-   "field": "17",
-   "topic": "製品開発のレベルとイノベーション戦略"
+   "field": "19",
+   "topic": "顧客価値階層"
   },
   "ipa:2024r06h:st:am2:q12": {
-   "field": "17",
-   "topic": "バランススコアカードの業績評価指標"
+   "field": "19",
+   "topic": "バランススコアカード"
   },
   "ipa:2024r06h:st:am2:q13": {
-   "field": "17",
-   "topic": "SECI モデルの知識創造プロセス"
+   "field": "19",
+   "topic": "SECIモデル"
   },
   "ipa:2024r06h:st:am2:q14": {
-   "field": "17",
-   "topic": "API 活用によるビジネス事例の分類"
+   "field": "21",
+   "topic": "APIエコノミー"
   },
   "ipa:2024r06h:st:am2:q15": {
-   "field": "17",
-   "topic": "SoE(Engagement)の定義と目的"
+   "field": "21",
+   "topic": "SoE"
   },
   "ipa:2024r06h:st:am2:q16": {
-   "field": "17",
-   "topic": "生産性指標の定義と計算方法"
+   "field": "22",
+   "topic": "操業度"
   },
   "ipa:2024r06h:st:am2:q17": {
-   "field": "17",
-   "topic": "フィルターバブルの定義と影響"
+   "field": "22",
+   "topic": "フィルターバブル"
   },
   "ipa:2024r06h:st:am2:q18": {
-   "field": "17",
-   "topic": "故障率の時間変化（バスタブ曲線）"
+   "field": "22",
+   "topic": "偶発故障期間"
   },
   "ipa:2024r06h:st:am2:q19": {
-   "field": "18",
-   "topic": "親和図の整理・分析手法の特徴"
+   "field": "22",
+   "topic": "親和図"
   },
   "ipa:2024r06h:st:am2:q20": {
    "field": "22",
-   "topic": "キャッシュフロー計算書の営業活動"
+   "topic": "営業キャッシュフロー"
   },
   "ipa:2024r06h:st:am2:q21": {
    "field": "22",
-   "topic": "経済的付加価値の算出方法"
+   "topic": "EVA"
   },
   "ipa:2024r06h:st:am2:q22": {
    "field": "23",
-   "topic": "AI 学習データ利用の著作権法上の制限"
+   "topic": "AI学習と著作権"
   },
   "ipa:2024r06h:st:am2:q23": {
    "field": "11",
-   "topic": "OCSP による証明書有効性確認"
+   "topic": "OCSP証明書失効確認"
   },
   "ipa:2024r06h:st:am2:q24": {
    "field": "11",
-   "topic": "メモリ上のファイルレスマルウェア攻撃"
+   "topic": "ファイルレス攻撃"
   },
   "ipa:2024r06h:st:am2:q25": {
    "field": "11",
-   "topic": "政府情報システムセキュリティ評価制度"
+   "topic": "ISMAP管理基準"
   },
   "ipa:2023r05h:st:am2:q01": {
    "field": "17",
-   "topic": "SCM の実行プロセスと自社ソース"
+   "topic": "SCORのSourceプロセス"
   },
   "ipa:2023r05h:st:am2:q02": {
    "field": "17",
-   "topic": "クラウドサービスのプロビジョニング"
+   "topic": "プロビジョニング"
   },
   "ipa:2023r05h:st:am2:q03": {
    "field": "17",
-   "topic": "回帰分析による確率推定手法"
+   "topic": "ロジスティック回帰分析"
   },
   "ipa:2023r05h:st:am2:q04": {
    "field": "17",
-   "topic": "投資効果評価（NPV）とキャッシュフロー"
+   "topic": "NPVによる投資評価"
   },
   "ipa:2023r05h:st:am2:q05": {
    "field": "18",
-   "topic": "システム要件定義における非機能要件"
+   "topic": "非機能要件"
   },
   "ipa:2023r05h:st:am2:q06": {
-   "field": "18",
-   "topic": "市場セグメンテーションの人口統計的変数"
+   "field": "19",
+   "topic": "人口統計的変数"
   },
   "ipa:2023r05h:st:am2:q07": {
-   "field": "18",
-   "topic": "ブランドエクイティの定義と関連法規"
+   "field": "19",
+   "topic": "ブランドエクイティ"
   },
   "ipa:2023r05h:st:am2:q08": {
-   "field": "18",
-   "topic": "エスノグラフィの活用事例"
+   "field": "19",
+   "topic": "エスノグラフィー"
   },
   "ipa:2023r05h:st:am2:q09": {
-   "field": "18",
-   "topic": "Web サイト流入経路分析の目的"
+   "field": "19",
+   "topic": "Web流入経路分析"
   },
   "ipa:2023r05h:st:am2:q10": {
-   "field": "18",
-   "topic": "サービスプロフィットチェーンの因果関係"
+   "field": "19",
+   "topic": "サービスプロフィットチェーン"
   },
   "ipa:2023r05h:st:am2:q11": {
-   "field": "18",
-   "topic": "継続的改善サイクルのフェーズ"
+   "field": "19",
+   "topic": "シックスシグマ改善サイクル"
   },
   "ipa:2023r05h:st:am2:q12": {
-   "field": "18",
-   "topic": "在庫管理手法のダブルビン方式"
+   "field": "19",
+   "topic": "ダブルビン方式"
   },
   "ipa:2023r05h:st:am2:q13": {
-   "field": "18",
-   "topic": "SECI モデルの内面化の説明"
+   "field": "19",
+   "topic": "SECIモデルの内面化"
   },
   "ipa:2023r05h:st:am2:q14": {
    "field": "20",
-   "topic": "技術経営における魔の川に関する知識"
+   "topic": "魔の川"
   },
   "ipa:2023r05h:st:am2:q15": {
    "field": "21",
-   "topic": "建設生産管理システム（BIM/CIM）"
+   "topic": "BIM/CIM"
   },
   "ipa:2023r05h:st:am2:q16": {
    "field": "21",
-   "topic": "JIT 方式の特徴と適用分野"
+   "topic": "JIT生産方式"
   },
   "ipa:2023r05h:st:am2:q17": {
    "field": "21",
-   "topic": "OT(Operational Technology)の説明"
+   "topic": "OT"
   },
   "ipa:2023r05h:st:am2:q18": {
-   "field": "21",
-   "topic": "ベイズ統計の定義と応用分野"
+   "field": "22",
+   "topic": "ベイズ統計"
   },
   "ipa:2023r05h:st:am2:q19": {
    "field": "22",
-   "topic": "活動基準原価計算の導入効果"
+   "topic": "活動基準原価計算"
   },
   "ipa:2023r05h:st:am2:q20": {
    "field": "22",
-   "topic": "売上高増加額と変動費率の計算"
+   "topic": "損益分岐点分析"
   },
   "ipa:2023r05h:st:am2:q21": {
    "field": "22",
-   "topic": "連結損益計算書の売上高総利益率の計算"
+   "topic": "連結売上総利益率"
   },
   "ipa:2023r05h:st:am2:q22": {
-   "field": "11",
-   "topic": "資金決済法における暗号資産の規制"
+   "field": "23",
+   "topic": "暗号資産の定義"
   },
   "ipa:2023r05h:st:am2:q23": {
    "field": "11",
-   "topic": "デジタル署名と改ざん検知の原理"
+   "topic": "ディジタル署名の検証"
   },
   "ipa:2023r05h:st:am2:q24": {
    "field": "11",
-   "topic": "共通鍵暗号方式の具体例"
+   "topic": "共通鍵暗号方式"
   },
   "ipa:2023r05h:st:am2:q25": {
-   "field": "16",
-   "topic": "公開情報収集分析活動の名称"
+   "field": "11",
+   "topic": "OSINT"
   },
   "ipa:2022r04h:st:am2:q01": {
    "field": "17",
-   "topic": "オープンデータバイデザインの行政取組"
+   "topic": "オープンデータ・バイ・デザイン"
   },
   "ipa:2022r04h:st:am2:q02": {
    "field": "17",
-   "topic": "規制対応効率化の技術（レグテック）"
+   "topic": "レグテック"
   },
   "ipa:2022r04h:st:am2:q03": {
    "field": "17",
-   "topic": "購買履歴から購入可能性を予測する手法"
+   "topic": "決定木分析"
   },
   "ipa:2022r04h:st:am2:q04": {
    "field": "17",
-   "topic": "DCF 法による投資評価と金銭的価値"
+   "topic": "DCF法による投資評価"
   },
   "ipa:2022r04h:st:am2:q05": {
    "field": "18",
-   "topic": "システム開発の契約形態とフェーズ"
+   "topic": "モデル契約の契約形態"
   },
   "ipa:2022r04h:st:am2:q06": {
    "field": "19",
-   "topic": "ダイナミック・キャパビリティの定義"
+   "topic": "ダイナミック・ケイパビリティ"
   },
   "ipa:2022r04h:st:am2:q07": {
    "field": "19",
-   "topic": "インバウンドマーケティングの定義"
+   "topic": "インバウンドマーケティング"
   },
   "ipa:2022r04h:st:am2:q08": {
    "field": "19",
-   "topic": "顧客生涯価値と社会貢献のマーケティング"
+   "topic": "コーズリレーテッドマーケティング"
   },
   "ipa:2022r04h:st:am2:q09": {
    "field": "19",
-   "topic": "マーケットバスケット分析の定義"
+   "topic": "マーケットバスケット分析"
   },
   "ipa:2022r04h:st:am2:q10": {
    "field": "19",
-   "topic": "需要の価格弾力性の定義と性質"
+   "topic": "需要の価格弾力性"
   },
   "ipa:2022r04h:st:am2:q11": {
    "field": "19",
-   "topic": "マクロ環境分析と戦略策定"
+   "topic": "PEST分析"
   },
   "ipa:2022r04h:st:am2:q12": {
    "field": "19",
-   "topic": "マルチサイドプラットフォームのビジネスモデル"
+   "topic": "マルチサイドプラットフォーム"
   },
   "ipa:2022r04h:st:am2:q13": {
    "field": "19",
-   "topic": "知識創造プロセスの分類"
+   "topic": "SECIモデルの内面化"
   },
   "ipa:2022r04h:st:am2:q14": {
    "field": "20",
-   "topic": "プロダクトイノベーションの具体例"
+   "topic": "プロダクトイノベーション"
   },
   "ipa:2022r04h:st:am2:q15": {
    "field": "21",
-   "topic": "顧客との関係性を深めるシステム"
+   "topic": "SoE"
   },
   "ipa:2022r04h:st:am2:q16": {
    "field": "21",
-   "topic": "部品表と正味必要量計算"
+   "topic": "MRPの正味所要量"
   },
   "ipa:2022r04h:st:am2:q17": {
    "field": "21",
-   "topic": "実世界と仮想空間の連携システム"
+   "topic": "サイバーフィジカルシステム"
   },
   "ipa:2022r04h:st:am2:q18": {
    "field": "21",
-   "topic": "事業継続計画と組織的対応力"
+   "topic": "BCMのレジリエンス"
   },
   "ipa:2022r04h:st:am2:q19": {
-   "field": "21",
-   "topic": "システム改善のための手法の分類"
+   "field": "22",
+   "topic": "ワークデザイン法"
   },
   "ipa:2022r04h:st:am2:q20": {
    "field": "22",
-   "topic": "キャッシュフロー計算書の営業活動"
+   "topic": "営業活動によるキャッシュフロー"
   },
   "ipa:2022r04h:st:am2:q21": {
    "field": "22",
-   "topic": "固定資産の減損会計手続"
+   "topic": "減損会計"
   },
   "ipa:2022r04h:st:am2:q22": {
    "field": "23",
-   "topic": "フェアユースと著作権の制限"
+   "topic": "フェアユース"
   },
   "ipa:2022r04h:st:am2:q23": {
    "field": "11",
-   "topic": "電子政府推奨暗号リストの構成"
+   "topic": "CRYPTREC暗号リスト"
   },
   "ipa:2022r04h:st:am2:q24": {
    "field": "11",
-   "topic": "ISMAP 管理基準の構成と役割"
+   "topic": "ISMAP管理基準"
   },
   "ipa:2022r04h:st:am2:q25": {
    "field": "11",
-   "topic": "アクセスポイントの接続防止対策"
+   "topic": "無線LANの事前共有鍵認証"
   },
   "ipa:2021r03h:st:am2:q01": {
    "field": "17",
-   "topic": "DX推進指標と内部統制・セキュリティ"
+   "topic": "DX推進指標"
   },
   "ipa:2021r03h:st:am2:q02": {
    "field": "17",
-   "topic": "キャッシュフローの現在価値による投資効果評価"
+   "topic": "正味現在価値"
   },
   "ipa:2021r03h:st:am2:q03": {
    "field": "17",
-   "topic": "トランザクション投資の目的はコスト削減"
+   "topic": "IT投資ポートフォリオ"
   },
   "ipa:2021r03h:st:am2:q04": {
    "field": "17",
-   "topic": "クラウドサービスとプロビジョニング"
+   "topic": "プロビジョニング"
   },
   "ipa:2021r03h:st:am2:q05": {
-   "field": "17",
-   "topic": "ビジネスモデルキャンバスの説明"
+   "field": "19",
+   "topic": "ビジネスモデルキャンバス"
   },
   "ipa:2021r03h:st:am2:q06": {
-   "field": "17",
-   "topic": "業界構造と競争要因の分析"
+   "field": "19",
+   "topic": "ファイブフォース分析"
   },
   "ipa:2021r03h:st:am2:q07": {
-   "field": "17",
-   "topic": "ブルーオーシャン戦略の特徴"
+   "field": "19",
+   "topic": "ブルーオーシャン戦略"
   },
   "ipa:2021r03h:st:am2:q08": {
-   "field": "17",
-   "topic": "AIDMA モデルの活用方法"
+   "field": "19",
+   "topic": "AIDMAモデル"
   },
   "ipa:2021r03h:st:am2:q09": {
    "field": "19",
-   "topic": "バイラルマーケティングの定義と手法"
+   "topic": "バイラルマーケティング"
   },
   "ipa:2021r03h:st:am2:q10": {
    "field": "19",
-   "topic": "市場セグメント化の人口統計的変数"
+   "topic": "人口統計的変数"
   },
   "ipa:2021r03h:st:am2:q11": {
    "field": "19",
-   "topic": "マーケティング戦略の策定プロセス"
+   "topic": "マーケティング戦略策定"
   },
   "ipa:2021r03h:st:am2:q12": {
    "field": "19",
-   "topic": "マーケティング調査手法とエスノグラフィー"
+   "topic": "エスノグラフィー"
   },
   "ipa:2021r03h:st:am2:q13": {
    "field": "19",
-   "topic": "SECI モデルの知識創造プロセス"
+   "topic": "SECIモデル"
   },
   "ipa:2021r03h:st:am2:q14": {
    "field": "20",
-   "topic": "技術経営における死の谷の説明"
+   "topic": "死の谷"
   },
   "ipa:2021r03h:st:am2:q15": {
    "field": "21",
-   "topic": "JIT 方式の特徴と適用分野"
+   "topic": "JIT生産方式"
   },
   "ipa:2021r03h:st:am2:q16": {
    "field": "21",
-   "topic": "制約理論（TOC）の特徴と適用範囲"
+   "topic": "制約理論（TOC）"
   },
   "ipa:2021r03h:st:am2:q17": {
-   "field": "22",
-   "topic": "在庫管理と生産計画の計算式"
+   "field": "21",
+   "topic": "生産計画量の算出"
   },
   "ipa:2021r03h:st:am2:q18": {
    "field": "22",
-   "topic": "行動科学理論の X 理論と Y 理論"
+   "topic": "X理論"
   },
   "ipa:2021r03h:st:am2:q19": {
    "field": "22",
-   "topic": "技術予測手法（デルファイ法）"
+   "topic": "デルファイ法"
   },
   "ipa:2021r03h:st:am2:q20": {
-   "field": "01",
-   "topic": "抜取検査における誤判定確率（生産者危険）"
+   "field": "22",
+   "topic": "抜取検査の生産者危険"
   },
   "ipa:2021r03h:st:am2:q21": {
-   "field": "01",
-   "topic": "原因と結果の関係を整理する図"
+   "field": "22",
+   "topic": "特性要因図"
   },
   "ipa:2021r03h:st:am2:q22": {
-   "field": "01",
-   "topic": "特定商取引法による表示義務"
+   "field": "23",
+   "topic": "特定商取引法"
   },
   "ipa:2021r03h:st:am2:q23": {
    "field": "11",
-   "topic": "格納型クロスサイトスクリプティング攻撃"
+   "topic": "格納型XSS"
   },
   "ipa:2021r03h:st:am2:q24": {
    "field": "11",
-   "topic": "ディジタル証明書の失効確認プロトコル"
+   "topic": "OCSP"
   },
   "ipa:2021r03h:st:am2:q25": {
    "field": "11",
-   "topic": "不正アクセス禁止法に基づく通知制度"
+   "topic": "NOTICE"
   },
   "ipa:2019r01a:st:am2:q01": {
    "field": "17",
-   "topic": "企業アーキテクチャの参照モデル"
+   "topic": "EA業務参照モデル"
   },
   "ipa:2019r01a:st:am2:q02": {
    "field": "17",
-   "topic": "オープンデータ行政機関の取組"
+   "topic": "オープンデータバイデザイン"
   },
   "ipa:2019r01a:st:am2:q03": {
    "field": "17",
-   "topic": "SCM の実行プロセスにおける Source"
+   "topic": "SCOR実行プロセス"
   },
   "ipa:2019r01a:st:am2:q04": {
    "field": "17",
-   "topic": "受託製造サービス（EMS）の定義"
+   "topic": "EMS"
   },
   "ipa:2019r01a:st:am2:q05": {
-   "field": "17",
-   "topic": "システム開発契約方式の分類"
+   "field": "18",
+   "topic": "実費償還型契約"
   },
   "ipa:2019r01a:st:am2:q06": {
-   "field": "17",
-   "topic": "LBO（レバレッジ・ボイアウト）の説明"
+   "field": "19",
+   "topic": "LBO"
   },
   "ipa:2019r01a:st:am2:q07": {
-   "field": "17",
-   "topic": "アンゾフの成長マトリクス"
+   "field": "19",
+   "topic": "アンゾフ成長マトリクス"
   },
   "ipa:2019r01a:st:am2:q08": {
-   "field": "17",
-   "topic": "マーケティング戦略（ブランド拡張）"
+   "field": "19",
+   "topic": "ブランド拡張"
   },
   "ipa:2019r01a:st:am2:q09": {
-   "field": "17",
-   "topic": "投資収益率に基づく価格設定手法"
+   "field": "19",
+   "topic": "ターゲットリターン価格設定"
   },
   "ipa:2019r01a:st:am2:q10": {
-   "field": "17",
-   "topic": "価格戦略（ベネトレーション）"
+   "field": "19",
+   "topic": "ペネトレーション価格戦略"
   },
   "ipa:2019r01a:st:am2:q11": {
-   "field": "17",
-   "topic": "目標管理手法 OKR の設定原則"
+   "field": "19",
+   "topic": "OKR"
   },
   "ipa:2019r01a:st:am2:q12": {
-   "field": "17",
-   "topic": "シックスシグマの改善サイクル（DMAIC）"
+   "field": "19",
+   "topic": "シックスシグマDMAIC"
   },
   "ipa:2019r01a:st:am2:q13": {
-   "field": "17",
-   "topic": "ポーターの五力分析モデル"
+   "field": "19",
+   "topic": "ファイブフォース分析"
   },
   "ipa:2019r01a:st:am2:q14": {
-   "field": "17",
-   "topic": "IVR（音声応答システム）の仕組み"
+   "field": "19",
+   "topic": "IVR"
   },
   "ipa:2019r01a:st:am2:q15": {
-   "field": "17",
-   "topic": "共同研究の法務・契約・戦略"
+   "field": "20",
+   "topic": "産学共同研究"
   },
   "ipa:2019r01a:st:am2:q16": {
-   "field": "17",
-   "topic": "スマートコントラクトの仕組みと特徴"
+   "field": "21",
+   "topic": "スマートコントラクト"
   },
   "ipa:2019r01a:st:am2:q17": {
-   "field": "17",
-   "topic": "インプレッション保証型広告の定義"
+   "field": "21",
+   "topic": "インプレッション保証型広告"
   },
   "ipa:2019r01a:st:am2:q18": {
-   "field": "17",
-   "topic": "コンバージョン率と顧客獲得単価の計算"
+   "field": "22",
+   "topic": "コンバージョン率・顧客獲得単価"
   },
   "ipa:2019r01a:st:am2:q19": {
-   "field": "17",
-   "topic": "デルファイ法による予測手法の説明"
+   "field": "22",
+   "topic": "デルファイ法"
   },
   "ipa:2019r01a:st:am2:q20": {
-   "field": "17",
-   "topic": "統計学とデータ分析の基礎知識"
+   "field": "22",
+   "topic": "ベイズ統計"
   },
   "ipa:2019r01a:st:am2:q21": {
-   "field": "17",
-   "topic": "線形計画問題による利益最大化"
+   "field": "22",
+   "topic": "線形計画法"
   },
   "ipa:2019r01a:st:am2:q22": {
-   "field": "17",
-   "topic": "投資効果評価の内部収益率法"
+   "field": "22",
+   "topic": "内部収益率法(IRR)"
   },
   "ipa:2019r01a:st:am2:q23": {
-   "field": "17",
-   "topic": "有害物質使用制限に関する欧州指令"
+   "field": "23",
+   "topic": "RoHS指令"
   },
   "ipa:2019r01a:st:am2:q24": {
    "field": "11",
-   "topic": "DNS 水責め攻撃の分類"
+   "topic": "DNS水責め攻撃"
   },
   "ipa:2019r01a:st:am2:q25": {
    "field": "11",
-   "topic": "共通鍵暗号方式の具体例"
+   "topic": "共通鍵暗号方式"
   },
   "ipa:2018h30a:st:am2:q01": {
-   "field": "18",
-   "topic": "IDEAL プロセス改善の各段階"
+   "field": "17",
+   "topic": "IDEAL改善サイクル"
   },
   "ipa:2018h30a:st:am2:q02": {
-   "field": "18",
-   "topic": "SOA（サービス指向アーキテクチャ）"
+   "field": "17",
+   "topic": "SOA"
   },
   "ipa:2018h30a:st:am2:q03": {
-   "field": "18",
-   "topic": "購買履歴から購入可能性を予測する手法"
+   "field": "17",
+   "topic": "決定木分析"
   },
   "ipa:2018h30a:st:am2:q04": {
    "field": "18",
-   "topic": "構造化インタビューの手法と特徴"
+   "topic": "構造化インタビュー"
   },
   "ipa:2018h30a:st:am2:q05": {
    "field": "18",
-   "topic": "要件定義プロセスの活動内容"
+   "topic": "要件の識別"
   },
   "ipa:2018h30a:st:am2:q06": {
    "field": "19",
-   "topic": "M&Aによる垂直統合の具体例"
+   "topic": "垂直統合"
   },
   "ipa:2018h30a:st:am2:q07": {
    "field": "19",
-   "topic": "PPM マトリックスの軸と経営戦略手法"
+   "topic": "PPMマトリックス"
   },
   "ipa:2018h30a:st:am2:q08": {
    "field": "19",
-   "topic": "顧客ロイヤリティと購買分析手法"
+   "topic": "FSP"
   },
   "ipa:2018h30a:st:am2:q09": {
    "field": "19",
-   "topic": "価格設定戦略（スキミングプライシング）"
+   "topic": "スキミング価格"
   },
   "ipa:2018h30a:st:am2:q10": {
    "field": "19",
-   "topic": "市場セグメンテーションの人口統計的変数"
+   "topic": "人口統計的変数"
   },
   "ipa:2018h30a:st:am2:q11": {
    "field": "19",
-   "topic": "ブランド戦略のラインエクステンション"
+   "topic": "ラインエクステンション"
   },
   "ipa:2018h30a:st:am2:q12": {
-   "field": "20",
-   "topic": "技術普及における採用者区分の断絶"
+   "field": "19",
+   "topic": "キャズム理論"
   },
   "ipa:2018h30a:st:am2:q13": {
-   "field": "21",
-   "topic": "在庫管理手法のダブルビン方式"
+   "field": "19",
+   "topic": "ダブルビン方式"
   },
   "ipa:2018h30a:st:am2:q14": {
-   "field": "21",
-   "topic": "知識創造プロセスの表出化"
+   "field": "19",
+   "topic": "SECIモデル表出化"
   },
   "ipa:2018h30a:st:am2:q15": {
-   "field": "21",
-   "topic": "TLO 法に基づく産学連携の役割"
+   "field": "20",
+   "topic": "TLOの技術移転"
   },
   "ipa:2018h30a:st:am2:q16": {
    "field": "21",
-   "topic": "XBRL と財務会計情報の開示・交換"
+   "topic": "XBRL"
   },
   "ipa:2018h30a:st:am2:q17": {
    "field": "21",
-   "topic": "制約理論（TOC）の特徴と適用範囲"
+   "topic": "制約理論"
   },
   "ipa:2018h30a:st:am2:q18": {
    "field": "21",
-   "topic": "8 階層ダウン（コスト競争力向上手法）"
+   "topic": "ティアダウン"
   },
   "ipa:2018h30a:st:am2:q19": {
    "field": "22",
-   "topic": "リーダーシップ理論と組織行動論"
+   "topic": "リーダーシップ理論"
   },
   "ipa:2018h30a:st:am2:q20": {
    "field": "22",
-   "topic": "現状問題の洗い出しと改善策策定手法"
+   "topic": "ワークデザイン法"
   },
   "ipa:2018h30a:st:am2:q21": {
    "field": "22",
-   "topic": "在庫管理と安全在庫の算定方法"
+   "topic": "在庫補充量の算定"
   },
   "ipa:2018h30a:st:am2:q22": {
    "field": "22",
-   "topic": "連結損益計算書の売上高総利益率の計算"
+   "topic": "連結売上総利益率"
   },
   "ipa:2018h30a:st:am2:q23": {
    "field": "23",
-   "topic": "刑法の電子計算機使用詐欺罪"
+   "topic": "電子計算機使用詐欺"
   },
   "ipa:2018h30a:st:am2:q24": {
    "field": "11",
-   "topic": "格納型クロスサイトスクリプティング攻撃"
+   "topic": "格納型XSS"
   },
   "ipa:2018h30a:st:am2:q25": {
    "field": "11",
-   "topic": "個人情報漏えいリスクの回避策"
+   "topic": "リスク回避"
   },
   "ipa:2017h29a:st:am2:q01": {
    "field": "17",
-   "topic": "システム化構想の立案プロセス"
+   "topic": "システム化構想の立案"
   },
   "ipa:2017h29a:st:am2:q02": {
    "field": "17",
-   "topic": "BCP における目標復旧時間（RTO）"
+   "topic": "目標復旧時間"
   },
   "ipa:2017h29a:st:am2:q03": {
    "field": "17",
-   "topic": "情報戦略における全体最適化計画の策定"
+   "topic": "全体最適化計画"
   },
   "ipa:2017h29a:st:am2:q04": {
    "field": "17",
-   "topic": "IT 投資効果評価手法（ROI など）"
+   "topic": "ROI"
   },
   "ipa:2017h29a:st:am2:q05": {
-   "field": "17",
+   "field": "19",
    "topic": "アンゾフの成長マトリクス"
   },
   "ipa:2017h29a:st:am2:q06": {
-   "field": "17",
-   "topic": "バリューチェーンの支援活動"
+   "field": "19",
+   "topic": "バリューチェーン支援活動"
   },
   "ipa:2017h29a:st:am2:q07": {
-   "field": "17",
-   "topic": "業界構造と競争要因の分析"
+   "field": "19",
+   "topic": "ファイブフォース分析"
   },
   "ipa:2017h29a:st:am2:q08": {
-   "field": "17",
-   "topic": "投資評価指標の計算と解釈"
+   "field": "19",
+   "topic": "正味現在価値法"
   },
   "ipa:2017h29a:st:am2:q09": {
    "field": "19",
-   "topic": "顧客生涯価値と社会貢献のマーケティング"
+   "topic": "コーズリレーテッドマーケティング"
   },
   "ipa:2017h29a:st:am2:q10": {
    "field": "19",
-   "topic": "評判拡散を利用するマーケティング手法"
+   "topic": "バイラルマーケティング"
   },
   "ipa:2017h29a:st:am2:q11": {
    "field": "19",
-   "topic": "マーケティングの 4P と 4C の対応"
+   "topic": "4Pと4C"
   },
   "ipa:2017h29a:st:am2:q12": {
    "field": "19",
-   "topic": "価格戦略（ベネトレーション）"
+   "topic": "ペネトレーション価格戦略"
   },
   "ipa:2017h29a:st:am2:q13": {
    "field": "19",
-   "topic": "需要の価格弾力性の定義と意味"
+   "topic": "需要の価格弾力性"
   },
   "ipa:2017h29a:st:am2:q14": {
    "field": "19",
-   "topic": "マクロ環境分析と戦略策定"
+   "topic": "PEST分析"
   },
   "ipa:2017h29a:st:am2:q15": {
-   "field": "20",
-   "topic": "プロダクトイノベーションの具体例"
+   "field": "19",
+   "topic": "プロダクトイノベーション"
   },
   "ipa:2017h29a:st:am2:q16": {
-   "field": "21",
-   "topic": "広告形態とインプレッション保証"
+   "field": "19",
+   "topic": "インプレッション保証型広告"
   },
   "ipa:2017h29a:st:am2:q17": {
-   "field": "21",
-   "topic": "フリーミアムモデルの特徴と適用"
+   "field": "19",
+   "topic": "フリーミアム"
   },
   "ipa:2017h29a:st:am2:q18": {
-   "field": "21",
-   "topic": "インターネット広告のコンバージョン率"
+   "field": "19",
+   "topic": "コンバージョン率"
   },
   "ipa:2017h29a:st:am2:q19": {
    "field": "22",
-   "topic": "ハーバードのSL理論（自己理解と対人関係）"
+   "topic": "SL理論"
   },
   "ipa:2017h29a:st:am2:q20": {
    "field": "22",
-   "topic": "線形計画問題による利益最大化"
+   "topic": "線形計画法"
   },
   "ipa:2017h29a:st:am2:q21": {
    "field": "22",
-   "topic": "原因と結果の関係を整理する図"
+   "topic": "特性要因図"
   },
   "ipa:2017h29a:st:am2:q22": {
    "field": "22",
-   "topic": "損益計算書から営業利益を算出する"
+   "topic": "営業利益"
   },
   "ipa:2017h29a:st:am2:q23": {
    "field": "23",
-   "topic": "電子帳簿保存法の媒体規定と承認要件"
+   "topic": "国税関係帳簿の電子保存"
   },
   "ipa:2017h29a:st:am2:q24": {
    "field": "11",
-   "topic": "ブラウザ改ざんによる情報漏洩攻撃"
+   "topic": "Man-in-the-Browser攻撃"
   },
   "ipa:2017h29a:st:am2:q25": {
    "field": "11",
-   "topic": "ディジタル証明書の失効確認プロトコル"
+   "topic": "OCSP"
   },
   "ipa:2016h28a:st:am2:q01": {
-   "field": "18",
-   "topic": "機能情報関連図の作成目的"
+   "field": "17",
+   "topic": "DFDの目的"
   },
   "ipa:2016h28a:st:am2:q02": {
-   "field": "18",
-   "topic": "SCM 実行プロセスの source の定義"
+   "field": "17",
+   "topic": "SCORの調達プロセス"
   },
   "ipa:2016h28a:st:am2:q03": {
-   "field": "18",
-   "topic": "協調フィルタリングの分類と仕組み"
+   "field": "17",
+   "topic": "協調フィルタリング"
   },
   "ipa:2016h28a:st:am2:q04": {
-   "field": "18",
-   "topic": "投資回収期間の計算と評価"
+   "field": "17",
+   "topic": "投資回収期間"
   },
   "ipa:2016h28a:st:am2:q05": {
-   "field": "18",
-   "topic": "E-Rモデルを用いたデータモデル作成手順"
+   "field": "17",
+   "topic": "全社データモデル"
   },
   "ipa:2016h28a:st:am2:q06": {
    "field": "19",
-   "topic": "LBO（レバレッジ・バイアウト）の説明"
+   "topic": "LBO"
   },
   "ipa:2016h28a:st:am2:q07": {
    "field": "19",
-   "topic": "環境分析フレームワークの分類"
+   "topic": "環境分析フレームワーク"
   },
   "ipa:2016h28a:st:am2:q08": {
    "field": "19",
-   "topic": "企業の競争優位性の源泉"
+   "topic": "コアコンピタンス"
   },
   "ipa:2016h28a:st:am2:q09": {
    "field": "19",
-   "topic": "ブルーオーシャン戦略の特徴"
+   "topic": "ブルーオーシャン戦略"
   },
   "ipa:2016h28a:st:am2:q10": {
    "field": "19",
-   "topic": "顧客ロイヤリティと購買分析手法"
+   "topic": "FSP"
   },
   "ipa:2016h28a:st:am2:q11": {
    "field": "19",
-   "topic": "市場セグメンテーションの行動的変数"
+   "topic": "行動的セグメンテーション"
   },
   "ipa:2016h28a:st:am2:q12": {
    "field": "19",
-   "topic": "技術の普及における採用者区分とキャズム"
+   "topic": "キャズム"
   },
   "ipa:2016h28a:st:am2:q13": {
    "field": "19",
-   "topic": "経営戦略における CSF 分析の内容"
+   "topic": "CSF分析"
   },
   "ipa:2016h28a:st:am2:q14": {
    "field": "19",
-   "topic": "SECI モデルの知識変換プロセス"
+   "topic": "SECIモデル"
   },
   "ipa:2016h28a:st:am2:q15": {
    "field": "20",
-   "topic": "特許から生まれた問題解決技法"
+   "topic": "TRIZ"
   },
   "ipa:2016h28a:st:am2:q16": {
    "field": "21",
-   "topic": "XBRL（財務報告用標準言語）"
+   "topic": "XBRL"
   },
   "ipa:2016h28a:st:am2:q17": {
    "field": "21",
-   "topic": "サプライチェーンの最適化と連携"
+   "topic": "ボランタリーチェーン"
   },
   "ipa:2016h28a:st:am2:q18": {
    "field": "21",
-   "topic": "制約理論（TOC）の特徴と適用範囲"
+   "topic": "TOC"
   },
   "ipa:2016h28a:st:am2:q19": {
    "field": "21",
-   "topic": "事業継続計画と組織的対応力"
+   "topic": "レジリエンス"
   },
   "ipa:2016h28a:st:am2:q20": {
-   "field": "21",
-   "topic": "コンピテンシモデルの定義と目的"
+   "field": "22",
+   "topic": "コンピテンシモデル"
   },
   "ipa:2016h28a:st:am2:q21": {
    "field": "22",
-   "topic": "人事考課の心理的バイアスと評価傾向"
+   "topic": "ハロー効果"
   },
   "ipa:2016h28a:st:am2:q22": {
    "field": "22",
-   "topic": "連結決算における内部取引の消去処理"
+   "topic": "連結売上高"
   },
   "ipa:2016h28a:st:am2:q23": {
    "field": "23",
-   "topic": "下請代金支払遅延等防止法の禁止行為"
+   "topic": "下請法の禁止行為"
   },
   "ipa:2016h28a:st:am2:q24": {
-   "field": "11",
-   "topic": "シングルサインオンの実装方式と認証"
+   "field": "10",
+   "topic": "シングルサインオン"
   },
   "ipa:2016h28a:st:am2:q25": {
-   "field": "11",
-   "topic": "無線LANの暗号化アルゴリズム"
+   "field": "10",
+   "topic": "WPA2暗号化"
   },
   "ipa:2015h27a:st:am2:q01": {
    "field": "17",
-   "topic": "IT 投資マネジメントの分類と戦略"
+   "topic": "IT投資ポートフォリオ"
   },
   "ipa:2015h27a:st:am2:q02": {
    "field": "17",
-   "topic": "TCO 算定における費用の考慮範囲"
+   "topic": "TCOの費用範囲"
   },
   "ipa:2015h27a:st:am2:q03": {
    "field": "17",
-   "topic": "経営戦略・業務改善手法の適用"
+   "topic": "KPIの設定"
   },
   "ipa:2015h27a:st:am2:q04": {
    "field": "17",
-   "topic": "システム化計画の機能要件定義"
+   "topic": "業務モデル作成"
   },
   "ipa:2015h27a:st:am2:q05": {
    "field": "17",
-   "topic": "投資効果評価（NPV）の算出式"
+   "topic": "NPVの算出"
   },
   "ipa:2015h27a:st:am2:q06": {
-   "field": "17",
-   "topic": "アンゾフの成長マトリクス"
+   "field": "19",
+   "topic": "アンゾフ成長マトリクス"
   },
   "ipa:2015h27a:st:am2:q07": {
-   "field": "17",
-   "topic": "バリューチェーンの支援活動"
+   "field": "19",
+   "topic": "バリューチェーン支援活動"
   },
   "ipa:2015h27a:st:am2:q08": {
-   "field": "17",
-   "topic": "類似性によるデータ分類手法"
+   "field": "19",
+   "topic": "クラスタ分析"
   },
   "ipa:2015h27a:st:am2:q09": {
    "field": "19",
-   "topic": "消費者市場のセグメンテーション変数"
+   "topic": "心理的セグメント変数"
   },
   "ipa:2015h27a:st:am2:q10": {
    "field": "19",
-   "topic": "バイラルマーケティングの定義と手法"
+   "topic": "バイラルマーケティング"
   },
   "ipa:2015h27a:st:am2:q11": {
    "field": "19",
-   "topic": "マーケットバスケット分析の分類"
+   "topic": "マーケットバスケット分析"
   },
   "ipa:2015h27a:st:am2:q12": {
    "field": "19",
-   "topic": "顧客生涯価値の算出と留意点"
+   "topic": "顧客生涯価値"
   },
   "ipa:2015h27a:st:am2:q13": {
    "field": "19",
-   "topic": "マクロ環境分析と戦略策定"
+   "topic": "PEST分析"
   },
   "ipa:2015h27a:st:am2:q14": {
    "field": "19",
-   "topic": "知識創造プロセスの表出化"
+   "topic": "SECIモデルの表出化"
   },
   "ipa:2015h27a:st:am2:q15": {
    "field": "20",
-   "topic": "共同研究の法務・契約・戦略"
+   "topic": "産学共同研究の成果"
   },
   "ipa:2015h27a:st:am2:q16": {
-   "field": "20",
-   "topic": "Webサービス記述言語の仕様定義"
+   "field": "21",
+   "topic": "Webサービス仕様"
   },
   "ipa:2015h27a:st:am2:q17": {
    "field": "21",
-   "topic": "広告形態とインプレッション保証"
+   "topic": "インプレッション保証型広告"
   },
   "ipa:2015h27a:st:am2:q18": {
    "field": "21",
-   "topic": "e-ビジネスにおけるロングテール戦略"
+   "topic": "ロングテール"
   },
   "ipa:2015h27a:st:am2:q19": {
    "field": "22",
-   "topic": "タスク・人間関係志向のリーダーシップ理論"
+   "topic": "SL理論"
   },
   "ipa:2015h27a:st:am2:q20": {
    "field": "22",
-   "topic": "損益分岐点と不況抵抗力の比較"
+   "topic": "営業レバレッジ"
   },
   "ipa:2015h27a:st:am2:q21": {
    "field": "22",
-   "topic": "経済的付加価値の算出方法"
+   "topic": "EVAの算出"
   },
   "ipa:2015h27a:st:am2:q22": {
    "field": "22",
-   "topic": "連結対象子会社の決定基準"
+   "topic": "子会社の連結基準"
   },
   "ipa:2015h27a:st:am2:q23": {
-   "field": "16",
-   "topic": "電子帳簿保存法の媒体規定と承認要件"
+   "field": "23",
+   "topic": "帳簿の電子保存要件"
   },
   "ipa:2015h27a:st:am2:q24": {
-   "field": "16",
-   "topic": "JIS Q22301 の対象システム"
+   "field": "11",
+   "topic": "事業継続マネジメント"
   },
   "ipa:2015h27a:st:am2:q25": {
-   "field": "16",
-   "topic": "メールサーバーのセキュリティ設定"
+   "field": "11",
+   "topic": "SMTPサーバの第三者中継"
   },
   "ipa:2014h26a:st:am2:q01": {
    "field": "17",
-   "topic": "EA 参照モデルの BRM の内容と範囲"
+   "topic": "BRM業務参照モデル"
   },
   "ipa:2014h26a:st:am2:q02": {
    "field": "17",
-   "topic": "IDEAL プロセス改善の各段階"
+   "topic": "IDEAL改善サイクル"
   },
   "ipa:2014h26a:st:am2:q03": {
    "field": "17",
-   "topic": "BIによる意思決定支援手法"
+   "topic": "BIによる意思決定支援"
   },
   "ipa:2014h26a:st:am2:q04": {
    "field": "17",
-   "topic": "投資回収期間の計算と評価"
+   "topic": "投資回収期間"
   },
   "ipa:2014h26a:st:am2:q05": {
    "field": "17",
-   "topic": "ベンダへの情報提供要請（RFI）"
+   "topic": "RFIによる情報提供要請"
   },
   "ipa:2014h26a:st:am2:q06": {
    "field": "17",
-   "topic": "クラウドサービス（SaaS/PaaS/IaaS）の定義"
+   "topic": "EMS製造受託サービス"
   },
   "ipa:2014h26a:st:am2:q07": {
-   "field": "17",
-   "topic": "LBO（レバレッジ・バイアウト）の説明"
+   "field": "19",
+   "topic": "LBO"
   },
   "ipa:2014h26a:st:am2:q08": {
-   "field": "17",
-   "topic": "事業ポートフォリオと資金源の位置付け"
+   "field": "19",
+   "topic": "PPMの資金源"
   },
   "ipa:2014h26a:st:am2:q09": {
-   "field": "17",
-   "topic": "IVR（音声応答システム）の仕組みと構成要素"
+   "field": "19",
+   "topic": "IVR自動音声応答"
   },
   "ipa:2014h26a:st:am2:q10": {
-   "field": "17",
-   "topic": "市場セグメンテーションの行動的変数"
+   "field": "19",
+   "topic": "行動的セグメンテーション"
   },
   "ipa:2014h26a:st:am2:q11": {
-   "field": "17",
-   "topic": "マーケティング調査手法の活用事例"
+   "field": "19",
+   "topic": "エスノグラフィー調査"
   },
   "ipa:2014h26a:st:am2:q12": {
-   "field": "17",
-   "topic": "割引率を用いた顧客生涯価値の計算"
+   "field": "19",
+   "topic": "顧客生涯価値"
   },
   "ipa:2014h26a:st:am2:q13": {
-   "field": "17",
-   "topic": "ポーターの五力分析モデル"
+   "field": "19",
+   "topic": "ファイブフォース分析"
   },
   "ipa:2014h26a:st:am2:q14": {
-   "field": "17",
-   "topic": "経営戦略における CSF 分析の内容"
+   "field": "19",
+   "topic": "CSF分析"
   },
   "ipa:2014h26a:st:am2:q15": {
-   "field": "17",
-   "topic": "事業部門の独立化（カープアウト）"
+   "field": "19",
+   "topic": "カーブアウト"
   },
   "ipa:2014h26a:st:am2:q16": {
-   "field": "17",
-   "topic": "資産再利用による低コスト開発"
+   "field": "20",
+   "topic": "プロダクトライン開発"
   },
   "ipa:2014h26a:st:am2:q17": {
-   "field": "17",
-   "topic": "制約理論（TOC）の特徴と適用範囲"
+   "field": "21",
+   "topic": "TOCスループット重視"
   },
   "ipa:2014h26a:st:am2:q18": {
-   "field": "17",
-   "topic": "在庫管理と生産計画の最適化手法"
+   "field": "21",
+   "topic": "計画生産量の算定"
   },
   "ipa:2014h26a:st:am2:q19": {
-   "field": "17",
-   "topic": "HEMS（家庭エネルギー管理システム）"
+   "field": "21",
+   "topic": "HEMS電力最適制御"
   },
   "ipa:2014h26a:st:am2:q20": {
-   "field": "18",
-   "topic": "コンピテンシモデルの定義と活用"
+   "field": "22",
+   "topic": "コンピテンシモデル"
   },
   "ipa:2014h26a:st:am2:q21": {
-   "field": "19",
-   "topic": "マトリックス組織の定義と特徴"
+   "field": "22",
+   "topic": "マトリックス組織"
   },
   "ipa:2014h26a:st:am2:q22": {
-   "field": "19",
-   "topic": "財務指標と経営戦略の理解"
+   "field": "22",
+   "topic": "ROEと自己資本比率"
   },
   "ipa:2014h26a:st:am2:q23": {
    "field": "22",
-   "topic": "連結決算における売上高の計算"
+   "topic": "連結売上高"
   },
   "ipa:2014h26a:st:am2:q24": {
    "field": "23",
-   "topic": "電子計算機使用詐欺罪の適用範囲"
+   "topic": "電子計算機使用詐欺"
   },
   "ipa:2014h26a:st:am2:q25": {
    "field": "11",
-   "topic": "シングルサインオンの実装方式と認証"
+   "topic": "シングルサインオン方式"
   },
   "ipa:2013h25a:st:am2:q01": {
    "field": "17",
-   "topic": "投資効果を評価する指標（ROI など）"
+   "topic": "ROI"
   },
   "ipa:2013h25a:st:am2:q02": {
    "field": "17",
-   "topic": "TCO 策定におけるコスト考慮事項"
+   "topic": "TCO"
   },
   "ipa:2013h25a:st:am2:q03": {
    "field": "17",
-   "topic": "IT アーキテクチャとガバナンスの定義"
+   "topic": "EA"
   },
   "ipa:2013h25a:st:am2:q04": {
    "field": "18",
-   "topic": "ソリューション要求の定義と分類"
+   "topic": "ソリューション要求"
   },
   "ipa:2013h25a:st:am2:q05": {
    "field": "18",
-   "topic": "非機能要件の使用性に関する判定"
+   "topic": "使用性"
   },
   "ipa:2013h25a:st:am2:q06": {
    "field": "18",
-   "topic": "グリーン購入法の環境物品等の定義"
+   "topic": "環境物品等"
   },
   "ipa:2013h25a:st:am2:q07": {
    "field": "19",
-   "topic": "市場成長率と相対的シェアから資源配分を求める手法"
+   "topic": "PPM"
   },
   "ipa:2013h25a:st:am2:q08": {
    "field": "19",
@@ -4706,471 +4739,471 @@
   },
   "ipa:2013h25a:st:am2:q09": {
    "field": "19",
-   "topic": "企業の競争優位性の源泉"
+   "topic": "コアコンピタンス"
   },
   "ipa:2013h25a:st:am2:q10": {
    "field": "19",
-   "topic": "バリューチェーンの支援活動"
+   "topic": "バリューチェーン"
   },
   "ipa:2013h25a:st:am2:q11": {
    "field": "19",
-   "topic": "観測データの類似性に基づく分類手法"
+   "topic": "クラスタ分析"
   },
   "ipa:2013h25a:st:am2:q12": {
    "field": "19",
-   "topic": "口コミ活用マーケティング手法"
+   "topic": "バイラルマーケティング"
   },
   "ipa:2013h25a:st:am2:q13": {
    "field": "19",
-   "topic": "ブランドエクイティの定義と関連法規"
+   "topic": "ブランドエクイティ"
   },
   "ipa:2013h25a:st:am2:q14": {
    "field": "19",
-   "topic": "製品価値低下による計画的陳腐化"
+   "topic": "計画的陳腐化"
   },
   "ipa:2013h25a:st:am2:q15": {
    "field": "19",
-   "topic": "マーケットバスケット分析の知識"
+   "topic": "マーケットバスケット分析"
   },
   "ipa:2013h25a:st:am2:q16": {
    "field": "19",
-   "topic": "マクロ環境分析と戦略策定"
+   "topic": "PEST分析"
   },
   "ipa:2013h25a:st:am2:q17": {
    "field": "19",
-   "topic": "SECI モデルの内面化の説明"
+   "topic": "SECIモデル"
   },
   "ipa:2013h25a:st:am2:q18": {
    "field": "20",
-   "topic": "特許から生まれた問題解決技法"
+   "topic": "TRIZ"
   },
   "ipa:2013h25a:st:am2:q19": {
    "field": "21",
-   "topic": "MRP 計算と在庫管理の正味必要量"
+   "topic": "MRP正味所要量"
   },
   "ipa:2013h25a:st:am2:q20": {
    "field": "21",
-   "topic": "フアプレス（ファブレス）の特徴"
+   "topic": "ファブレス"
   },
   "ipa:2013h25a:st:am2:q21": {
    "field": "22",
-   "topic": "リーダーシップ理論と組織行動論"
+   "topic": "SL理論"
   },
   "ipa:2013h25a:st:am2:q22": {
    "field": "22",
-   "topic": "アクションラーニングの分類"
+   "topic": "アクションラーニング"
   },
   "ipa:2013h25a:st:am2:q23": {
    "field": "22",
-   "topic": "在庫管理と補充量の算定方式"
+   "topic": "在庫補充量の算定"
   },
   "ipa:2013h25a:st:am2:q24": {
    "field": "22",
-   "topic": "連結決算における相殺消去処理"
+   "topic": "連結相殺消去"
   },
   "ipa:2013h25a:st:am2:q25": {
-   "field": "22",
-   "topic": "労働者派遣法に基づく派遣先責任者の役割"
+   "field": "23",
+   "topic": "派遣先責任者"
   },
   "ipa:2012h24a:st:am2:q01": {
    "field": "17",
-   "topic": "機能情報関連図の作成目的"
+   "topic": "DFDの目的"
   },
   "ipa:2012h24a:st:am2:q02": {
    "field": "17",
-   "topic": "システム管理基準による情報戦略計画"
+   "topic": "情報戦略の全体最適化"
   },
   "ipa:2012h24a:st:am2:q03": {
    "field": "17",
-   "topic": "事業継続計画の継続的改善プロセス"
+   "topic": "BCPの継続的改善"
   },
   "ipa:2012h24a:st:am2:q04": {
-   "field": "18",
-   "topic": "システム化機能の整理と情報処理の流れ"
+   "field": "17",
+   "topic": "業務モデルの作成"
   },
   "ipa:2012h24a:st:am2:q05": {
-   "field": "18",
-   "topic": "E-Rモデルを用いたデータモデル作成手順"
+   "field": "17",
+   "topic": "全社データモデルの作成"
   },
   "ipa:2012h24a:st:am2:q06": {
-   "field": "18",
-   "topic": "稼働率・信頼性・性能評価"
+   "field": "17",
+   "topic": "EMS"
   },
   "ipa:2012h24a:st:am2:q07": {
    "field": "19",
-   "topic": "LBO（レバレッジ・バイアウト）の説明"
+   "topic": "LBO"
   },
   "ipa:2012h24a:st:am2:q08": {
    "field": "19",
-   "topic": "PPM マトリックスの軸と評価項目"
+   "topic": "PPMマトリックス"
   },
   "ipa:2012h24a:st:am2:q09": {
    "field": "19",
-   "topic": "企業の競争優位性の源泉"
+   "topic": "コアコンピタンス"
   },
   "ipa:2012h24a:st:am2:q10": {
    "field": "19",
-   "topic": "事業戦略における収穫戦略の分類"
+   "topic": "収穫戦略"
   },
   "ipa:2012h24a:st:am2:q11": {
    "field": "19",
-   "topic": "EC における販売促進手法の分類"
+   "topic": "クロスセリング"
   },
   "ipa:2012h24a:st:am2:q12": {
    "field": "19",
-   "topic": "顧客の属性と購買行動の分析手法"
+   "topic": "コンジョイント分析"
   },
   "ipa:2012h24a:st:am2:q13": {
    "field": "19",
-   "topic": "デルファイ法による予測手法"
+   "topic": "デルファイ法"
   },
   "ipa:2012h24a:st:am2:q14": {
    "field": "19",
-   "topic": "顧客生涯価値の割引計算と収益分析"
+   "topic": "顧客生涯価値"
   },
   "ipa:2012h24a:st:am2:q15": {
    "field": "19",
-   "topic": "経営戦略における CSF 分析の特徴"
+   "topic": "CSF分析"
   },
   "ipa:2012h24a:st:am2:q16": {
-   "field": "19",
-   "topic": "IVR（音声応答システム）の仕組みと構成要素"
+   "field": "21",
+   "topic": "IVR"
   },
   "ipa:2012h24a:st:am2:q17": {
-   "field": "19",
-   "topic": "ソフトウェア資産の再利用と品質安定化"
+   "field": "21",
+   "topic": "プロダクトライン開発"
   },
   "ipa:2012h24a:st:am2:q18": {
    "field": "21",
-   "topic": "SPA（サプライ・プロバイダ・アパレル）の定義"
+   "topic": "SPA"
   },
   "ipa:2012h24a:st:am2:q19": {
    "field": "21",
-   "topic": "XBRL（財務報告用標準言語）"
+   "topic": "XBRL"
   },
   "ipa:2012h24a:st:am2:q20": {
    "field": "21",
-   "topic": "制約理論（TOC）の特徴と適用範囲"
+   "topic": "制約理論（TOC）"
   },
   "ipa:2012h24a:st:am2:q21": {
-   "field": "01",
-   "topic": "ゲーム理論の適用分野"
+   "field": "22",
+   "topic": "ゲーム理論"
   },
   "ipa:2012h24a:st:am2:q22": {
-   "field": "01",
-   "topic": "抜取検査における誤判定確率（生産者危険）"
+   "field": "22",
+   "topic": "生産者危険"
   },
   "ipa:2012h24a:st:am2:q23": {
-   "field": "14",
-   "topic": "投資評価方法（IRR）の説明"
+   "field": "22",
+   "topic": "IRR法"
   },
   "ipa:2012h24a:st:am2:q24": {
-   "field": "14",
-   "topic": "連結損益計算書の売上高の算出"
+   "field": "22",
+   "topic": "連結売上高"
   },
   "ipa:2012h24a:st:am2:q25": {
-   "field": "16",
-   "topic": "製造物責任法における免責事由"
+   "field": "23",
+   "topic": "製造物責任法の免責"
   },
   "ipa:2011h23a:st:am2:q01": {
    "field": "17",
-   "topic": "IT経営力指標の定義と評価軸"
+   "topic": "IT経営力指標"
   },
   "ipa:2011h23a:st:am2:q02": {
    "field": "17",
-   "topic": "IT アーキテクチャとガバナンスの定義"
+   "topic": "エンタープライズアーキテクチャ"
   },
   "ipa:2011h23a:st:am2:q03": {
    "field": "17",
-   "topic": "BI（ビジネスインテリジェンス）の定義と活用"
+   "topic": "ビジネスインテリジェンス"
   },
   "ipa:2011h23a:st:am2:q04": {
    "field": "17",
-   "topic": "投資評価と割引キャッシュフローの計算"
+   "topic": "現在価値法"
   },
   "ipa:2011h23a:st:am2:q05": {
    "field": "18",
-   "topic": "ビジネスアナリシス知識体系 BABOK"
+   "topic": "BABOK"
   },
   "ipa:2011h23a:st:am2:q06": {
    "field": "18",
-   "topic": "要件定義とシステム化の前提"
+   "topic": "機能要件の前提要件"
   },
   "ipa:2011h23a:st:am2:q07": {
    "field": "19",
-   "topic": "PPM における事業の資金源位置付け"
+   "topic": "PPMの資金源"
   },
   "ipa:2011h23a:st:am2:q08": {
    "field": "19",
-   "topic": "企業戦略におけるTOBの説明"
+   "topic": "TOB"
   },
   "ipa:2011h23a:st:am2:q09": {
    "field": "19",
-   "topic": "企業の競争優位性の源泉"
+   "topic": "コアコンピタンス"
   },
   "ipa:2011h23a:st:am2:q10": {
    "field": "19",
-   "topic": "ブルーオーシャン戦略の説明"
+   "topic": "ブルーオーシャン戦略"
   },
   "ipa:2011h23a:st:am2:q11": {
    "field": "19",
-   "topic": "アンゾフの成長ベクトルの戦略分類"
+   "topic": "アンゾフの成長戦略"
   },
   "ipa:2011h23a:st:am2:q12": {
    "field": "19",
-   "topic": "ブランド戦略のラインエクステンション"
+   "topic": "ラインエクステンション"
   },
   "ipa:2011h23a:st:am2:q13": {
    "field": "19",
-   "topic": "マーケティングの 4P と 4C の対応"
+   "topic": "マーケティング4P・4C"
   },
   "ipa:2011h23a:st:am2:q14": {
    "field": "19",
-   "topic": "顧客生涯価値（LTV）の計算"
+   "topic": "顧客生涯価値"
   },
   "ipa:2011h23a:st:am2:q15": {
    "field": "19",
-   "topic": "ポーターの五力分析モデル"
+   "topic": "ファイブフォース分析"
   },
   "ipa:2011h23a:st:am2:q16": {
    "field": "19",
-   "topic": "SECI モデルの内面化の説明"
+   "topic": "SECIモデルの内面化"
   },
   "ipa:2011h23a:st:am2:q17": {
    "field": "20",
-   "topic": "特許から生まれた問題解決技法"
+   "topic": "TRIZ"
   },
   "ipa:2011h23a:st:am2:q18": {
    "field": "21",
-   "topic": "在庫管理と生産計画の最適化"
+   "topic": "生産計画と在庫量"
   },
   "ipa:2011h23a:st:am2:q19": {
    "field": "21",
-   "topic": "決済の安全確保と仲介仕組み"
+   "topic": "エスクローサービス"
   },
   "ipa:2011h23a:st:am2:q20": {
    "field": "21",
-   "topic": "e-ビジネスにおけるロングテール戦略"
+   "topic": "ロングテール"
   },
   "ipa:2011h23a:st:am2:q21": {
    "field": "22",
-   "topic": "管理図の適用対象と統計的品質管理"
+   "topic": "c管理図"
   },
   "ipa:2011h23a:st:am2:q22": {
    "field": "22",
-   "topic": "線形計画問題による最適化と利益最大化"
+   "topic": "線形計画法"
   },
   "ipa:2011h23a:st:am2:q23": {
    "field": "22",
-   "topic": "活動基準原価計算の定義と仕組み"
+   "topic": "活動基準原価計算"
   },
   "ipa:2011h23a:st:am2:q24": {
    "field": "22",
-   "topic": "キャッシュフロー計算書の営業活動"
+   "topic": "営業キャッシュフロー"
   },
   "ipa:2011h23a:st:am2:q25": {
-   "field": "16",
-   "topic": "電子帳簿保存法の規定と媒体要件"
+   "field": "23",
+   "topic": "国税帳簿の電子保存"
   },
   "ipa:2010h22a:st:am2:q01": {
    "field": "17",
-   "topic": "業務モデル化の目的とシステム設計"
+   "topic": "業務モデル化の目的"
   },
   "ipa:2010h22a:st:am2:q02": {
    "field": "17",
-   "topic": "システム管理基準の全体最適化"
+   "topic": "全体最適化"
   },
   "ipa:2010h22a:st:am2:q03": {
    "field": "17",
-   "topic": "経営指標と目標管理手法の適用"
+   "topic": "KPIの設定"
   },
   "ipa:2010h22a:st:am2:q04": {
    "field": "17",
-   "topic": "システム化計画の定義内容"
+   "topic": "システム化計画"
   },
   "ipa:2010h22a:st:am2:q05": {
    "field": "17",
-   "topic": "E-R モデルを用いたデータモデル作成手順"
+   "topic": "全社データモデル"
   },
   "ipa:2010h22a:st:am2:q06": {
    "field": "17",
-   "topic": "投資効果評価（NPV）の算出式"
+   "topic": "正味現在価値"
   },
   "ipa:2010h22a:st:am2:q07": {
-   "field": "17",
+   "field": "19",
    "topic": "アンゾフの成長マトリクス"
   },
   "ipa:2010h22a:st:am2:q08": {
-   "field": "17",
-   "topic": "バリューチェーンの支援活動"
+   "field": "19",
+   "topic": "バリューチェーン"
   },
   "ipa:2010h22a:st:am2:q09": {
-   "field": "17",
-   "topic": "事業戦略の分類（収穫戦略など）"
+   "field": "19",
+   "topic": "収穫戦略"
   },
   "ipa:2010h22a:st:am2:q10": {
-   "field": "17",
-   "topic": "マーケットバスケット分析の定義"
+   "field": "19",
+   "topic": "マーケットバスケット分析"
   },
   "ipa:2010h22a:st:am2:q11": {
-   "field": "17",
-   "topic": "推移確率行列と市場シェアの計算"
+   "field": "19",
+   "topic": "市場シェア推移確率"
   },
   "ipa:2010h22a:st:am2:q12": {
-   "field": "17",
-   "topic": "製品寿命周期における計画的陳腐化"
+   "field": "19",
+   "topic": "計画的陳腐化"
   },
   "ipa:2010h22a:st:am2:q13": {
    "field": "19",
-   "topic": "顧客関係管理（CRM）の考え方"
+   "topic": "ワントゥワンマーケティング"
   },
   "ipa:2010h22a:st:am2:q14": {
    "field": "19",
-   "topic": "営業活動支援の手法・概念"
+   "topic": "SFA"
   },
   "ipa:2010h22a:st:am2:q15": {
-   "field": "04",
-   "topic": "コールセンターシステムの仕組み"
+   "field": "19",
+   "topic": "CTI"
   },
   "ipa:2010h22a:st:am2:q16": {
-   "field": "12",
-   "topic": "知識創造プロセスの表出化"
+   "field": "19",
+   "topic": "SECIモデルの表出化"
   },
   "ipa:2010h22a:st:am2:q17": {
-   "field": "12",
-   "topic": "TLO 法に基づく産学連携の役割"
+   "field": "20",
+   "topic": "TLOの技術移転"
   },
   "ipa:2010h22a:st:am2:q18": {
-   "field": "12",
-   "topic": "サプライチェーン・マネジメント（SCM）"
+   "field": "21",
+   "topic": "3PL"
   },
   "ipa:2010h22a:st:am2:q19": {
-   "field": "12",
-   "topic": "制約理論（TOC）の特徴と適用範囲"
+   "field": "21",
+   "topic": "TOC"
   },
   "ipa:2010h22a:st:am2:q20": {
-   "field": "12",
-   "topic": "BOM 展開と部品手配数量の計算"
+   "field": "21",
+   "topic": "部品所要量計算"
   },
   "ipa:2010h22a:st:am2:q21": {
-   "field": "12",
-   "topic": "社会的責任投資（ESG）の定義"
+   "field": "22",
+   "topic": "社会的責任投資"
   },
   "ipa:2010h22a:st:am2:q22": {
-   "field": "12",
-   "topic": "優先度が高い課題の抽出手法"
+   "field": "22",
+   "topic": "パレート図"
   },
   "ipa:2010h22a:st:am2:q23": {
-   "field": "14",
-   "topic": "期待値を用いた費用削減額の計算"
+   "field": "22",
+   "topic": "受入検査の期待費用"
   },
   "ipa:2010h22a:st:am2:q24": {
-   "field": "14",
-   "topic": "抜取検査における誤判定確率（生産者危険）"
+   "field": "22",
+   "topic": "生産者危険"
   },
   "ipa:2010h22a:st:am2:q25": {
-   "field": "14",
-   "topic": "請負契約と出向契約の区別"
+   "field": "23",
+   "topic": "準委任契約"
   },
   "ipa:2009h21a:st:am2:q01": {
    "field": "17",
-   "topic": "業務機能の定義と体系化"
+   "topic": "あるべき業務の論理モデル"
   },
   "ipa:2009h21a:st:am2:q02": {
    "field": "17",
-   "topic": "BPO（ビジネスプロセスアウトソーシング）の説明"
+   "topic": "BPO"
   },
   "ipa:2009h21a:st:am2:q03": {
    "field": "17",
-   "topic": "リエンジニアリングの特徴"
+   "topic": "リエンジニアリング"
   },
   "ipa:2009h21a:st:am2:q04": {
    "field": "17",
-   "topic": "BI（ビジネスインテリジェンス）の定義と活用"
+   "topic": "BI"
   },
   "ipa:2009h21a:st:am2:q05": {
-   "field": "18",
+   "field": "17",
    "topic": "情報システムのアウトソーシング"
   },
   "ipa:2009h21a:st:am2:q06": {
    "field": "18",
-   "topic": "システム化計画の立案プロセス"
+   "topic": "システム化計画後の作業"
   },
   "ipa:2009h21a:st:am2:q07": {
    "field": "18",
-   "topic": "共通フレームの企画プロセスアクティビティ"
+   "topic": "企画プロセス"
   },
   "ipa:2009h21a:st:am2:q08": {
    "field": "18",
-   "topic": "要件定義とシステム化の前提"
+   "topic": "業務要件の定義"
   },
   "ipa:2009h21a:st:am2:q09": {
    "field": "19",
-   "topic": "技術戦略マネジメントの分野"
+   "topic": "ニッチ戦略"
   },
   "ipa:2009h21a:st:am2:q10": {
    "field": "19",
-   "topic": "マネジメントバイアウト（MBO）の分類"
+   "topic": "マネジメントバイアウト"
   },
   "ipa:2009h21a:st:am2:q11": {
    "field": "19",
-   "topic": "マーケティングの 4P と 4C の対応関係"
+   "topic": "4Pと4C"
   },
   "ipa:2009h21a:st:am2:q12": {
    "field": "19",
-   "topic": "大量生産とカスタマイズの両立手法"
+   "topic": "マスカスタマイゼーション"
   },
   "ipa:2009h21a:st:am2:q13": {
    "field": "19",
-   "topic": "顧客生涯価値（LTV）の計算と評価"
+   "topic": "顧客生涯価値"
   },
   "ipa:2009h21a:st:am2:q14": {
    "field": "19",
-   "topic": "KPI と KGI の定義と設定"
+   "topic": "KPIとKGI"
   },
   "ipa:2009h21a:st:am2:q15": {
    "field": "19",
-   "topic": "バランストスコアカードの学習と成長視点"
+   "topic": "バランススコアカード"
   },
   "ipa:2009h21a:st:am2:q16": {
    "field": "19",
-   "topic": "ポーターの五力分析の要因"
+   "topic": "ファイブフォース分析"
   },
   "ipa:2009h21a:st:am2:q17": {
    "field": "19",
-   "topic": "サプライチェーン管理の最適化"
+   "topic": "サプライチェーン管理"
   },
   "ipa:2009h21a:st:am2:q18": {
    "field": "19",
-   "topic": "ナレッジマネジメントの SECI モデル"
+   "topic": "SECIモデル"
   },
   "ipa:2009h21a:st:am2:q19": {
    "field": "20",
-   "topic": "技術経営における死の谷の説明"
+   "topic": "死の谷"
   },
   "ipa:2009h21a:st:am2:q20": {
    "field": "21",
-   "topic": "在庫管理と計画生産量の決定"
+   "topic": "生産計画と在庫管理"
   },
   "ipa:2009h21a:st:am2:q21": {
    "field": "21",
-   "topic": "e-ビジネスのロングテール戦略"
+   "topic": "ロングテール"
   },
   "ipa:2009h21a:st:am2:q22": {
-   "field": "21",
-   "topic": "コーポレートガバナンスの定義"
+   "field": "22",
+   "topic": "コーポレートガバナンス"
   },
   "ipa:2009h21a:st:am2:q23": {
    "field": "22",
-   "topic": "計測・制御と品質管理の統計手法"
+   "topic": "管理図による品質管理"
   },
   "ipa:2009h21a:st:am2:q24": {
    "field": "22",
-   "topic": "経済付加価値（EVA）の算出方法"
+   "topic": "EVA"
   },
   "ipa:2009h21a:st:am2:q25": {
    "field": "23",
-   "topic": "パブリックドメインの条件と著作権"
+   "topic": "パブリックドメイン"
   }
  }
 }
