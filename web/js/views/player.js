@@ -131,7 +131,8 @@ export async function playerView(main, [cid, sid]) {
       fill(body, v === 'text'
         ? h('div', null, h('div', { class: 'notice small', style: { marginBottom: '6px' } },
           (it.ocr_engine && it.ocr_engine !== 'windows'
-            ? `AI（ローカルLLM ${it.ocr_engine.replace('+windows', '')}）による読取りのテキストです`
+            ? `AI（${it.ocr_engine.split('+').filter((m) => m !== 'windows')
+              .map((m) => (m.startsWith('gpt-') ? `Codex ${m}` : `ローカルLLM ${m}`)).join('・')}）による読取りのテキストです`
               + (it.ocr_engine.endsWith('+windows') ? '（一部はOCR）' : '')
             : '機械読取（OCR）のテキストです')
           + '。誤字・表の崩れがあり得ます。正確な問題文は原本画像で確認してください。'),
