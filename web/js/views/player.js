@@ -11,7 +11,6 @@ const KEYMAP = { '1': 'ア', '2': 'イ', '3': 'ウ', '4': 'エ', a: 'ア', b: '�
 // 生成問題（mcqx）: 本文テキスト・選択肢数可変・複数選択。回答は "B,D" のような文字列で、正答と完全一致で正解
 const isX = (it) => it.format === 'mcqx';
 const keysOf = (v) => (v ? String(v).split(',') : []);
-const quicksFor = (it) => (isX(it) ? QUICKS_MCQ.filter(([q]) => !q.startsWith('infographic')) : QUICKS_MCQ);
 
 export async function playerView(main, [cid, sid]) {
   main.className = 'narrow';
@@ -170,10 +169,7 @@ export async function playerView(main, [cid, sid]) {
       }
       it.answer = r.answer;
       draw();
-      if (panel && isX(it)) {
-        // 生成問題は図解の対象外。解説だけ（保存済みは即座に出る）
-        await panel.ask({ quick: 'explain', cache_only: !(!r.correct && prefs.get('ai.autoExplain', true)) });
-      } else if (panel) {
+      if (panel) {
         // 保存済みの解説はAIを呼ばずに出る。間違えたときは、無ければ作る（以後はそれを再利用する）
         // 「なぜ間違えた？」は自動では頼まない（利用者の希望。必要なときにボタンで頼む）
         const makeExplain = !r.correct && prefs.get('ai.autoExplain', true);
@@ -207,7 +203,7 @@ export async function playerView(main, [cid, sid]) {
     } else if (resp.confidence === 1) {
       add(root, h('p', { class: 'small muted', style: { marginTop: '6px' } }, '自信がなかったので、2日後にもう一度出題します。'));
     }
-    panel = aiPanel({ course: cid, itemId: it.id, kind: 'mcq', explain: true, quicks: quicksFor(it),
+    panel = aiPanel({ course: cid, itemId: it.id, kind: 'mcq', explain: true, quicks: QUICKS_MCQ,
       intro: x ? 'この問題と正答はAIが作り、AWS公式ドキュメントとの照合と、別のAIによる点検を経たものです。人は確認していません。本番の問題ではありません。解説もAIによるものです。'
         : 'IPAは午前問題の解説を公表していません。解説はAIによるもので、正答はIPA公式の解答例です。' });
     add(root, panel, h('label', { class: 'small muted row', style: { marginTop: '6px' } },
@@ -352,7 +348,7 @@ export async function playerView(main, [cid, sid]) {
         h('span', null, 'あなた: ', h('b', null, i.response ? i.response.choice : '未回答'), ' ／ 正答: ', h('b', null, i.answer), ' '), SOURCE_BADGE(i)),
       isX(i) && i.rationale ? rationaleView(i) : null,
       isX(i) ? reportBox(i) : null);
-    panel = aiPanel({ course: cid, itemId: i.id, kind: 'mcq', explain: true, quicks: quicksFor(i) });
+    panel = aiPanel({ course: cid, itemId: i.id, kind: 'mcq', explain: true, quicks: QUICKS_MCQ });
     add(root, panel);
   }
 

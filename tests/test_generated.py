@@ -159,9 +159,10 @@ def test_ai_context_for_generated_item(client):
     text, images = build_context("mcq", cat, cat.courses["aws-saa"], cat.items["gen:aws-saa:2026g00:q03"],
                                  client.app.state.db, personal=False)
     assert images == [] and "AI生成・確認済み" in text and "IPA" not in text and "2つ選ぶ" in text
+    # 生成問題も図解を頼める（保存済みが無ければ何もしない cache_only で、AIを呼ばずに受け付けることだけ確かめる）
     r = client.post("/api/ai/ask", json={"course": "aws-saa", "item_id": "gen:aws-saa:2026g00:q03", "kind": "mcq",
-                                         "quick": "infographic"})
-    assert r.status_code == 400
+                                         "quick": "infographic", "cache_only": True})
+    assert r.status_code == 200 and not r.json().get("cached")
 
 
 def test_report_removes_item_until_content_changes(client):

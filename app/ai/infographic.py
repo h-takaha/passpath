@@ -32,7 +32,7 @@ SCHEMA = {
     "required": ["title", "goal", "core", "options", "answer"],
 }
 
-PROMPT = """この問題を解いた学習者のために、理解を深める図解を作ります。ここでは図の作り方は考えず、
+_PROMPT_BODY = """この問題を解いた学習者のために、理解を深める図解を作ります。ここでは図の作り方は考えず、
 図解で「何を理解させたいか」を整理した教えるメモを書いてください。描き方は別の担当が決めます。
 
 メモの書き方:
@@ -56,10 +56,11 @@ PROMPT = """この問題を解いた学習者のために、理解を深める�
 内容は問題文と公式の正答に基づける。確信できないことは書かない。
 
 出力は次の JSON Schema に従う JSON オブジェクト1つだけにしてください（前後に文章やコードフェンスを付けない）:
-""" + json.dumps(SCHEMA, ensure_ascii=False)
+"""
+PROMPT = _PROMPT_BODY + json.dumps(SCHEMA, ensure_ascii=False)
 
 
-ELEMENTARY_PROMPT = """通常の図解では理解しきれなかった学習者のために、「図解（小学生向け）」の教えるメモを作ってください。
+_ELEMENTARY_BODY = """通常の図解では理解しきれなかった学習者のために、「図解（小学生向け）」の教えるメモを作ってください。
 小学校高学年の子が専門知識なしで理解できることを目指します。学習者を子ども扱いせず、落ち着いた日本語で丁寧に教えてください。
 図の種類や配置は決めず、何をどの順に理解してほしいかを書きます。通常の図解や過去の説明を見ていなくても理解できる内容にしてください。
 
@@ -82,7 +83,31 @@ ELEMENTARY_PROMPT = """通常の図解では理解しきれなかった学習者
 
 やさしくしても事実・条件・因果関係は変えない。問題文と公式の正答に基づけ、確信できないことは書かない。
 出力は次の JSON Schema に従う JSON オブジェクト1つだけ（前後の文章・コードフェンスなし）:
-""" + json.dumps(SCHEMA, ensure_ascii=False)
+"""
+ELEMENTARY_PROMPT = _ELEMENTARY_BODY + json.dumps(SCHEMA, ensure_ascii=False)
+
+# 生成問題（mcqx: AWS など。選択肢 A〜F、複数選択あり）。正答は公式ではなく「根拠と照合・確認済みのAI生成の正答」。
+# 四択の文面のうち、選択肢の記号・正答の形・正答の出どころだけを置き換える。
+X_SCHEMA = json.loads(json.dumps(SCHEMA))
+X_SCHEMA["properties"]["options"]["items"]["properties"]["label"] = {"type": "string"}
+X_SCHEMA["properties"]["answer"] = {"type": "array", "items": {"type": "string"}, "minItems": 1}
+
+
+def _x(body: str) -> str:
+    for old, new in (("label（ア〜エ）", "label（選択肢の記号。A・B…）"),
+                     ("answer: 正答の選択肢（ア〜エ）。公式の正答と一致させる。",
+                      "answer: 正答の選択肢の記号の配列（複数選択なら正答をすべて。例 [\"A\", \"C\"]）。示された正答と一致させる。"),
+                     ("answer: 公式の正答と一致する選択肢（ア〜エ）。",
+                      "answer: 示された正答と一致する選択肢の記号の配列（複数選択なら正答をすべて）。"),
+                     ("問題文と公式の正答", "問題文と示された正答・根拠のAWS公式ドキュメント"),
+                     ("公式の正答", "示された正答")):
+        body = body.replace(old, new)
+    assert "ア〜エ" not in body and "公式の正答" not in body, "四択の文面が変わったら置換を見直す"
+    return body
+
+
+X_PROMPT = _x(_PROMPT_BODY) + json.dumps(X_SCHEMA, ensure_ascii=False)
+X_ELEMENTARY_PROMPT = _x(_ELEMENTARY_BODY) + json.dumps(X_SCHEMA, ensure_ascii=False)
 
 
 # 記述式（午後・科目B）の図解。選択肢の代わりに、設問ごとに「何が問われ、公式の解答例の要点は何で、
@@ -179,6 +204,43 @@ def normalize(text: str, official_answer: str | None = None) -> dict:
     return memo
 
 
+def normalize_x(text: str, answer: str | list[str], labels: list[str]) -> dict:
+    """生成問題（mcqx）の教えるメモを検証して整える。正答は記号の集合で照らす（複数選択は全部一致）。
+    memo["answer"] は表示用に「A、C」の形の文字列で持つ（四択のメモと同じ形で画面・画像の依頼に使う）。"""
+    m = re.search(r"\{.*\}", text or "", re.S)
+    try:
+        raw = json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError:
+        raw = None
+    if not isinstance(raw, dict):
+        raise ValueError("図解のメモを読み取れませんでした")
+    if isinstance(answer, str):  # カタログでは "A,C" の形
+        answer = [a for a in answer.split(",") if a]
+    got = raw.get("answer")
+    got = [str(a).strip() for a in (got if isinstance(got, list) else re.split(r"[,、\s]+", str(got or ""))) if str(a).strip()]
+    memo = {"title": _clean(raw.get("title"), 40), "goal": _clean(raw.get("goal")),
+            "core": [_clean(c) for c in raw.get("core") or [] if _clean(c)][:6],
+            "example": _clean(raw.get("example"), 400),
+            "options": [], "answer": "、".join(sorted(set(got))),
+            "pitfalls": [_clean(p) for p in raw.get("pitfalls") or [] if _clean(p)][:4]}
+    for o in raw.get("options") or []:
+        if isinstance(o, dict) and o.get("label") in labels and _clean(o.get("claim")):
+            memo["options"].append({"label": o["label"], "claim": _clean(o.get("claim")),
+                                    "is_answer": o.get("is_answer") is True, "reason": _clean(o.get("reason")),
+                                    "describes": _clean(o.get("describes"))})
+    memo["options"].sort(key=lambda o: labels.index(o["label"]))
+    if not memo["title"] or not memo["goal"] or not memo["core"]:
+        raise ValueError("図解のメモに見出し・目標・理解の中身が足りません")
+    if not got or not set(got) <= set(labels):
+        raise ValueError("図解のメモに正答がありません")
+    if set(got) != set(answer):
+        raise ValueError(f"図解のメモの正答（{memo['answer']}）が問題の正答（{'、'.join(answer)}）と食い違うため使いません")
+    marked = {o["label"] for o in memo["options"] if o["is_answer"]}
+    if memo["options"] and marked != set(answer):
+        raise ValueError("図解のメモで、正答とした選択肢と各選択肢の判断が食い違うため使いません")
+    return memo
+
+
 def normalize_written(text: str) -> dict:
     """記述式の教えるメモを検証して整える。形が足りないときは ValueError（画面にエラーとして出す）。"""
     m = re.search(r"\{.*\}", text or "", re.S)
@@ -206,7 +268,7 @@ def normalize_written(text: str) -> dict:
 
 # 画像生成への依頼。伝えるのは目的（理解を深める図示）とメモと正確さだけで、表現は任せる。
 # 描き方を指示するほど、画像はその指示の清書に近づいた（2026-10-05。経緯は CONTEXT.md）。
-IMAGE_BRIEF = """資格試験の過去問題を解いた学習者のために、理解を深めるための図解を1枚、画像で作ってください。
+IMAGE_BRIEF = """資格試験の問題を解いた学習者のために、理解を深めるための図解を1枚、画像で作ってください。
 
 目的は、答えや選択肢の正誤を並べることではなく、学習者が「なぜそうなるのか」を腑に落として、
 似た問題でも自分で判断できる理解として記憶に残すことです。下の「理解してほしいこと」が図解の中心です。
@@ -215,7 +277,7 @@ IMAGE_BRIEF = """資格試験の過去問題を解いた学習者のために、
 どう表現するか（構図、図の形、比喩やイラスト、文字の量と言い回し、配色、画風）は、理解が深まるようにすべて自由に決めてください。
 
 正確さだけは守ってください:
-- 下のメモは、問題と公式の正答から作った内容です。事実・用語・式・数値はメモと食い違わないようにする（用語・式・数値はメモの表記のまま）。
+- 下のメモは、問題と正答から作った内容です。事実・用語・式・数値はメモと食い違わないようにする（用語・式・数値はメモの表記のまま）。
 - 選択肢を描くなら、選択肢の主張と、正しい事実（なぜ誤りか）を取り違えない。誤っている選択肢の主張を、正しい事実のように見せない。
   正答以外の選択肢が「実は」別の用語の説明になっているときは、それも理解の材料になる（用語どうしの違いが分かる）。
 - 略語を描くときは、略していない語句と意味も分かるようにする（メモにある語句をそのまま使う）。

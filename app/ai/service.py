@@ -212,8 +212,12 @@ def _infographic_image(db: Database, item: dict, provider, msgs: list[dict], ima
     else:
         result = provider.generate(SYSTEM, msgs, images, codex=codex)
         # 形が足りない・正答が公式と食い違うメモは ValueError（エラーとして表示し、保存しない）
-        memo = (infographic.normalize_written(result.text) if item.get("format") == "written"
-                else infographic.normalize(result.text, item.get("answer")))
+        if item.get("format") == "written":
+            memo = infographic.normalize_written(result.text)
+        elif item.get("format") == "mcqx":
+            memo = infographic.normalize_x(result.text, item["answer"], [c["key"] for c in item["choices"]])
+        else:
+            memo = infographic.normalize(result.text, item.get("answer"))
         with db.tx() as c:
             c.execute("INSERT INTO ai_cache(item_id, key, version, content, provider, model, created_at) VALUES (?,?,?,?,?,?,?) "
                       "ON CONFLICT(item_id, key, version) DO UPDATE SET content=excluded.content, provider=excluded.provider, "

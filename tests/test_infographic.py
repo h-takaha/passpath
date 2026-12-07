@@ -293,3 +293,49 @@ def test_infographic_is_refused_for_essays(tmp_path, monkeypatch):
     item = "ipa:2025r07h:st:pm2:q1"
     r = c.post("/api/ai/ask", json={"course": "ipa-st", "item_id": item, "kind": "essay", "quick": "infographic"})
     assert r.status_code in (400, 404)
+
+
+# 生成問題（mcqx: AWS。選択肢 A〜E、複数選択あり）の図解
+X_ITEM = "gen:aws-saa:2026g02:q03"  # 2つ選ぶ。正答 A・B
+X_MEMO = {
+    "title": "高可用性の組み合わせ", "goal": "可用性を上げる構成を自分で選べる。", "core": ["複数AZに分散する"],
+    "options": [{"label": "C", "claim": "単一AZ", "is_answer": False, "reason": "AZ障害で止まる"},
+                {"label": "B", "claim": "Multi-AZ", "is_answer": True, "reason": "自動で切り替わる"},
+                {"label": "A", "claim": "ALB＋複数AZ", "is_answer": True, "reason": "AZ障害でも振り分けが続く"}],
+    "answer": ["B", "A"],
+}
+LABELS = ["A", "B", "C", "D", "E"]
+
+
+def test_normalize_x_accepts_all_answers_in_any_order():
+    m = infographic.normalize_x(json.dumps(X_MEMO, ensure_ascii=False), "A,B", LABELS)
+    assert m["answer"] == "A、B" and [o["label"] for o in m["options"]] == ["A", "B", "C"]
+    assert "正答は A、B" in infographic.to_image_prompt(m)
+
+
+@pytest.mark.parametrize("change", [
+    {"answer": ["A"]},                    # 複数選択の正答が欠けている
+    {"answer": ["A", "B", "C"]},          # 正答でない選択肢まで含む
+    {"answer": ["ア"]},                    # 選択肢に無い記号
+    {"options": [dict(X_MEMO["options"][0], is_answer=True)] + X_MEMO["options"][1:]},  # 判断が正答と食い違う
+])
+def test_normalize_x_rejects_memo_that_cannot_be_trusted(change):
+    with pytest.raises(ValueError):
+        infographic.normalize_x(json.dumps({**X_MEMO, **change}, ensure_ascii=False), ["A", "B"], LABELS)
+
+
+def test_generated_question_prompt_uses_letters_and_not_official_answer():
+    assert "ア〜エ" not in infographic.X_PROMPT and "公式の正答" not in infographic.X_PROMPT
+    assert "示された正答" in infographic.X_PROMPT and "示された正答" in infographic.X_ELEMENTARY_PROMPT
+
+
+def test_infographic_for_generated_question(tmp_path, monkeypatch):
+    fake = FakeCodex(memo=X_MEMO)
+    c = _app(tmp_path, monkeypatch, fake)
+    body = {"course": "aws-saa", "item_id": X_ITEM, "kind": "mcq", "quick": "infographic", "provider": "local", "thread": "x1"}
+    assert c.post("/api/ai/ask", json=body).status_code == 200
+    m = _wait(c, "x1")[-1]
+    content = json.loads(m["text"])
+    assert content["image"].endswith(".png") and content["memo"]["answer"] == "A、B"
+    assert "示された正答" in fake.last_messages[-1]["content"]  # 生成問題用のメモの依頼
+    assert "正答（AI生成・確認済み）】A,B" in json.dumps(fake.last_messages, ensure_ascii=False)  # 文脈は生成問題の形
