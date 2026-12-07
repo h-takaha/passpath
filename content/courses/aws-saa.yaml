@@ -15,7 +15,7 @@ past_questions_url: https://docs.aws.amazon.com/aws-certification/latest/solutio
 past_questions_label: 試験ガイド（AWS）
 taxonomy: aws-saa-c03
 plan:
-  require_infographic: false  # 生成問題は図解（四肢択一前提）の対象外
+  require_infographic: false  # 図解は作れるが、今日の学習は図解の有無に関わらず未回答から出す（図解は解答後にボタンで作る）
 subjects:
   - id: SAA
     name: SAA-C03

@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from ..ai import service as ai
-from ..ai.prompts import (CODEX_ONLY_QUICKS, GENERIC_QUICKS, PERSONAL_QUICKS, QUICK_PROMPTS, WRITTEN_INFOGRAPHIC_PROMPTS,
+from ..ai.prompts import (CODEX_ONLY_QUICKS, GENERIC_QUICKS, PERSONAL_QUICKS, QUICK_PROMPTS, WRITTEN_INFOGRAPHIC_PROMPTS, X_INFOGRAPHIC_PROMPTS,
                           mcq_explain_prompt, mcq_personal_prompt)
 from ..ai.providers import CODEX_EFFORT_LABELS, PROVIDERS, codex_choice, codex_models
 from .common import ctx, get_course
@@ -49,14 +49,14 @@ def ask(a: AskIn, request: Request):
         raise HTTPException(400, "unknown provider")
     thread = a.thread or f"{a.course}:{a.item_id}:{a.kind}"
     cache_key, personal, choice = None, True, None
-    if a.quick and a.kind == "mcq" and item and item["format"] == "mcqx" and a.quick in CODEX_ONLY_QUICKS:
-        raise HTTPException(400, "生成問題（複数選択を含む）は図解の対象外です")
     if a.quick and a.kind == "mcq" and item and item["format"] in ("mcq4", "mcqx"):
         if a.quick in GENERIC_QUICKS:
             # 学習者に依らない解説: 問題ごとに保存して使い回す
             # 図解は画像で作るので、以前の図（JSONだけ）とは別のキーで保存する
             cache_key, personal = ai.IMAGE_KEYS.get(a.quick, a.quick), False
-            text = mcq_explain_prompt(item) if a.quick == "explain" else QUICK_PROMPTS[a.quick]
+            text = (mcq_explain_prompt(item) if a.quick == "explain"
+                    else X_INFOGRAPHIC_PROMPTS[a.quick] if item["format"] == "mcqx" and a.quick in X_INFOGRAPHIC_PROMPTS
+                    else QUICK_PROMPTS[a.quick])
         elif a.quick in PERSONAL_QUICKS:
             # 選んだ選択肢に依る解説: 問題×選択肢ごとに保存する
             last = db.one("SELECT choice FROM attempts WHERE course=? AND item_id=? AND correct=0 AND choice IS NOT NULL "
