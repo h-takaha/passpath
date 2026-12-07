@@ -84,7 +84,7 @@ tools/ingest/        教材取込み（取得・OCR・切り分け・突合・�
   分野分類には「推定」を付ける。AIの出力を自動で教材へ書き込む経路は持たない（例外は下の「生成プール」の確認済み候補と、
   次の2つの機械処理だけ。どちらも問題・正答・切り抜き範囲には触れない）。
   - 分野の推定（`tools.ingest.classify`、Codex gpt-6-luna low）: `fields.json` に `provenance: estimated` で置き、画面に「推定」。
-  - 問題文の読取りテキスト（`tools.ingest.retext`、ローカル qwen3.5:9b）: `ocr_text` を置き換え、各問に `ocr_engine` を残す。
+  - 問題文の読取りテキスト（`tools.ingest.retext`、ローカル qwen3.5:9b または Codex gpt-6-luna low）: `ocr_text` を置き換え、各問に `ocr_engine` を残す。
     同じ範囲の Windows OCR と文字の出現数で照らし、作り変え・欠落の疑いがある範囲は Windows OCR のまま。
     画面のテキスト表示には読み取ったモデル名を出す。問題の正本は常に原本画像（テキストはAIの文脈と補助表示だけ）。
 - **検証に通らない問題は出題しない**（`verified: false` は演習・今日の学習・模試の対象外）。

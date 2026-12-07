@@ -107,7 +107,7 @@ $env:STUDY_URL="http://127.0.0.1:8118"; $env:STUDY_PASS="dev"
 .venv\Scripts\python.exe -m tools.ingest.setsumon --record-review   # 目視確認後に設問の範囲ハッシュを記録
 .venv\Scripts\python.exe -m tools.ingest.sheet <exam> <outdir>     # 切り抜きの目視確認シート
 .venv\Scripts\python.exe -m tools.ingest.mcq --record-review [exam] # 目視確認後に範囲ハッシュを記録
-.venv\Scripts\python.exe -m tools.ingest.retext     # 問題文テキストをローカルLLM（qwen3.5:9b）で読み直す（mcq/pm の後に実行）
+.venv\Scripts\python.exe -m tools.ingest.retext     # 問題文テキストを LLM で読み直す（mcq/pm の後に実行。既定はローカル qwen3.5:9b、--engine luna --workers 10 で Codex を並列に）
 .venv\Scripts\python.exe -m tools.ingest.classify   # 分野（中分類）の推定（Codex gpt-6-luna low、ChatGPTの利用枠を使う）
 .venv\Scripts\python.exe -m tools.ingest.pm --comments [exam]  # 採点講評だけをテキスト層から取り直す（OCR不要）
 .venv\Scripts\python.exe -m tools.ingest.pm --limits          # 論述の設問別字数だけを pm2_limits.yaml から入れ直す（OCR不要）
@@ -190,6 +190,7 @@ PDFと索引はgit管理外の `var/reader_materials/` に保存します（`STU
 | `STUDY_LOCAL_MAX_TOKENS` | 3072 | ローカルLLMの出力の上限。まれな繰り返しの暴走で共通の dispatcher をふさがないため |
 | `STUDY_CLASSIFY_MODEL` / `STUDY_CLASSIFY_EFFORT` | gpt-6-luna / low | 取込みの分野推定（`tools.ingest.classify`）に使う Codex のモデルと推論の深さ |
 | `STUDY_RETEXT_MODEL` | qwen3.5:9b | 問題文テキストの読み直し（`tools.ingest.retext`）に使うローカルLLM（画像入力対応のもの） |
+| `STUDY_RETEXT_CODEX_MODEL` / `STUDY_RETEXT_CODEX_EFFORT` | gpt-6-luna / low | 同じ読み直しを `--engine luna` で行うときの Codex のモデルと推論の深さ |
 | `STUDY_CODEX_TIMEOUT` | 420 | Codex CLI の応答待ち（秒） |
 | `STUDY_CODEX_IMAGE_TIMEOUT` | 1200 | Codex の画像生成（図解）の待ち時間（秒）。1枚 2〜10 分かかる |
 | `STUDY_AI_IMAGES` | `var/ai_images` | 図解の画像の置き場所（git 管理外） |
