@@ -106,9 +106,13 @@ def ask(db: Database, cat: Catalog, *, thread: str, course_id: str, item_id: str
     cache_only=True は「保存済みがあれば出し、無ければ何もしない」（正解したときに解説を自動表示する用）。
     """
     if cache_key and item_id and not force:
-        # 同じスレッドに同じ依頼が既にあれば、それを返す（開き直すたびに重複させない）
+        # 同じスレッドに同じ依頼が既にあれば、それを返す（開き直すたびに重複させない）。
+        # ただし画像を作れなかった図解（done だが image が null。保存もしていない）は返さず、新しく依頼する
+        # （保存済みのメモを使い、画像だけ作り直す）。
         same = db.one("SELECT id, cached FROM ai_messages WHERE thread=? AND role='assistant' AND cache_key=? "
-                      "AND status IN ('done','pending') ORDER BY id DESC LIMIT 1", (thread, cache_key))
+                      "AND status IN ('done','pending') "
+                      "AND NOT (status='done' AND json_valid(content) AND json_type(content, '$.image')='null') "
+                      "ORDER BY id DESC LIMIT 1", (thread, cache_key))
         if same:
             return {"message_id": same["id"], "cached": bool(same["cached"]), "reused": True}
         hit = cache_lookup(db, item_id, cache_key)
