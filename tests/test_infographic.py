@@ -136,6 +136,22 @@ def test_image_failure_falls_back_to_memo_and_is_not_cached(tmp_path, monkeypatc
     assert fake.calls == 1 and fake.image_calls == 2
 
 
+def test_image_failure_is_retried_in_the_same_thread(tmp_path, monkeypatch):
+    # 同じ問を開き直す・一括生成を再開するときは同じスレッドに依頼する。画像の無い結果を「既にある」として返さない
+    fake = FakeCodex(image_fails=True)
+    c = _app(tmp_path, monkeypatch, fake)
+    failed = c.post("/api/ai/ask", json={**BODY, "thread": "t1"}).json()["message_id"]
+    assert json.loads(_wait(c, "t1")[-1]["text"])["image"] is None
+    fake.image_fails = False
+    r = c.post("/api/ai/ask", json={**BODY, "thread": "t1"}).json()
+    assert r["message_id"] != failed and not r.get("reused")
+    assert json.loads(_wait(c, "t1")[-1]["text"])["image"]
+    assert fake.calls == 1 and fake.image_calls == 2  # メモは保存済みを使い、画像だけ作り直す
+    # 画像ができた後は、同じスレッドの依頼にそれを返す
+    assert c.post("/api/ai/ask", json={**BODY, "thread": "t1"}).json()["reused"] is True
+    assert fake.image_calls == 2
+
+
 def test_saved_image_survives_prompt_version_change(tmp_path, monkeypatch):
     from app.ai import service
     fake = FakeCodex()
