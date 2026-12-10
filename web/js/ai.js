@@ -157,12 +157,14 @@ export function renderMsg(m, { retry, regenerate, redrawDiagram, saved, remove }
       retry ? h('button', { class: 'btn small', style: { marginLeft: '8px' }, onclick: retry }, '再試行') : null,
       remove ? removeButton(remove) : null));
   }
-  const who = m.provider === 'codex' ? `Codex ${m.model || ''}` : `ローカル ${m.model || ''}`;
+  const shared = m.provider === 'shared';
+  const who = m.provider === 'codex' || shared ? `Codex ${m.model || ''}` : `ローカル ${m.model || ''}`;
   const body = isInfographic(m.quick) ? infographicBody(m.text, regenerate) : mdEl(m.text, 'md', { onDiagramFail: redrawDiagram });
   return h('div', { class: 'ai-msg' }, h('div', { class: 'block-ai' }, body),
     h('div', { class: 'ai-meta row' },
-      saved ? h('span', { class: 'badge saved', title: '前に作った解説を保存しておき、AIを呼ばずに表示しています' }, '保存済み') : null,
-      `AI生成（${who.trim()}）・${saved ? '作成 ' : ''}${fmtDateTime(m.finished_at)}`,
+      shared ? h('span', { class: 'badge ai', title: 'ほかの利用者が作って公開した図解です。自分の ChatGPT の利用枠は使っていません' }, '公開図解')
+        : saved ? h('span', { class: 'badge saved', title: '前に作った解説を保存しておき、AIを呼ばずに表示しています' }, '保存済み') : null,
+      `${shared ? 'AI生成・未確認' : 'AI生成'}（${who.trim()}）・${saved || shared ? '作成 ' : ''}${fmtDateTime(m.finished_at)}`,
       regenerate ? h('button', { class: 'btn small ghost', onclick: regenerate, title: '今選んでいるAI経路で作り直し、保存し直します' }, '作り直す') : null,
       remove ? removeButton(remove) : null));
 }
@@ -183,6 +185,8 @@ function removeButton(remove) {
 // 画像が作れなかったときは、検証済みの中身を図として描く。以前の形式（中身だけ）もそのまま描く。
 // 新しい形式は { memo, image }（memo は何を理解させたいかを書いた「教えるメモ」）。
 // 以前の形式 { spec, image } と spec だけのものは、保存済みの表示のために図として描く。
+const SHARED_NOTICE = 'この図解は AI が生成したもので、人による確認をしていません。誤りを含む場合があります。正答は公式の解答で確認してください。';
+
 function infographicBody(text, regenerate) {
   let d;
   try { d = JSON.parse(text); } catch { return renderInfographic(text); }
@@ -192,6 +196,7 @@ function infographicBody(text, regenerate) {
   if (d.image) {
     const src = `/api/ai/images/${encodeURIComponent(d.image)}`;
     return h('div', { class: 'ig-image' },
+      d.shared ? h('p', { class: 'notice small ig-shared' }, d.shared.notice || SHARED_NOTICE) : null,
       h('a', { href: src, target: '_blank', rel: 'noopener', title: 'タップで原寸表示' },
         h('img', { src, alt: content.title || '図解', loading: 'lazy' })),
       h('details', { class: 'ig-text' }, h('summary', null, '図解の元にした内容を見る'), detail()));

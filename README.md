@@ -71,6 +71,21 @@ DBは読み取り専用で参照し、生成と保存はサーバーの通常経
 同じ問題列を再開し、作成中なら同じメッセージを待ちます。送信エラーの自動再送や生成エラーの自動再試行はしません。
 さらに準備するときは別の `--report` を指定して次の50問を選べます。
 
+### 公開図解（作った図解を分け合う）
+
+図解を開くと、手元に保存済みが無ければ、自分で作る前に**公開図解**を探します。見つかれば ChatGPT の利用枠を使わずに表示します。
+公開図解は AI が生成したもので、人は確認していません。画面には「公開図解」「AI生成・未確認」と注意書きを出します。
+公式の正答と食い違うメモや、目録と中身の合わない画像は使いません。「作り直す」を押すと自分で作ります。
+公開先は環境変数 `PASSPATH_SHARED_INFOGRAPHICS_URL` で指定します（未設定なら探しません）。
+
+自分で作った図解を公開するときは、書き出してから公開先へ置きます（DBは読み取り専用）。
+
+```powershell
+.venv\Scripts\python.exe -m tools.export_shared_infographics --db var\study.db --images var\ai_images --out <書き出し先> --withdrawn <取り下げ一覧>
+```
+
+取り下げ一覧は1行に「問題ID」または「問題ID 種類」（`infographic` / `infographic_elementary`）。書き出し直すと目録と画像から消えます。
+
 ## セットアップ
 
 ```powershell
@@ -196,6 +211,7 @@ PDFと索引はgit管理外の `var/reader_materials/` に保存します（`STU
 | `STUDY_CODEX_TIMEOUT` | 420 | Codex CLI の応答待ち（秒） |
 | `STUDY_CODEX_IMAGE_TIMEOUT` | 1200 | Codex の画像生成（図解）の待ち時間（秒）。1枚 2〜10 分かかる |
 | `STUDY_AI_IMAGES` | `var/ai_images` | 図解の画像の置き場所（git 管理外） |
+| `PASSPATH_SHARED_INFOGRAPHICS_URL` | なし | 公開図解の公開先（`index.json` と `images/` を置いた URL）。未設定なら探さない |
 | `STUDY_CODEX_MODEL` | gpt-6-luna | Codex のモデルの既定（`-m` で `~/.codex/config.toml` の既定を上書き）。画面で別のモデルを選べる |
 | `STUDY_CODEX_EFFORT` | medium | Codex の `model_reasoning_effort` の既定（`-c` で上書き）。画面で変えられる |
 
@@ -234,6 +250,8 @@ PDFと索引はgit管理外の `var/reader_materials/` に保存します（`STU
 
 - AI 解説・図解の画像（OpenAI の画像生成）は、利用者ごとの `var/` に保存し、収録していない。
   画面では「AI生成」と表示し、公式情報と区別している。
+- 公開図解は、利用者が作った図解を、人が確認しないまま「AI生成・未確認」として公開するもの。リポジトリには収録せず、
+  公開先（`PASSPATH_SHARED_INFOGRAPHICS_URL`）から配る。出典（IPA の年度・期・区分・問番号）を目録に持つ。
 
 ### ライセンス
 
