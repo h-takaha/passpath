@@ -12,7 +12,7 @@
   agent-ops の `autodeploy.json`（`"restart": "server-manager", "serverManagerName": "study"`, agent-ops PR #139）により
   push すると稼働 clone `C:\lab\run\study` へ自動 deploy（停止→pull→再起動）される。`*.md` だけの変更は再起動しない。
   Server Manager 登録済み（server-manager PR #31、port 8018、`auto_start: false`＝PC再起動後は手動起動）。
-  Tailscale `http://<Tailscale のアドレス>:8018`。原本PDFは稼働 clone の `var\sources` へコピー済み（160/160、sha256一致）。
+  外出先からは Tailscale 経由。原本PDFは稼働 clone の `var\sources` へコピー済み（160/160、sha256一致）。
   稼働 clone で `tools.ingest.fetch` は実行しない（tracked の manifest.json を書き直し、clone を dirty にし得る）。
 - 未対応（server-manager 側の判断）: tools.json に `post_update` が無いため、requirements.txt を変えても自動 deploy で
   pip install は走らない。依存を足すときは稼働 clone で手動 install するか、post_update を追加する。
@@ -143,7 +143,7 @@
   `pytest tests` は63件合格（日付依存の既存失敗 `test_plan_phase_and_reasons` を除く）。開発8118で
   `tests/e2e/model_answers.py`（PC 1280px・スマホ 390px）と既存の `tests/e2e/reader_materials.py` が合格し、画面エラー0件。
 
-- **翔泳社読者特典（2026-10-18）**: 利用者指定の `<読者特典PDFを置いたフォルダ>` から
+- **翔泳社読者特典（2026-10-18）**: 利用者が指定した手元の特典フォルダから
   B-1 30件・B-2 20件、計50件（909ページ）を開発用 `var/reader_materials/` へ取り込んだ。
   H22〜R4の対応する問題だけに紐付ける（全年度・全問題を網羅する資料ではない）。全50件の先頭ページで年度・科目・問番号を
   目視確認し、索引ハッシュに結び付けた。原本PDF・索引・確認シートはgit管理外。
