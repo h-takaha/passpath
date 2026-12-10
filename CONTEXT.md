@@ -8,10 +8,12 @@
   （IPA「令和8年度 実施予定」「CBT方式での実施について」、2026-10-04確認）。現行制度は2026年度で終わり、
   2027年度から新制度へ移行予定（IPA ST区分ページ）。
 - 開発確認は dev 8118 / 別DB。
-- 配布状況（2026-10-05）: GitHub private `h-takaha/study`。global post-commit hook で commit は自動 push され、
-  agent-ops の `autodeploy.json`（`"restart": "server-manager", "serverManagerName": "study"`, agent-ops PR #139）により
+- 配布状況（2026-12-10）: GitHub public `h-takaha/passpath`（旧 private `h-takaha/study` は作者メールを noreply に
+  書き換えた履歴でここへ移し、アーカイブ済み）。global post-commit hook で commit は自動 push され、
+  agent-ops の `autodeploy.json`（キー `study`＝稼働 clone のフォルダ名、`"serverManagerName": "passpath"`）により
   push すると稼働 clone `C:\lab\run\study` へ自動 deploy（停止→pull→再起動）される。`*.md` だけの変更は再起動しない。
-  Server Manager 登録済み（server-manager PR #31、port 8018、`auto_start: false`＝PC再起動後は手動起動）。
+  Server Manager には `passpath` の名前で登録（port 8018、`auto_start: false`＝PC再起動後は手動起動）。
+  フォルダ名（`C:\lab\git\study`・`C:\lab\run\study`）と DB 名（`var\study.db`）は旧名のまま。
   外出先からは Tailscale 経由。原本PDFは稼働 clone の `var\sources` へコピー済み（160/160、sha256一致）。
   稼働 clone で `tools.ingest.fetch` は実行しない（tracked の manifest.json を書き直し、clone を dirty にし得る）。
 - 未対応（server-manager 側の判断）: tools.json に `post_update` が無いため、requirements.txt を変えても自動 deploy で
