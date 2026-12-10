@@ -307,6 +307,15 @@ ELEMENTARY_IMAGE_BRIEF = """通常の図解では理解しきれなかった学�
 """
 
 
+def normalize_for(item: dict, text: str) -> dict:
+    """問題の形式に合わせてメモを検証する（四択・複数選択は公式／示された正答と突き合わせる）。"""
+    if item.get("format") == "written":
+        return normalize_written(text)
+    if item.get("format") == "mcqx":
+        return normalize_x(text, item["answer"], [c["key"] for c in item["choices"]])
+    return normalize(text, item.get("answer"))
+
+
 def to_image_prompt(memo: dict, *, elementary: bool = False) -> str:
     """教えるメモから画像生成への依頼を作る。"""
     lines = [ELEMENTARY_IMAGE_BRIEF if elementary else IMAGE_BRIEF, "メモ:", f"- 見出し: {memo['title']}", f"- この図解のゴール: {memo['goal']}", "- 理解してほしいこと:"]

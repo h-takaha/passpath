@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..content.catalog import Catalog
 from ..db import Database, now_iso
-from . import infographic
+from . import infographic, shared
 from .saved_images import image_exists
 from .prompts import PROMPT_VERSION, SYSTEM, build_context
 from .providers import ProviderError, Result, codex_choice, get_provider
@@ -116,6 +116,9 @@ def ask(db: Database, cat: Catalog, *, thread: str, course_id: str, item_id: str
         if same:
             return {"message_id": same["id"], "cached": bool(same["cached"]), "reused": True}
         hit = cache_lookup(db, item_id, cache_key)
+        if not hit and cache_key in MEMO_KEYS:
+            # 自分で作る（ChatGPT の利用枠を使う）前に、公開図解を探す（AI生成・未確認として表示する）
+            hit = shared.lookup(db, cat.items.get(item_id), cache_key, AI_IMAGES)
         if hit:
             ts = now_iso()
             with db.tx() as c:
@@ -216,12 +219,7 @@ def _infographic_image(db: Database, item: dict, provider, msgs: list[dict], ima
     else:
         result = provider.generate(SYSTEM, msgs, images, codex=codex)
         # 形が足りない・正答が公式と食い違うメモは ValueError（エラーとして表示し、保存しない）
-        if item.get("format") == "written":
-            memo = infographic.normalize_written(result.text)
-        elif item.get("format") == "mcqx":
-            memo = infographic.normalize_x(result.text, item["answer"], [c["key"] for c in item["choices"]])
-        else:
-            memo = infographic.normalize(result.text, item.get("answer"))
+        memo = infographic.normalize_for(item, result.text)
         with db.tx() as c:
             c.execute("INSERT INTO ai_cache(item_id, key, version, content, provider, model, created_at) VALUES (?,?,?,?,?,?,?) "
                       "ON CONFLICT(item_id, key, version) DO UPDATE SET content=excluded.content, provider=excluded.provider, "
