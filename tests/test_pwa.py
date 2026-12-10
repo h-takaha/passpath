@@ -28,7 +28,7 @@ class PwaTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.headers['content-type'].split(';')[0], 'application/manifest+json')
                 manifest = response.json()
-                self.assertEqual(manifest['name'], 'Study')
+                self.assertEqual(manifest['name'], 'passpath')
                 self.assertEqual(manifest['id'], '/')
                 self.assertEqual(manifest['start_url'], '/')
                 self.assertEqual(manifest['scope'], '/')
