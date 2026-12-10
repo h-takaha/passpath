@@ -1,4 +1,4 @@
-"""Study — 複数の資格を1つのアプリで学ぶ学習コーチ。
+"""passpath — 複数の資格を1つのアプリで学ぶ学習コーチ。
 
   python -m app.main            （STUDY_HOST / STUDY_PORT、既定 0.0.0.0:8018）
 """
@@ -38,7 +38,7 @@ class RevalidatedStatic(StaticFiles):
 
 
 def create_app(db_path: Path | None = None, catalog: Catalog | None = None) -> FastAPI:
-    app = FastAPI(title="Study", docs_url=None, redoc_url=None)
+    app = FastAPI(title="passpath", docs_url=None, redoc_url=None)
     app.state.db = Database(db_path)
     app.state.catalog = catalog or Catalog()
     app.state.reader_materials = ReaderMaterials()

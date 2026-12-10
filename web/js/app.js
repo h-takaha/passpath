@@ -49,7 +49,7 @@ export function setCrumb(parts) {
     if (i) add(el, ' › ');
     add(el, p.href ? h('a', { href: p.href, 'data-link': '' }, p.label) : p.label);
   });
-  document.title = parts.length ? `${parts[parts.length - 1].label} — Study` : 'Study';
+  document.title = parts.length ? `${parts[parts.length - 1].label} — passpath` : 'passpath';
 }
 
 async function render() {
