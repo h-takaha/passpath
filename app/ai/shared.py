@@ -85,12 +85,43 @@ def reset() -> None:
         _state.update(url=None, index=None, fetched=0.0, failed=0.0)
 
 
+UNKNOWN = object()  # 目録を確かめられない（未設定・公開元に届かない）
+
+
+def image_name(content: str | None) -> str | None:
+    try:
+        name = json.loads(content or "").get("image")
+    except (ValueError, AttributeError):
+        return None
+    return name if isinstance(name, str) else None
+
+
+def current_image(item: dict | None, cache_key: str):
+    """公開元の目録で、今公開されている画像の名前。取り下げられていれば None、確かめられなければ UNKNOWN。"""
+    kind = KINDS.get(cache_key)
+    url = base_url()
+    if not kind or not url or not item:
+        return UNKNOWN
+    index = _index(url)
+    if index is None:
+        return UNKNOWN  # 公開元に届かないときは、取り込み済みの図解を使い続ける
+    entry = (index["items"].get(item["id"]) or {}).get(kind)
+    m = IMAGE_RE.fullmatch(str(entry.get("image", ""))) if isinstance(entry, dict) else None
+    return m.group(1) if m else None
+
+
+def dismiss_key(cache_key: str) -> str:
+    return f"{cache_key}:shared_dismissed"
+
+
 def lookup(db: Database, item: dict, cache_key: str, image_dir: Path) -> dict | None:
     """公開図解があれば画像を取って保存し、ai_cache の行として返す。無い・使えないときは None。"""
     kind = KINDS.get(cache_key)
     url = base_url()
     if not kind or not url or not item:
         return None
+    if db.one("SELECT 1 FROM ai_cache WHERE item_id=? AND key=?", (item["id"], dismiss_key(cache_key))):
+        return None  # 利用者が削除した公開図解は、取り込み直さない（自分で作るのは「図解」ボタンから）
     index = _index(url)
     entry = ((index or {}).get("items", {}).get(item["id"]) or {}).get(kind)
     if not isinstance(entry, dict):

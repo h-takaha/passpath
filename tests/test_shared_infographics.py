@@ -135,3 +135,87 @@ def test_not_used_when_url_is_not_set(tmp_path, monkeypatch):
     b = _client(tmp_path, monkeypatch, fake, "b.db", "b_images")
     b.post("/api/ai/ask", json={**BODY, "thread": "t1"})
     assert json.loads(_wait(b, "t1")[-1]["text"])["image"] and fake.image_calls == 1
+
+
+def _index_path(out):
+    return out / "index.json"
+
+
+def _rewrite_index(out, change):
+    index = json.loads(_index_path(out).read_text(encoding="utf-8"))
+    change(index)
+    _index_path(out).write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    shared.reset()  # 目録を取り直させる（本番では6時間ごと）
+
+
+def test_withdrawn_upstream_is_removed_from_cache_and_thread(tmp_path, monkeypatch, published):
+    out, _ = published
+    fake = FakeCodex()
+    b = _client(tmp_path, monkeypatch, fake, "b.db", "b_images")
+    b.post("/api/ai/ask", json={**BODY, "thread": "t1"})
+    name = json.loads(_wait(b, "t1")[-1]["text"])["image"]
+    assert (tmp_path / "b_images" / name).exists()
+    _rewrite_index(out, lambda ix: ix["items"].pop(ITEM))
+    # 同じ会話で開き直すと、取り下げた図解は出さない（会話・保存・画像から消える）。自分で作るのは利用者が選ぶ
+    r = b.post("/api/ai/ask", json={**BODY, "thread": "t1", "cache_only": True}).json()
+    assert r["message_id"] is None and fake.calls == 0
+    assert b.get("/api/ai/thread?thread=t1").json()["messages"] == []
+    assert not (tmp_path / "b_images" / name).exists()
+
+
+def test_unreachable_source_keeps_already_imported(tmp_path, monkeypatch, published):
+    b = _client(tmp_path, monkeypatch, FakeCodex(), "b.db", "b_images")
+    b.post("/api/ai/ask", json={**BODY, "thread": "t1"})
+    _wait(b, "t1")
+    shared.reset()
+    monkeypatch.setattr(shared, "_get", lambda *a: (_ for _ in ()).throw(OSError("届かない")))
+    r = b.post("/api/ai/ask", json={**BODY, "thread": "t2", "cache_only": True}).json()
+    assert r["cached"] is True  # 公開元が止まっても、取り込み済みの図解は出る
+
+
+def test_deleted_shared_infographic_is_not_imported_again(tmp_path, monkeypatch, published):
+    fake = FakeCodex()
+    b = _client(tmp_path, monkeypatch, fake, "b.db", "b_images")
+    b.post("/api/ai/ask", json={**BODY, "thread": "t1"})
+    mid = _wait(b, "t1")[-1]["id"]
+    assert b.delete(f"/api/ai/messages/{mid}").status_code == 200
+    r = b.post("/api/ai/ask", json={**BODY, "thread": "t2", "cache_only": True}).json()
+    assert r["message_id"] is None  # 削除した公開図解は取り込み直さない
+    b.post("/api/ai/ask", json={**BODY, "thread": "t2"})  # 図解ボタンを押すと自分で作る
+    assert json.loads(_wait(b, "t2")[-1]["text"]).get("shared") is None and fake.image_calls == 1
+
+
+def test_elementary_infographic_is_shared_too(tmp_path, monkeypatch):
+    shared.reset()
+    a = _client(tmp_path, monkeypatch, FakeCodex(), "a.db", "a_images")
+    a.post("/api/ai/ask", json={**BODY, "quick": "infographic_elementary", "thread": "t1"})
+    _wait(a, "t1")
+    out = tmp_path / "public"
+    export.write(out, *export.collect(tmp_path / "a.db", tmp_path / "a_images", get_catalog(), set())[:2])
+    assert "infographic_elementary" in json.loads(_index_path(out).read_text(encoding="utf-8"))["items"][ITEM]
+    monkeypatch.setattr(shared, "_get", lambda url, limit: (out / url[len(URL) + 1:]).read_bytes())
+    monkeypatch.setenv("PASSPATH_SHARED_INFOGRAPHICS_URL", URL)
+    fake = FakeCodex()
+    b = _client(tmp_path, monkeypatch, fake, "b.db", "b_images")
+    r = b.post("/api/ai/ask", json={**BODY, "quick": "infographic_elementary", "thread": "t1"}).json()
+    assert r["cached"] is True and fake.calls == 0 and fake.image_calls == 0
+    # 通常版は公開されていないので、cache_only では何も出ない
+    assert b.post("/api/ai/ask", json={**BODY, "thread": "t2", "cache_only": True}).json()["message_id"] is None
+    shared.reset()
+
+
+def test_index_not_found_falls_back(tmp_path, monkeypatch):
+    import urllib.error
+    shared.reset()
+
+    def not_found(url, limit):
+        raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr(shared, "_get", not_found)
+    monkeypatch.setenv("PASSPATH_SHARED_INFOGRAPHICS_URL", URL)
+    fake = FakeCodex()
+    b = _client(tmp_path, monkeypatch, fake, "b.db", "b_images")
+    assert b.post("/api/ai/ask", json={**BODY, "thread": "t1", "cache_only": True}).json()["message_id"] is None
+    b.post("/api/ai/ask", json={**BODY, "thread": "t1"})
+    assert json.loads(_wait(b, "t1")[-1]["text"])["image"] and fake.image_calls == 1
+    shared.reset()

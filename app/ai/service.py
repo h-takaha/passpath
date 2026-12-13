@@ -82,6 +82,16 @@ def delete_message(db: Database, mid: int) -> dict:
             for r in c.execute("SELECT content FROM ai_cache WHERE item_id=? AND key=?", (m["item_id"], k)).fetchall():
                 images.update(re.findall(r"[0-9a-f]{24}\.png", r[0] or ""))
             cached += c.execute("DELETE FROM ai_cache WHERE item_id=? AND key=?", (m["item_id"], k)).rowcount
+    if m["provider"] == shared.PROVIDER and m["cache_key"] and m["item_id"]:
+        # 削除した公開図解は、次に開いたときに公開元から取り込み直さない
+        with db.tx() as c:
+            c.execute("INSERT INTO ai_cache(item_id, key, version, content, provider, model, created_at) VALUES (?,?,?,?,?,?,?) "
+                      "ON CONFLICT(item_id, key, version) DO NOTHING",
+                      (m["item_id"], shared.dismiss_key(m["cache_key"]), "-", "{}", shared.PROVIDER, "", now_iso()))
+    return {"deleted_messages": ids, "deleted_cache": cached, "deleted_images": _remove_unused_images(db, images)}
+
+
+def _remove_unused_images(db: Database, images: set[str]) -> list[str]:
     removed = []
     for name in sorted(images):
         like = f"%{name}%"
@@ -92,7 +102,38 @@ def delete_message(db: Database, mid: int) -> dict:
         if path.exists():
             path.unlink()
             removed.append(name)
-    return {"deleted_messages": ids, "deleted_cache": cached, "deleted_images": removed}
+    return removed
+
+
+def _drop_withdrawn_shared(db: Database, item: dict | None, cache_key: str) -> None:
+    """取り込んだ公開図解が公開元で取り下げ・差し替えられていたら、手元の保存と会話から消す。
+    公開元に届かないときは何もしない（取り込み済みの図解を使い続ける）。"""
+    if not item:
+        return
+    rows = db.q("SELECT id, content FROM ai_cache WHERE item_id=? AND key=? AND provider=?",
+                (item["id"], cache_key, shared.PROVIDER))
+    if not rows:
+        return
+    current = shared.current_image(item, cache_key)
+    if current is shared.UNKNOWN:
+        return
+    stale = {shared.image_name(r["content"]) for r in rows} - {current}
+    if not stale:
+        return
+    msgs = db.q("SELECT id, thread, content FROM ai_messages WHERE item_id=? AND cache_key=? AND provider=? AND role='assistant'",
+                (item["id"], cache_key, shared.PROVIDER))
+    with db.tx() as c:
+        c.executemany("DELETE FROM ai_cache WHERE id=?",
+                      [(r["id"],) for r in rows if shared.image_name(r["content"]) in stale])
+        for m in msgs:
+            if shared.image_name(m["content"]) not in stale:
+                continue
+            prev = c.execute("SELECT id, role FROM ai_messages WHERE thread=? AND id<? ORDER BY id DESC LIMIT 1",
+                             (m["thread"], m["id"])).fetchone()
+            c.execute("DELETE FROM ai_messages WHERE id=?", (m["id"],))
+            if prev and prev[1] == "user":
+                c.execute("DELETE FROM ai_messages WHERE id=?", (prev[0],))
+    _remove_unused_images(db, {n for n in stale if n})
 
 
 def ask(db: Database, cat: Catalog, *, thread: str, course_id: str, item_id: str | None, kind: str, text: str,
@@ -105,6 +146,8 @@ def ask(db: Database, cat: Catalog, *, thread: str, course_id: str, item_id: str
 
     cache_only=True は「保存済みがあれば出し、無ければ何もしない」（正解したときに解説を自動表示する用）。
     """
+    if cache_key in MEMO_KEYS and item_id:
+        _drop_withdrawn_shared(db, cat.items.get(item_id), cache_key)
     if cache_key and item_id and not force:
         # 同じスレッドに同じ依頼が既にあれば、それを返す（開き直すたびに重複させない）。
         # ただし画像を作れなかった図解（done だが image が null。保存もしていない）は返さず、新しく依頼する
