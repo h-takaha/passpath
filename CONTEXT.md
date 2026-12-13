@@ -121,14 +121,22 @@
 - 「今日の学習」は図解の有無に関わらず未回答から出す（`require_infographic: false` のまま）。図解は解答後のボタン、
   または `tools.generate_infographics --course aws-saa` で作る（ChatGPT の利用枠を使うので、一括生成は依頼があったときだけ）。
 
-## 公開図解と ezonova の連携（2026-12-10〜13）
+## 公開図解と ezonova の連携（2026-12-10〜13、稼働で有効）
 
 - 方針（利用者の判断）: 図解は人が確認しないまま「AI生成・未確認」として公開し、注意書きをセットで出す。
   passpath は 自分の保存済み → 公開図解 → 自分で作る の順。PR #3（3594bf5）で実装・稼働に配布済み。
 - 公開先（ezonova、Cloudflare Workers Static Assets。2026-12-13 確定）:
   ベース `https://web.ezonova.workers.dev/passpath/infographics`、目録 `…/index.json`、閲覧ページ `https://web.ezonova.workers.dev/study/infographics/`。
-- 状態（2026-12-13）: サイト本体は公開済みだが、図解データは未配布で `index.json` は 404（想定内）。報告窓口と画像ライセンスが
-  決まってから ezonova 側のセッションで配布する。稼働の passpath には `PASSPATH_SHARED_INFOGRAPHICS_URL` を**まだ設定していない**。
+- 状態（2026-12-13 夕）: **稼働で有効**。ezonova が図解データを配布（Cloudflare バージョン 877db67d、目録 generated_at
+  2026-12-13T06:35:09Z、format 1、1,074問・1,085図解＝通常 1,072・やさしい版 13、図解のライセンス CC BY-NC 4.0）。
+  書き出し元は稼働 88d9392 の DB で、全 PNG が `var\ai_images` と sha256 一致（AI で作り直していない）。配布しないのは
+  AWS の生成問題 70 枚（IPA だけを配る方針）と、取り下げた `ipa:2016h28h:sc:pm1:q2`。
+  server-manager PR #59（66daf72）で `tools.json` の passpath（稼働）の `env` に `PASSPATH_SHARED_INFOGRAPHICS_URL` を足し、
+  passpath を再起動して、稼働プロセスにその値が入っていることを確かめた。開発起動（8118）には足していない。
+- 本番URLでの確認（2026-12-13）: 一時DBで通常版8問・やさしい版3問を取り込み、sha256 一致・AI生成0回・目録の取得1回・PNG だけ。
+  開発画面（一時DB）で H28秋 SC 午前Ⅱ問1 を解答し、注意書きと「公開図解」「AI生成・未確認」の表示を確認。
+  Cloudflare は Python 既定の User-Agent（`Python-urllib`）を 403 で拒む。passpath は `User-Agent: passpath` を送るので通る。
+  調べるときの `curl`／スクリプトも User-Agent を付けること。
 - 2026-12-13 の追加: 取り下げ・差し替えの反映（目録から消えた・画像が変わった公開図解を手元の保存・会話・画像から消す）と、
   利用者が削除した公開図解を取り込み直さない印。テスト13件（tests/test_shared_infographics.py）。
 - 実データでの確認（2026-12-13）: ezonova の配布候補 `C:\lab\git\ezonova\.infographics-stage-release\passpath\infographics`
@@ -138,7 +146,7 @@
   AI生成は0回。自分の保存済みが優先、無い問題は何も出さず「図解」で自分で作れる、壊れた画像・正答の食い違うメモ（一時コピーを改変）は
   使わず保存もしない、404 と接続不可は学習を止めない（接続不可で約2秒）、届かないときは取り込み済みを出す、取り下げで会話・保存から消える。
   開発画面（一時DB）で H28秋 SC 午前Ⅱ問6 を解答し、注意書き・画像・「公開図解」「AI生成・未確認」の表示と、DB に生成の記録が無いことを確認。
-- 再開手順（ezonova が図解データを配布した後）:
+- 有効にした手順（2026-12-13 に実施。入れ直すときも同じ）:
   1. `index.json` を1回 GET して HTTP 200・`format: 1`・件数を確かめる（404 の間は繰り返し問い合わせない）。
   2. 開発（8118・一時DB）で `PASSPATH_SHARED_INFOGRAPHICS_URL` に本番 URL を入れ、図解の無い問題で取り込み・sha256・AI生成0回を確かめる。
   3. 利用者の承認を得て、ServerManager の tools.json の passpath の `env` に同じ値を足す（server-manager の PR）→ passpath を再起動。
