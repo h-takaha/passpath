@@ -1,34 +1,30 @@
-MIT License
+ezonova Personal Use License 1.0
 
-Copyright (c) 2026 h-takaha
+Copyright (c) 2026 h-takaha (ezonova)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. 個人が、学習・趣味・個人的な研究など業務以外の目的で、このソフトウェアを
+   無料で使用し、自分で使うために複製・改変することを許可します。
+2. 次の利用には、事前に作者の許可が必要です。
+   - 法人・団体での利用、個人であっても事業・業務を目的とした利用
+   - 再配布、改変版の公開、他の製品・サービス・Web サイトへの組み込み
+   - 販売、貸与、有償での提供、第三者向けサービスとしての提供
+3. このソフトウェアは現状のまま提供され、明示・黙示を問わず保証はありません。
+   法令で認められる範囲で、作者は利用によって生じた損害の責任を負いません。
+4. 同梱または参照する第三者のソフトウェア・データ・素材には、それぞれの
+   ライセンスや利用条件が適用され、このライセンスの対象外です。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+対象外のもの（第4項）:
+- content/pools/ipa-* の IPA（独立行政法人情報処理推進機構）の過去問題・解答・出題趣旨・採点講評。権利は IPA にあります。
+- web/vendor/mermaid.min.js（MIT License、本文は web/vendor/LICENSE-mermaid.txt）。
+- 各社の商標。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+この版より前に MIT License で公開した版には、その版に付けた MIT License が引き続き適用されます。
+
+お問い合わせ: ezonova.lab@gmail.com
 
 ---
 
-Scope: This license applies to the source code and documentation written for
-this project. It does NOT apply to the following, which belong to their
-respective rights holders and are included or referenced under their own terms:
-
-- content/pools/ipa-* : past examination questions, answers, intents and
-  graders' comments of the Information-technology Promotion Agency, Japan (IPA).
-  Copyright IPA. Used for educational purposes as permitted by the IPA FAQ
-  (https://www.ipa.go.jp/shiken/faq.html). See README "出典・権利表記".
-- web/vendor/mermaid.min.js : MIT License, see web/vendor/LICENSE-mermaid.txt.
-- AWS and other trademarks mentioned in this repository belong to their owners.
+English summary: Free for personal, non-commercial use only. Any business or
+organizational use, redistribution, publication of modified versions,
+integration into other products or services, or sale requires prior
+permission from the author. Provided "AS IS" without warranty.

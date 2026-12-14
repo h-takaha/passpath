@@ -284,7 +284,7 @@ PDFと索引はgit管理外の `var/reader_materials/` に保存します（`STU
 
 ### ライセンス
 
-自作のコードと文書は MIT License（`LICENSE`）。`content/pools/ipa-*` の IPA の過去問題、同梱ライブラリ、各社の商標はその対象外で、それぞれの権利者に帰属する。
+自作のコードと文書は ezonova Personal Use License 1.0（`LICENSE`）。個人の学習・趣味など業務以外の目的に限り無料で使え、業務での利用、再配布、改変版の公開、他の製品・サービスへの組み込み、販売には事前の許可が必要。`content/pools/ipa-*` の IPA の過去問題、同梱ライブラリ、各社の商標はその対象外で、それぞれの権利者に帰属する。この変更より前に MIT License で公開した版には、その MIT License が引き続き適用される。
 
 ### 同梱ライブラリ
 
