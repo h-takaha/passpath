@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from .ai import service as ai_service
 from .api import ai_routes, common, reader_materials
 from .auth import basic_auth_middleware
+from .csrf_guard import reject_cross_site_writes
 from .content.catalog import Catalog
 from .content.reader_materials import ReaderMaterials
 from .db import Database
@@ -44,6 +45,8 @@ def create_app(db_path: Path | None = None, catalog: Catalog | None = None) -> F
     app.state.reader_materials = ReaderMaterials()
     ai_service.recover(app.state.db)
     app.middleware("http")(basic_auth_middleware)
+    # 後から足した middleware が外側で先に動く。認証より前に、別サイト発の書き込みを断る。
+    app.middleware("http")(reject_cross_site_writes)
 
     @app.get("/healthz", include_in_schema=False)
     def healthz():
