@@ -53,15 +53,20 @@ def test_auth_fail_closed(tmp_path, monkeypatch):
     assert c.get("/api/home", headers=AUTH).status_code == 401  # パスワード未設定なら認証情報があっても拒否
 
 
-def test_plan_phase_and_reasons(client):
-    cat = get_catalog()
-    course = cat.courses["ipa-st"]
-    assert planner.phase(course, date(2026, 10, 10)) == "A"
-    assert planner.phase(course, date(2026, 11, 1)) == "B"
+@pytest.mark.parametrize("on,phase,count,has_b_task", [
+    (date(2026, 10, 27), "A", 8, False),  # 科目A群の最終日までは四択だけ
+    (date(2026, 10, 28), "B", 5, True),   # 翌日からは四択を減らし、記述・論述の課題を足す
+])
+def test_plan_phase_and_reasons(client, monkeypatch, on, phase, count, has_b_task):
+    # 出題は試験期間で変わるので、実行した日に左右されないよう「今日」を固定する
+    monkeypatch.setattr(planner, "today", lambda: on)
+    assert planner.phase(get_catalog().courses["ipa-st"], on) == phase
     plan = client.get("/api/courses/ipa-st/plan?minutes=15").json()
     mcq = plan["blocks"][0]
-    assert mcq["kind"] == "mcq" and len(mcq["items"]) == 8
+    assert plan["phase"] == phase
+    assert mcq["kind"] == "mcq" and len(mcq["items"]) == count
     assert all(i["reason"] for i in mcq["items"])
+    assert any(b["kind"] != "mcq" for b in plan["blocks"]) is has_b_task
 
 
 def mark_answered(db, items, due_on="2000-01-02"):
